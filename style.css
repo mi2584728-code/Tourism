@@ -2181,3 +2181,11 @@ body.high-contrast .places-sub {
 .route-day-1 { stroke: #e0b95f; }
 .route-day-2 { stroke: #8fbf7f; }
 .route-day-3 { stroke: #7fa9d6; }
+
+/* النسخة الإنجليزية (٣١): الخط والإتجاه */
+body.lang-en { font-family: "Cairo", system-ui, sans-serif; }
+body.lang-en .info-head,
+body.lang-en .place-about,
+body.lang-en .info-text { letter-spacing: 0; }
+html[dir="ltr"] .hud { left: auto; right: 12px; }
+html[dir="ltr"] .info { left: 12px; right: auto; }

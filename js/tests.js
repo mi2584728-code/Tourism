@@ -356,6 +356,19 @@ function testFocusAndLoader() {
   check('مفيش تمرير أفقي في الصفحة', overflow <= 2, String(overflow));
 }
 
+// ٢٨) تبديل اللغة عربي/إنجليزي (٣١)
+function testLanguage() {
+  applyLanguage('en');
+  check('الاتجاه بيتحول لإنجليزي', document.documentElement.dir === 'ltr' && document.documentElement.lang === 'en');
+  const hasEnglish = document.body.textContent.indexOf('All places') !== -1 ||
+    document.body.textContent.indexOf('Options') !== -1;
+  check('نصوص الواجهة بتتحول لإنجليزي', hasEnglish);
+  applyLanguage('ar');
+  check('الرجوع لعربي بيرجّع الاتجاه', document.documentElement.dir === 'rtl');
+  const backToArabic = document.body.textContent.indexOf('كل المعالم') !== -1;
+  check('النصوص بترجع عربي زي الأصل', backToArabic);
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -384,7 +397,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

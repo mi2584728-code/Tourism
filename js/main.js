@@ -865,6 +865,10 @@ function setupMenu() {
       showToast(on ? 'وضع التصوير شغال. دوس Esc أو افتح الخيارات تاني عشان ترجع.' : 'رجعت الواجهة.');
     }
 
+    if (action === 'lang') {
+      applyLanguage(i18nState.lang === 'en' ? 'ar' : 'en');
+    }
+
     if (action === 'contrast') {
       const on = document.body.classList.toggle('high-contrast');
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1965,6 +1969,7 @@ function start() {
       setupPowerMode();
       loadQuality();
   loadContrast();
+  loadLanguage();
       document.getElementById('videoClose').addEventListener('click', closeVideo);
       document.getElementById('offlineClose').addEventListener('click', function () {
         document.getElementById('offlineBox').hidden = true;
