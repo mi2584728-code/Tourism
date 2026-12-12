@@ -403,7 +403,7 @@ function renderTabs() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tab' + (landmark.id === state.landmark.id ? ' is-active' : '');
-    button.textContent = landmark.name;
+    button.textContent = landmark.short;
     button.addEventListener('click', function () {
       loadLandmark(landmark.id);
     });
@@ -471,7 +471,7 @@ function setupHint() {
   const hint = document.getElementById('hint');
   setTimeout(function () {
     hint.classList.add('is-gone');
-  }, 9000);
+  }, 14000);
   canvas.addEventListener('pointerdown', function () {
     hint.classList.add('is-gone');
   });
