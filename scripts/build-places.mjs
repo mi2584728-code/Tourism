@@ -381,6 +381,9 @@ list.forEach(function (place) {
     .replaceAll('{{NAME_EN}}', place.en)
     .replaceAll('{{GOV}}', place.gov || 'مصر')
     .replaceAll('{{TYPES}}', place.types.join(' · '))
+    .replaceAll('{{META}}', place.full
+      ? place.full.replace(/\s+/g, ' ').slice(0, 150).trim()
+      : place.ar + ' — ' + place.types.join(' · ') + ' في ' + (place.gov || 'مصر'))
     .replaceAll('{{PHOTO}}', photo)
     .replaceAll('{{CREDIT}}', credit)
     .replaceAll('{{MAP}}', mapLink)
