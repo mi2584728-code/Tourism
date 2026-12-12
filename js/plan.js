@@ -482,17 +482,47 @@ function calendarLink() {
 
 // ---------- الرسم ----------
 
+/* نقل مكان ليوم تاني (٥٦): قايمة صغيرة تحت كل مكان،
+   وبتشتغل على الموبايل زي الديسكتوب، وكمان السحب والإفلات شغال بالماوس. */
+function moveSelect(id, currentDay) {
+  const options = planState.groups.map(function (group, day) {
+    if (day === currentDay) {
+      return '';
+    }
+    const locked = planState.locked.indexOf(day) !== -1;
+    return '<option value="' + day + '"' + (locked ? ' disabled' : '') + '>اليوم ' + DAY_NAMES[day] + '</option>';
+  }).join('');
+  return '<select class="mini-select" data-move="' + id + '" aria-label="انقل المكان ليوم تاني">' +
+    '<option value="">نقل…</option>' + options + '</select>';
+}
+
+function movePlace(id, day) {
+  if (planState.locked.indexOf(day) !== -1) {
+    toast('اليوم مقفول — افتحه الأول');
+    return;
+  }
+  planState.groups.forEach(function (group, index) {
+    const position = group.indexOf(id);
+    if (position !== -1) {
+      group.splice(position, 1);
+    }
+  });
+  planState.groups[day].push(id);
+  renderSheet();
+}
+
 function renderDay(group, day) {
   const locked = planState.locked.indexOf(day) !== -1;
   const rows = group.map(function (id, slot) {
     const info = PLACE_INFO[id] || {};
     const next = group[slot + 1];
     const hop = next ? distanceKm(coordsOf(id), coordsOf(next)) : 0;
-    return '<li>' +
+    return '<li draggable="true" data-place="' + id + '">' +
       '<span class="slot">' + SLOT_NAMES[slot % SLOT_NAMES.length] + '</span>' +
       '<span class="place"><strong>' + nameOf(id) + '</strong>' +
       '<em>' + (info.duration || '') + '</em></span>' +
       '<a class="mini" href="' + mapsUrl(id) + '" target="_blank" rel="noopener">الاتجاهات</a>' +
+      moveSelect(id, day) +
       (next ? '<span class="hop">' + arabicNumber(Math.round(hop)) + ' كم · ' + arabicNumber(driveMinutes(hop)) + ' دقيقة</span>' : '') +
       '</li>';
   }).join('');
@@ -575,6 +605,43 @@ function bindSheetEvents() {
   document.querySelectorAll('[data-note]').forEach(function (box) {
     box.addEventListener('change', function () {
       planState.notes[box.dataset.note] = box.value;
+    });
+  });
+
+  document.querySelectorAll('[data-move]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      if (box.value !== '') {
+        movePlace(box.dataset.move, Number(box.value));
+      }
+    });
+  });
+
+  let dragging = '';
+  document.querySelectorAll('[data-place]').forEach(function (row) {
+    row.addEventListener('dragstart', function () {
+      dragging = row.dataset.place;
+      row.classList.add('is-dragging');
+    });
+    row.addEventListener('dragend', function () {
+      row.classList.remove('is-dragging');
+      dragging = '';
+    });
+  });
+
+  document.querySelectorAll('.day').forEach(function (card, day) {
+    card.addEventListener('dragover', function (event) {
+      event.preventDefault();
+      card.classList.add('is-over');
+    });
+    card.addEventListener('dragleave', function () {
+      card.classList.remove('is-over');
+    });
+    card.addEventListener('drop', function (event) {
+      event.preventDefault();
+      card.classList.remove('is-over');
+      if (dragging) {
+        movePlace(dragging, day);
+      }
     });
   });
 

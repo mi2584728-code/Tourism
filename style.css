@@ -564,7 +564,9 @@ button {
 
 .day li {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0;
   border-top: 1px dashed rgba(246, 241, 232, 0.1);
   font-size: 13px;
@@ -1275,6 +1277,7 @@ summary:focus-visible,
 }
 
 .day .hop {
+  flex-basis: 100%;
   display: block;
   font-size: 12px;
   opacity: 0.75;
@@ -1405,5 +1408,43 @@ summary:focus-visible,
 
   body.compact-print .print-sheet .day ul {
     columns: 2;
+  }
+}
+
+/* نقل الأماكن بين الأيام */
+.mini-select {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: auto;
+  max-width: 72px;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  background: transparent;
+  color: inherit;
+}
+
+.day [data-place] {
+  cursor: grab;
+}
+
+.day [data-place].is-dragging {
+  opacity: 0.45;
+}
+
+.day.is-over {
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+@media print {
+  .mini-select,
+  .lock,
+  .day-note {
+    display: none;
   }
 }
