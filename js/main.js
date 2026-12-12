@@ -812,6 +812,10 @@ function setupMenu() {
       updateQualityButtons();
     }
 
+    if (action === 'offline') {
+      showOfflineStatus();
+    }
+
     if (action === 'clear') {
       if (window.confirm('هتمسح خطة الرحلة وآخر مكان زرته من الجهاز. تكمل؟')) {
         try {
@@ -1584,6 +1588,59 @@ function updateQualityButtons() {
   }
 }
 
+/* حالة الأوفلاين: بنقرا الكاش الفعلي بتاع الـService Worker
+   ونقول للزائر إيه المحفوظ على جهازه. */
+function showOfflineStatus() {
+  const box = document.getElementById('offlineBox');
+  const text = document.getElementById('offlineText');
+  box.hidden = false;
+
+  if (!('serviceWorker' in navigator)) {
+    text.textContent = 'المتصفح ده مش بيدعم العمل بدون إنترنت.';
+    return;
+  }
+
+  const lines = [
+    navigator.serviceWorker.controller ? 'الصفحة شغالة من الكاش: أيوه' : 'الصفحة شغالة من الكاش: لأ (اعمل تحديث مرة)',
+  ];
+  text.textContent = lines.join(' · ');
+
+  if (!('caches' in window)) {
+    text.textContent = lines.concat('المتصفح مش بيدعم الكاش.').join(' · ');
+    return;
+  }
+
+  /* لو المتصفح اتأخر في الرد، منسيبش الرسالة معلّقة. */
+  const guard = setTimeout(function () {
+    if (text.textContent.indexOf('بنجهّز') === 0) {
+      text.textContent = lines.concat('المتصفح مبطّي في الرد على الكاش.').join(' · ');
+    }
+  }, 2500);
+
+  /* بنقرا الكاش الفعلي بتاع الـService Worker ونقول للزائر إيه المحفوظ على جهازه. */
+  caches.keys().then(function (keys) {
+    clearTimeout(guard);
+    const own = keys.filter(function (key) {
+      return key.indexOf('misr360') === 0;
+    });
+    if (!own.length) {
+      text.textContent = lines.concat('مفيش ملفات محفوظة لسه، أول زيارة بتحمّل الصفحة بس.').join(' · ');
+      return null;
+    }
+    return Promise.all(own.map(function (key) {
+      return caches.open(key).then(function (cache) {
+        return cache.keys().then(function (requests) {
+          return key + ': ' + requests.length + ' ملف';
+        });
+      });
+    })).then(function (details) {
+      text.textContent = lines.concat(details, 'الموقع بيشتغل من غير إنترنت بعد أول زيارة للصفحات اللي زرتها.').join(' · ');
+    });
+  }).catch(function () {
+    text.textContent = lines.concat('مش قادر أقرا حالة الكاش في المتصفح ده.').join(' · ');
+  });
+}
+
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
    في الذاكرة المحلية، ويظهر في وضع الإثبات. */
 function setupErrorLog() {
@@ -1643,6 +1700,9 @@ function start() {
       setupPowerMode();
       loadQuality();
       document.getElementById('videoClose').addEventListener('click', closeVideo);
+      document.getElementById('offlineClose').addEventListener('click', function () {
+        document.getElementById('offlineBox').hidden = true;
+      });
       document.getElementById('videoModal').addEventListener('click', function (event) {
         if (event.target.id === 'videoModal') {
           closeVideo();

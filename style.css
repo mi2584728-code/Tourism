@@ -1980,3 +1980,39 @@ body.page {
 .credits p {
   font-size: 14px;
 }
+
+/* الوضع الأفقي على الموبايل: الخريطة بتقصر عشان الكروت تبان بدري */
+@media (orientation: landscape) and (max-height: 520px) {
+  .map-box svg { max-height: 190px; }
+  .map-box { margin-bottom: 14px; }
+  .page-head h1 { font-size: 20px; }
+  .filters { gap: 6px; }
+}
+
+/* نافذة حالة الأوفلاين */
+.offline-box {
+  position: fixed;
+  inset: auto 16px 96px 16px;
+  z-index: 60;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(13, 11, 8, 0.96);
+  border: 1px solid rgba(200, 162, 74, 0.55);
+  color: var(--cream);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.offline-line { margin: 0 0 10px; }
+
+.offline-box button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 74, 0.6);
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+}

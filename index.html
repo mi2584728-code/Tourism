@@ -48,6 +48,7 @@
       <a href="privacy.html">الخصوصية والشروط</a>
       <a href="credits.html">حقوق الصور</a>
       <a href="changelog.html">إيه الجديد</a>
+      <button type="button" data-act="offline">حالة الأوفلاين (إيه المحفوظ)</button>
       <button type="button" data-act="clear">امسح البيانات المحفوظة</button>
     </div>
 
@@ -221,6 +222,11 @@ if ('serviceWorker' in navigator) {
   </div>
 
   <canvas id="cardCanvas" width="1080" height="1350" hidden></canvas>
+
+  <div class="offline-box" id="offlineBox" hidden>
+    <p class="offline-line" id="offlineText">بنجهّز الحالة…</p>
+    <button type="button" id="offlineClose">تمام</button>
+  </div>
 
 </body>
 </html>
