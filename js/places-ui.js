@@ -43,6 +43,34 @@ fillSelect(govSelect, governorates, 'كل المحافظات');
 fillSelect(typeSelect, types, 'كل الأنواع');
 fillSelect(occSelect, occasions, 'كل المناسبات');
 
+
+/* «قريب مني» (٢٤٦) والترتيب بالمسافة (٢٤٩).
+   بنحسب المسافة بمعادلة haversine زي باقي الموقع، وبنعرضها على الكارت. */
+let userSpot = null;
+
+function distanceTo(place) {
+  if (!userSpot) {
+    return null;
+  }
+  const R = 6371;
+  const dLat = (place.lat - userSpot.lat) * Math.PI / 180;
+  const dLng = (place.lng - userSpot.lng) * Math.PI / 180;
+  const lat1 = userSpot.lat * Math.PI / 180;
+  const lat2 = place.lat * Math.PI / 180;
+  const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function nearestFirst(list) {
+  if (!userSpot) {
+    return list;
+  }
+  return list.slice().sort(function (a, b) {
+    return distanceTo(a) - distanceTo(b);
+  });
+}
+
 function filtered() {
   const query = view.query.trim().toLowerCase();
   return allPlaces.filter(function (place) {
@@ -54,6 +82,10 @@ function filtered() {
     return (place.ar || '').toLowerCase().indexOf(query) !== -1 ||
       (place.en || '').toLowerCase().indexOf(query) !== -1;
   });
+}
+
+function visibleList() {
+  return nearestFirst(filtered());
 }
 
 /* صورة الكارت (٦٧): بنجرب WebP الأول (أخف بكتير) وبعدها JPEG
@@ -71,6 +103,7 @@ function cardPicture(place) {
 function renderCards(list) {
   const slice = list.slice(0, view.shown);
   cardsBox.innerHTML = slice.map(function (place) {
+    const km = distanceTo(place);
     const image = place.photo
       ? cardPicture(place)
       : '<span class="card-no-photo">مفيش صورة</span>';
@@ -78,6 +111,7 @@ function renderCards(list) {
       '<span class="card-photo">' + image + '</span>' +
       '<span class="card-body"><strong>' + place.ar + '</strong>' +
       '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small>' +
+      (km === null ? '' : '<span class="card-km">' + km.toFixed(1) + ' كم منك</span>') +
       (place.desc ? '<span class="card-desc">' + place.desc.slice(0, 90) + '…</span>' : '') + '</span>' +
       '</a>';
   }).join('');
@@ -100,7 +134,7 @@ function renderMap(list) {
 }
 
 function update() {
-  const list = filtered();
+  const list = visibleList();
   countText.textContent = list.length + ' معلم' + (view.photoOnly ? ' بصور حقيقية' : '') +
     (view.gov ? ' في ' + view.gov : ' في كل المحافظات');
   renderCards(list);
@@ -135,6 +169,26 @@ occSelect.addEventListener('change', function () {
   view.shown = PAGE_SIZE;
   update();
 });
+const nearButton = document.getElementById('nearBtn');
+if (nearButton) {
+  nearButton.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      countText.textContent = 'المتصفح ده مش بيدعم تحديد الموقع.';
+      return;
+    }
+    nearButton.textContent = 'بنجيب موقعك…';
+    navigator.geolocation.getCurrentPosition(function (position) {
+      userSpot = { lat: position.coords.latitude, lng: position.coords.longitude };
+      nearButton.textContent = 'الأقرب ليّا';
+      view.shown = PAGE_SIZE;
+      update();
+    }, function () {
+      nearButton.textContent = 'قريب مني';
+      countText.textContent = 'مش قادر أجيب موقعك. ممكن ترفض الإذن أو الجهاز مش بيدعم.';
+    });
+  });
+}
+
 photoOnly.addEventListener('change', function () {
   view.photoOnly = photoOnly.checked;
   view.shown = PAGE_SIZE;
@@ -150,6 +204,12 @@ if (params.get('q')) { view.query = params.get('q'); searchInput.value = view.qu
 if (params.get('gov')) { view.gov = params.get('gov'); govSelect.value = view.gov; }
 if (params.get('type')) { view.type = params.get('type'); typeSelect.value = view.type; }
 if (params.get('occ')) { view.occ = params.get('occ'); occSelect.value = view.occ; }
+if (params.get('near')) {
+  const parts = params.get('near').split(',');
+  if (parts.length === 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1]))) {
+    userSpot = { lat: Number(parts[0]), lng: Number(parts[1]) };
+  }
+}
 if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = false; }
 
 document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);
