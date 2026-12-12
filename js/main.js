@@ -452,8 +452,12 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   gl.uniform1f(waterUniforms.uTime, seconds);
   // كل مشهد بيقدر يحدد لون مياهه وقوة الموج بتاعته
   const water = landmark.water || {};
-  gl.uniform3fv(waterUniforms.uDeepColor, water.deep || [0.03, 0.22, 0.34]);
-  gl.uniform3fv(waterUniforms.uShallowColor, water.shallow || [0.12, 0.62, 0.66]);
+  // بالليل الميه بتغمق مع ضوء القمر بدل ما تفضل بنفس لون النهار
+  const dim = 0.3 + 0.7 * (1 - lighting.night);
+  const deep = (water.deep || [0.03, 0.22, 0.34]).map(function (channel) { return channel * dim; });
+  const shallow = (water.shallow || [0.12, 0.62, 0.66]).map(function (channel) { return channel * dim; });
+  gl.uniform3fv(waterUniforms.uDeepColor, deep);
+  gl.uniform3fv(waterUniforms.uShallowColor, shallow);
   gl.uniform1f(waterUniforms.uWaveScale, water.waves === undefined ? 1 : water.waves);
   gl.uniform3fv(waterUniforms.uLightDirection, lighting.dir);
   gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
