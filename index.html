@@ -127,9 +127,52 @@
         </div>
       </div>
 
+      <div class="days">
+        <span>بالغين</span>
+        <div class="stepper">
+          <button type="button" id="visitorsMinus" aria-label="زائر أقل">−</button>
+          <output id="visitorsOut">2</output>
+          <button type="button" id="visitorsPlus" aria-label="زائر أكتر">+</button>
+        </div>
+      </div>
+
+      <div class="days">
+        <span>أطفال</span>
+        <div class="stepper">
+          <button type="button" id="childrenMinus" aria-label="طفل أقل">−</button>
+          <output id="childrenOut">0</output>
+          <button type="button" id="childrenPlus" aria-label="طفل أكتر">+</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>فئة التذاكر</span>
+        <select id="ticketCategory">
+          <option value="egyptian">مصري</option>
+          <option value="foreign">أجنبي</option>
+        </select>
+      </label>
+
+      <div class="templates">
+        <span>خطة جاهزة</span>
+        <button type="button" data-template="3">٣ أيام</button>
+        <button type="button" data-template="5">٥ أيام</button>
+        <button type="button" data-template="7">٧ أيام</button>
+      </div>
+
       <button class="btn-primary" id="buildPlan" type="button">اعمل الخطة</button>
 
       <div class="plan-result" id="planResult"></div>
+
+      <div class="saved">
+        <label class="field">
+          <span>اسم الخطة</span>
+          <input id="planName" type="text" value="خطتي" maxlength="30">
+        </label>
+        <div class="saved-list" id="savedPlans"></div>
+      </div>
+
+      <p class="toast" id="planToast" hidden></p>
 
       <p class="sheet-note">الصور من ويكيميديا كومنز بتراخيص حرة، والمشاهد مرسومة بـ WebGL من غير أي مكتبة 3D.</p>
     </div>

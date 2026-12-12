@@ -1,164 +1,627 @@
 /* ==========================================================================
-   plan.js — لوحة "خطة رحلتك": بتختار الأماكن وعدد الأيام،
-   وبتوزّعهم على الأيام، وبتطلع ورقة قابلة للطباعة.
+   plan.js — لوحة «خطة رحلتك».
+
+   بتختار الأماكن وعدد الأيام، وبتوزّعهم على الأيام حسب القرب الجغرافي
+   (مش بالدور)، وبتطلع مسافات وأوقات وميزانية تقديرية وورقة قابلة للطباعة.
    ========================================================================== */
 
-const PLAN_STORAGE_KEY = 'misr360.plan';
-const DAY_NAMES = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس', 'السابع'];
+const PLAN_STORAGE_KEY = 'misr360.plans.v2';
+const DAY_NAMES = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس', 'السابع', 'التامن', 'التاسع', 'العاشر'];
 const SLOT_NAMES = ['صباحًا', 'بعد الضهر', 'بالليل'];
 
-// الأرقام بالعربي زي باقي الواجهة (٣ بدل 3)
-function arabicNumber(value) {
-  return value.toLocaleString('ar-EG');
-}
-
-const planState = {
-  selected: ['giza', 'luxor', 'sea', 'cairo'],
-  days: 3
+/* أسعار التذاكر اللي اتأكدنا منها (جنيه مصري)، وتاريخ المراجعة مكتوب معاها.
+   أي مكان مش موجود هنا بيتحسب صفر، وبنكتب في الورقة إن الرقم تقديري. */
+const PLAN_PRICES = {
+  giza: { egyptian: 60, foreign: 700, note: 'مراجعة نوفمبر ٢٠٢٦' },
+  luxor: { egyptian: 250, foreign: 500, note: 'مراجعة ديسمبر ٢٠٢٦' },
+  aswan: { egyptian: 40, foreign: 550, note: 'مراجعة ديسمبر ٢٠٢٦' },
+  cairo: { egyptian: 60, foreign: 550, note: 'مراجعة ديسمبر ٢٠٢٦' },
+  sea: { egyptian: 60, foreign: 200, note: 'مراجعة ديسمبر ٢٠٢٦' },
+  siwa: { egyptian: 0, foreign: 0, note: 'بحيرات الملح مجانية' }
 };
 
-/* التوزيع بالدور:
-   المكان الأول لليوم الأول، والتاني لليوم التاني، وهكذا،
-   ولما نخلص عدد الأيام نرجع لأول يوم تاني.
-   كده كل الأماكن بتتحط، والأيام بتتقسم بالتساوي. */
-function distribute(places, days) {
+/* خطط جاهزة (٥٨): كل واحدة قايمة أماكن مرتبة من الجنوب للشمال أو العكس
+   عشان التوزيع الجغرافي يطلع منطقي من أول مرة. */
+const PLAN_TEMPLATES = {
+  3: ['giza', 'cairo', 'sea'],
+  5: ['giza', 'cairo', 'luxor', 'aswan', 'sea'],
+  7: ['giza', 'cairo', 'siwa', 'luxor', 'aswan', 'sea', 'sinai']
+};
+
+const planState = {
+  name: 'خطتي',
+  places: ['giza', 'luxor', 'sea', 'cairo'],
+  days: 3,
+  visitors: 2,
+  children: 0,
+  category: 'egyptian',
+  notes: {},
+  locked: [],
+  groups: []
+};
+
+let savedPlans = {};
+
+// الأرقام بالعربي زي باقي الواجهة
+function arabicNumber(value) {
+  return Number(value).toLocaleString('ar-EG');
+}
+
+/* المسافة بين نقطتين على سطح الأرض (قانون هافرساين):
+   a = sin²(Δφ/2) + cos φ1 · cos φ2 · sin²(Δλ/2)
+   d = 2R · atan2(√a, √(1−a))   و R = ٦٣٧١ كم
+   الفرق بين خطوط الطول بنضربه في cos العرض لأنه بيقصر كل ما بعدنا عن خط الاستواء. */
+function distanceKm(from, to) {
+  const R = 6371;
+  const toRad = Math.PI / 180;
+  const dLat = (to[0] - from[0]) * toRad;
+  const dLon = (to[1] - from[1]) * toRad;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(from[0] * toRad) * Math.cos(to[0] * toRad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/* وقت الطريق التقريبي: ٣٠ دقيقة أساس (خروج ودخول المدينة)
+   + المسافة ÷ ٧٠ كم/س، ومقربة لأقرب ٥ دقايق. */
+function driveMinutes(km) {
+  const minutes = 30 + (km / 70) * 60;
+  return Math.round(minutes / 5) * 5;
+}
+
+function coordsOf(id) {
+  const info = PLACE_INFO[id];
+  return info ? info.coords : [0, 0];
+}
+
+function nameOf(id) {
+  const landmark = findLandmark(id);
+  return landmark ? landmark.name : id;
+}
+
+/* العناقيد (٤٦): بنلم كل الأماكن القريبة من بعضها في مجموعة واحدة،
+   لو المسافة بين أي مكانين أقل من ٢٥٠ كم. كده الجيزة والقاهرة يبقوا
+   في يوم واحد، والأقصر وأسوان في يوم، والغردقة لوحدها. */
+function clusterPlaces(ids, maxKm) {
+  const clusters = ids.map(function (id) {
+    return [id];
+  });
+
+  let merged = true;
+  while (merged) {
+    merged = false;
+    for (let i = 0; i < clusters.length && !merged; i++) {
+      for (let j = i + 1; j < clusters.length; j++) {
+        const near = clusters[i].some(function (a) {
+          return clusters[j].some(function (b) {
+            return distanceKm(coordsOf(a), coordsOf(b)) <= maxKm;
+          });
+        });
+        if (near) {
+          clusters[i] = clusters[i].concat(clusters[j]);
+          clusters.splice(j, 1);
+          merged = true;
+          break;
+        }
+      }
+    }
+  }
+  return clusters;
+}
+
+// ترتيب الأماكن جوّه العنقود بالسلسلة الأقصر (أقرب جار)
+function orderChain(ids) {
+  const rest = ids.slice(1);
+  const chain = [ids[0]];
+  while (rest.length) {
+    const last = coordsOf(chain[chain.length - 1]);
+    let best = 0;
+    let bestKm = Infinity;
+    rest.forEach(function (id, index) {
+      const km = distanceKm(last, coordsOf(id));
+      if (km < bestKm) {
+        bestKm = km;
+        best = index;
+      }
+    });
+    chain.push(rest.splice(best, 1)[0]);
+  }
+  return chain;
+}
+
+/* الترتيب العام: العناقيد من الشمال للجنوب (متوسط خط العرض)،
+   وجوّه كل عنقود سلسلة أقرب جار. */
+function orderByProximity(ids) {
+  if (ids.length < 3) {
+    return ids.slice();
+  }
+  const clusters = clusterPlaces(ids, 250).map(function (cluster) {
+    return orderChain(cluster);
+  });
+  clusters.sort(function (a, b) {
+    const latA = a.reduce(function (sum, id) {
+      return sum + coordsOf(id)[0];
+    }, 0) / a.length;
+    const latB = b.reduce(function (sum, id) {
+      return sum + coordsOf(id)[0];
+    }, 0) / b.length;
+    return latB - latA;
+  });
+  return clusters.reduce(function (all, cluster) {
+    return all.concat(cluster);
+  }, []);
+}
+
+/* التقسيم على الأيام (٤٦ + ٥٧): العناقيد بتتوزع على الأيام بالتوازن،
+   وكل عنقود بيفضل في يوم واحد لو عدد الأيام يسمح.
+   الأيام المقفولة بتاخد أماكنها زي ما هي. */
+function distribute(ids, days, locked, previous) {
   const groups = [];
   for (let day = 0; day < days; day++) {
     groups.push([]);
   }
-  places.forEach(function (place, index) {
-    groups[index % days].push(place);
+
+  const lockedPlaces = [];
+  locked.forEach(function (day) {
+    if (day < days && previous[day]) {
+      groups[day] = previous[day].filter(function (id) {
+        return ids.indexOf(id) !== -1;
+      });
+      lockedPlaces.push.apply(lockedPlaces, groups[day]);
+    }
+  });
+
+  const free = ids.filter(function (id) {
+    return lockedPlaces.indexOf(id) === -1;
+  });
+
+  const openDays = [];
+  for (let day = 0; day < days; day++) {
+    if (locked.indexOf(day) === -1) {
+      openDays.push(day);
+    }
+  }
+
+  if (openDays.length === 0) {
+    return groups;
+  }
+
+  const clusters = clusterPlaces(free, 250).map(orderChain);
+  clusters.forEach(function (cluster) {
+    openDays.sort(function (a, b) {
+      return groups[a].length - groups[b].length;
+    });
+    const target = openDays[0];
+    const room = groups[target].length ? 1 : 0;
+    groups[target] = groups[target].concat(cluster);
+    if (room === 1) {
+      openDays.push(openDays.shift());
+    }
+  });
+
+  groups.forEach(function (group, day) {
+    if (locked.indexOf(day) === -1) {
+      groups[day] = orderChain(group);
+    }
   });
   return groups;
 }
 
-// بنقرا آخر خطة محفوظة في المتصفح (لو موجودة)
-function loadSavedPlan() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null');
-    if (saved && Array.isArray(saved.selected)) {
-      planState.selected = saved.selected;
-      planState.days = saved.days || 3;
+function dayDistance(group) {
+  let total = 0;
+  for (let i = 1; i < group.length; i++) {
+    total += distanceKm(coordsOf(group[i - 1]), coordsOf(group[i]));
+  }
+  return total;
+}
+
+function totalDistance() {
+  return planState.groups.reduce(function (sum, group) {
+    return sum + dayDistance(group);
+  }, 0);
+}
+
+/* الميزانية (٥٢ + ٥٤): تذاكر = سعر الفئة × عدد البالغين، والأطفال تحت ٦ سنين مجانًا.
+   المواصلات = مجموع المسافات × ٨ جنيه للكيلومتر (تقديري).
+   الإقامة = عدد الليالي × ١٢٠٠ جنيه لغرفة مزدوجة. */
+function budget() {
+  const priceKey = planState.category;
+  let tickets = 0;
+  planState.places.forEach(function (id) {
+    const price = PLAN_PRICES[id];
+    if (price) {
+      tickets += price[priceKey] * planState.visitors;
     }
+  });
+
+  const transport = Math.round(totalDistance() * 8);
+  const nights = Math.max(0, planState.days - 1);
+  const stay = nights * 1200;
+
+  return { tickets: tickets, transport: transport, stay: stay, nights: nights, total: tickets + transport + stay };
+}
+
+/* تنبيهات (٦٤ + ٦٥): يوم فاضي، يوم مزدحم، ويوم أطول من الوقت المتاح.
+   بنفترض ٨ ساعات زيارة في اليوم، والمكان الواحد بياخد ساعتين في المتوسط. */
+function warnings() {
+  const list = [];
+  planState.groups.forEach(function (group, day) {
+    if (group.length === 0) {
+      list.push('اليوم ' + DAY_NAMES[day] + ' فاضي — ضيف مكان أو خليه راحة.');
+    }
+    if (group.length > 3) {
+      list.push('اليوم ' + DAY_NAMES[day] + ' فيه ' + arabicNumber(group.length) + ' أماكن، ده مزدحم.');
+    }
+    const hours = group.length * 2 + dayDistance(group) / 70;
+    if (hours > 8) {
+      list.push('اليوم ' + DAY_NAMES[day] + ' محتاج ' + arabicNumber(Math.round(hours)) + ' ساعات، أكتر من وقت يوم مريح (٨ ساعات).');
+    }
+  });
+  return list;
+}
+
+function mapsUrl(id) {
+  const coords = coordsOf(id);
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + coords[0] + ',' + coords[1];
+}
+
+function dayMapsUrl(group) {
+  if (group.length === 0) {
+    return '';
+  }
+  const first = coordsOf(group[0]);
+  const last = coordsOf(group[group.length - 1]);
+  let url = 'https://www.google.com/maps/dir/?api=1&origin=' + first[0] + ',' + first[1] +
+    '&destination=' + last[0] + ',' + last[1];
+  const middle = group.slice(1, -1);
+  if (middle.length) {
+    url += '&waypoints=' + middle.map(function (id) {
+      const coords = coordsOf(id);
+      return coords[0] + ',' + coords[1];
+    }).join('|');
+  }
+  return url;
+}
+
+// نص جاهز للواتساب (٦٣)
+function whatsappText() {
+  let text = 'خطة رحلتي في مصر — ' + arabicNumber(planState.days) + ' أيام\n';
+  planState.groups.forEach(function (group, day) {
+    text += '\nاليوم ' + DAY_NAMES[day] + ':\n';
+    group.forEach(function (id, slot) {
+      text += '• ' + SLOT_NAMES[slot % SLOT_NAMES.length] + ': ' + nameOf(id) + '\n';
+    });
+    if (planState.notes[day]) {
+      text += 'ملاحظة: ' + planState.notes[day] + '\n';
+    }
+  });
+  const cost = budget();
+  text += '\nالتذاكر حوالي ' + arabicNumber(cost.tickets) + ' ج · المواصلات ' + arabicNumber(cost.transport) + ' ج';
+  text += '\nمن موقع مصر ٣٦٠';
+  return text;
+}
+
+function shareUrl() {
+  const params = new URLSearchParams();
+  params.set('plan', planState.places.join(','));
+  params.set('days', String(planState.days));
+  params.set('v', String(planState.visitors));
+  params.set('c', String(planState.children));
+  params.set('t', planState.category);
+  return location.origin + location.pathname + '?' + params.toString();
+}
+
+/* بنقرا لينك المشاركة لو موجود (٤٩) */
+function loadFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const plan = params.get('plan');
+  if (!plan) {
+    return false;
+  }
+  planState.places = plan.split(',').filter(function (id) {
+    return !!PLACE_INFO[id];
+  });
+  planState.days = Math.min(10, Math.max(1, Number(params.get('days')) || 3));
+  planState.visitors = Math.max(1, Number(params.get('v')) || 2);
+  planState.children = Math.max(0, Number(params.get('c')) || 0);
+  planState.category = params.get('t') === 'foreign' ? 'foreign' : 'egyptian';
+  return true;
+}
+
+function loadSavedPlans() {
+  try {
+    savedPlans = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || '{}') || {};
   } catch (error) {
-    // لو البيانات القديمة باظت، بنكمل بالإعدادات الافتراضية
+    savedPlans = {};
   }
 }
 
-function savePlan() {
-  localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({
-    selected: planState.selected,
-    days: planState.days
-  }));
+function saveSavedPlans() {
+  localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(savedPlans));
 }
 
-// بنبني الورقة اللي بتتطبع (ونفس المحتوى بنعرضه في اللوحة)
-function buildPlanMarkup() {
-  const places = planState.selected.map(findLandmark);
-  const groups = distribute(places, planState.days);
+function saveCurrentPlan() {
+  savedPlans[planState.name] = {
+    places: planState.places,
+    days: planState.days,
+    visitors: planState.visitors,
+    children: planState.children,
+    category: planState.category,
+    notes: planState.notes,
+    locked: planState.locked
+  };
+  saveSavedPlans();
+  renderSavedPlans();
+  toast('اتحفظت: ' + planState.name);
+}
 
-  const daysMarkup = groups.map(function (group, index) {
-    const items = group.map(function (place, slot) {
-      return '<li><span class="slot">' + SLOT_NAMES[slot % SLOT_NAMES.length] + '</span>' +
-        '<span class="place"><strong>' + place.name + '</strong>' +
-        '<em>' + place.region + ' · ' + place.facts[2].value + '</em></span></li>';
-    }).join('');
+function openSavedPlan(name) {
+  const plan = savedPlans[name];
+  if (!plan) {
+    return;
+  }
+  planState.name = name;
+  planState.places = plan.places.slice();
+  planState.days = plan.days;
+  planState.visitors = plan.visitors || 2;
+  planState.children = plan.children || 0;
+  planState.category = plan.category || 'egyptian';
+  planState.notes = plan.notes || {};
+  planState.locked = plan.locked || [];
+  renderAll();
+}
 
-    const empty = '<li class="empty">يوم راحة أو رحلة نيلية.</li>';
+function deleteSavedPlan(name) {
+  delete savedPlans[name];
+  saveSavedPlans();
+  renderSavedPlans();
+}
 
-    return '<article class="day">' +
-      '<h3>اليوم ' + DAY_NAMES[index] + '</h3>' +
-      '<ul>' + (items || empty) + '</ul>' +
-      '</article>';
+function toast(message) {
+  const box = document.getElementById('planToast');
+  if (!box) {
+    return;
+  }
+  box.textContent = message;
+  box.hidden = false;
+  setTimeout(function () {
+    box.hidden = true;
+  }, 2200);
+}
+
+function recalculate() {
+  planState.groups = distribute(planState.places, planState.days, planState.locked, planState.groups);
+}
+
+// ---------- الرسم ----------
+
+function renderDay(group, day) {
+  const locked = planState.locked.indexOf(day) !== -1;
+  const rows = group.map(function (id, slot) {
+    const info = PLACE_INFO[id] || {};
+    const next = group[slot + 1];
+    const hop = next ? distanceKm(coordsOf(id), coordsOf(next)) : 0;
+    return '<li>' +
+      '<span class="slot">' + SLOT_NAMES[slot % SLOT_NAMES.length] + '</span>' +
+      '<span class="place"><strong>' + nameOf(id) + '</strong>' +
+      '<em>' + (info.duration || '') + '</em></span>' +
+      '<a class="mini" href="' + mapsUrl(id) + '" target="_blank" rel="noopener">الاتجاهات</a>' +
+      (next ? '<span class="hop">' + arabicNumber(Math.round(hop)) + ' كم · ' + arabicNumber(driveMinutes(hop)) + ' دقيقة</span>' : '') +
+      '</li>';
   }).join('');
 
-  const summary = arabicNumber(planState.days) + ' أيام · ' + arabicNumber(places.length) + ' أماكن';
+  const note = planState.notes[day] || '';
 
-  return '<p class="plan-summary">' + summary + '</p>' + daysMarkup;
+  return '<article class="day' + (locked ? ' is-locked' : '') + '">' +
+    '<header><h3>اليوم ' + DAY_NAMES[day] + '</h3>' +
+    '<label class="lock"><input type="checkbox" data-lock="' + day + '"' + (locked ? ' checked' : '') + '> قفل اليوم</label></header>' +
+    '<ul>' + (rows || '<li class="empty">يوم راحة أو رحلة نيلية.</li>') + '</ul>' +
+    (group.length ? '<p class="day-line">المسافة داخل اليوم ' + arabicNumber(Math.round(dayDistance(group))) + ' كم</p>' : '') +
+    '<textarea class="day-note" data-note="' + day + '" rows="2" placeholder="ملاحظات اليوم (حجز، ميعاد، تليفون)">' + note + '</textarea>' +
+    '</article>';
 }
 
-// بنعرض الخطة في اللوحة اللي على الشاشة
-function renderPlanSheet() {
+function renderSheet() {
   const result = document.getElementById('planResult');
-  const places = planState.selected.map(findLandmark);
-
-  if (places.length === 0) {
+  if (!result) {
+    return;
+  }
+  if (planState.places.length === 0) {
     result.innerHTML = '<p class="plan-empty">اختار مكان واحد على الأقل عشان نعمل الخطة.</p>';
     return;
   }
 
-  result.innerHTML = buildPlanMarkup() +
-    '<button class="btn-primary" id="printPlan" type="button">اطبع الخطة</button>';
+  const cost = budget();
+  const alerts = warnings();
 
-  document.getElementById('printPlan').addEventListener('click', printPlan);
+  result.innerHTML =
+    '<p class="plan-summary">' + arabicNumber(planState.days) + ' أيام · ' +
+      arabicNumber(planState.places.length) + ' أماكن · ' +
+      arabicNumber(Math.round(totalDistance())) + ' كم</p>' +
+    planState.groups.map(renderDay).join('') +
+    '<div class="plan-budget">' +
+      '<h3>الميزانية التقديرية</h3>' +
+      '<ul>' +
+        '<li><span>تذاكر الدخول</span><strong>' + arabicNumber(cost.tickets) + ' ج</strong></li>' +
+        '<li><span>المواصلات (٨ ج/كم)</span><strong>' + arabicNumber(cost.transport) + ' ج</strong></li>' +
+        '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
+        '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
+      '</ul>' +
+      '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع.</p>' +
+    '</div>' +
+    (alerts.length ? '<ul class="plan-alerts">' + alerts.map(function (text) {
+      return '<li>' + text + '</li>';
+    }).join('') + '</ul>' : '') +
+    '<div class="plan-actions">' +
+      '<button class="btn-primary" id="printPlan" type="button">اطبع الخطة</button>' +
+      '<button class="btn-ghost" id="sharePlan" type="button">لينك المشاركة</button>' +
+      '<button class="btn-ghost" id="waPlan" type="button">نص واتساب</button>' +
+      '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
+    '</div>';
+
+  bindSheetEvents();
 }
 
-// بنجهّز ورقة الطباعة ونفتح نافذة الطباعة
-function printPlan() {
-  const places = planState.selected.map(findLandmark);
-  const today = new Date().toLocaleDateString('ar-EG', {
-    day: 'numeric', month: 'long', year: 'numeric'
+function bindSheetEvents() {
+  document.getElementById('printPlan').addEventListener('click', printPlan);
+  document.getElementById('sharePlan').addEventListener('click', copyShareLink);
+  document.getElementById('waPlan').addEventListener('click', copyWhatsapp);
+  document.getElementById('savePlanAs').addEventListener('click', saveCurrentPlan);
+
+  document.querySelectorAll('[data-note]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      planState.notes[box.dataset.note] = box.value;
+    });
   });
 
+  document.querySelectorAll('[data-lock]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      const day = Number(box.dataset.lock);
+      const position = planState.locked.indexOf(day);
+      if (box.checked && position === -1) {
+        planState.locked.push(day);
+      }
+      if (!box.checked && position !== -1) {
+        planState.locked.splice(position, 1);
+      }
+      renderSheet();
+    });
+  });
+}
+
+function copyShareLink() {
+  const url = shareUrl();
+  navigator.clipboard.writeText(url).then(function () {
+    toast('اتنسخ لينك الخطة');
+  }).catch(function () {
+    window.prompt('انسخ اللينك:', url);
+  });
+}
+
+function copyWhatsapp() {
+  navigator.clipboard.writeText(whatsappText()).then(function () {
+    toast('اتنسخ نص الواتساب');
+  }).catch(function () {
+    window.prompt('انسخ النص:', whatsappText());
+  });
+}
+
+function printPlan() {
   const sheet = document.getElementById('printSheet');
+  const cost = budget();
   sheet.innerHTML =
     '<header class="print-head">' +
       '<h1>خطة رحلتي في مصر</h1>' +
-      '<p>' + today + ' · ' + arabicNumber(places.length) + ' أماكن · ' + arabicNumber(planState.days) + ' أيام</p>' +
+      '<p>' + planState.name + ' · ' + arabicNumber(planState.days) + ' أيام · ' +
+        arabicNumber(planState.places.length) + ' أماكن · ' + arabicNumber(cost.total) + ' ج تقديري</p>' +
     '</header>' +
-    buildPlanMarkup() +
-    '<footer class="print-foot">اتعملت على موقع «مصر ٣٦٠» — تجربة سياحية ثلاثية الأبعاد</footer>';
-
+    planState.groups.map(function (group, day) {
+      return '<article class="day"><h3>اليوم ' + DAY_NAMES[day] + '</h3><ul>' +
+        group.map(function (id, slot) {
+          return '<li>' + SLOT_NAMES[slot % SLOT_NAMES.length] + ' — ' + nameOf(id) + '</li>';
+        }).join('') + '</ul>' +
+        (planState.notes[day] ? '<p>ملاحظة: ' + planState.notes[day] + '</p>' : '') +
+        '</article>';
+    }).join('') +
+    '<footer class="print-foot">اتعملت على موقع «مصر ٣٦٠» — ' + shareUrl() + '</footer>';
   window.print();
 }
 
-// بنبني قايمة الاختيارات (checkbox لكل مكان)
 function renderPicks() {
   const picks = document.getElementById('picks');
+  if (!picks) {
+    return;
+  }
   picks.innerHTML = '';
-
   LANDMARKS.forEach(function (landmark) {
     const label = document.createElement('label');
     label.className = 'pick';
-
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = landmark.id;
-    input.checked = planState.selected.indexOf(landmark.id) !== -1;
-
+    input.checked = planState.places.indexOf(landmark.id) !== -1;
     input.addEventListener('change', function () {
-      const position = planState.selected.indexOf(landmark.id);
+      const position = planState.places.indexOf(landmark.id);
       if (input.checked && position === -1) {
-        planState.selected.push(landmark.id);
+        planState.places.push(landmark.id);
       }
       if (!input.checked && position !== -1) {
-        planState.selected.splice(position, 1);
+        planState.places.splice(position, 1);
       }
-      savePlan();
-      renderPlanSheet();
+      recalculate();
+      renderSheet();
     });
-
     const text = document.createElement('span');
     text.innerHTML = '<strong>' + landmark.name + '</strong><small>' + landmark.region + '</small>';
-
     label.appendChild(input);
     label.appendChild(text);
     picks.appendChild(label);
   });
 }
 
-function renderDays() {
+function renderControls() {
   document.getElementById('daysOut').textContent = arabicNumber(planState.days);
+  document.getElementById('visitorsOut').textContent = arabicNumber(planState.visitors);
+  document.getElementById('childrenOut').textContent = arabicNumber(planState.children);
+  document.getElementById('planName').value = planState.name;
+  document.getElementById('ticketCategory').value = planState.category;
+}
+
+function renderSavedPlans() {
+  const box = document.getElementById('savedPlans');
+  if (!box) {
+    return;
+  }
+  const names = Object.keys(savedPlans);
+  if (!names.length) {
+    box.innerHTML = '<p class="sheet-note">مفيش خطط محفوظة لسه.</p>';
+    return;
+  }
+  box.innerHTML = names.map(function (name) {
+    return '<span class="saved-plan">' +
+      '<button type="button" data-open="' + name + '">' + name + '</button>' +
+      '<button type="button" class="mini" data-del="' + name + '" aria-label="حذف">×</button>' +
+      '</span>';
+  }).join('');
+
+  box.querySelectorAll('[data-open]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      openSavedPlan(button.dataset.open);
+    });
+  });
+  box.querySelectorAll('[data-del]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      deleteSavedPlan(button.dataset.del);
+    });
+  });
+}
+
+function renderAll() {
+  renderControls();
+  renderPicks();
+  recalculate();
+  renderSheet();
+  renderSavedPlans();
 }
 
 function changeDays(step) {
-  planState.days = Math.max(1, Math.min(7, planState.days + step));
-  renderDays();
-  savePlan();
-  renderPlanSheet();
+  planState.days = Math.max(1, Math.min(10, planState.days + step));
+  planState.locked = planState.locked.filter(function (day) {
+    return day < planState.days;
+  });
+  recalculate();
+  renderControls();
+  renderSheet();
 }
 
-// فتح وقفل اللوحة
+function applyTemplate(days) {
+  planState.days = days;
+  planState.places = PLAN_TEMPLATES[days].slice();
+  planState.locked = [];
+  planState.notes = {};
+  recalculate();
+  renderAll();
+}
+
 function openPlanSheet(open) {
   const sheet = document.getElementById('planSheet');
   const backdrop = document.getElementById('backdrop');
@@ -168,32 +631,61 @@ function openPlanSheet(open) {
 }
 
 function setupPlan() {
-  loadSavedPlan();
-  renderPicks();
-  renderDays();
-  renderPlanSheet();
+  loadSavedPlans();
+  if (loadFromUrl()) {
+    openPlanSheet(true);
+  }
+  renderAll();
 
   document.getElementById('planBtn').addEventListener('click', function () {
     openPlanSheet(true);
   });
-
   document.getElementById('closePlan').addEventListener('click', function () {
     openPlanSheet(false);
   });
-
   document.getElementById('backdrop').addEventListener('click', function () {
     openPlanSheet(false);
   });
-
   document.getElementById('daysMinus').addEventListener('click', function () {
     changeDays(-1);
   });
-
   document.getElementById('daysPlus').addEventListener('click', function () {
     changeDays(1);
   });
+  document.getElementById('visitorsMinus').addEventListener('click', function () {
+    planState.visitors = Math.max(1, planState.visitors - 1);
+    renderControls();
+    renderSheet();
+  });
+  document.getElementById('visitorsPlus').addEventListener('click', function () {
+    planState.visitors = Math.min(20, planState.visitors + 1);
+    renderControls();
+    renderSheet();
+  });
+  document.getElementById('childrenMinus').addEventListener('click', function () {
+    planState.children = Math.max(0, planState.children - 1);
+    renderControls();
+    renderSheet();
+  });
+  document.getElementById('childrenPlus').addEventListener('click', function () {
+    planState.children = Math.min(10, planState.children + 1);
+    renderControls();
+    renderSheet();
+  });
+  document.getElementById('ticketCategory').addEventListener('change', function (event) {
+    planState.category = event.target.value;
+    renderSheet();
+  });
+  document.getElementById('planName').addEventListener('change', function (event) {
+    planState.name = event.target.value.trim() || 'خطتي';
+  });
+  document.getElementById('buildPlan').addEventListener('click', renderSheet);
 
-  document.getElementById('buildPlan').addEventListener('click', renderPlanSheet);
+  document.querySelectorAll('[data-template]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyTemplate(Number(button.dataset.template));
+    });
+  });
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
