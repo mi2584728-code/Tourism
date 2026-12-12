@@ -21,15 +21,37 @@
 
 <div class="app">
 
+  <h1 class="sr-only">مصر ٣٦٠ — تجربة سياحية ثلاثية الأبعاد لمعالم مصر</h1>
+
   <header class="topbar">
     <a class="brand" href="#giza">
       <span class="brand-mark">٣٦٠</span>
       <span class="brand-text">مصر<small>تجربة سياحية ثلاثية الأبعاد</small></span>
     </a>
-    <div class="topbar-actions"><a class="btn-ghost" href="places.html">كل المعالم</a><button class="btn-plan" id="planBtn" type="button">خطة رحلتك</button></div>
+    <div class="topbar-actions">
+      <a class="btn-ghost" href="places.html">كل المعالم</a>
+      <button class="btn-plan" id="planBtn" type="button">خطة رحلتك</button>
+      <button class="btn-ghost" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">خيارات</button>
+    </div>
+
+    <div class="menu" id="menu" hidden>
+      <button type="button" data-act="fullscreen">ملء الشاشة</button>
+      <button type="button" data-act="photo" aria-pressed="false">وضع التصوير (إخفاء الواجهة)</button>
+      <button type="button" data-act="contrast" aria-pressed="false">تباين عالي</button>
+      <button type="button" data-act="proof" aria-pressed="false">وضع الإثبات (أرقام الأداء)</button>
+      <button type="button" data-act="clear">امسح البيانات المحفوظة</button>
+    </div>
+
+    <aside class="proof" id="proof" hidden aria-live="off">
+      <p><b>FPS</b> <span id="proofFps">—</span></p>
+      <p><b>أجسام</b> <span id="proofObjects">—</span></p>
+      <p><b>مثلثات</b> <span id="proofTriangles">—</span></p>
+      <p><b>نداءات رسم</b> <span id="proofCalls">—</span></p>
+      <p class="proof-matrix" id="proofMatrix"></p>
+    </aside>
   </header>
 
-  <nav class="tabs" id="tabs" aria-label="الأماكن"></nav>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="الأماكن"></nav>
 
   <main class="stage">
     <canvas id="scene" aria-label="مشهد ثلاثي الأبعاد للمكان المختار"></canvas>

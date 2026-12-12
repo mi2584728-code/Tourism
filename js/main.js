@@ -24,6 +24,14 @@ const quickButton = document.getElementById('quickBtn');
 const lowButton = document.getElementById('lowBtn');
 const timeButton = document.getElementById('timeBtn');
 const toastBox = document.getElementById('toast');
+const menuButton = document.getElementById('menuBtn');
+const menuBox = document.getElementById('menu');
+const proofBox = document.getElementById('proof');
+const proofFps = document.getElementById('proofFps');
+const proofObjects = document.getElementById('proofObjects');
+const proofTriangles = document.getElementById('proofTriangles');
+const proofCalls = document.getElementById('proofCalls');
+const proofMatrix = document.getElementById('proofMatrix');
 const compareButton = document.getElementById('compareBtn');
 const compareBar = document.getElementById('compareBar');
 const compareSelect = document.getElementById('compareSelect');
@@ -226,6 +234,12 @@ const state = {
   tourMode: null,       // 'tour' جولة، 'quick' زيارة سريعة
   tourClock: 0,
   lowAngle: false,
+  proof: false,          // وضع الإثبات: بيوري أرقام الأداء على الشاشة
+  drawCalls: 0,
+  triangles: 0,
+  frames: 0,
+  fpsClock: 0,
+  fps: 0,
   fov: Math.PI / 3,
   viewProjection: null,   // آخر مصفوفة كاميرا، بنستخدمها في تحديد الأجسام بالضغط
   compareId: null,        // المكان التاني في وضع المقارنة
@@ -430,6 +444,8 @@ function drawObjects(landmark, world, viewProjection, lighting) {
     gl.uniform3fv(mainUniforms.uColor, object.color);
     gl.uniform1f(mainUniforms.uFlat, 0);
     gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+    state.drawCalls++;
+    state.triangles += object.mesh.buffer.count / 3;
 
     // الفوانيس بالليل: بنرسمها من غير إضاءة وبلون أقوى، فتبان منوّرة
     if (object.glow && lighting.night > 0.25) {
@@ -439,6 +455,8 @@ function drawObjects(landmark, world, viewProjection, lighting) {
       gl.uniform3fv(mainUniforms.uColor, bright);
       gl.uniform1f(mainUniforms.uFlat, 1);
       gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+      state.drawCalls++;
+      state.triangles += object.mesh.buffer.count / 3;
     }
   });
 }
@@ -472,6 +490,8 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
     bindAttributes(gl, waterProgram, object.mesh.buffer);
     gl.uniformMatrix4fv(waterUniforms.uModel, false, object.model);
     gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+    state.drawCalls++;
+    state.triangles += object.mesh.buffer.count / 3;
   });
 }
 
@@ -493,6 +513,8 @@ function draw(seconds) {
   const lighting = lightingFor(landmark, state.hour);
   const basis = cameraBasis();
 
+  state.drawCalls = 0;
+  state.triangles = 0;
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
   // وضع المقارنة: نفس الكاميرا بترسم مشهدين، كل واحد في نص الشاشة
@@ -554,6 +576,7 @@ function frame(now) {
   draw(seconds);
   updateCompass();
   updateScale();
+  updateProof(delta);
 
   requestAnimationFrame(frame);
 }
@@ -627,6 +650,94 @@ function updateScale() {
   scaleText.textContent = arabicNumber(chosen) + ' م';
 }
 
+/* وضع الإثبات: بيحسب الإطارات في الثانية ويوري عدد الأجسام والمثلثات
+   ونداءات الرسم، وكمان مصفوفة الكاميرا — مفيد في العرض والدفاع. */
+function updateProof(delta) {
+  if (!state.proof) {
+    return;
+  }
+  state.frames++;
+  state.fpsClock += delta;
+  if (state.fpsClock >= 0.5) {
+    state.fps = Math.round(state.frames / state.fpsClock);
+    state.frames = 0;
+    state.fpsClock = 0;
+    proofFps.textContent = arabicNumber(state.fps);
+    proofObjects.textContent = arabicNumber(state.world ? state.world.objects.length : 0);
+    proofTriangles.textContent = arabicNumber(Math.round(state.triangles));
+    proofCalls.textContent = arabicNumber(state.drawCalls);
+    const view = cameraView(camera);
+    proofMatrix.textContent = view.slice(0, 12).map(function (value) {
+      return value.toFixed(2);
+    }).join(' ');
+  }
+}
+
+// قايمة الخيارات: ملء الشاشة، وضع التصوير، تباين عالي، وضع الإثبات، مسح البيانات
+function setupMenu() {
+  menuButton.addEventListener('click', function () {
+    const open = menuBox.hidden;
+    menuBox.hidden = !open;
+    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && document.body.classList.contains('photo-mode')) {
+      document.body.classList.remove('photo-mode');
+      showToast('رجعت الواجهة.');
+    }
+    if (event.key === 'Escape' && !menuBox.hidden) {
+      menuBox.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  menuBox.addEventListener('click', function (event) {
+    const button = event.target.closest('button[data-act]');
+    if (!button) {
+      return;
+    }
+    const action = button.dataset.act;
+
+    if (action === 'fullscreen') {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      }
+    }
+
+    if (action === 'photo') {
+      const on = document.body.classList.toggle('photo-mode');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? 'وضع التصوير شغال. دوس Esc أو افتح الخيارات تاني عشان ترجع.' : 'رجعت الواجهة.');
+    }
+
+    if (action === 'contrast') {
+      const on = document.body.classList.toggle('high-contrast');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    if (action === 'proof') {
+      state.proof = !state.proof;
+      proofBox.hidden = !state.proof;
+      button.setAttribute('aria-pressed', state.proof ? 'true' : 'false');
+    }
+
+    if (action === 'clear') {
+      if (window.confirm('هتمسح خطة الرحلة وآخر مكان زرته من الجهاز. تكمل؟')) {
+        try {
+          localStorage.removeItem('misr360.plan');
+          localStorage.removeItem('misr360.lastPlace');
+        } catch (error) {
+          // التخزين مقفول، مفيش حاجة نمسحها
+        }
+        showToast('اتمسحت البيانات المحفوظة.');
+      }
+    }
+  });
+}
+
 let toastTimer = null;
 function showToast(text) {
   toastBox.textContent = text;
@@ -666,6 +777,8 @@ function renderTabs() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tab' + (landmark.id === state.landmark.id ? ' is-active' : '');
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-selected', landmark.id === state.landmark.id ? 'true' : 'false');
     button.textContent = landmark.short;
     button.addEventListener('click', function () {
       loadLandmark(landmark.id);
@@ -1139,6 +1252,7 @@ function start() {
   setupInput();
   setupHint();
   setupHud();
+  setupMenu();
 
   // ممكن نثبّت الساعة من اللينك (?hour=21) للاختبار أو للعرض
   const params = new URLSearchParams(location.search);
