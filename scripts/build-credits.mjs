@@ -21,6 +21,9 @@ const rows = places
 
 // صور المعالم الثمانية (assets/photos) ليها ملف تراخيص لوحده
 const landmarkCredits = JSON.parse(fs.readFileSync('assets/photos/credits.json', 'utf8'));
+/* عدد المصورين المختلفين في بيانات الصور (٣٣٢). */
+const photographers = new Set(places.map(function (place) { return place.artist; }).filter(Boolean)).size;
+
 const landmarkRows = landmarkCredits.map(function (row) {
   return '<tr>' +
     '<td>' + row.caption + '</td>' +
@@ -52,6 +55,20 @@ const html = `<!DOCTYPE html>
 
     <p class="thanks">شكر خاص لكل المصورين اللي صورهم هنا: كل صورة من ويكيميديا كومنز بترخيص حر،
     واسم المصور مكتوب جنبها. من غير شغلهم ده المشروع كان هيفضل رسومات بس.</p>
+
+    <h2>المساهمون</h2>
+    <table>
+      <thead><tr><th>الدور</th><th>مين</th><th>الشكر على إيه</th></tr></thead>
+      <tbody>
+        <tr><td>الفكرة والكود والتصميم</td><td>محمد إبراهيم</td><td>كل ملفات المشروع من أول المصفوفات لآخر صفحة.</td></tr>
+        <tr><td>مصورو ويكيميديا</td><td>${photographers} مصور</td><td>الصور الحقيقية بتراخيصها الحرة.</td></tr>
+        <tr><td>ويكي بيانات</td><td>محررو Wikidata</td><td>أسماء المعالم وإحداثياتها وروابطها.</td></tr>
+        <tr><td>ويكيبيديا العربية</td><td>محررو ويكيبيديا</td><td>أوصاف المعالم تحت رخصة CC BY-SA 4.0.</td></tr>
+        <tr><td>مكتبة كيو آر</td><td>كود QR مكتوب بالإيد</td><td>من غير أي مكتبة خارجية.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="thanks">عايز تساهم بصورة أو تصحّح معلومة؟ كل الخطوات في <a href="contribute.html">صفحة المساهمة</a>.</p>
 
     <h2>صور المعالم الثمانية</h2>
     <table>

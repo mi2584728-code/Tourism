@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ساهم — مصر ٣٦٠</title>
+  <meta name="description" content="إزاي تضيف معلم جديد، تصحّح سعر أو موعد، أو تساهم بصورة بترخيص حر في مصر ٣٦٠.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icons/icon-192.png">
+</head>
+<body class="doc">
+  <header class="doc-head">
+    <a class="back" href="./">رجوع للمشهد</a>
+    <h1>ساهم في المشروع</h1>
+    <p>المشروع مبني على بيانات حرة، وأي تصحيح من زائر بيحسّنه.</p>
+  </header>
+
+  <main class="legal">
+    <section>
+      <h2>١ — ضيف معلم ناقص</h2>
+      <p>لو تعرف معلم سياحي في مصر مش موجود، ابعت: الاسم بالعربي والإنجليزي، المحافظة، النوع (أثري، متحف، ديني، طبيعة…)، وإحداثيات المكان لو متاحة. لو المكان له صفحة على ويكيبيديا أو معرّف على ويكي بيانات (بيبدأ بحرف Q) ده أسرع طريق، لأن الموقع بيبني صفحته آليًا من المصدر ده.</p>
+    </section>
+
+    <section>
+      <h2>٢ — صحّح سعر أو موعد</h2>
+      <p>كل سعر أو موعد في الموقع مكتوب جنبه إنه <strong>تقديري</strong> وتاريخ مراجعته. لو لقيته غلط، ابعت الرقم الصح ولينك المصدر الرسمي (صفحة التذاكر أو إعلان الجهة المسؤولة). الأرقام بتتحدث بمراجعة، وبنكتب تاريخ المراجعة الجديد.</p>
+    </section>
+
+    <section>
+      <h2>٣ — ساهم بصورة</h2>
+      <p>الصور لازم تكون بترخيص حر يسمح بالاستخدام والتعديل مع ذكر المصور (مثل CC BY أو CC BY-SA أو ملكية عامة). صور ويكيميديا كومنز أسهل حاجة: ابعت لينك الصورة وبناخد اسمها وترخيصها آليًا. الصور المسروقة من مواقع تانية مش بتتقبل.</p>
+    </section>
+
+    <section>
+      <h2>٤ — بلّغ عن خطأ في الموقع</h2>
+      <p>لو حاجة مش شغالة على جهازك، ابعت: نوع الجهاز، المتصفح، وإيه اللي حصل بالظبط. القايمة المفتوحة للمهام موجودة في <a href="docs/issues.md">قايمة المهام</a>، والكود كله مفتوح تحت رخصة MIT.</p>
+    </section>
+
+    <section>
+      <h2>إزاي البيانات بتوصل للموقع</h2>
+      <ol>
+        <li>البيانات الخام من ويكي بيانات وويكيميديا كومنز بتتجمّع في <code>data/raw/</code>.</li>
+        <li>سكربت <code>scripts/build-places.mjs</code> بيبني ملف المعالم وصفحة لكل مكان.</li>
+        <li>سكربت <code>scripts/build-credits.mjs</code> بيبني صفحة الحقوق من نفس البيانات.</li>
+        <li>سكربتات الفحص بتتأكد إن كل صورة لها ترخيص وإن كل لينك بيرد.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="doc-foot">
+    <a href="./">المشهد</a> · <a href="places.html">كل المعالم</a> · <a href="credits.html">الحقوق</a> · <a href="how-to.html">إزاي تستخدم الموقع</a>
+  </footer>
+</body>
+</html>
