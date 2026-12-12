@@ -1,0 +1,14 @@
+SELECT DISTINCT ?item ?labelAr ?labelEn ?coord ?govAr ?image WHERE {
+  ?item wdt:P17 wd:Q79 ; wdt:P625 ?coord ; wdt:P31/wdt:P279? ?root .
+  VALUES ?root {
+    wd:Q570116 wd:Q839954 wd:Q33506 wd:Q4989906 wd:Q23413 wd:Q57831
+    wd:Q32815 wd:Q16970 wd:Q44613 wd:Q11768 wd:Q5743 wd:Q381885
+    wd:Q170980 wd:Q109607 wd:Q39715 wd:Q16560 wd:Q43742 wd:Q46169
+    wd:Q40080 wd:Q177380 wd:Q35509 wd:Q9259
+  }
+  ?article schema:about ?item ; schema:isPartOf <https://ar.wikipedia.org/> .
+  OPTIONAL { ?item wdt:P18 ?image . }
+  OPTIONAL { ?item wdt:P131 ?gov . ?gov rdfs:label ?govAr . FILTER(lang(?govAr) = "ar") }
+  OPTIONAL { ?item rdfs:label ?labelAr . FILTER(lang(?labelAr) = "ar") }
+  OPTIONAL { ?item rdfs:label ?labelEn . FILTER(lang(?labelEn) = "en") }
+}
