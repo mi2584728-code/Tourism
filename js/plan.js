@@ -170,9 +170,33 @@ function orderByProximity(ids) {
   }, []);
 }
 
-/* التقسيم على الأيام (٤٦ + ٥٧): العناقيد بتتوزع على الأيام بالتوازن،
-   وكل عنقود بيفضل في يوم واحد لو عدد الأيام يسمح.
-   الأيام المقفولة بتاخد أماكنها زي ما هي. */
+/* لو العناقيد أكتر من الأيام، بندمج أقرب عنقودين مع بعض
+   (أقل مسافة بين مركزين) لحد ما العدد يساوي عدد الأيام المفتوحة. */
+function balanceClusters(clusters, openCount) {
+  const list = clusters.slice();
+  while (list.length > openCount && list.length > 1) {
+    let bestI = 0;
+    let bestJ = 1;
+    let bestKm = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const km = distanceKm(centroid(list[i]), centroid(list[j]));
+        if (km < bestKm) {
+          bestKm = km;
+          bestI = i;
+          bestJ = j;
+        }
+      }
+    }
+    list[bestI] = list[bestI].concat(list[bestJ]);
+    list.splice(bestJ, 1);
+  }
+  return list;
+}
+
+/* التقسيم على الأيام (٤٦ + ٥٧): كل عنقود بياخد يوم، والعناقيد مرتبة
+   من الشمال للجنوب. الأيام المقفولة بتاخد أماكنها زي ما هي، والباقي
+   بيتوزع على الأيام المفتوحة بنفس القاعدة. */
 function distribute(ids, days, locked, previous) {
   const groups = [];
   for (let day = 0; day < days; day++) {
@@ -204,24 +228,16 @@ function distribute(ids, days, locked, previous) {
     return groups;
   }
 
-  const clusters = clusterPlaces(free).map(orderChain);
-  clusters.forEach(function (cluster) {
-    openDays.sort(function (a, b) {
-      return groups[a].length - groups[b].length;
-    });
-    const target = openDays[0];
-    const room = groups[target].length ? 1 : 0;
-    groups[target] = groups[target].concat(cluster);
-    if (room === 1) {
-      openDays.push(openDays.shift());
-    }
+  const clusters = balanceClusters(clusterPlaces(free).map(orderChain), openDays.length);
+  clusters.sort(function (a, b) {
+    return centroid(b)[0] - centroid(a)[0];
   });
 
-  groups.forEach(function (group, day) {
-    if (locked.indexOf(day) === -1) {
-      groups[day] = orderChain(group);
-    }
+  clusters.forEach(function (cluster, index) {
+    const day = openDays[index % openDays.length];
+    groups[day] = orderChain(groups[day].concat(cluster));
   });
+
   return groups;
 }
 
