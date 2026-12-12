@@ -1122,6 +1122,38 @@ function setupHud() {
 
 /* ------------------------------ المدخلات ------------------------------ */
 
+/* أول زيارة (١٠٣): شرح مرة واحدة إن العصاية بتظهر في وضع المشي،
+   والشرح بيتخزن عشان ما يتكررش. */
+function setupFirstTime() {
+  const key = 'misr360.seenWalkHint';
+  if (localStorage.getItem(key)) {
+    return;
+  }
+  const box = document.createElement('div');
+  box.className = 'first-time';
+  box.innerHTML = 'وضع المشي بيخليك تتحرك جوّه المشهد بالعصاية، ' +
+    'واسحب بإصبعين للتكبير والتصغير.' +
+    '<br><button type="button" class="btn-ghost">تمام</button>';
+  box.querySelector('button').addEventListener('click', function () {
+    localStorage.setItem(key, '1');
+    box.remove();
+  });
+  document.body.appendChild(box);
+}
+
+/* إشعار التثبيت (١١٠): لما المتصفح يثبت التطبيق بنقول للزائر إنه بقى على الشاشة. */
+function setupInstallNotice() {
+  window.addEventListener('appinstalled', function () {
+    const box = document.createElement('div');
+    box.className = 'first-time';
+    box.textContent = 'اتثبت على جهازك — هتلاقيه على الشاشة الرئيسية ويفتح من غير نت.';
+    document.body.appendChild(box);
+    setTimeout(function () {
+      box.remove();
+    }, 6000);
+  });
+}
+
 function setupHint() {
   const hint = document.getElementById('hint');
   setTimeout(function () {
@@ -1292,6 +1324,8 @@ function start() {
       setupHint();
       setupHud();
       setupMenu();
+      setupFirstTime();
+      setupInstallNotice();
     } },
     { label: 'بنرسم المشهد…', run: function () {
       startScene();

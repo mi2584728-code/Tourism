@@ -1467,3 +1467,138 @@ summary:focus-visible,
   background: var(--gold);
   transition: width 180ms ease;
 }
+
+/* أزرار بمساحة إصبع مريحة على الموبايل (١٠٤) */
+@media (max-width: 700px) {
+  button,
+  .btn-primary,
+  .btn-ghost,
+  .tab,
+  .chip,
+  .stepper button,
+  .templates button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .stepper button {
+    padding: 0 12px;
+  }
+}
+
+/* الوضع الأفقي (١٠٦): بنخفي التفاصيل ونسيب المشهد والتحكم */
+@media (orientation: landscape) and (max-height: 520px) {
+  .info,
+  .plan-sheet,
+  .brand-tag,
+  .scale,
+  .legend {
+    display: none;
+  }
+
+  .topbar,
+  .tabs {
+    padding: 4px 8px;
+  }
+}
+
+/* شرح العصاية أول مرة (١٠٣) */
+.first-time {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 96px;
+  z-index: 40;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(13, 11, 8, 0.92);
+  border: 1px solid rgba(200, 162, 74, 0.55);
+  color: var(--cream);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.first-time button {
+  margin-top: 8px;
+}
+
+/* شاشات صغيرة جدًا (١٠٥ + ١١١): التبويبات بتتزحلق أفقيًا بدل ما تتكسر،
+   والوصف الصغير جنب الاسم بيتخفي، والأزرار بتفضل ٤٤ بكسل. */
+@media (max-width: 380px) {
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .first-time {
+    inset-inline: 10px;
+    bottom: 150px;
+    font-size: 12.5px;
+  }
+}
+
+/* على ٣٢٠ بكسل: الشريط العلوي بيفضل سطر واحد وبيتزحلق، والوصف بيتخفي */
+@media (max-width: 380px) {
+  .topbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .topbar-actions .btn-ghost,
+  .topbar-actions .btn-plan {
+    white-space: nowrap;
+  }
+}
+
+/* الوضع الأفقي على الموبايل: المشهد بياخد الشاشة، والتحكم في سطر واحد صغير */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tabs,
+  .hud,
+  .first-time,
+  .hint {
+    display: none;
+  }
+
+  .topbar {
+    padding: 4px 8px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .stage {
+    height: 100vh;
+  }
+}
