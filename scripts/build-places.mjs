@@ -318,6 +318,10 @@ list.forEach(function (place) {
     ? '<section class="place-near"><h2>معالم قريبة من هنا</h2><ul>' + near + '</ul></section>'
     : '';
 
+  const speak = '<p><button class="btn speak" type="button" data-speak="' +
+    (place.ar + '. ' + (place.full || place.desc || '')).replace(/"/g, '&quot;').slice(0, 700) +
+    '">اقرا الوصف بصوت عالي</button></p>';
+
   const scene = SCENE_LINKS[place.id]
     ? '<p><a class="btn" href="../index.html#' + SCENE_LINKS[place.id] + '">شوف المكان في المشهد ثلاثي الأبعاد</a></p>'
     : '';
@@ -334,6 +338,7 @@ list.forEach(function (place) {
     .replaceAll('{{SOURCE}}', place.full
       ? '<p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/' + place.id + '" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>'
       : '')
+    .replaceAll('{{SPEAK}}', speak)
     .replaceAll('{{STORY}}', story)
     .replaceAll('{{TIMELINE}}', timelineHtml)
     .replaceAll('{{FACTS}}', '<section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid">' + facts + '</div></section>')

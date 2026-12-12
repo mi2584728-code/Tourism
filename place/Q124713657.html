@@ -28,12 +28,37 @@
   
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q124713657" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="QV30. مقبرة نبيري (QV30)، مقبرة مصرية قديمة تقع في وادي الملكات ضمن جبانة طيبة، على الضفة الغربية لنهر النيل مقابل مدينة الأقصر في مصر. وقد نحتت المقبرة خلال الأسرة الثامنة عشرة لتكون مدفنًا لنيبيري، الذي شغل منصب مشرف الإسطبلات الملكية في عهد الملك تحتمس الثالث.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7333,32.6" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q940028.html">مقبرة با رن نفر</a> <span class="near-km">0.0 كم</span></li><li><a href="Q3412376.html">مقبرة حنوت مي رع</a> <span class="near-km">0.0 كم</span></li><li><a href="Q3512437.html">مقبرة ساموت</a> <span class="near-km">0.0 كم</span></li><li><a href="Q60840861.html">مقبرة طيبة TT379</a> <span class="near-km">0.0 كم</span></li><li><a href="Q60840864.html">مقبرة طيبة TT380</a> <span class="near-km">0.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

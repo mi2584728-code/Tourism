@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2000</span><span class="tl-text">تعود أقدم النقوش المؤرخة في وادي الهدي إلى الملك منتو-حتب الرابع أحد ملوك الأسرة الحادية عشر الذي حكم حوالي عام 2000 قبل الميلاد.</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q989697" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="وادي الهودي. وادي الهدي هو وادي يقع في في الصحراء الشرقية جنوب مصر . هنا كانت توجد مقالع الجمشت القديمة. يُعد وادي الهدى موقع هام من المواقع الآثرية نظراً للعدد الكبير من النقوش الصخرية واللوحات الموجودة فيها، والتي يرجع تاريخها بشكل رئيسي إلى الدولة الوسطى، حيث كان الجمشت شائعًا بشكل خاص في هذه الفترة. تنتهي حدود وادي الهودي شمالاً في وادي النيل على بعد بضعة كيلومترات شمال أسوان وصولاً إلى هناك من الجنوب الشرقي. و تقع محاجر الجمشت القديمة على بعد حوالي 20 كيلومترًا جنوب شرق أسوان. تعود أقدم النقوش المؤرخة في وادي الهدي إلى الملك منتو-حتب الرابع أحد ملوك الأسرة الحادية عشر الذي حكم حوالي عام 2000 قبل الميلاد. فتوجد هناك خمسة نصوص مؤرخة في السنة الأولى للملك وتشير بوضوح إلى أن هدف الحملة هو إ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.1,32.9" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q132125445.html">مقبرة سارنبوت الثاني</a> <span class="near-km">1.0 كم</span></li><li><a href="Q1518125.html">قبة الهوا</a> <span class="near-km">1.2 كم</span></li><li><a href="Q3906382.html">مسجد الطابية</a> <span class="near-km">1.2 كم</span></li><li><a href="Q2226095.html">معبد ساتت</a> <span class="near-km">2.2 كم</span></li><li><a href="Q535586.html">متحف أسوان</a> <span class="near-km">2.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

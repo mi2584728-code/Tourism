@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1919</span><span class="tl-text">شيد القصر العام 1919 في منطقة زيزينيا وهو تحفة معمارية، وتبلغ مساحته 4185 متراً مربعا وكان يؤول للأميرة فاطمة الزهراء إحدي أميرات الأسرة …</span></li><li><span class="tl-year">1952</span><span class="tl-text">تمت مصادرة هذه المجوهرات من قبل يوليو 1952، وتم تسجيله كمتحف عام 1999، ويضم المتحف حالياً 11 ألف و 500 قطعة.</span></li><li><span class="tl-year">1986</span><span class="tl-text">تحول إلي متحف للمجوهرات الملكية في العام 1986، والمتحف يضم مجموعة كبيرة من المجوهرات والتحف الذهبية التابعة للأسرة العلوية المالكة تعود ل…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q1323293" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من مارس لمايو ومن سبتمبر لنوفمبر، البحر المتوسط بيكسر الحر.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 60 لـ 120 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">متوسط، والزحمة بتزيد في أجازات المدارس.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية · عائلية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">مناسب غالبًا للكرسي المتحرك وكبار السن، اتأكد من المصعد قبل ما تروح.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب للأطفال، وفيه حاجات تشدّهم.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="متحف المجوهرات الملكية. متحف المجوهرات الملكية هو متحف يعرض مجوهرات الأسر المالكة التي حكمت مصر، ويقع في مدينة الإسكندرية. شيد القصر العام 1919 في منطقة زيزينيا وهو تحفة معمارية، وتبلغ مساحته 4185 متراً مربعا وكان يؤول للأميرة فاطمة الزهراء إحدي أميرات الأسرة المالكة، وقد صمم طبقا لطراز المباني الأوروبية في القرن التاسع عشر ومن الداخل تمت زخرفة القصر بوحدات فنية مميزة. تحول إلي متحف للمجوهرات الملكية في العام 1986، والمتحف يضم مجموعة كبيرة من المجوهرات والتحف الذهبية التابعة للأسرة العلوية المالكة تعود للعام 1805 ومنها تحف نادرة بدءا من محمد علي باشا حتي فاروق الأول. تمت مصادرة هذه المجوهرات من قبل يوليو 1952، وتم تسجيله كمتحف عام 1999، ويضم المتحف حالياً 11 ألف و 500 قطعة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.2407,29.963" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q120786220.html">مسجد أحمد يحيى (الإسكندرية)</a> <span class="near-km">0.3 كم</span></li><li><a href="Q25455473.html">قصر الصفا (الإسكندرية)</a> <span class="near-km">0.4 كم</span></li><li><a href="Q12239098.html">مجمع متاحف محمود سعيد</a> <span class="near-km">0.7 كم</span></li><li><a href="Q6862876.html">مقابر مصطفى كامل</a> <span class="near-km">1.8 كم</span></li><li><a href="Q6856901.html">مسجد سيدي بشر</a> <span class="near-km">3.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

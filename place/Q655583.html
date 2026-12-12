@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2009</span><span class="tl-text">أجرى فريق من المجلس الأعلى للآثار (SCA) في شتاء 2009-2010 حفريات في هذه المنطقة محاولين نقل المقابر KV50، KV51 ، KV52 وKV53 وكشف ذلك عن ف…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q655583" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="مقبرة 50. المقبرة رقم 50 و المعروفة علمياً بالرمز KV50 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر. احتوت على مقبرة لمومياء كلب وقرد محنط، ومن المحتمل أنها مرتبطة بمقبرة أمنحتب الثاني المجاورة (مقبرة 35). أجرى فريق من المجلس الأعلى للآثار (SCA) في شتاء 2009-2010 حفريات في هذه المنطقة محاولين نقل المقابر KV50، KV51 ، KV52 وKV53 وكشف ذلك عن فخار مزخرف أزرق اللون من الأسرة الثامنة عشرة وأدوات وشقف عليها رسوم وكتابات هيراطيقية شملت: رسم لملكة جالسة تقدم قربانًا تصوير لمشاهد جنسية مع امرأة وحيوانات خراطيش لرمسيس الثاني.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.740833333,32.602222222" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1719130.html">مقبرة 26</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1976462.html">مقبرة 27</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1719135.html">مقبرة 28</a> <span class="near-km">0.0 كم</span></li><li><a href="Q690563.html">مقبرة 49</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1109547.html">مقبرة 60</a> <span class="near-km">0.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

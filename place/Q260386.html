@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1550</span><span class="tl-text">عرف قديمًا باسم "تا - ست - نفرو"، ومعناه: "مكان أبناء الفرعون" أو "مكان الجمال"؛ لأن في هذا المكان تم دفن ملكات الأسرات الثامنة عشر، والت…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q260386" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="وادي الملكات. وادي الملكات هو مكان دفن الملكات في مصر القديمة. عرف قديمًا باسم &quot;تا - ست - نفرو&quot;، ومعناه: &quot;مكان أبناء الفرعون&quot; أو &quot;مكان الجمال&quot;؛ لأن في هذا المكان تم دفن ملكات الأسرات الثامنة عشر، والتاسعة عشر والعشرين (من العام 1550 إلى العام 1070 قبل الميلاد)، بالإضافة إلى العديد من الأمراء والأميرات وعدد من طبقة النبلاء. وتمت المحافظة على قبور هؤلاء الأفراد من قبل الكهنة الذين أدوا الطقوس الجنائزية اليومية والصلاة على النبلاء الموتى. يقع الوادي بالقرب من وادي الملوك الشهير، على الضفة الغربية من نهر النيل في محافظة الأقصر. والسبب في اختيار هذا الموقع كموقع للدفن غير معروف على وجه الدقة ، و قد يكون قرب الموقع من قرية العمال في دير المدينة و كذلك من وادي الملوك ع">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7275,32.593055555" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q20716009.html">مقبرة 60 (وادي الملكات)</a> <span class="near-km">0.0 كم</span></li><li><a href="Q124713580.html">مقبرة الوزير إمحوتب</a> <span class="near-km">0.1 كم</span></li><li><a href="Q48592439.html">QV51</a> <span class="near-km">0.1 كم</span></li><li><a href="Q926366.html">مقبرة نفرتاري</a> <span class="near-km">0.1 كم</span></li><li><a href="Q19298829.html">QV80</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

@@ -1023,6 +1023,7 @@ function renderInfo() {
       '<p class="info-links share-row">' +
         '<button class="info-link" type="button" id="shareLinkBtn">شارك لينك المكان</button>' +
         '<button class="info-link" type="button" id="shareCardBtn">شارك كارت المكان كصورة</button>' +
+        '<button class="info-link" type="button" id="speakBtn">اقرا التفاصيل بصوت عالي</button>' +
       '</p>' +
       disclaimer +
     '</div>';
@@ -1036,6 +1037,10 @@ function renderInfo() {
 
   document.getElementById('shareLinkBtn').addEventListener('click', function () {
     sharePlaceLink(landmark);
+  });
+
+  document.getElementById('speakBtn').addEventListener('click', function () {
+    speakPlace(landmark, this);
   });
 
   document.getElementById('shareCardBtn').addEventListener('click', function () {
@@ -1643,6 +1648,28 @@ function showOfflineStatus() {
   }).catch(function () {
     text.textContent = lines.concat('مش قادر أقرا حالة الكاش في المتصفح ده.').join(' · ');
   });
+}
+
+/* الوصف الصوتي (٨٤): صوت المتصفح العربي، من غير ملفات صوت ولا خدمة خارجية. */
+function speakPlace(landmark, button) {
+  if (!('speechSynthesis' in window)) {
+    showToast('المتصفح ده مش بيدعم القراءة الصوتية.');
+    return;
+  }
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    button.textContent = 'اقرا التفاصيل بصوت عالي';
+    return;
+  }
+  const text = landmark.name + '. ' + landmark.tagline + '. ' + landmark.description;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ar-EG';
+  utterance.rate = 0.95;
+  utterance.onend = function () {
+    button.textContent = 'اقرا التفاصيل بصوت عالي';
+  };
+  speechSynthesis.speak(utterance);
+  button.textContent = 'وقّف القراءة';
 }
 
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ

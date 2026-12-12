@@ -28,12 +28,37 @@
   
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q16119095" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من مارس لمايو ومن سبتمبر لنوفمبر، البحر المتوسط بيكسر الحر.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 45 لـ 75 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">الدخول مستوي في الأغلب.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب لعائلة صغيرة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="قصر البارون منشا. قصر البارون منشا هو أحد القصور القديمة الاثرية بمدينة الإسكندرية وهو موجود بحي محرم بك، حيث قد تم تحويله بعد ذلك إلى مدرسة الأسكندرية الثانوية والتي قسمت بعد ذلك إلي مدرستين وهم المشير أحمد بدوي ومدرسة شدوان بشارع منشا بمحرم بك.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.194186,29.911556" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q28162764.html">متحف الفنون الجميلة بالاسكندرية</a> <span class="near-km">0.2 كم</span></li><li><a href="Q64076670.html">مقام يعقوب بن عبد الرحمن</a> <span class="near-km">0.6 كم</span></li><li><a href="Q64035120.html">مقام عبد الله بن علي زين العابدين</a> <span class="near-km">0.6 كم</span></li><li><a href="Q12236559.html">كوم الدكة</a> <span class="near-km">0.7 كم</span></li><li><a href="Q1546319.html">المتحف اليوناني الروماني</a> <span class="near-km">0.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

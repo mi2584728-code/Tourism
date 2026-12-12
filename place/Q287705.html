@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1937</span><span class="tl-text">ولم يعرف تاريخها جيدا إلا بعد حفائر البعثة البلجيكية منذ سنة 1937، ومما يدل على عظمة تلك المدينة القديمة : المخازن الضخمة من العصر الثني …</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q287705" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="الكاب. الكاب توجد على مسافة 83 كم جنوب الأقصر وتتبع مركز إدفو بمحافظة أسوان ، وتقع على الشاطئ الأيمن للنيل. ولا يذهب عادة السائحون إلى مدينة الكاب نفسها غير أن رؤيتها لا تفوتهم فيرون من القطار أسوارها الضخمة الدالة على بقايا مدينة كبيرة، كانت مركزا دينيا هاما وعاصمة الإقليم الثالث في مصر العليا، وبذا شهدت أيام مجد وعظمة منذ عصور ما قبل التاريخ إلى العصور البيزنطية وكاد انقضاء الزمن والبشر يدمر تلك المدينة تماما. ولم يعرف تاريخها جيدا إلا بعد حفائر البعثة البلجيكية منذ سنة 1937، ومما يدل على عظمة تلك المدينة القديمة : المخازن الضخمة من العصر الثني (الطيني) والنقوش التي على صخرة النسور ويرجع أهمها إلى عصر الدولة القديمة، ومقابر الدولة الوسطى وبقايا المباني، ومعابد الدولة الحديثة المكرسة لنخبت ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.116666666,32.8" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q278988.html">نخن</a> <span class="near-km">3.0 كم</span></li><li><a href="Q2119744.html">هرم الكولا</a> <span class="near-km">7.0 كم</span></li><li><a href="Q12212319.html">دير القديس الأنبا باخوميوس بحاجر إدفو</a> <span class="near-km">16.5 كم</span></li><li><a href="Q613037.html">معبد إدفو</a> <span class="near-km">17.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

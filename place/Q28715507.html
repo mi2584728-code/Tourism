@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2010</span><span class="tl-text">وهو يضم «بيت المعمار المصري» وهو أحد مراكز الإبداع الفنية التابعة لقطاع صندوق التنمية الثقافية بوزارة الثقافة، بناءً على قرار وزير الثقاف…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q28715507" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 60 لـ 120 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">متوسط، والزحمة بتزيد في أجازات المدارس.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية · عائلية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">مناسب غالبًا للكرسي المتحرك وكبار السن، اتأكد من المصعد قبل ما تروح.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب للأطفال، وفيه حاجات تشدّهم.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="بيت علي لبيب. بيت علي لبيب أو دار الملاطيلي أو بيت المعمار المصري هو بيت أثري عرف باسم ناظره المشرف عليه علي أفندي لبيب. بينما أنشأة الشريف عمر الملاطيلي وشقيقه إبراهيم في أواخر القرن الثامن عشر. يقع المنزل في درب اللبان بقسم الخليفة ويتبع منطقة آثار جنوب القاهرة. وهو يضم «بيت المعمار المصري» وهو أحد مراكز الإبداع الفنية التابعة لقطاع صندوق التنمية الثقافية بوزارة الثقافة، بناءً على قرار وزير الثقافة رقم 19 لسنة 2010 والذي ينص على تخصيص البيت (أثر رقم 496) ليكون مقر بيت المعمار المصري.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.032496,31.258281" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12241698.html">مسجد قاني باي الرماح</a> <span class="near-km">0.0 كم</span></li><li><a href="Q12241679.html">مسجد ومدرسة جوهر اللالا</a> <span class="near-km">0.1 كم</span></li><li><a href="Q12242780.html">مسجد المحمودية</a> <span class="near-km">0.1 كم</span></li><li><a href="Q311441.html">مسجد الرفاعي</a> <span class="near-km">0.2 كم</span></li><li><a href="Q1430119.html">مسجد ومدرسة السلطان الناصر حسن</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

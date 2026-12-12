@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">800</span><span class="tl-text">كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلو…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q1535226" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="نبتة بلايا. كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلومتر غرب أبو سمبل بمحافظة الوادي الجديد جنوب مصر، 22.51 ° درجة شمالًا، 30.73 ° درجة شرقًا اليوم تتميز المنطقة بالعديد من المواقع الأثرية. الموقع الأثري لنبتة بلايا، أحد أقدم المواقع في مصر ما قبل التاريخ، مؤرخ إلى حوالي 13000 قبل الميلاد. تحتوي نبتة بلايا على أقدم المعالم التي صنعها الإنسان مع محاذاة فلكية دقيقة. في أواخر العصر الحجري الحديث (7500 ق.م - 5400 ق.م)، بنى الرعاة البدو مركزًا احتفاليًا على الشاطئ الغربي لنبتة بلايا، يتألف من حوالي 30 هيكلًا صخريًا معقدًا ودوائر حجرية وخطوط من الحجر الكبير. قد يكون الحجر الكبير قد اصطف ذات مرة مع السما">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=22.507917,30.725694" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

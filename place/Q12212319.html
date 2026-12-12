@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1975</span><span class="tl-text">وكان الدير قبل عام 1975م يصلي فيه بعض الكهنة المنتدبين من القرى المجاورة إلى أن استقر الأمر على المتنيح القمص أيوب حنا وتنيح عام 1975م .</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q12212319" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 30 لـ 60 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">دينية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">الدخول مستوي في الأغلب.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مسموح، بس المكان للصلاة والهدوء.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="دير القديس الأنبا باخوميوس بحاجر إدفو. دير الأنبا باخوميوس يقع في سفح الجبل في حاجر إدفو. وكان الدير قبل عام 1975م يصلي فيه بعض الكهنة المنتدبين من القرى المجاورة إلى أن استقر الأمر على المتنيح القمص أيوب حنا وتنيح عام 1975م . وكان الطريق إلى الدير غير ممهداً ولم تكن وصلت إليه الكهرباء، وحالة المباني آيلة للسقوط. كما أنه على مقربة من مدافن المسيحين.. إلى أن أشرق على هذا الدير فجر جديد برعاية الحبر الجليل الأنبا هيدرا أسقف أسوان ورئيس دير الأنبا باخوميوس بحاجر إدفو. ولأن نيافته يعشق الحياة الرهبانية فأولى هذا الدير رعاية خاصة وأحب المكان حباً عجيباً إلى درجة أنه قبل تعمير الدير كان نيافته يصلي فيه التسبحة بمفردة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.973245,32.841933" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q613037.html">معبد إدفو</a> <span class="near-km">3.2 كم</span></li><li><a href="Q278988.html">نخن</a> <span class="near-km">15.2 كم</span></li><li><a href="Q287705.html">الكاب</a> <span class="near-km">16.5 كم</span></li><li><a href="Q2119744.html">هرم الكولا</a> <span class="near-km">20.9 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

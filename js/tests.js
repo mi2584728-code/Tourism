@@ -193,6 +193,23 @@ function testTour() {
   loadLandmark(start);
 }
 
+
+// ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
+function testSpeech() {
+  const supported = 'speechSynthesis' in window;
+  check('المتصفح بيدعم القراءة الصوتية أو الكود بيتعامل مع الغياب', typeof speakPlace === 'function', String(supported));
+  const button = document.getElementById('speakBtn');
+  check('زرار الوصف الصوتي موجود في لوحة التفاصيل', !!button);
+  if (button) {
+    button.click();
+    const changed = button.textContent !== 'اقرا التفاصيل بصوت عالي' || !supported;
+    check('زرار الوصف الصوتي بيفضل شغال من غير أخطاء', changed, button.textContent);
+    if (supported) {
+      window.speechSynthesis.cancel();
+    }
+  }
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -205,7 +222,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour].forEach(runSafely);
+    testBackButton, testTour, testSpeech].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

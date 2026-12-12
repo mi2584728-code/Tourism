@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1000</span><span class="tl-text">تبلغ مساحة المسجد 27 ألف متر وارتفاعه 12 متر ويبلغ ارتفاع مآذنه 71 متر وارتفاع قبته 31 متر وتضم حديقته 143 نخلة و85 شجرة مثمرة و10 نخلات …</span></li><li><span class="tl-year">2007</span><span class="tl-text">افتتح في 26 أكتوبر 2007 ليصبح أحد معالم المدينة السياحية بتكلفة بلغت 17 مليون جنيه جمعت عن طريق التبرعات المقدمة إلى جمعية أحباب المصطفى …</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q29513944" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 30 لـ 60 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">دينية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">الدخول مستوي في الأغلب.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مسموح، بس المكان للصلاة والهدوء.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="مسجد المصطفى. مسجد المصطفى هو أحد أشهر مساجد مدينة شرم الشيخ. افتتح في 26 أكتوبر 2007 ليصبح أحد معالم المدينة السياحية بتكلفة بلغت 17 مليون جنيه جمعت عن طريق التبرعات المقدمة إلى جمعية أحباب المصطفى بشرم الشيخ بالإضافة إلى تمويل حكومي. تبلغ مساحة المسجد 27 ألف متر وارتفاعه 12 متر ويبلغ ارتفاع مآذنه 71 متر وارتفاع قبته 31 متر وتضم حديقته 143 نخلة و85 شجرة مثمرة و10 نخلات زينة، وبالمسجد 30 عمود إضاءة خرساني و49 عمود إضاءة حديدي، ويحتوي على 31 دورة مياه، ويستوعب بالداخل نحو 3000 مصلٍ و1000 مصلٍ بمنطقة القباء الملحقة به.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.8925,34.299577" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q64744343.html">كنيسة السمائيين</a> <span class="near-km">0.6 كم</span></li><li><a href="Q29513942.html">مسجد الصحابة</a> <span class="near-km">2.9 كم</span></li><li><a href="Q20392383.html">أيقونة السلام</a> <span class="near-km">10.0 كم</span></li><li><a href="Q1028367.html">محمية رأس محمد</a> <span class="near-km">16.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

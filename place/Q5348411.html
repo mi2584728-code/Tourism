@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1901</span><span class="tl-text">أنشأ المتحف عام 1901 عقب إنشاء الهيئة العامة للمساحة الجيولوجية المصرية عام 1896 والتي أمر بانشائها الخديو إسماعيل.</span></li><li><span class="tl-year">1904</span><span class="tl-text">كان أول أمين للمتحف هو تشارلز وليم أندروز 1904، ثم تبعه هنري أوربورن 1906، بينما كان الدكتور حسن صادق هو أول أمين مصري للمتحف.</span></li><li><span class="tl-year">1979</span><span class="tl-text">احتفل المتحف باليوبيل الماسي عام 1979 حيث صدر طابع بريد تذكارى بهذه المناسبة.</span></li><li><span class="tl-year">1982</span><span class="tl-text">ظل المتحف في مكانه حتى عام 1982 حين تم هدم المبنى الأصلي لإنشاء مترو أنفاق القاهرة.</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q5348411" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 60 لـ 120 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">متوسط، والزحمة بتزيد في أجازات المدارس.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية · عائلية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">مناسب غالبًا للكرسي المتحرك وكبار السن، اتأكد من المصعد قبل ما تروح.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب للأطفال، وفيه حاجات تشدّهم.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="المتحف الجيولوجي المصري. المتحف الجيولوجي المصري هو متحف يقع في زهراء مصر القديمة. أنشأ المتحف عام 1901 عقب إنشاء الهيئة العامة للمساحة الجيولوجية المصرية عام 1896 والتي أمر بانشائها الخديو إسماعيل. يعد المتحف الأول من نوعه في الشرق الأوسط والعالم العربي وإفريقيا. كان أول أمين للمتحف هو تشارلز وليم أندروز 1904، ثم تبعه هنري أوربورن 1906، بينما كان الدكتور حسن صادق هو أول أمين مصري للمتحف. احتفل المتحف باليوبيل الماسي عام 1979 حيث صدر طابع بريد تذكارى بهذه المناسبة. يتبع المتحف الهيئة العامة للمساحة الجيولوجية والتي كان الغرض من إنشائها دراسة كل أنواع الصخور والتربة بالأراضي المصرية والرواسب المعدنية وغيرها مما له قيمة اقتصادية بالأراضي المصرية. وتم إنشاء المتحف الجيولوجي المصري في عام 1901 ك">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.9963,31.2286" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q5117950.html">كنيسة السيدة العذراء في بابليون الدرج</a> <span class="near-km">0.6 كم</span></li><li><a href="Q2422298.html">الكنيسة المعلقة</a> <span class="near-km">1.0 كم</span></li><li><a href="Q4255568.html">كنيسة القديس جورج</a> <span class="near-km">1.1 كم</span></li><li><a href="Q7401018.html">كنيسة بربارة</a> <span class="near-km">1.1 كم</span></li><li><a href="Q1784177.html">المتحف القبطي</a> <span class="near-km">1.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

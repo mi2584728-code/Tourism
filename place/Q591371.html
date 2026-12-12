@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2010</span><span class="tl-text">خلال مواسم التنقيب أعوام 2010-2012، فُحِصَت المقبرة ضمن «مشروع وادي الملوك بجامعة بازل» (الإنجليزية: University of Basel Kings’ Valley Pr…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q591371" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="مقبرة 31. المقبرة رقم 31 والمعروفة علمياً بالرمز KV31 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر. خلال مواسم التنقيب أعوام 2010-2012، فُحِصَت المقبرة ضمن «مشروع وادي الملوك بجامعة بازل» (الإنجليزية: University of Basel Kings’ Valley Project) حيث رسمت خريطة للمقبرة لأول مرة. تتكون المقبرة من عمود (أ) وغرفة (ب) وغرفتين إضافيتين (ج، د) يمكن الوصول لهما من الغرفة (ب). وجدوا بداخل القبر خمس مومياوات وامرأتين وثلاثة ذكور، أعمارهم تتراوح ما بين 18 و 30 عامًا. وبسبب عدم العثور على أسماء المومياوات، نسبت المومياوات للغرف التي وجدوها فيها (الغرفة ج أو الغرفة د). المومياء ج1 أنثى، عمرها 18-25 سنة، شعرها قصير أسود كالحرير. 159 سم (5'2 &quot;) من المرجح أن تكون المومياء ج2 ذكرًا بشعر طويل مضفر، يتراو">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7386,32.6008" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1868880.html">مقبرة 32</a> <span class="near-km">0.0 كم</span></li><li><a href="Q2719492.html">مقبرة 33</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1597218.html">مقبرة 39</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1719163.html">مقبرة 53</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1716474.html">مقبرة 48</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

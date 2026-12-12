@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">250</span><span class="tl-text">متحف السادات في مكتبة الاسكندرية متحف فريد من نوعه أقيم بمبادرة من مكتبة الإسكندرية- وبمشاركة أسرة الرئيس السادات، وهو يعد الأول من نوعه …</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q7397611" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من مارس لمايو ومن سبتمبر لنوفمبر، البحر المتوسط بيكسر الحر.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 60 لـ 120 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">متوسط، والزحمة بتزيد في أجازات المدارس.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية · عائلية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">مناسب غالبًا للكرسي المتحرك وكبار السن، اتأكد من المصعد قبل ما تروح.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب للأطفال، وفيه حاجات تشدّهم.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="متحف السادات. متحف السادات في مكتبة الاسكندرية متحف فريد من نوعه أقيم بمبادرة من مكتبة الإسكندرية- وبمشاركة أسرة الرئيس السادات، وهو يعد الأول من نوعه عن الرئيس الراحل في مدينة الإسكندرية، أقيم المتحف على مساحة 250 مترًا مربعًا في الجزء الجنوبي للمكتبة. وقد خصت السيدة جيهان السادات المتحف بمقتنيات تعرض لأول مرة تقديرًا للمجهود الذي قامت به مكتبة الإسكندرية وتحقيقًا لحلم قديم كانت تريد تحقيقه وهو أن يكون هناك متحف دائم للرئيس الراحل يليق بشخصه وبذكراه. يرأس المتحف حالياً السيدعمرو مصطفى شلبي، رئيس وحدة متحف السادات والتابع لقطاع التواصل الثقافي بمكتبة الإسكندرية. لا تدفع تذكرة للدخول، ولكن توجد تذكرة لدخول مكتبة الإسكندرية.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.208834,29.909122" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12235855.html">كلية الآداب جامعة الإسكندرية</a> <span class="near-km">0.3 كم</span></li><li><a href="Q10997672.html">مسجد القائد إبراهيم</a> <span class="near-km">0.8 كم</span></li><li><a href="Q105202124.html">مقابر الشاطبي</a> <span class="near-km">0.8 كم</span></li><li><a href="Q64035120.html">مقام عبد الله بن علي زين العابدين</a> <span class="near-km">1.1 كم</span></li><li><a href="Q12243747.html">معبد الراس السوداء</a> <span class="near-km">1.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

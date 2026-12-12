@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1952</span><span class="tl-text">وعقب قيام ثورة يوليو 1952، قامت وزارة الأوقاف بتوسعة المسجد وتغيير اسمه إلى مسجد عمر مكرم تخليداً لذكرى العالم والمجاهد والبطل المصري الذ…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q25452804" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 30 لـ 60 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">دينية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">الدخول مستوي في الأغلب.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مسموح، بس المكان للصلاة والهدوء.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="مسجد عمر مكرم. مسجد عمر مكرم، أنشئ في العهد الملكي وينسب إلى الشيخ محمد العبيط، أحد أبرز علماء الأزهر في القرن الثاني عشر الميلادي، وبه يقع ضريحه. وكان هذا العبيط «بهلولا»، عاش هائما على وجهه، ويعتقد البعض في كرامته ونبؤاته، أما عن الاسم الغريب، ففي اللغة تطلق كلمة «عبيط» على الشخص الذي «شُقَّت جِيوبه وأطراف أكمامه من أثر العَبَّط»، ويأتي معناها في الصحاح «عَبَطَ الثوبَ يَعْبِطُهُ، أي شقَّه، فهو مَعْبوطٌ وعَبيطٌ». وعقب قيام ثورة يوليو 1952، قامت وزارة الأوقاف بتوسعة المسجد وتغيير اسمه إلى مسجد عمر مكرم تخليداً لذكرى العالم والمجاهد والبطل المصري الذي ساهم في وصول محمد علي إلى الحكم. واقترن دائما اسم مسجد عمر مكرم في ميدان التحرير بعزاء وجنازات الشخصيات الشهيرة في مصر.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.043232,31.233927" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q5310643.html">قصر الدوبارة</a> <span class="near-km">0.1 كم</span></li><li><a href="Q12236354.html">كنيسة قصر الدوبارة</a> <span class="near-km">0.1 كم</span></li><li><a href="Q85.html">القاهرة</a> <span class="near-km">0.2 كم</span></li><li><a href="Q22689510.html">متحف الجمعية الجغرافية المصرية</a> <span class="near-km">0.3 كم</span></li><li><a href="Q7606969.html">لوحة الملكة تتي شري</a> <span class="near-km">0.5 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

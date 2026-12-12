@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">253</span><span class="tl-text">مقبرة تحوت وجحوتي-إم-حب (المعروفة بالرمز TT45) إحدى مقابر النبلاء يعود الترقيم الأول للمقابر، من الرقم 1 إلى 253، إلى عام 1913 مع صدور كت…</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q3512444" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="مقبرة تحوت وجحوتي-إم-حب. مقبرة تحوت وجحوتي-إم-حب (المعروفة بالرمز TT45) إحدى مقابر النبلاء يعود الترقيم الأول للمقابر، من الرقم 1 إلى 253، إلى عام 1913 مع صدور كتاب «Topographical Catalogue of the Private Tombs of Thebes» بواسطة ألان جاردنر وأرثر وايجال. رُقمت المقابر حسب تسلسل اكتشافها لا الجغرافي؛ وبالمثل جاءت المقابر من 253 فما فوق بثر ترتيب اكتشافها الزمني.</ref> الواقعة في منطقة مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل قبالة مدينة الأقصر في مصر. خُصِّصت المنطقة لدفن النبلاء والموظفين المرتبطين بالبيلوت الحاكمة، ولا سيما في عصر الدولة الحديثة، واستُغِلَّت الموقع كجبانة منذ عهد الدولة القديمة واستمر استخدامها لاحقًا حتى العصر الصاوي (مع الأسرة السادسة والعشرين) والعصر البطلمي.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.730024,32.608703" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q3512462.html">مقبرة خاع محات</a> <span class="near-km">0.0 كم</span></li><li><a href="Q602174.html">مقبرة رع موزا</a> <span class="near-km">0.1 كم</span></li><li><a href="Q16511646.html">مقبرة بايري</a> <span class="near-km">0.1 كم</span></li><li><a href="Q3512455.html">مقبرة الكاهن أوسر حات</a> <span class="near-km">0.2 كم</span></li><li><a href="Q634196.html">مقبرة رح مى رع</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

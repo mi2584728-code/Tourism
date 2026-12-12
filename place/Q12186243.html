@@ -28,12 +28,37 @@
   
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q12186243" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 180 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">هادي في أغلب الأوقات.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">طبيعة · عائلية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">صعب: المشي على رمل أو جبل، مش مناسب للكرسي المتحرك.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">مناسب للأطفال، وفيه حاجات تشدّهم.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="الحديقة الدولية. الحديقة الدولية هي حديقة عامة في شارع عباس العقاد في مدينة نصر في القاهرة. سميت بالدولية لأن لكل دولة جزء من الحديقة، بحيث توجد بها أشهر أشجارها وحيواناتها وأبرز ما تتميز به. يوجد فيها قسم خاص لدولة الإمارات، وآخر للسعودية والبحرين، وآخر لليابان، ولجميع الدول العربية أو الأجنبية. تدعمها الحكومة المصرية بشكل كبير حتى أنها تجعل رسوم دخولها منخفضة ليستمتع بها الجميع.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04905,31.33649" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12242806.html">مسجد رابعة العدوية</a> <span class="near-km">2.2 كم</span></li><li><a href="Q2919312.html">النصب التذكاري للجندي المجهول بمدينة نصر</a> <span class="near-km">2.8 كم</span></li><li><a href="Q6741397.html">بانوراما حرب أكتوبر</a> <span class="near-km">4.0 كم</span></li><li><a href="Q808618.html">قصر البارون إمبان</a> <span class="near-km">4.2 كم</span></li><li><a href="Q3132953.html">قصر الاتحادية</a> <span class="near-km">4.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});

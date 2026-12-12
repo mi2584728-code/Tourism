@@ -28,12 +28,37 @@
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1832</span><span class="tl-text">ويلكنسون سنة 1832، ثم أُعيد اكتشافه في خمسينيات القرن العشرين بواسطة فريق فرنسي أطلق عليه اسم "رود الخواجة".</span></li><li><span class="tl-year">1956</span><span class="tl-text">لكن الأعمال الأثرية توقّفت سريعًا عقب اندلاع أزمة السويس عام 1956.</span></li><li><span class="tl-year">2011</span><span class="tl-text">وقد استُؤنفت الحفريات من جديد في عام 2011 على يد فريق أثري مشترك فرنسي–مصري.</span></li></ol></section>
   <p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/Q11855049" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>
   <section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid"><div class="fact"><span class="fact-key">أفضل وقت للزيارة</span><span class="fact-val">من أكتوبر لأبريل، جو جاف وشمس هادية والبحر دافي.</span></div><div class="fact"><span class="fact-key">متوسط وقت الزيارة</span><span class="fact-val">من 90 لـ 150 دقيقة، حسب ما هتقف قد إيه في كل جزء.</span></div><div class="fact"><span class="fact-key">الزحمة</span><span class="fact-val">مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.</span></div><div class="fact"><span class="fact-key">المناسبة</span><span class="fact-val">تاريخية</span></div><div class="fact"><span class="fact-key">كرسي متحرك وكبار السن</span><span class="fact-val">جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.</span></div><div class="fact"><span class="fact-key">الأطفال</span><span class="fact-val">ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.</span></div></div></section>
+  <p><button class="btn speak" type="button" data-speak="وادي الجرف. وادي الجرف، هي منطقة تقع على ساحل البحر الأحمر في مصر، على بُعد 119 كيلومترًا (74 ميلًا) جنوب مدينة السويس، وتُعدّ موقع أقدم ميناء صناعي معروف في العالم، أُنشئ قبل نحو 4500 عام. ويقع هذا الموقع عند مصب وادي عربة، الذي يُشكّل ممرًا حيويًا للتواصل بين وادي النيل والبحر الأحمر، عابرًا الصحراء الشرقية. ويقابل هذا الموقع عبر خليج السويس حصنًا صغيرًا في شبه جزيرة سيناء يُعرف باسم تل رأس بدران. ويوجد ميناء قديم آخر مشابه نوعًا ما في عين السخنة، إلى الشمال قليلًا من وادي الجرف. تم اكتشاف الموقع لأول مرة على يد ج. ج. ويلكنسون سنة 1832، ثم أُعيد اكتشافه في خمسينيات القرن العشرين بواسطة فريق فرنسي أطلق عليه اسم &quot;رود الخواجة&quot;. لكن الأعمال الأثرية توقّفت سريعًا عقب اندلاع أزمة السوي">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.8888,32.6815" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q488773.html">دير الأنبا بولا</a> <span class="near-km">13.6 كم</span></li><li><a href="Q112106772.html">فنار الزعفرانة</a> <span class="near-km">24.8 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
+document.querySelectorAll('[data-speak]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) {
+      button.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(button.getAttribute('data-speak'));
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+    button.textContent = 'بيقرا… اضغط تاني للإيقاف';
+    utterance.onend = function () {
+      button.textContent = 'اقرا الوصف بصوت عالي';
+    };
+    button.addEventListener('click', function stop() {
+      window.speechSynthesis.cancel();
+      button.textContent = 'اقرا الوصف بصوت عالي';
+      button.removeEventListener('click', stop);
+    }, { once: true });
+  });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('../sw.js').catch(function () {});
