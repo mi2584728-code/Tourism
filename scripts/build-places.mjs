@@ -331,6 +331,9 @@ list.forEach(function (place) {
     .replaceAll('{{CREDIT}}', credit)
     .replaceAll('{{MAP}}', mapLink)
     .replaceAll('{{ABOUT}}', about)
+    .replaceAll('{{SOURCE}}', place.full
+      ? '<p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/' + place.id + '" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>'
+      : '')
     .replaceAll('{{STORY}}', story)
     .replaceAll('{{TIMELINE}}', timelineHtml)
     .replaceAll('{{FACTS}}', '<section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid">' + facts + '</div></section>')

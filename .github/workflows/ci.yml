@@ -1,0 +1,26 @@
+# فحص آلي مع كل push: بيانات المعالم، اللينكات، التباين، وصحة ملفات الجافاسكربت.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: صحة ملفات الجافاسكربت
+        run: for f in js/*.js sw.js; do node --check "$f"; done
+      - name: بيانات المعالم والتراخيص
+        run: node scripts/test-data.mjs
+      - name: اللينكات الداخلية والخارجية
+        run: node scripts/check-links.mjs
+      - name: تباين الألوان
+        run: node scripts/check-contrast.mjs
+      - name: مفيش سكربت خارجي
+        run: node scripts/check-innerhtml.mjs

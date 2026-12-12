@@ -696,7 +696,7 @@ function copyWhatsapp() {
   });
 }
 
-function printPlan(compact) {
+function printPlan(compact, silent) {
   const sheet = document.getElementById('printSheet');
   document.body.classList.toggle('compact-print', !!compact);
   const cost = budget();
@@ -721,7 +721,9 @@ function printPlan(compact) {
       '</div>' +
       '<p>اتعملت على موقع «مصر ٣٦٠» — ' + shareUrl() + '</p>' +
     '</footer>';
-  window.print();
+  if (!silent) {
+    window.print();
+  }
 }
 
 function renderPicks() {
@@ -890,4 +892,13 @@ function setupPlan() {
       openPlanSheet(false);
     }
   });
+}
+
+/* لينك طباعة مباشر: index.html?print=1 بيبني خطة ٣ أيام ويطبع ورقتها على طول. */
+if (new URLSearchParams(location.search).get('print') === '1') {
+  if (!planState.places.length) {
+    applyTemplate(3);
+  }
+  renderAll();
+  printPlan(false, true);
 }

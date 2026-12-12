@@ -709,6 +709,9 @@ button {
   .info,
   .sheet,
   .backdrop,
+  .toast,
+  .first-time,
+  .offline-box,
   .loader {
     display: none !important;
   }
@@ -2059,3 +2062,6 @@ body.page {
 .place-timeline li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(200, 162, 74, 0.16); }
 .tl-year { flex: 0 0 64px; color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
 .tl-text { font-size: 14px; line-height: 1.8; }
+
+.place-source { font-size: 12.5px; color: rgba(246, 241, 232, 0.6); margin: 10px 0 18px; }
+.place-source a { color: var(--gold); }
