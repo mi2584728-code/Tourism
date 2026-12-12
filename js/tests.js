@@ -75,6 +75,13 @@ function testQr() {
   check('كود QR: بيتحول لـSVG', svg.indexOf('<svg') === 0 && svg.indexOf('<rect') !== -1);
 }
 
+// ٦ج) نص خطر في الملاحظات بيتحوّل لكيانات مش سكربت
+function testEscape() {
+  const evil = '<img src=x onerror=alert(1)>';
+  const safe = escapeHtml(evil);
+  check('تنقية النص الخطر', safe.indexOf('<') === -1 && safe.indexOf('&lt;') !== -1, safe.slice(0, 20));
+}
+
 // ٧) التوزيع بيحط كل الأماكن على الأيام
 function testDistribute() {
   const ids = ['giza', 'cairo', 'luxor', 'aswan', 'sea'];
@@ -109,6 +116,7 @@ function runTests() {
   testHash();
   testPrintSheet();
   testQr();
+  testEscape();
   testDistribute();
   testDistance();
   testA11y();
