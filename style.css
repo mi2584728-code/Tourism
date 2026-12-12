@@ -2145,3 +2145,29 @@ button, .chip, .tab, .info-link, .near-btn, .places-brand, .back {
 }
 
 .places-brand, .back, .info-link { display: inline-flex; align-items: center; }
+
+/* ألوان عالية التباين (٢٩٢): تباين أقوى للنصوص والحدود */
+body.high-contrast {
+  --gold: #ffd479;
+  --cream: #ffffff;
+}
+
+body.high-contrast .chip,
+body.high-contrast .tab,
+body.high-contrast .fact,
+body.high-contrast .card {
+  border-color: rgba(255, 212, 121, 0.75);
+}
+
+body.high-contrast .info-text,
+body.high-contrast .card-desc,
+body.high-contrast .fact-key {
+  color: #ffffff;
+}
+
+body.high-contrast .info-note,
+body.high-contrast .places-sub {
+  color: #f2ead9;
+}
+
+.update-box { position: fixed; inset: auto 16px 110px 16px; z-index: 70; max-width: 420px; margin: 0 auto; }

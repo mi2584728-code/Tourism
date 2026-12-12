@@ -308,6 +308,18 @@ function testTouchAndAnnounce() {
   check('لوحة التفاصيل بتعلن التغيير لقارئ الشاشة', info.getAttribute('aria-live') === 'polite');
 }
 
+// ٢٥) وضع الألوان عالية التباين (٢٩٢)
+function testContrastMode() {
+  const button = document.querySelector('[data-act="contrast"]');
+  check('زرار الألوان عالية التباين موجود', !!button);
+  if (button) {
+    button.click();
+    check('الوضع بيتفعّل ويترجع', document.body.classList.contains('high-contrast'));
+    button.click();
+    check('الوضع بيرجع للألوان الأساسية', !document.body.classList.contains('high-contrast'));
+  }
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -336,7 +348,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

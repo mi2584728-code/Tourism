@@ -868,6 +868,12 @@ function setupMenu() {
     if (action === 'contrast') {
       const on = document.body.classList.toggle('high-contrast');
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try {
+        localStorage.setItem('misr360.contrast', on ? '1' : '0');
+      } catch (error) {
+        // التخزين ممكن يكون مقفول
+      }
+      showToast(on ? 'ألوان عالية التباين.' : 'رجعنا الألوان الأساسية.');
     }
 
     if (action === 'text') {
@@ -1663,6 +1669,20 @@ function closeVideo() {
 
 /* جودة الرسم: الظل والماء بيتقفلوا من الخيارات على الأجهزة الضعيفة.
    الاختيار بيتحفظ في المتصفح عشان يفضل مع الزائر في الزيارة اللي بعدها. */
+function loadContrast() {
+  try {
+    if (localStorage.getItem('misr360.contrast') === '1') {
+      document.body.classList.add('high-contrast');
+      const button = document.querySelector('[data-act="contrast"]');
+      if (button) {
+        button.setAttribute('aria-pressed', 'true');
+      }
+    }
+  } catch (error) {
+    // التخزين ممكن يكون مقفول
+  }
+}
+
 function loadQuality() {
   let saved = null;
   try {
@@ -1944,6 +1964,7 @@ function start() {
       setupErrorLog();
       setupPowerMode();
       loadQuality();
+  loadContrast();
       document.getElementById('videoClose').addEventListener('click', closeVideo);
       document.getElementById('offlineClose').addEventListener('click', function () {
         document.getElementById('offlineBox').hidden = true;

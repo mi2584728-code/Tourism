@@ -69,3 +69,10 @@ self.addEventListener('fetch', function (event) {
     })
   );
 });
+
+// رسالة من الصفحة: خلّي النسخة الجديدة تاخد مكان القديمة على طول (٢٩٩)
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});

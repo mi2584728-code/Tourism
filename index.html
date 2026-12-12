@@ -214,7 +214,37 @@
 // تسجيل الـ service worker عشان الموقع يفتح من غير نت بعد أول زيارة
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js').then(function (registration) {
+      /* إشعار الكاش القديم (٢٩٩): لو فيه نسخة جديدة مستنية، بنقول للزائر يحدّث. */
+      function offerUpdate() {
+        var box = document.createElement('div');
+        box.className = 'first-time update-box';
+        box.innerHTML = 'فيه نسخة أحدث من الموقع.<br>' +
+          '<button type="button" class="btn-ghost">حدّث دلوقتي</button>';
+        box.querySelector('button').addEventListener('click', function () {
+          if (registration.waiting) {
+            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+          }
+          location.reload();
+        });
+        document.body.appendChild(box);
+      }
+
+      if (registration.waiting) {
+        offerUpdate();
+      }
+      registration.addEventListener('updatefound', function () {
+        var worker = registration.installing;
+        if (!worker) {
+          return;
+        }
+        worker.addEventListener('statechange', function () {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            offerUpdate();
+          }
+        });
+      });
+    }).catch(function () {});
   });
 }
 </script>
