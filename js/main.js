@@ -411,9 +411,12 @@ function renderTabs() {
   });
 
   // بنخلي التبويب المختار يبان في وسط الشريط (مهم على الموبايل)
+  // بنقيس الفرق بين مركز التبويب ومركز الشريط، وبنزحزح الشريط بالمقدار ده
   const active = tabsBox.querySelector('.tab.is-active');
   if (active) {
-    active.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const box = tabsBox.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    tabsBox.scrollLeft += (tab.left + tab.width / 2) - (box.left + box.width / 2);
   }
 }
 
