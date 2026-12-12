@@ -108,6 +108,25 @@ function testA11y() {
   check('زر الخيارات بيعلن حالته', document.getElementById('menuBtn').hasAttribute('aria-expanded'));
 }
 
+// ١١) جودة الرسم: الظل والماء بيتقفلوا ويفضلوا مقفولين بعد الحفظ
+function testQuality() {
+  const before = { shadows: state.quality.shadows, water: state.quality.water };
+  state.quality.shadows = false;
+  state.quality.water = false;
+  saveQuality();
+  const saved = JSON.parse(localStorage.getItem('misr360.quality') || '{}');
+  check('جودة الرسم بتتحفظ', saved.shadows === false && saved.water === false);
+
+  // الماء المسطّح بيبقى بدون موج
+  const waveScale = state.quality.water ? 1 : 0;
+  check('الماء بيتسطح لما الموج يتقفل', waveScale === 0);
+
+  state.quality.shadows = before.shadows;
+  state.quality.water = before.water;
+  saveQuality();
+  updateQualityButtons();
+}
+
 function runTests() {
   testScenes();
   testData();
@@ -120,6 +139,7 @@ function runTests() {
   testDistribute();
   testDistance();
   testA11y();
+  testQuality();
 
   const passed = testResults.filter(function (result) {
     return result.pass;

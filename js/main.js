@@ -243,7 +243,8 @@ const state = {
   fov: Math.PI / 3,
   viewProjection: null,   // آخر مصفوفة كاميرا، بنستخدمها في تحديد الأجسام بالضغط
   compareId: null,        // المكان التاني في وضع المقارنة
-  compareWorld: null
+  compareWorld: null,
+  quality: { shadows: true, water: true }   // جودة الرسم من الخيارات
 };
 
 // أسماء بسيطة لكل شكل، عشان لما الزائر يضغط على جسم نعرف نقول له إيه
@@ -459,7 +460,7 @@ function drawObjects(landmark, world, viewProjection, lighting) {
     bindAttributes(gl, mainProgram, object.mesh.buffer);
 
     // الأول الظل: نفس الجسم مسقوط على الأرض بلون غامق
-    if (landmark.shadow && !object.noShadow) {
+    if (state.quality.shadows && landmark.shadow && !object.noShadow) {
       gl.uniformMatrix4fv(mainUniforms.uModel, false, mat4Multiply(shadow, object.model));
       gl.uniform3fv(mainUniforms.uColor, landmark.shadow);
       gl.uniform1f(mainUniforms.uFlat, 1);
@@ -496,7 +497,8 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   gl.useProgram(waterProgram);
   gl.uniformMatrix4fv(waterUniforms.uViewProjection, false, viewProjection);
   // في وضع توفير الطاقة بنجمّد الموج (الوقت ثابت = مياه ساكنة)
-  gl.uniform1f(waterUniforms.uTime, state.lowPower ? 0 : seconds);
+  const stillWater = state.lowPower || !state.quality.water;
+  gl.uniform1f(waterUniforms.uTime, stillWater ? 0 : seconds);
   // كل مشهد بيقدر يحدد لون مياهه وقوة الموج بتاعته
   const water = landmark.water || {};
   // بالليل الميه بتغمق مع ضوء القمر بدل ما تفضل بنفس لون النهار
@@ -505,7 +507,7 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   const shallow = (water.shallow || [0.12, 0.62, 0.66]).map(function (channel) { return channel * dim; });
   gl.uniform3fv(waterUniforms.uDeepColor, deep);
   gl.uniform3fv(waterUniforms.uShallowColor, shallow);
-  gl.uniform1f(waterUniforms.uWaveScale, water.waves === undefined ? 1 : water.waves);
+  gl.uniform1f(waterUniforms.uWaveScale, state.quality.water ? (water.waves === undefined ? 1 : water.waves) : 0);
   gl.uniform3fv(waterUniforms.uLightDirection, lighting.dir);
   gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
   gl.uniform3fv(waterUniforms.uFogColor, lighting.fog);
@@ -796,6 +798,18 @@ function setupMenu() {
       state.proof = !state.proof;
       proofBox.hidden = !state.proof;
       button.setAttribute('aria-pressed', state.proof ? 'true' : 'false');
+    }
+
+    if (action === 'shadows') {
+      state.quality.shadows = !state.quality.shadows;
+      saveQuality();
+      updateQualityButtons();
+    }
+
+    if (action === 'water') {
+      state.quality.water = !state.quality.water;
+      saveQuality();
+      updateQualityButtons();
     }
 
     if (action === 'clear') {
@@ -1533,6 +1547,43 @@ function closeVideo() {
   modal.hidden = true;
 }
 
+/* جودة الرسم: الظل والماء بيتقفلوا من الخيارات على الأجهزة الضعيفة.
+   الاختيار بيتحفظ في المتصفح عشان يفضل مع الزائر في الزيارة اللي بعدها. */
+function loadQuality() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem('misr360.quality') || 'null');
+  } catch (error) {
+    saved = null;
+  }
+  state.quality = {
+    shadows: !saved || saved.shadows !== false,
+    water: !saved || saved.water !== false
+  };
+  updateQualityButtons();
+}
+
+function saveQuality() {
+  try {
+    localStorage.setItem('misr360.quality', JSON.stringify(state.quality));
+  } catch (error) {
+    // التخزين ممكن يكون مقفول في وضع التصفح الخاص
+  }
+}
+
+function updateQualityButtons() {
+  const shadowButton = document.querySelector('[data-act="shadows"]');
+  const waterButton = document.querySelector('[data-act="water"]');
+  if (shadowButton) {
+    shadowButton.textContent = 'الظل: ' + (state.quality.shadows ? 'مفتوح' : 'مقفول');
+    shadowButton.setAttribute('aria-pressed', state.quality.shadows ? 'true' : 'false');
+  }
+  if (waterButton) {
+    waterButton.textContent = 'ماء متحرك: ' + (state.quality.water ? 'مفتوح' : 'مقفول');
+    waterButton.setAttribute('aria-pressed', state.quality.water ? 'true' : 'false');
+  }
+}
+
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
    في الذاكرة المحلية، ويظهر في وضع الإثبات. */
 function setupErrorLog() {
@@ -1590,6 +1641,7 @@ function start() {
       setupInstallNotice();
       setupErrorLog();
       setupPowerMode();
+      loadQuality();
       document.getElementById('videoClose').addEventListener('click', closeVideo);
       document.getElementById('videoModal').addEventListener('click', function (event) {
         if (event.target.id === 'videoModal') {
