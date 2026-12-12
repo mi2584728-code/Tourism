@@ -273,12 +273,15 @@ function totalDistance() {
 function budget() {
   const priceKey = planState.category;
   let tickets = 0;
+  /* الأطفال بيدفعوا نص التذكرة في أغلب المواقع (٢٧٢). */
+  const payingAdults = planState.visitors + planState.children * 0.5;
   planState.places.forEach(function (id) {
     const price = PLAN_PRICES[id];
     if (price) {
-      tickets += price[priceKey] * planState.visitors;
+      tickets += price[priceKey] * payingAdults;
     }
   });
+  tickets = Math.round(tickets);
 
   const transport = Math.round(totalDistance() * 8);
   const nights = Math.max(0, planState.days - 1);
@@ -303,6 +306,10 @@ function warnings() {
       list.push('اليوم ' + DAY_NAMES[day] + ' محتاج ' + arabicNumber(Math.round(hours)) + ' ساعات، أكتر من وقت يوم مريح (٨ ساعات).');
     }
   });
+  if (planState.days >= 5 && planState.places.length >= planState.days * 2) {
+    list.push('خطة طويلة: خد يوم راحة في النص (مثلًا اليوم ' +
+      DAY_NAMES[Math.floor(planState.days / 2)] + ') بدل ما تزور كل يوم.');
+  }
   return list;
 }
 
@@ -374,6 +381,36 @@ function loadFromUrl() {
   return true;
 }
 
+/* استيراد خطة من لينك مشاركة حد تاني (٢٦٦). */
+function importPlanFromLink(link) {
+  let params;
+  try {
+    params = new URL(link, location.href).searchParams;
+  } catch (error) {
+    toast('اللينك مش مفهوم.');
+    return;
+  }
+  const plan = params.get('plan');
+  if (!plan) {
+    toast('اللينك مفيهوش خطة.');
+    return;
+  }
+  const ids = plan.split(',').filter(function (id) {
+    return !!PLACE_INFO[id];
+  });
+  if (!ids.length) {
+    toast('مفيش أماكن معروفة في اللينك.');
+    return;
+  }
+  planState.places = ids;
+  planState.days = Math.min(10, Math.max(1, Number(params.get('days')) || 3));
+  planState.visitors = Math.max(1, Number(params.get('v')) || 2);
+  planState.children = Math.max(0, Number(params.get('c')) || 0);
+  planState.category = params.get('t') === 'foreign' ? 'foreign' : 'egyptian';
+  renderAll();
+  toast('اتستوردت خطة فيها ' + arabicNumber(ids.length) + ' أماكن.');
+}
+
 function loadSavedPlans() {
   try {
     savedPlans = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || '{}') || {};
@@ -415,6 +452,24 @@ function openSavedPlan(name) {
   planState.notes = plan.notes || {};
   planState.locked = plan.locked || [];
   renderAll();
+}
+
+/* نسخ خطة محفوظة كخطة جديدة (٢٦٧). */
+function duplicateSavedPlan(name) {
+  const plan = savedPlans[name];
+  if (!plan) {
+    return;
+  }
+  let copyName = name + ' — نسخة';
+  let counter = 2;
+  while (savedPlans[copyName]) {
+    copyName = name + ' — نسخة ' + counter;
+    counter++;
+  }
+  savedPlans[copyName] = JSON.parse(JSON.stringify(plan));
+  saveSavedPlans();
+  renderSavedPlans();
+  toast('اتعملت نسخة: ' + copyName);
 }
 
 function deleteSavedPlan(name) {
@@ -596,6 +651,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="waPlan" type="button">نص واتساب</button>' +
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
       '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
+      '<button class="btn-ghost" id="importPlan" type="button">استورد من لينك</button>' +
     '</div>';
 
   bindSheetEvents();
@@ -604,6 +660,12 @@ function renderSheet() {
 function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
+  document.getElementById('importPlan').addEventListener('click', function () {
+    const link = window.prompt('الصق لينك الخطة اللي وصلك:');
+    if (link) {
+      importPlanFromLink(link);
+    }
+  });
   document.getElementById('printOne').addEventListener('click', function () {
     printPlan(true);
   });
@@ -820,6 +882,7 @@ function renderSavedPlans() {
   box.innerHTML = names.map(function (name) {
     return '<span class="saved-plan">' +
       '<button type="button" data-open="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>' +
+      '<button type="button" class="mini" data-copy="' + escapeHtml(name) + '" aria-label="نسخة">⧉</button>' +
       '<button type="button" class="mini" data-del="' + escapeHtml(name) + '" aria-label="حذف">×</button>' +
       '</span>';
   }).join('');
@@ -827,6 +890,11 @@ function renderSavedPlans() {
   box.querySelectorAll('[data-open]').forEach(function (button) {
     button.addEventListener('click', function () {
       openSavedPlan(button.dataset.open);
+    });
+  });
+  box.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      duplicateSavedPlan(button.dataset.copy);
     });
   });
   box.querySelectorAll('[data-del]').forEach(function (button) {

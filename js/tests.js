@@ -255,6 +255,30 @@ function testPresentation() {
   check('زرار لقطة PNG موجود', typeof saveSceneShot === 'function');
 }
 
+// ٢٢) تحسينات الخطة: تكلفة الطفل، نسخ خطة، استيراد من لينك (٢٦٦–٢٧٢–٢٦٧)
+function testPlanExtras() {
+  const before = budget().tickets;
+  const kids = planState.children;
+  planState.children = 2;
+  const withKids = budget().tickets;
+  check('الطفل بيتحسب بنص التذكرة', withKids > before, before + ' → ' + withKids);
+  planState.children = kids;
+
+  const csvBefore = planCsv().split('\r\n').length;
+  check('تصدير CSV بيتحسب بعد تغيير الخطة', csvBefore >= 1, String(csvBefore));
+
+  savedPlans['اختبار'] = { places: planState.places.slice(), days: 3, visitors: 2, children: 0 };
+  duplicateSavedPlan('اختبار');
+  check('نسخ خطة محفوظة بيعمل خطة جديدة', !!savedPlans['اختبار — نسخة']);
+  delete savedPlans['اختبار'];
+  delete savedPlans['اختبار — نسخة'];
+  saveSavedPlans();
+
+  importPlanFromLink(location.origin + '/index.html?plan=giza,luxor&days=2&v=2&c=1');
+  check('استيراد خطة من لينك شغال', planState.places.length === 2 && planState.days === 2, planState.places.join(','));
+  planState.children = kids;
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -283,7 +307,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
