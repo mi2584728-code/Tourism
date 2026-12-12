@@ -699,7 +699,19 @@ function setupMenu() {
     menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  /* كيبورد (٨٥ + ٩٢): الأرقام ١–٨ بتنقل بين المعالم،
+     وحرف T بيشغّل ويوقف الجولة التلقائية، وEsc بيقفل. */
   document.addEventListener('keydown', function (event) {
+    if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+      return;
+    }
+    const index = Number(event.key) - 1;
+    if (index >= 0 && index < LANDMARKS.length) {
+      loadLandmark(LANDMARKS[index].id);
+    }
+    if (event.key === 't' || event.key === 'T') {
+      startTour(state.tourMode === 'tour' ? null : 'tour');
+    }
     if (event.key === 'Escape' && document.body.classList.contains('photo-mode')) {
       document.body.classList.remove('photo-mode');
       showToast('رجعت الواجهة.');
@@ -734,6 +746,13 @@ function setupMenu() {
     if (action === 'contrast') {
       const on = document.body.classList.toggle('high-contrast');
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    if (action === 'text') {
+      const big = document.body.classList.toggle('text-lg');
+      button.setAttribute('aria-pressed', big ? 'true' : 'false');
+      showToast(big ? 'الخط أكبر.' : 'الخط زي الأصل.');
+      return;
     }
 
     if (action === 'proof') {
@@ -1291,6 +1310,26 @@ function setupStick() {
 
 /* ------------------------------ التشغيل ------------------------------ */
 
+/* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
+   في الذاكرة المحلية، ويظهر في وضع الإثبات. */
+function setupErrorLog() {
+  function record(message, source, line) {
+    try {
+      const log = JSON.parse(localStorage.getItem('misr360.errors') || '[]');
+      log.push({ at: new Date().toISOString(), message: String(message).slice(0, 200), source: source || '', line: line || 0 });
+      localStorage.setItem('misr360.errors', JSON.stringify(log.slice(-20)));
+    } catch (error) {
+      // لو التخزين مقفول بنسيبها
+    }
+  }
+  window.addEventListener('error', function (event) {
+    record(event.message, event.filename, event.lineno);
+  });
+  window.addEventListener('unhandledrejection', function (event) {
+    record('promise: ' + event.reason);
+  });
+}
+
 /* التشغيل على خطوات (٧٨): كل خطوة بتتكتب على شاشة التحميل
    والشريط بيتقدم بنسبة الخطوات اللي خلصت، وبننسيب فرصة للمتصفح
    يرسم الشاشة بين الخطوات. */
@@ -1326,6 +1365,7 @@ function start() {
       setupMenu();
       setupFirstTime();
       setupInstallNotice();
+      setupErrorLog();
     } },
     { label: 'بنرسم المشهد…', run: function () {
       startScene();

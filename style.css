@@ -1774,3 +1774,22 @@ body.doc {
 
 .test-panel .ok { color: #8fd18f; }
 .test-panel .bad { color: #e08b8b; }
+
+/* خط أكبر (٩٠): بيكبّر النصوص الأساسية من غير ما التصميم يتكسر */
+body.text-lg .info,
+body.text-lg .card-body,
+body.text-lg .plan-result,
+body.text-lg .sheet-body {
+  font-size: 17px;
+}
+
+body.text-lg .info h2,
+body.text-lg .card-body strong {
+  font-size: 20px;
+}
+
+body.text-lg .card-desc,
+body.text-lg .sheet-note,
+body.text-lg .hint {
+  font-size: 15px;
+}

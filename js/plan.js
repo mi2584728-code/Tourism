@@ -673,6 +673,14 @@ function bindSheetEvents() {
 
 function copyShareLink() {
   const url = shareUrl();
+  /* مشاركة من الموبايل (١١٥): لو المتصفح بيدعم المشاركة الأصلية بنستخدمها،
+     وإلا بننسخ اللينك. */
+  if (navigator.share) {
+    navigator.share({ title: 'خطة رحلتي في مصر', url: url }).catch(function () {
+      // المستخدم قفل نافذة المشاركة
+    });
+    return;
+  }
   navigator.clipboard.writeText(url).then(function () {
     toast('اتنسخ لينك الخطة');
   }).catch(function () {

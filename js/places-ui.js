@@ -55,7 +55,7 @@ function cardPicture(place) {
     .replace(/\.jpg$/, '.webp');
   return '<picture>' +
     '<source type="image/webp" srcset="' + webp + '">' +
-    '<img src="' + place.photo + '" alt="' + place.ar + '" loading="lazy" decoding="async" width="260" height="170">' +
+    '<img src="' + place.photo + '" alt="صورة ' + place.ar + (place.gov ? ' في ' + place.gov : '') + '" loading="lazy" decoding="async" width="260" height="170">' +
     '</picture>';
 }
 
