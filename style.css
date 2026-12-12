@@ -1369,3 +1369,41 @@ summary:focus-visible,
   background: rgba(200, 162, 74, 0.2);
   font-size: 13px;
 }
+
+/* قايمة ماذا تحمل */
+.plan-pack ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.plan-pack li {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(200, 162, 74, 0.14);
+}
+
+/* طباعة صفحة واحدة: خط أصغر وهوامش أقل */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body.compact-print .print-sheet {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  body.compact-print .print-sheet .day {
+    margin-bottom: 4px;
+  }
+
+  body.compact-print .print-sheet .day ul {
+    columns: 2;
+  }
+}

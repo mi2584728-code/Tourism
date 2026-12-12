@@ -37,7 +37,8 @@ const planState = {
   category: 'egyptian',
   notes: {},
   locked: [],
-  groups: []
+  groups: [],
+  start: new Date().toISOString().slice(0, 10)
 };
 
 let savedPlans = {};
@@ -427,6 +428,58 @@ function recalculate() {
   planState.groups = distribute(planState.places, planState.days, planState.locked, planState.groups);
 }
 
+/* قايمة «ماذا تحمل» (٥٣): بتتغير حسب الشهر (صيف/شتا) وعدد الأيام.
+   عدد التيشيرتات = عدد الأيام + ١، وعدد الجوارب = عدد الأيام. */
+function packingList() {
+  const month = new Date().getMonth() + 1;
+  const summer = month >= 5 && month <= 9;
+  const days = planState.days;
+  const items = [
+    'بطاقة رقم قومي أو باسبور',
+    'تيشيرتات × ' + arabicNumber(days + 1),
+    'جوارب × ' + arabicNumber(days),
+    'حزام واقي شمس وكريم',
+    'شاحن وباور بانك',
+    'أدوية الشخصية',
+    'ميه وقبعة'
+  ];
+  if (summer) {
+    items.push('ملابس قطنية خفيفة');
+    items.push('نظارة شمس');
+    items.push('منشفة صغيرة');
+  } else {
+    items.push('جاكيت خفيف للصبح البارد');
+    items.push('حذاء مشي مغلق');
+  }
+  return items;
+}
+
+/* ملف تقويم (٦١): حدث لكل يوم بموعد ٩ الصبح، بيتفتح في جوجل كالندر أو آوتلوك.
+   الصيغة ICS نص عادي: BEGIN:VEVENT و DTSTART بتاريخ YYYYMMDD. */
+function calendarLink() {
+  const start = new Date(planState.start + 'T09:00:00');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Misr360//Plan//AR'];
+
+  planState.groups.forEach(function (group, day) {
+    if (group.length === 0) {
+      return;
+    }
+    const date = new Date(start.getTime());
+    date.setDate(date.getDate() + day);
+    const stamp = date.toISOString().slice(0, 10).replace(/-/g, '');
+    const names = group.map(nameOf).join(' · ');
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:misr360-' + day + '-' + stamp + '@misr360');
+    lines.push('DTSTART;VALUE=DATE:' + stamp);
+    lines.push('SUMMARY:اليوم ' + DAY_NAMES[day] + ' — ' + names);
+    lines.push('DESCRIPTION:' + names.replace(/,/g, '،'));
+    lines.push('END:VEVENT');
+  });
+
+  lines.push('END:VCALENDAR');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+}
+
 // ---------- الرسم ----------
 
 function renderDay(group, day) {
@@ -481,13 +534,23 @@ function renderSheet() {
         '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
       '</ul>' +
-      '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع.</p>' +
+      '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع. للـPDF اختار «حفظ كـ PDF» في نافذة الطباعة.</p>' +
     '</div>' +
     (alerts.length ? '<ul class="plan-alerts">' + alerts.map(function (text) {
       return '<li>' + text + '</li>';
     }).join('') + '</ul>' : '') +
+    '<div class="plan-pack">' +
+      '<h3>ماذا تحمل</h3>' +
+      '<ul>' + packingList().map(function (item) {
+        return '<li>' + item + '</li>';
+      }).join('') + '</ul>' +
+    '</div>' +
+    '<label class="field"><span>بداية الرحلة</span>' +
+      '<input id="startDate" type="date" value="' + planState.start + '"></label>' +
     '<div class="plan-actions">' +
       '<button class="btn-primary" id="printPlan" type="button">اطبع الخطة</button>' +
+      '<button class="btn-ghost" id="printOne" type="button">صفحة واحدة</button>' +
+      '<a class="btn-ghost" id="calPlan" download="misr360-plan.ics" href="' + calendarLink() + '">أضف للتقويم</a>' +
       '<button class="btn-ghost" id="sharePlan" type="button">لينك المشاركة</button>' +
       '<button class="btn-ghost" id="waPlan" type="button">نص واتساب</button>' +
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
@@ -498,6 +561,13 @@ function renderSheet() {
 
 function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
+  document.getElementById('printOne').addEventListener('click', function () {
+    printPlan(true);
+  });
+  document.getElementById('startDate').addEventListener('change', function (event) {
+    planState.start = event.target.value;
+    renderSheet();
+  });
   document.getElementById('sharePlan').addEventListener('click', copyShareLink);
   document.getElementById('waPlan').addEventListener('click', copyWhatsapp);
   document.getElementById('savePlanAs').addEventListener('click', saveCurrentPlan);
@@ -540,8 +610,9 @@ function copyWhatsapp() {
   });
 }
 
-function printPlan() {
+function printPlan(compact) {
   const sheet = document.getElementById('printSheet');
+  document.body.classList.toggle('compact-print', !!compact);
   const cost = budget();
   sheet.innerHTML =
     '<header class="print-head">' +
