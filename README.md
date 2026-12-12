@@ -92,3 +92,8 @@ python3 -m http.server 8000
 A browser-based 3D tourism experience for Egypt, written in **raw WebGL** (no 3D library) with plain HTML, CSS and JavaScript in separate files. Four scenes (Giza pyramids, Luxor Temple, the Red Sea, Islamic Cairo) with orbit and walk camera modes, a moving-water shader, projected ground shadows, Arabic-first RTL UI, real photos with credits, and a trip planner that distributes landmarks across days and prints a clean itinerary.
 
 Live: https://mi2584728-code.github.io/Tourism/
+
+## للدفاع والعرض
+- [الرياضيات في المشروع](docs/math.md) — المنظور، الكاميرا، الظل، الموج، هافرساين، بأرقام الأسطر.
+- [سكربت الدفاع](docs/defence.md) — ٣ دقايق، ورقة أوامر التحكم، المتطلبات وأين اتنفذت، أخطاء وحلولها، أسئلة متوقعة.
+- [سجل التغييرات](CHANGELOG.md)
