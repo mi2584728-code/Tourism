@@ -9,13 +9,14 @@ const PAGE_SIZE = 48;
 const searchInput = document.getElementById('searchInput');
 const govSelect = document.getElementById('govSelect');
 const typeSelect = document.getElementById('typeSelect');
+const occSelect = document.getElementById('occSelect');
 const photoOnly = document.getElementById('photoOnly');
 const cardsBox = document.getElementById('cards');
 const countText = document.getElementById('placesCount');
 const moreButton = document.getElementById('moreBtn');
 const mapDots = document.getElementById('mapDots');
 
-const view = { query: '', gov: '', type: '', photoOnly: true, shown: PAGE_SIZE };
+const view = { query: '', gov: '', type: '', occ: '', photoOnly: true, shown: PAGE_SIZE };
 
 function fillSelect(select, values, firstLabel) {
   select.innerHTML = '<option value="">' + firstLabel + '</option>' + values.map(function (value) {
@@ -32,8 +33,15 @@ const types = Array.from(new Set(allPlaces.reduce(function (all, place) {
   return a.localeCompare(b, 'ar');
 });
 
+const occasions = Array.from(new Set(allPlaces.reduce(function (all, place) {
+  return all.concat(place.occ || []);
+}, []))).sort(function (a, b) {
+  return a.localeCompare(b, 'ar');
+});
+
 fillSelect(govSelect, governorates, 'كل المحافظات');
 fillSelect(typeSelect, types, 'كل الأنواع');
+fillSelect(occSelect, occasions, 'كل المناسبات');
 
 function filtered() {
   const query = view.query.trim().toLowerCase();
@@ -41,6 +49,7 @@ function filtered() {
     if (view.photoOnly && !place.photo) { return false; }
     if (view.gov && place.gov !== view.gov) { return false; }
     if (view.type && place.types.indexOf(view.type) === -1) { return false; }
+    if (view.occ && (place.occ || []).indexOf(view.occ) === -1) { return false; }
     if (!query) { return true; }
     return (place.ar || '').toLowerCase().indexOf(query) !== -1 ||
       (place.en || '').toLowerCase().indexOf(query) !== -1;
@@ -101,6 +110,7 @@ function update() {
   if (view.query) { params.set('q', view.query); }
   if (view.gov) { params.set('gov', view.gov); }
   if (view.type) { params.set('type', view.type); }
+  if (view.occ) { params.set('occ', view.occ); }
   if (!view.photoOnly) { params.set('all', '1'); }
   history.replaceState(null, '', params.toString() ? '?' + params.toString() : location.pathname);
 }
@@ -120,6 +130,11 @@ typeSelect.addEventListener('change', function () {
   view.shown = PAGE_SIZE;
   update();
 });
+occSelect.addEventListener('change', function () {
+  view.occ = occSelect.value;
+  view.shown = PAGE_SIZE;
+  update();
+});
 photoOnly.addEventListener('change', function () {
   view.photoOnly = photoOnly.checked;
   view.shown = PAGE_SIZE;
@@ -134,6 +149,7 @@ const params = new URLSearchParams(location.search);
 if (params.get('q')) { view.query = params.get('q'); searchInput.value = view.query; }
 if (params.get('gov')) { view.gov = params.get('gov'); govSelect.value = view.gov; }
 if (params.get('type')) { view.type = params.get('type'); typeSelect.value = view.type; }
+if (params.get('occ')) { view.occ = params.get('occ'); occSelect.value = view.occ; }
 if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = false; }
 
 document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);

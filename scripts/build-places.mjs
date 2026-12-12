@@ -65,6 +65,126 @@ const TYPE_MAP = {
   'موقع تراث عالمي': 'تراث'
 };
 
+
+/* ---- تقديرات مشتقة من النوع والمحافظة (٢١٨–٢٢٤) ----
+   كلها تقديرات مبنية على قواعد واضحة، وبتتكتب في الصفحة بكلمة «تقديري». */
+
+const COASTAL = ['الإسكندرية', 'مطروح', 'بورسعيد', 'دمياط', 'كفر الشيخ', 'البحيرة', 'شمال سيناء'];
+const RED_SEA = ['البحر الأحمر', 'جنوب سيناء'];
+const UPPER = ['الأقصر', 'أسوان', 'قنا', 'سوهاج', 'أسيوط', 'المنيا', 'بني سويف', 'الوادي الجديد'];
+
+function seasonFor(gov) {
+  if (UPPER.indexOf(gov) !== -1) {
+    return 'من نوفمبر لِفبراير، لأن الصيف في الصعيد بيعدّي ٤٠ درجة.';
+  }
+  if (RED_SEA.indexOf(gov) !== -1) {
+    return 'من أكتوبر لأبريل، جو جاف وشمس هادية والبحر دافي.';
+  }
+  if (COASTAL.indexOf(gov) !== -1) {
+    return 'من مارس لمايو ومن سبتمبر لنوفمبر، البحر المتوسط بيكسر الحر.';
+  }
+  return 'من أكتوبر لأبريل، الشتا في مصر معتدل والمشي في النهار مريح.';
+}
+
+const VISIT_MINUTES = {
+  'أثري': [90, 150],
+  'متحف': [60, 120],
+  'ديني': [30, 60],
+  'طبيعة': [90, 180],
+  'قصر': [45, 75],
+  'تحصين': [45, 90],
+  'نصب': [15, 30],
+  'تراث': [60, 120],
+  'معلم': [30, 60]
+};
+
+function visitFor(types) {
+  const range = VISIT_MINUTES[types[0]] || [30, 60];
+  return 'من ' + range[0] + ' لـ ' + range[1] + ' دقيقة، حسب ما هتقف قد إيه في كل جزء.';
+}
+
+function crowdFor(types, gov) {
+  const busyGov = ['القاهرة', 'الجيزة', 'الأقصر', 'أسوان', 'البحر الأحمر'];
+  if (types.indexOf('أثري') !== -1 && busyGov.indexOf(gov) !== -1) {
+    return 'مزدحم في الموسم (من أكتوبر لأبريل)، أهدى بكتير أول الصبح.';
+  }
+  if (types.indexOf('متحف') !== -1 || types.indexOf('تراث') !== -1) {
+    return 'متوسط، والزحمة بتزيد في أجازات المدارس.';
+  }
+  return 'هادي في أغلب الأوقات.';
+}
+
+function accessFor(types) {
+  if (types.indexOf('متحف') !== -1) {
+    return 'مناسب غالبًا للكرسي المتحرك وكبار السن، اتأكد من المصعد قبل ما تروح.';
+  }
+  if (types.indexOf('أثري') !== -1 || types.indexOf('تحصين') !== -1) {
+    return 'جزئيًا: أرض ترابية وسلالم، الكرسي المتحرك محتاج مرافق.';
+  }
+  if (types.indexOf('طبيعة') !== -1) {
+    return 'صعب: المشي على رمل أو جبل، مش مناسب للكرسي المتحرك.';
+  }
+  return 'الدخول مستوي في الأغلب.';
+}
+
+function kidsFor(types) {
+  if (types.indexOf('طبيعة') !== -1 || types.indexOf('متحف') !== -1) {
+    return 'مناسب للأطفال، وفيه حاجات تشدّهم.';
+  }
+  if (types.indexOf('أثري') !== -1) {
+    return 'ينفع من سن ٨ سنين، الأصغر بيملّ بسرعة.';
+  }
+  if (types.indexOf('ديني') !== -1) {
+    return 'مسموح، بس المكان للصلاة والهدوء.';
+  }
+  return 'مناسب لعائلة صغيرة.';
+}
+
+const OCCASIONS = {
+  'أثري': 'تاريخية',
+  'متحف': 'تاريخية',
+  'قصر': 'تاريخية',
+  'تحصين': 'تاريخية',
+  'طبيعة': 'طبيعة',
+  'ديني': 'دينية',
+  'نصب': 'تصوير',
+  'تراث': 'عائلية',
+  'معلم': 'عائلية'
+};
+
+function occasionsFor(types) {
+  const tags = [];
+  types.forEach(function (type) {
+    const tag = OCCASIONS[type];
+    if (tag && tags.indexOf(tag) === -1) { tags.push(tag); }
+  });
+  if (types.indexOf('متحف') !== -1 || types.indexOf('طبيعة') !== -1) { tags.push('عائلية'); }
+  return tags;
+}
+
+/* المسافة بين نقطتين بالكيلومتر (نفس معادلة haversine المستخدمة في plan.js). */
+function distanceKm(a, b) {
+  const R = 6371;
+  const dLat = (b.lat - a.lat) * Math.PI / 180;
+  const dLng = (b.lng - a.lng) * Math.PI / 180;
+  const lat1 = a.lat * Math.PI / 180;
+  const lat2 = b.lat * Math.PI / 180;
+  const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function nearbyFor(place, all) {
+  const found = [];
+  all.forEach(function (other) {
+    if (other.id === place.id) { return; }
+    const km = distanceKm(place, other);
+    if (km <= 25) { found.push({ place: other, km: km }); }
+  });
+  found.sort(function (a, b) { return a.km - b.km; });
+  return found.slice(0, 5);
+}
+
 const list = [];
 places.forEach(function (place) {
   const gov = normalizeGovernorate(place.governorate);
@@ -89,6 +209,7 @@ places.forEach(function (place) {
     license: meta ? meta.license : '',
     artist: meta ? meta.artist : '',
     page: 'place/' + place.id + '.html',
+    occ: occasionsFor(types.length ? types : ['معلم']),
     desc: (extracts[place.id] || '').slice(0, 240),
     full: extracts[place.id] || ''
   });
@@ -134,6 +255,25 @@ list.forEach(function (place) {
   const about = place.full
     ? '<p class="place-about">' + place.full + '</p>'
     : '';
+  const facts = [
+    ['أفضل وقت للزيارة', seasonFor(place.gov)],
+    ['متوسط وقت الزيارة', visitFor(place.types)],
+    ['الزحمة', crowdFor(place.types, place.gov)],
+    ['المناسبة', occasionsFor(place.types).join(' · ') || 'عامة'],
+    ['كرسي متحرك وكبار السن', accessFor(place.types)],
+    ['الأطفال', kidsFor(place.types)]
+  ].map(function (row) {
+    return '<div class="fact"><span class="fact-key">' + row[0] + '</span><span class="fact-val">' + row[1] + '</span></div>';
+  }).join('');
+
+  const near = nearbyFor(place, list).map(function (item) {
+    return '<li><a href="' + item.place.id + '.html">' + item.place.ar + '</a>' +
+      ' <span class="near-km">' + item.km.toFixed(1) + ' كم</span></li>';
+  }).join('');
+  const nearby = near
+    ? '<section class="place-near"><h2>معالم قريبة من هنا</h2><ul>' + near + '</ul></section>'
+    : '';
+
   const scene = SCENE_LINKS[place.id]
     ? '<p><a class="btn" href="../index.html#' + SCENE_LINKS[place.id] + '">شوف المكان في المشهد ثلاثي الأبعاد</a></p>'
     : '';
@@ -147,6 +287,8 @@ list.forEach(function (place) {
     .replaceAll('{{CREDIT}}', credit)
     .replaceAll('{{MAP}}', mapLink)
     .replaceAll('{{ABOUT}}', about)
+    .replaceAll('{{FACTS}}', '<section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid">' + facts + '</div></section>')
+    .replaceAll('{{NEARBY}}', nearby)
     .replaceAll('{{SCENE}}', scene)
     .replaceAll('{{OGIMAGE}}', place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : 'https://mi2584728-code.github.io/Tourism/assets/icons/icon-512.png')
     .replaceAll('{{OGURL}}', 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
