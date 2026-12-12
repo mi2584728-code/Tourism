@@ -2047,3 +2047,15 @@ body.page {
 .place-near li { padding: 10px 0; border-bottom: 1px solid rgba(200, 162, 74, 0.16); }
 .place-near a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(200, 162, 74, 0.5); }
 .near-km { color: rgba(246, 241, 232, 0.55); font-size: 12.5px; margin-inline-start: 6px; }
+
+/* حكاية المكان + الخط الزمني في صفحة المكان */
+.place-story { margin: 24px 0; padding: 16px 18px; border-inline-start: 3px solid var(--gold); background: rgba(200, 162, 74, 0.06); border-radius: 10px; }
+.place-story h2 { font-size: 17px; color: var(--gold); margin: 0 0 8px; }
+.place-story p { margin: 0; line-height: 1.9; }
+
+.place-timeline { margin: 26px 0; }
+.place-timeline h2 { font-size: 17px; color: var(--gold); margin: 0 0 12px; }
+.place-timeline ol { list-style: none; margin: 0; padding: 0; }
+.place-timeline li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(200, 162, 74, 0.16); }
+.tl-year { flex: 0 0 64px; color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.tl-text { font-size: 14px; line-height: 1.8; }

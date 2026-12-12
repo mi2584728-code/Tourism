@@ -66,6 +66,39 @@ const TYPE_MAP = {
 };
 
 
+
+/* حكاية المكان: أول جملتين من نص المصدر، من غير أي تأليف (٢١٦). */
+function storyFor(full) {
+  if (!full) { return ''; }
+  const parts = full.split(/(?<=[.!؟])\s+/);
+  const story = parts.slice(0, 2).join(' ');
+  return story.length > 340 ? story.slice(0, 337) + '…' : story;
+}
+
+/* الخط الزمني: بنطلّع الجمل اللي فيها سنة من نص المصدر ونرتّبها (٢١٧). */
+function timelineFor(full) {
+  if (!full) { return []; }
+  const parts = full.split(/(?<=[.!؟])\s+/);
+  const yearPattern = /(?<!\d)(1[0-9]{3}|20[0-2][0-9]|[2-9][0-9]{2})(?!\d)/;
+  const seen = {};
+  const rows = [];
+  parts.forEach(function (sentence) {
+    const match = sentence.match(yearPattern);
+    if (!match) { return; }
+    const year = match[1];
+    if (seen[year]) { return; }
+    seen[year] = true;
+    const bc = sentence.indexOf('ق.م') !== -1 || sentence.indexOf('قبل الميلاد') !== -1;
+    rows.push({
+      year: year,
+      sort: Number(year) * (bc ? -1 : 1),
+      text: sentence.length > 140 ? sentence.slice(0, 137) + '…' : sentence
+    });
+  });
+  rows.sort(function (a, b) { return a.sort - b.sort; });
+  return rows.slice(0, 8);
+}
+
 /* ---- تقديرات مشتقة من النوع والمحافظة (٢١٨–٢٢٤) ----
    كلها تقديرات مبنية على قواعد واضحة، وبتتكتب في الصفحة بكلمة «تقديري». */
 
@@ -255,6 +288,17 @@ list.forEach(function (place) {
   const about = place.full
     ? '<p class="place-about">' + place.full + '</p>'
     : '';
+  const story = place.full
+    ? '<section class="place-story"><h2>حكاية المكان</h2><p>' + storyFor(place.full) + '</p></section>'
+    : '';
+
+  const timeline = timelineFor(place.full);
+  const timelineHtml = timeline.length
+    ? '<section class="place-timeline"><h2>خط زمني</h2><ol>' + timeline.map(function (row) {
+        return '<li><span class="tl-year">' + row.year + '</span><span class="tl-text">' + row.text + '</span></li>';
+      }).join('') + '</ol></section>'
+    : '';
+
   const facts = [
     ['أفضل وقت للزيارة', seasonFor(place.gov)],
     ['متوسط وقت الزيارة', visitFor(place.types)],
@@ -287,6 +331,8 @@ list.forEach(function (place) {
     .replaceAll('{{CREDIT}}', credit)
     .replaceAll('{{MAP}}', mapLink)
     .replaceAll('{{ABOUT}}', about)
+    .replaceAll('{{STORY}}', story)
+    .replaceAll('{{TIMELINE}}', timelineHtml)
     .replaceAll('{{FACTS}}', '<section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid">' + facts + '</div></section>')
     .replaceAll('{{NEARBY}}', nearby)
     .replaceAll('{{SCENE}}', scene)
