@@ -1,0 +1,74 @@
+[
+  {
+    "file": "assets/photos/giza-1.jpg",
+    "title": "File:Sphinx and pyramids of Giza panorama.jpg",
+    "caption": "اهرامات الجيزة",
+    "author": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sphinx_and_pyramids_of_Giza_panorama.jpg",
+    "bytes": 111386
+  },
+  {
+    "file": "assets/photos/giza-2.jpg",
+    "title": "File:Great Sphinx of Giza (2).jpg",
+    "caption": "ابو الهول",
+    "author": "Hamerani",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(2).jpg",
+    "bytes": 135697
+  },
+  {
+    "file": "assets/photos/luxor-1.jpg",
+    "title": "File:Luxor Temple R15.jpg",
+    "caption": "معبد الأقصر",
+    "author": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Luxor_Temple_R15.jpg",
+    "bytes": 235384
+  },
+  {
+    "file": "assets/photos/luxor-2.jpg",
+    "title": "File:Karnak Temple Great Hypostyle Hall 2014.jpg",
+    "caption": "الكرنك",
+    "author": "Tsyganov Sergey",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Karnak_Temple_Great_Hypostyle_Hall_2014.jpg",
+    "bytes": 247532
+  },
+  {
+    "file": "assets/photos/sea-1.jpg",
+    "title": "File:The beach of a touristic village - Hurghada - Red Sea.jpg",
+    "caption": "الغردقة",
+    "author": "Hipatius",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_beach_of_a_touristic_village_-_Hurghada_-_Red_Sea.jpg",
+    "bytes": 118798
+  },
+  {
+    "file": "assets/photos/sea-2.jpg",
+    "title": "File:Coral reef near Marsa Alam.jpg",
+    "caption": "الشعاب المرجانية",
+    "author": "Thomas Hubauer",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_reef_near_Marsa_Alam.jpg",
+    "bytes": 149870
+  },
+  {
+    "file": "assets/photos/cairo-1.jpg",
+    "title": "File:Khan el-Khalili, Cairo Egypt - panoramio (7).jpg",
+    "caption": "خان الخليلي",
+    "author": "The Erica Chang",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khan_el-Khalili,_Cairo_Egypt_-_panoramio_(7).jpg",
+    "bytes": 195696
+  },
+  {
+    "file": "assets/photos/cairo-2.jpg",
+    "title": "File:Mosque of Muhammad Ali, Cairo2026 19.jpg",
+    "caption": "مسجد محمد علي",
+    "author": "ولاء",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Cairo2026_19.jpg",
+    "bytes": 131853
+  }
+]

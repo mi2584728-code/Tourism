@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصر ٣٦٠ · تجربة سياحية ثلاثية الأبعاد</title>
+<meta name="description" content="تجربة سياحية لمصر في المتصفح: أهرامات الجيزة، معبد الأقصر، البحر الأحمر، والقاهرة الإسلامية في مشاهد ثلاثية الأبعاد مكتوبة بـ WebGL، مع لوحة لتخطيط الرحلة وطباعة الخطة.">
+<meta name="theme-color" content="#0d0b08">
+<meta property="og:title" content="مصر ٣٦٠ · تجربة سياحية ثلاثية الأبعاد">
+<meta property="og:description" content="اتنقّل بين أربع أماكن مصرية في مشهد ثلاثي الأبعاد، واعمل خطة رحلتك في دقيقة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0b08'/%3E%3Cpath d='M16 5 27 26H5z' fill='%23c8a24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="#giza">
+      <span class="brand-mark">٣٦٠</span>
+      <span class="brand-text">مصر<small>تجربة سياحية ثلاثية الأبعاد</small></span>
+    </a>
+    <button class="btn-plan" id="planBtn" type="button">خطة رحلتك</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="الأماكن"></nav>
+
+  <main class="stage">
+    <canvas id="scene" aria-label="مشهد ثلاثي الأبعاد للمكان المختار"></canvas>
+
+    <p class="loader" id="loader">بنجهّز المشهد…</p>
+    <p class="fallback" id="fallback" hidden>
+      المتصفح ده مش بيدعم WebGL. جرّب Chrome أو Safari أو Firefox حديث.
+    </p>
+
+    <div class="hud">
+      <button class="chip" id="modeBtn" type="button">وضع المشي</button>
+      <button class="chip" id="resetBtn" type="button">إعادة الضبط</button>
+    </div>
+
+    <div class="stick" id="stick" hidden aria-label="عصاية الحركة">
+      <span class="stick-knob" id="stickKnob"></span>
+    </div>
+
+    <p class="hint" id="hint">اسحب للدوران · بإصبعين للتكبير</p>
+
+    <section class="info" id="info" aria-live="polite"></section>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <aside class="sheet" id="planSheet" aria-hidden="true" aria-labelledby="planTitle">
+    <header class="sheet-head">
+      <h2 id="planTitle">خطة رحلتك</h2>
+      <button class="sheet-close" id="closePlan" type="button" aria-label="إغلاق">×</button>
+    </header>
+
+    <div class="sheet-body">
+      <p class="sheet-lead">اختار الأماكن اللي تحب تزورها وعدد الأيام، وإحنا نوزّعهم على الأيام.</p>
+
+      <fieldset class="picks" id="picks">
+        <legend>الأماكن</legend>
+      </fieldset>
+
+      <div class="days">
+        <span>عدد الأيام</span>
+        <div class="stepper">
+          <button type="button" id="daysMinus" aria-label="يوم أقل">−</button>
+          <output id="daysOut">3</output>
+          <button type="button" id="daysPlus" aria-label="يوم أكتر">+</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="buildPlan" type="button">اعمل الخطة</button>
+
+      <div class="plan-result" id="planResult"></div>
+
+      <p class="sheet-note">الصور من ويكيميديا كومنز بتراخيص حرة، والمشاهد مرسومة بـ WebGL من غير أي مكتبة 3D.</p>
+    </div>
+  </aside>
+
+  <section class="print-sheet" id="printSheet"></section>
+
+</div>
+
+<script src="js/math.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+/* ==========================================================================
+   main.js — قلب التطبيق:
+   1) بيجهّز WebGL والشيدرز.
+   2) بيرسم المشهد كل فريم (60 مرة في الثانية).
+   3) بيوصل الكاميرا بالماوس واللمس والكيبورد.
+   4) بيبني الواجهة (التبويبات، الكارت، أزرار الوضع).
+   ========================================================================== */
+
+const canvas = document.getElementById('scene');
+const infoBox = document.getElementById('info');
+const tabsBox = document.getElementById('tabs');
+const modeButton = document.getElementById('modeBtn');
+const resetButton = document.getElementById('resetBtn');
+const stickBox = document.getElementById('stick');
+const stickKnob = document.getElementById('stickKnob');
+const loader = document.getElementById('loader');
+const fallback = document.getElementById('fallback');
+
+/* ------------------------------ الشيدرز ------------------------------ */
+
+// شيدر الرؤوس: بيحوّل كل رأس من مكانه في المشهد لموقع على الشاشة
+const VERTEX_SHADER = `
+attribute vec3 aPosition;
+attribute vec3 aNormal;
+
+uniform mat4 uModel;            // مكان وحجم الجسم
+uniform mat3 uNormalMatrix;     // تصحيح اتجاه السطح بعد التكبير
+uniform mat4 uViewProjection;   // الكاميرا × المنظور
+
+varying vec3 vNormal;
+varying vec3 vWorld;
+
+void main() {
+  vec4 world = uModel * vec4(aPosition, 1.0);
+  vWorld = world.xyz;
+  vNormal = uNormalMatrix * aNormal;
+  gl_Position = uViewProjection * world;
+}
+`;
+
+// شيدر الألوان: إضاءة بسيطة (ambient + diffuse) + ضباب
+const FRAGMENT_SHADER = `
+precision mediump float;
+
+varying vec3 vNormal;
+varying vec3 vWorld;
+
+uniform vec3 uColor;
+uniform float uFlat;              // 1 = لون ثابت من غير إضاءة (للظل)
+uniform vec3 uLightDirection;
+uniform vec3 uLightColor;
+uniform float uAmbient;
+uniform vec3 uFogColor;
+uniform float uFogNear;
+uniform float uFogFar;
+uniform vec3 uCameraPosition;
+
+void main() {
+  vec3 normal = normalize(vNormal);
+  // الضوء جاي في اتجاه uLightDirection، فالسطح اللي بيبص عكسه بياخد نور أكتر
+  float diffuse = max(dot(normal, -uLightDirection), 0.0);
+  vec3 lit = uColor * (uAmbient + diffuse * uLightColor);
+  vec3 color = mix(lit, uColor, uFlat);
+  // ضباب: كل ما الجسم يبعد عن الكاميرا لونه يقرب من لون الأفق
+  float distance = length(uCameraPosition - vWorld);
+  float fog = clamp((distance - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+  gl_FragColor = vec4(mix(color, uFogColor, fog), 1.0);
+}
+`;
+
+// شيدر المياه: بيحرّك الرؤوس بموجتين (sin) وبيحسب ميل السطح من المشتقة
+const WATER_VERTEX_SHADER = `
+attribute vec3 aPosition;
+attribute vec3 aNormal;
+
+uniform mat4 uModel;
+uniform mat4 uViewProjection;
+uniform float uTime;
+
+varying vec3 vNormal;
+varying vec3 vWorld;
+varying float vHeight;
+
+void main() {
+  vec4 world = uModel * vec4(aPosition, 1.0);
+
+  // موجتين باتجاهين مختلفين، والوقت بيزوّد الطور فتبان متحركة
+  float wave1 = sin(world.x * 0.22 + uTime * 0.9) * 0.5;
+  float wave2 = sin(world.z * 0.16 - uTime * 0.7) * 0.4;
+  world.y += wave1 + wave2;
+
+  // ميل السطح = مشتقة الموجة بالنسبة للمكان
+  float slopeX = cos(world.x * 0.22 + uTime * 0.9) * 0.22 * 0.5;
+  float slopeZ = cos(world.z * 0.16 - uTime * 0.7) * 0.16 * 0.4;
+  vNormal = normalize(vec3(-slopeX, 1.0, -slopeZ));
+
+  vWorld = world.xyz;
+  vHeight = wave1 + wave2;
+  gl_Position = uViewProjection * world;
+}
+`;
+
+const WATER_FRAGMENT_SHADER = `
+precision mediump float;
+
+varying vec3 vNormal;
+varying vec3 vWorld;
+varying float vHeight;
+
+uniform vec3 uDeepColor;
+uniform vec3 uShallowColor;
+uniform vec3 uLightDirection;
+uniform vec3 uCameraPosition;
+uniform vec3 uFogColor;
+uniform float uFogNear;
+uniform float uFogFar;
+
+void main() {
+  vec3 normal = normalize(vNormal);
+  float diffuse = max(dot(normal, -uLightDirection), 0.0);
+
+  // اللون بيتغير مع ارتفاع الموجة: العالي فاتح والواطي غامق
+  float mixAmount = clamp(vHeight * 0.9 + 0.5, 0.0, 1.0);
+  vec3 color = mix(uDeepColor, uShallowColor, mixAmount);
+  color *= 0.72 + diffuse * 0.5;
+
+  // لمعة الشمس: أقوى لما اتجاه الانعكاس يبقى قريب من اتجاه الكاميرا
+  vec3 viewDirection = normalize(uCameraPosition - vWorld);
+  vec3 halfDirection = normalize(viewDirection - uLightDirection);
+  float specular = pow(max(dot(normal, halfDirection), 0.0), 40.0);
+  color += specular * 0.55;
+
+  float distance = length(uCameraPosition - vWorld);
+  float fog = clamp((distance - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+  gl_FragColor = vec4(mix(color, uFogColor, fog), 1.0);
+}
+`;
+
+// شيدر السماء: مستطيل بيغطي الشاشة، لونه بيتدرج من فوق لتحت
+const SKY_VERTEX_SHADER = `
+attribute vec2 aPosition;
+varying float vHeight;
+
+void main() {
+  vHeight = aPosition.y * 0.5 + 0.5;
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}
+`;
+
+const SKY_FRAGMENT_SHADER = `
+precision mediump float;
+varying float vHeight;
+uniform vec3 uTopColor;
+uniform vec3 uBottomColor;
+
+void main() {
+  gl_FragColor = vec4(mix(uBottomColor, uTopColor, vHeight), 1.0);
+}
+`;
+
+/* ------------------------------ الحالة ------------------------------ */
+
+const gl = canvas.getContext('webgl', { antialias: true });
+
+const camera = createCamera();
+const state = {
+  landmark: LANDMARKS[0],
+  world: null
+};
+
+const keys = {};
+const stick = { x: 0, y: 0 };
+let skyProgram = null;
+let mainProgram = null;
+let waterProgram = null;
+let mainUniforms = null;
+let waterUniforms = null;
+let skyUniforms = null;
+let skyBuffer = null;
+let lastTime = 0;
+
+/* ------------------------------ التجهيز ------------------------------ */
+
+function setupWebGL() {
+  mainProgram = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
+  waterProgram = createProgram(gl, WATER_VERTEX_SHADER, WATER_FRAGMENT_SHADER);
+  skyProgram = createProgram(gl, SKY_VERTEX_SHADER, SKY_FRAGMENT_SHADER);
+
+  mainUniforms = getUniforms(gl, mainProgram, [
+    'uModel', 'uNormalMatrix', 'uViewProjection', 'uColor', 'uFlat',
+    'uLightDirection', 'uLightColor', 'uAmbient',
+    'uFogColor', 'uFogNear', 'uFogFar', 'uCameraPosition'
+  ]);
+
+  waterUniforms = getUniforms(gl, waterProgram, [
+    'uModel', 'uViewProjection', 'uTime', 'uDeepColor', 'uShallowColor',
+    'uLightDirection', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
+  ]);
+
+  skyUniforms = getUniforms(gl, skyProgram, ['uTopColor', 'uBottomColor']);
+
+  // كل شكل بيترفع على الكارت مرة واحدة وبيتخزن جوه نفسه
+  Object.keys(MESHES).forEach(function (name) {
+    MESHES[name].buffer = createMeshBuffer(gl, MESHES[name]);
+  });
+
+  // مستطيل السماء: مثلثين بيغطوا الشاشة كلها
+  skyBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+    -1, -1, 1, -1, 1, 1,
+    -1, -1, 1, 1, -1, 1
+  ]), gl.STATIC_DRAW);
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 1);
+}
+
+// بنجهّز مشهد المعلم المختار
+function loadLandmark(id) {
+  const landmark = findLandmark(id);
+  const world = createWorld();
+  landmark.build(world);
+
+  state.landmark = landmark;
+  state.world = world;
+
+  resetCamera(camera, landmark.camera);
+  renderTabs();
+  renderInfo();
+  document.title = landmark.name + ' · مصر ٣٦٠';
+
+  if (location.hash !== '#' + landmark.id) {
+    history.replaceState(null, '', '#' + landmark.id);
+  }
+}
+
+/* ------------------------------ الرسم ------------------------------ */
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.floor(canvas.clientWidth * ratio);
+  const height = Math.floor(canvas.clientHeight * ratio);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+
+function drawSky(landmark) {
+  gl.useProgram(skyProgram);
+  const position = gl.getAttribLocation(skyProgram, 'aPosition');
+  gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  gl.uniform3fv(skyUniforms.uTopColor, landmark.sky.top);
+  gl.uniform3fv(skyUniforms.uBottomColor, landmark.sky.bottom);
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+/* مصفوفة الظل: بنسقط كل نقطة على الأرض (y = 0) في اتجاه الضوء.
+   الشعاع اللي بيطلع من النقطة p في اتجاه L بيقابل الأرض عند t = -p.y / L.y،
+   فالنقطة الجديدة: x' = x - p.y * L.x / L.y  و  z' = z - p.y * L.z / L.y.
+   ده إسقاط هندسي (planar projection) مش ظل حقيقي بحسابات ضوء ناعمة. */
+function shadowMatrix(lightDirection) {
+  const lx = lightDirection[0] / lightDirection[1];
+  const lz = lightDirection[2] / lightDirection[1];
+  return new Float32Array([
+    1, 0, 0, 0,
+    -lx, 0, -lz, 0,
+    0, 0, 1, 0,
+    0, 0.06, 0, 1
+  ]);
+}
+
+function drawObjects(landmark, viewProjection) {
+  gl.useProgram(mainProgram);
+  gl.uniformMatrix4fv(mainUniforms.uViewProjection, false, viewProjection);
+  gl.uniform3fv(mainUniforms.uLightDirection, landmark.light.dir);
+  gl.uniform3fv(mainUniforms.uLightColor, landmark.light.color);
+  gl.uniform1f(mainUniforms.uAmbient, landmark.light.ambient);
+  gl.uniform3fv(mainUniforms.uFogColor, landmark.fog.color);
+  gl.uniform1f(mainUniforms.uFogNear, landmark.fog.near);
+  gl.uniform1f(mainUniforms.uFogFar, landmark.fog.far);
+  gl.uniform3fv(mainUniforms.uCameraPosition, camera.eye);
+
+  const shadow = shadowMatrix(landmark.light.dir);
+
+  state.world.objects.forEach(function (object) {
+    if (object.mesh === MESHES.water) {
+      return;   // المياه بترسم ببرنامج تاني
+    }
+    bindAttributes(gl, mainProgram, object.mesh.buffer);
+
+    // الأول الظل: نفس الجسم مسقوط على الأرض بلون غامق
+    if (landmark.shadow && !object.noShadow) {
+      gl.uniformMatrix4fv(mainUniforms.uModel, false, mat4Multiply(shadow, object.model));
+      gl.uniform3fv(mainUniforms.uColor, landmark.shadow);
+      gl.uniform1f(mainUniforms.uFlat, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+    }
+
+    // بعدين الجسم نفسه، بإضاءته الطبيعية
+    gl.uniformMatrix4fv(mainUniforms.uModel, false, object.model);
+    gl.uniformMatrix3fv(mainUniforms.uNormalMatrix, false, mat3NormalFromMat4(object.model));
+    gl.uniform3fv(mainUniforms.uColor, object.color);
+    gl.uniform1f(mainUniforms.uFlat, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+  });
+}
+
+function drawWater(landmark, viewProjection, seconds) {
+  if (!state.world.water) {
+    return;
+  }
+  gl.useProgram(waterProgram);
+  gl.uniformMatrix4fv(waterUniforms.uViewProjection, false, viewProjection);
+  gl.uniform1f(waterUniforms.uTime, seconds);
+  gl.uniform3fv(waterUniforms.uDeepColor, [0.03, 0.22, 0.34]);
+  gl.uniform3fv(waterUniforms.uShallowColor, [0.12, 0.62, 0.66]);
+  gl.uniform3fv(waterUniforms.uLightDirection, landmark.light.dir);
+  gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
+  gl.uniform3fv(waterUniforms.uFogColor, landmark.fog.color);
+  gl.uniform1f(waterUniforms.uFogNear, landmark.fog.near);
+  gl.uniform1f(waterUniforms.uFogFar, landmark.fog.far);
+
+  state.world.objects.forEach(function (object) {
+    if (object.mesh !== MESHES.water) {
+      return;
+    }
+    bindAttributes(gl, waterProgram, object.mesh.buffer);
+    gl.uniformMatrix4fv(waterUniforms.uModel, false, object.model);
+    gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+  });
+}
+
+function draw(seconds) {
+  resizeCanvas();
+  const landmark = state.landmark;
+  const aspect = canvas.width / Math.max(1, canvas.height);
+
+  /* على الموبايل بالطول الشاشة ضيقة، فلو استخدمنا نفس زاوية الرؤية
+     المشهد بيتقص من الجنب. بنحسب زاوية الرؤية الأفقي (horizontal)،
+     ولو بقت أقل من 50 درجة بنوسّع الرأسي لحد ما ترجع 50. */
+  const horizontal = 2 * Math.atan(Math.tan(camera.fov / 2) * aspect);
+  const fov = horizontal < 0.87 ? 2 * Math.atan(Math.tan(0.435) / aspect) : camera.fov;
+  const projection = mat4Perspective(fov, aspect, 0.1, 500);
+  const viewProjection = mat4Multiply(projection, cameraView(camera));
+
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  // السماء الأول، من غير اختبار عمق عشان تغطي الشاشة كلها
+  gl.disable(gl.DEPTH_TEST);
+  gl.depthMask(false);
+  drawSky(landmark);
+  gl.depthMask(true);
+  gl.enable(gl.DEPTH_TEST);
+
+  drawObjects(landmark, viewProjection);
+  drawWater(landmark, viewProjection, seconds);
+}
+
+/* ------------------------------ الحلقة ------------------------------ */
+
+function frame(now) {
+  const seconds = now / 1000;
+  const delta = lastTime ? Math.min(0.05, seconds - lastTime) : 0;
+  lastTime = seconds;
+
+  updateMovement(delta);
+  draw(seconds);
+
+  requestAnimationFrame(frame);
+}
+
+// حركة المشي: الكيبورد + عصاية اللمس
+function updateMovement(delta) {
+  if (camera.mode !== 'walk') {
+    return;
+  }
+  let forward = 0;
+  let strafe = 0;
+
+  if (keys['w'] || keys['arrowup']) { forward += 1; }
+  if (keys['s'] || keys['arrowdown']) { forward -= 1; }
+  if (keys['d'] || keys['arrowright']) { strafe += 1; }
+  if (keys['a'] || keys['arrowleft']) { strafe -= 1; }
+
+  forward += -stick.y;
+  strafe += stick.x;
+
+  if (forward !== 0 || strafe !== 0) {
+    walkCamera(camera, forward, strafe, delta);
+  }
+}
+
+/* ------------------------------ الواجهة ------------------------------ */
+
+function renderTabs() {
+  tabsBox.innerHTML = '';
+  LANDMARKS.forEach(function (landmark) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tab' + (landmark.id === state.landmark.id ? ' is-active' : '');
+    button.textContent = landmark.name;
+    button.addEventListener('click', function () {
+      loadLandmark(landmark.id);
+    });
+    tabsBox.appendChild(button);
+  });
+}
+
+function renderInfo() {
+  const landmark = state.landmark;
+
+  const facts = landmark.facts.map(function (fact) {
+    return '<div class="fact"><span>' + fact.title + '</span><strong>' + fact.value + '</strong></div>';
+  }).join('');
+
+  const photos = landmark.photos.map(function (photo) {
+    return '<figure class="photo">' +
+      '<img src="' + photo.src + '" alt="' + photo.caption + '" loading="lazy">' +
+      '<figcaption>' + photo.caption + '<small>' + photo.credit + '</small></figcaption>' +
+      '</figure>';
+  }).join('');
+
+  infoBox.innerHTML =
+    '<button class="info-toggle" id="infoToggle" type="button" aria-expanded="true">' +
+      '<span class="info-head"><small>' + landmark.region + '</small><strong>' + landmark.name + '</strong></span>' +
+      '<span class="info-toggle-text">التفاصيل</span>' +
+    '</button>' +
+    '<div class="info-body">' +
+      '<p class="info-tagline">' + landmark.tagline + '</p>' +
+      '<p class="info-text">' + landmark.description + '</p>' +
+      '<div class="facts">' + facts + '</div>' +
+      '<div class="photos">' + photos + '</div>' +
+      '<p class="info-tip"><b>نصيحة:</b> ' + landmark.tip + '</p>' +
+    '</div>';
+
+  infoBox.classList.toggle('is-open', window.innerWidth >= 900);
+
+  document.getElementById('infoToggle').addEventListener('click', function () {
+    const open = infoBox.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+
+function updateModeButton() {
+  if (camera.mode === 'walk') {
+    modeButton.textContent = 'وضع الدوران';
+    stickBox.hidden = false;
+  } else {
+    modeButton.textContent = 'وضع المشي';
+    stickBox.hidden = true;
+  }
+}
+
+/* ------------------------------ المدخلات ------------------------------ */
+
+function setupHint() {
+  const hint = document.getElementById('hint');
+  setTimeout(function () {
+    hint.classList.add('is-gone');
+  }, 9000);
+  canvas.addEventListener('pointerdown', function () {
+    hint.classList.add('is-gone');
+  });
+}
+
+function setupInput() {
+  const pointers = new Map();
+  let pinchDistance = 0;
+
+  canvas.addEventListener('pointerdown', function (event) {
+    canvas.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) {
+      const list = Array.from(pointers.values());
+      pinchDistance = Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y);
+    }
+  });
+
+  canvas.addEventListener('pointermove', function (event) {
+    const pointer = pointers.get(event.pointerId);
+    if (!pointer) {
+      return;
+    }
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+
+    if (pointers.size === 1) {
+      rotateCamera(camera, dx, dy);
+    } else if (pointers.size === 2) {
+      const list = Array.from(pointers.values());
+      const distance = Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y);
+      zoomCamera(camera, (pinchDistance - distance) * 2);
+      pinchDistance = distance;
+    }
+  });
+
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+    pinchDistance = 0;
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+
+  canvas.addEventListener('wheel', function (event) {
+    event.preventDefault();
+    zoomCamera(camera, event.deltaY);
+  }, { passive: false });
+
+  window.addEventListener('keydown', function (event) {
+    keys[event.key.toLowerCase()] = true;
+  });
+  window.addEventListener('keyup', function (event) {
+    keys[event.key.toLowerCase()] = false;
+  });
+
+  modeButton.addEventListener('click', function () {
+    setCameraMode(camera, camera.mode === 'walk' ? 'orbit' : 'walk');
+    updateModeButton();
+  });
+
+  resetButton.addEventListener('click', function () {
+    resetCamera(camera, state.landmark.camera);
+  });
+
+  setupStick();
+}
+
+// عصاية اللمس (joystick) اللي بتمشي بيها في وضع المشي
+function setupStick() {
+  let activePointer = null;
+  const radius = 46;
+
+  function move(event) {
+    const box = stickBox.getBoundingClientRect();
+    const centerX = box.left + box.width / 2;
+    const centerY = box.top + box.height / 2;
+    let dx = event.clientX - centerX;
+    let dy = event.clientY - centerY;
+    const length = Math.hypot(dx, dy);
+    if (length > radius) {
+      dx = (dx / length) * radius;
+      dy = (dy / length) * radius;
+    }
+    stickKnob.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+    stick.x = dx / radius;
+    stick.y = dy / radius;
+  }
+
+  stickBox.addEventListener('pointerdown', function (event) {
+    activePointer = event.pointerId;
+    stickBox.setPointerCapture(event.pointerId);
+    move(event);
+  });
+
+  stickBox.addEventListener('pointermove', function (event) {
+    if (event.pointerId === activePointer) {
+      move(event);
+    }
+  });
+
+  function release(event) {
+    if (event.pointerId !== activePointer) {
+      return;
+    }
+    activePointer = null;
+    stick.x = 0;
+    stick.y = 0;
+    stickKnob.style.transform = 'translate(0, 0)';
+  }
+
+  stickBox.addEventListener('pointerup', release);
+  stickBox.addEventListener('pointercancel', release);
+}
+
+/* ------------------------------ التشغيل ------------------------------ */
+
+function start() {
+  if (!gl) {
+    fallback.hidden = false;
+    loader.hidden = true;
+    return;
+  }
+
+  setupWebGL();
+  setupInput();
+  setupHint();
+  loadLandmark((location.hash || '#giza').slice(1));
+  updateModeButton();
+
+  window.addEventListener('hashchange', function () {
+    const id = location.hash.slice(1);
+    if (id && id !== state.landmark.id) {
+      loadLandmark(id);
+    }
+  });
+
+  // لوحة خطة الرحلة موجودة في plan.js
+  if (typeof setupPlan === 'function') {
+    setupPlan();
+  }
+
+  loader.hidden = true;
+  requestAnimationFrame(frame);
+}
+
+start();
