@@ -22,7 +22,7 @@
 
 ![صفحة الأماكن على الموبايل](docs/screens/mobile-places.jpg)
 
-اللقطات دي متاخدة من الموقع المنشور على ١٤٤٠×٩٠٠ و٣٩٠×٨٤٤. فيديو ٦٠ ثانية و٣٠ ثانية في [صفحة الفيديو](tour.html)، وملف المشروع في ٦ صفحات: [docs/project.pdf](docs/project.pdf)، ودليل الاستخدام للعميل: [docs/guide.pdf](docs/guide.pdf). التوثيق الكامل: [الرياضيات](docs/math.md) · [الدفاع](docs/defence.md) · [الفرق عن مشاريع WebGL التانية](docs/comparison.md) · [خطة لو جيت هاب وقف](docs/fallback-plan.md) · [قبل/بعد](docs/before-after.md) · [أخطاء وحلول](docs/bugs.md) · [مراجعة الحقن](docs/security-notes.md).
+اللقطات دي متاخدة من الموقع المنشور على ١٤٤٠×٩٠٠ و٣٩٠×٨٤٤. فيديو ٦٠ ثانية و٣٠ ثانية في [صفحة الفيديو](tour.html)، وملف المشروع في ٦ صفحات: [docs/project.pdf](docs/project.pdf)، ودليل الاستخدام للعميل: [docs/guide.pdf](docs/guide.pdf). التوثيق الكامل: [الرياضيات](docs/math.md) · [الدفاع](docs/defence.md) · [الفرق عن مشاريع WebGL التانية](docs/comparison.md) · [خطة لو جيت هاب وقف](docs/fallback-plan.md) · [قبل/بعد](docs/before-after.md) · [أخطاء وحلول](docs/bugs.md) · [مراجعة الحقن](docs/security-notes.md) · [دليل مراجعة البيانات](docs/data-review.md).
 
 ---
 
