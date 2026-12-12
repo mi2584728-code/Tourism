@@ -413,7 +413,7 @@ function renderTabs() {
   // بنخلي التبويب المختار يبان في وسط الشريط (مهم على الموبايل)
   const active = tabsBox.querySelector('.tab.is-active');
   if (active) {
-    tabsBox.scrollLeft = active.offsetLeft - tabsBox.clientWidth / 2 + active.clientWidth / 2;
+    active.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
 }
 
