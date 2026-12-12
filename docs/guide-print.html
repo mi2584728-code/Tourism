@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل الاستخدام — مصر ٣٦٠</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; color: #0d0b08; font-size: 11.5pt; line-height: 1.8; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; color: #7a5f1e; border-bottom: 2px solid #a8853a; padding-bottom: 4px; margin: 16px 0 8px; }
+  ul { margin: 0 0 8px; padding-inline-start: 18px; }
+  li { margin-bottom: 4px; }
+  .lead { color: #5a4d33; font-size: 11pt; margin: 0 0 10px; }
+  code { font-family: monospace; direction: ltr; display: inline-block; background: #f3ead7; padding: 0 4px; border-radius: 4px; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th, td { border-bottom: 1px solid #ddd0b0; padding: 4px 6px; text-align: right; }
+  th { background: #f3ead7; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>دليل استخدام موقع مصر ٣٦٠</h1>
+  <p class="lead">دليل قصير لأي حد هيستخدم الموقع أو يعدّل فيه: عميل، مدرس، أو أنت بعد شهور.</p>
+
+  <h2>١) تفتح الموقع</h2>
+  <ul>
+    <li>اللينك: <code>mi2584728-code.github.io/Tourism</code> — بيفتح على طول على مشهد أهرامات الجيزة.</li>
+    <li>مفيش تسجيل ولا تحميل. أول زيارة بتحمّل حوالي ٤٧ كيلوبايت، وبعد كده بيشتغل من الكاش.</li>
+  </ul>
+
+  <h2>٢) تتحرك في المشهد</h2>
+  <table>
+    <tr><th>عايز تعمل إيه</th><th>الحركة</th></tr>
+    <tr><td>تلف حوالين المكان</td><td>اسحب بالماوس أو بإصبع واحد</td></tr>
+    <tr><td>تقرّب أو تبعّد</td><td>عجلة الماوس أو بإصبعين</td></tr>
+    <tr><td>تمشي جوّه المكان</td><td>زرار «وضع المشي» وبعدها WASD أو العصاية</td></tr>
+    <tr><td>تشوف المكان كله بسرعة</td><td>زرار «جولة تلقائية» أو «زيارة سريعة»</td></tr>
+    <tr><td>تغيّر وقت اليوم</td><td>زرار «الوقت» (تلقائي / نهار / غروب / ليل)</td></tr>
+    <tr><td>تضغط على جسم وتشوف اسمه</td><td>ضغطة قصيرة على الجسم</td></tr>
+  </table>
+
+  <h2>٣) تقرا عن المكان</h2>
+  <ul>
+    <li>كارت التفاصيل فيه: الوصف، التذكرة والمواعيد (تقديرية بتاريخ مراجعة ومصدر)، نصائح، أكل قريب، مواصلات، ومحطات تاريخية.</li>
+    <li>زرار «صفحة المعلم الكاملة» بيفتح صفحة المكان بصورها.</li>
+    <li>زرار «شارك كارت المكان كصورة» بيعمل صورة ١٠٨٠×١٣٥٠ تنفع تتبعت على واتساب.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2>٤) تعمل خطة رحلة</h2>
+  <ul>
+    <li>من «خطة رحلتك»: اختار الأماكن، عدد الأيام، عدد الزوار (مصري/أجنبي) والأطفال.</li>
+    <li>البرنامج بيتوزّع لوحده: بيجمّع الأماكن القريبة في نفس اليوم، وبيحسب المسافة ودقايق السواقة والميزانية التقديرية.</li>
+    <li>تقدر تقفل يوم معيّن، تنقل مكان من يوم ليوم بالسحب، وتكتب ملاحظة لكل يوم.</li>
+    <li>الحفظ: الخطة بتتحفظ في المتصفح باسم، وفي زرار مشاركة بيعمل لينك، وفي QR للطباعة.</li>
+    <li>التصدير: ورقة طباعة نضيفة، ملف PDF من الطباعة، وملف تقويم <code>.ics</code> يفتح في جوجل كالندر.</li>
+  </ul>
+
+  <h2>٥) تعدّل في المشروع</h2>
+  <table>
+    <tr><th>عايز تغيّر</th><th>الملف</th></tr>
+    <tr><td>نص أو صورة أو معلومة عن معلم من الثمانية</td><td><code>js/scenes.js</code> و<code>js/data.js</code></td></tr>
+    <tr><td>الأماكن الـ٩١٥ (الاسم، المحافظة، الإحداثيات، الصورة)</td><td><code>data/raw/places-merged.json</code> ثم <code>node scripts/build-places.mjs</code></td></tr>
+    <tr><td>الشكل والألوان</td><td><code>style.css</code> (المتغيّرات في أول الملف)</td></tr>
+    <tr><td>حساب الموج أو الظل أو الكاميرا</td><td><code>js/math.js</code> و<code>js/light.js</code> و<code>js/camera.js</code></td></tr>
+  </table>
+  <ul>
+    <li>بعد أي تعديل: <code>node scripts/test-data.mjs</code> وبعدها افتح <code>?test=1</code> — لازم ٣٨/٣٨.</li>
+    <li>قبل النشر: <code>node scripts/build-min.mjs</code> بيضغط ملفات js في <code>js/min/</code>.</li>
+    <li>النشر: <code>git push</code> على فرع <code>main</code> — جيت هاب بيجس بينشر لوحده في أقل من دقيقة.</li>
+  </ul>
+
+  <h2>٦) حاجات لازم تعرفها</h2>
+  <ul>
+    <li>الأسعار والمواعيد <b>تقديرية</b> وبتتغير كل موسم — راجع المصدر المكتوب جنبها.</li>
+    <li>الصور من ويكيميديا كومنز بتراخيص حرة، واسم المصور والترخيص في <code>credits.html</code>. أي صورة جديدة لازم يكون معاها ترخيص مكتوب.</li>
+    <li>المشاهد تمثيل مبسّط بالكود مش نموذج هندسي دقيق، وده مكتوب في صفحة الخصوصية.</li>
+  </ul>
+</section>
+
+</body>
+</html>
