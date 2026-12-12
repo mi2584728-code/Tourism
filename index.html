@@ -44,7 +44,15 @@
       <button class="chip" id="quickBtn" type="button">زيارة سريعة</button>
       <button class="chip" id="lowBtn" type="button" aria-pressed="false">زاوية منخفضة</button>
       <button class="chip" id="timeBtn" type="button">الوقت: تلقائي</button>
+      <button class="chip" id="compareBtn" type="button" aria-pressed="false" hidden>مقارنة</button>
     </div>
+
+    <div class="compare-bar" id="compareBar" hidden>
+      <label for="compareSelect">مقارنة مع</label>
+      <select id="compareSelect"></select>
+    </div>
+
+    <p class="pick-label" id="pickLabel" hidden></p>
 
     <div class="compass" id="compass" aria-hidden="true">
       <svg viewBox="0 0 40 40" width="40" height="40">

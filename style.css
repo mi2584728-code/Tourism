@@ -835,3 +835,47 @@ button {
   .compass { bottom: 120px; }
   .scale { bottom: 94px; }
 }
+
+/* ------------------------------- وضع المقارنة ------------------------------- */
+.compare-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 18px;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 92vw;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(13, 11, 8, 0.88);
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  color: var(--cream);
+  font-size: 12px;
+  z-index: 22;
+}
+
+.compare-bar select {
+  background: #1a1712;
+  color: var(--cream);
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+/* اسم الجسم اللي الزائر ضغط عليه في المشهد */
+.pick-label {
+  position: fixed;
+  transform: translate(-50%, -140%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 11, 8, 0.9);
+  border: 1px solid rgba(200, 162, 74, 0.5);
+  color: var(--cream);
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 24;
+}

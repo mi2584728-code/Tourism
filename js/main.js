@@ -24,6 +24,10 @@ const quickButton = document.getElementById('quickBtn');
 const lowButton = document.getElementById('lowBtn');
 const timeButton = document.getElementById('timeBtn');
 const toastBox = document.getElementById('toast');
+const compareButton = document.getElementById('compareBtn');
+const compareBar = document.getElementById('compareBar');
+const compareSelect = document.getElementById('compareSelect');
+const pickLabel = document.getElementById('pickLabel');
 
 /* ------------------------------ الشيدرز ------------------------------ */
 
@@ -222,7 +226,16 @@ const state = {
   tourMode: null,       // 'tour' جولة، 'quick' زيارة سريعة
   tourClock: 0,
   lowAngle: false,
-  fov: Math.PI / 3
+  fov: Math.PI / 3,
+  viewProjection: null,   // آخر مصفوفة كاميرا، بنستخدمها في تحديد الأجسام بالضغط
+  compareId: null,        // المكان التاني في وضع المقارنة
+  compareWorld: null
+};
+
+// أسماء بسيطة لكل شكل، عشان لما الزائر يضغط على جسم نعرف نقول له إيه
+const MESH_NAMES = {
+  box: 'مبنى', pyramid: 'هرم', column: 'عمود', cone: 'قمة',
+  sphere: 'قبة', tower: 'صرح', obelisk: 'مسلة', water: 'مياه', ground: 'أرض'
 };
 
 const keys = {};
@@ -350,7 +363,7 @@ function cameraBasis() {
   return { forward: forward, right: right, up: up };
 }
 
-function drawSky(lighting, basis) {
+function drawSky(lighting, basis, aspect) {
   gl.useProgram(skyProgram);
   const position = gl.getAttribLocation(skyProgram, 'aPosition');
   gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
@@ -364,7 +377,7 @@ function drawSky(lighting, basis) {
   gl.uniform3fv(skyUniforms.uUp, basis.up);
   gl.uniform3fv(skyUniforms.uForward, basis.forward);
   gl.uniform1f(skyUniforms.uFovTan, Math.tan(state.fov / 2));
-  gl.uniform1f(skyUniforms.uAspect, canvas.width / Math.max(1, canvas.height));
+  gl.uniform1f(skyUniforms.uAspect, aspect);
   gl.uniform1f(skyUniforms.uNight, lighting.night);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
 }
@@ -384,7 +397,7 @@ function shadowMatrix(lightDirection) {
   ]);
 }
 
-function drawObjects(landmark, viewProjection, lighting) {
+function drawObjects(landmark, world, viewProjection, lighting) {
   gl.useProgram(mainProgram);
   gl.uniformMatrix4fv(mainUniforms.uViewProjection, false, viewProjection);
   gl.uniform3fv(mainUniforms.uLightDirection, lighting.dir);
@@ -397,7 +410,7 @@ function drawObjects(landmark, viewProjection, lighting) {
 
   const shadow = shadowMatrix(lighting.dir);
 
-  state.world.objects.forEach(function (object) {
+  world.objects.forEach(function (object) {
     if (object.mesh === MESHES.water) {
       return;   // المياه بترسم ببرنامج تاني
     }
@@ -430,8 +443,8 @@ function drawObjects(landmark, viewProjection, lighting) {
   });
 }
 
-function drawWater(landmark, viewProjection, seconds, lighting) {
-  if (!state.world.water) {
+function drawWater(landmark, world, viewProjection, seconds, lighting) {
+  if (!world.water) {
     return;
   }
   gl.useProgram(waterProgram);
@@ -448,7 +461,7 @@ function drawWater(landmark, viewProjection, seconds, lighting) {
   gl.uniform1f(waterUniforms.uFogNear, landmark.fog.near);
   gl.uniform1f(waterUniforms.uFogFar, landmark.fog.far);
 
-  state.world.objects.forEach(function (object) {
+  world.objects.forEach(function (object) {
     if (object.mesh !== MESHES.water) {
       return;
     }
@@ -466,27 +479,62 @@ function draw(seconds) {
   /* على الموبايل بالطول الشاشة ضيقة، فلو استخدمنا نفس زاوية الرؤية
      المشهد بيتقص من الجنب. بنحسب زاوية الرؤية الأفقي (horizontal)،
      ولو بقت أقل من 50 درجة بنوسّع الرأسي لحد ما ترجع 50. */
-  const horizontal = 2 * Math.atan(Math.tan(camera.fov / 2) * aspect);
-  const fov = horizontal < 0.87 ? 2 * Math.atan(Math.tan(0.435) / aspect) : camera.fov;
-  state.fov = fov;
-  const projection = mat4Perspective(fov, aspect, 0.1, 500);
-  const viewProjection = mat4Multiply(projection, cameraView(camera));
+  function fovFor(ratio) {
+    const horizontal = 2 * Math.atan(Math.tan(camera.fov / 2) * ratio);
+    return horizontal < 0.87 ? 2 * Math.atan(Math.tan(0.435) / ratio) : camera.fov;
+  }
 
-  // الإضاءة بتتحسب من ساعة الزائر، فالضوء والظل بيتحركوا مع الوقت
+  const fov = fovFor(aspect);
+  state.fov = fov;
   const lighting = lightingFor(landmark, state.hour);
   const basis = cameraBasis();
 
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
+  // وضع المقارنة: نفس الكاميرا بترسم مشهدين، كل واحد في نص الشاشة
+  if (state.compareId && state.compareWorld) {
+    const half = Math.floor(canvas.width / 2);
+    const halfAspect = half / Math.max(1, canvas.height);
+    const halfFov = fovFor(halfAspect);
+    const halfProjection = mat4Perspective(halfFov, halfAspect, 0.1, 500);
+    const halfView = mat4Multiply(halfProjection, cameraView(camera));
+
+    const other = findLandmark(state.compareId);
+    const otherLighting = lightingFor(other, state.hour);
+
+    drawHalf(0, half, landmark, state.world, halfView, lighting, basis, halfAspect, seconds);
+    drawHalf(half, canvas.width - half, other, state.compareWorld, halfView, otherLighting, basis, halfAspect, seconds);
+    state.viewProjection = halfView;
+    return;
+  }
+
+  const projection = mat4Perspective(fov, aspect, 0.1, 500);
+  const viewProjection = mat4Multiply(projection, cameraView(camera));
+  state.viewProjection = viewProjection;
+
+  gl.viewport(0, 0, canvas.width, canvas.height);
+
   // السماء الأول، من غير اختبار عمق عشان تغطي الشاشة كلها
   gl.disable(gl.DEPTH_TEST);
   gl.depthMask(false);
-  drawSky(lighting, basis);
+  drawSky(lighting, basis, aspect);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
 
-  drawObjects(landmark, viewProjection, lighting);
-  drawWater(landmark, viewProjection, seconds, lighting);
+  drawObjects(landmark, state.world, viewProjection, lighting);
+  drawWater(landmark, state.world, viewProjection, seconds, lighting);
+}
+
+// نص الشاشة الواحد: سماء + أجسام + مياه، في منطقة محددة من الكانفس
+function drawHalf(x, width, landmark, world, viewProjection, lighting, basis, aspect, seconds) {
+  gl.viewport(x, 0, width, canvas.height);
+  gl.disable(gl.DEPTH_TEST);
+  gl.depthMask(false);
+  drawSky(lighting, basis, aspect);
+  gl.depthMask(true);
+  gl.enable(gl.DEPTH_TEST);
+  drawObjects(landmark, world, viewProjection, lighting);
+  drawWater(landmark, world, viewProjection, seconds, lighting);
 }
 
 /* ------------------------------ الحلقة ------------------------------ */
@@ -735,6 +783,109 @@ function toggleLowAngle() {
   lowButton.setAttribute('aria-pressed', state.lowAngle ? 'true' : 'false');
 }
 
+/* اختيار جسم في المشهد بالضغط عليه: بنحوّل مركز كل جسم لإحداثيات الشاشة
+   بنفس مصفوفة الكاميرا، وبعدين نقرب لأقرب جسم للضغطة. */
+function pickObject(clientX, clientY) {
+  if (!state.viewProjection || !state.world) {
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  const vp = state.viewProjection;
+  const meshKeys = Object.keys(MESHES);
+  let best = null;
+  let bestDistance = 46;      // أقصى مسافة بالبكسل نعتبر الضغطة عليها
+
+  state.world.objects.forEach(function (object) {
+    const m = object.model;
+    const x = m[12];
+    const y = m[13];
+    const z = m[14];
+    // ضرب المصفوفة في النقطة: clip = VP × (x, y, z, 1)
+    const clipX = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
+    const clipY = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
+    const clipW = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+    if (clipW <= 0.1) {
+      return;               // الجسم ورا الكاميرا
+    }
+    const screenX = (clipX / clipW * 0.5 + 0.5) * rect.width;
+    const screenY = (0.5 - clipY / clipW * 0.5) * rect.height;
+    const distance = Math.hypot(screenX - (clientX - rect.left), screenY - (clientY - rect.top));
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = { object: object, x: screenX, y: screenY };
+    }
+  });
+
+  if (!best) {
+    pickLabel.hidden = true;
+    return;
+  }
+  let name = 'جزء من المشهد';
+  meshKeys.forEach(function (key) {
+    if (MESHES[key] === best.object.mesh && MESH_NAMES[key]) {
+      name = MESH_NAMES[key];
+    }
+  });
+  pickLabel.textContent = name;
+  pickLabel.style.left = (rect.left + best.x) + 'px';
+  pickLabel.style.top = (rect.top + best.y) + 'px';
+  pickLabel.hidden = false;
+  clearTimeout(pickObject.timer);
+  pickObject.timer = setTimeout(function () {
+    pickLabel.hidden = true;
+  }, 2600);
+}
+
+/* وضع المقارنة: نفس الكاميرا بترسم مكانين جنب بعض (لازم شاشة كبيرة) */
+function setupCompare() {
+  compareSelect.innerHTML = LANDMARKS.map(function (landmark) {
+    return '<option value="' + landmark.id + '">' + landmark.name + '</option>';
+  }).join('');
+
+  compareButton.hidden = window.innerWidth < 900;
+  window.addEventListener('resize', function () {
+    compareButton.hidden = window.innerWidth < 900;
+    if (window.innerWidth < 900) {
+      closeCompare();
+    }
+  });
+
+  compareButton.addEventListener('click', function () {
+    if (state.compareId) {
+      closeCompare();
+    } else {
+      const index = LANDMARKS.indexOf(state.landmark);
+      setComparePlace(LANDMARKS[(index + 1) % LANDMARKS.length].id);
+      showToast('مقارنة: نفس الكاميرا على مكانين. اختار المكان التاني من الشريط تحت.');
+    }
+  });
+
+  compareSelect.addEventListener('change', function () {
+    setComparePlace(compareSelect.value);
+  });
+}
+
+function setComparePlace(id) {
+  const other = findLandmark(id);
+  if (!other) {
+    return;
+  }
+  const world = createWorld();
+  other.build(world);
+  state.compareWorld = world;
+  state.compareId = other.id;
+  compareSelect.value = other.id;
+  compareBar.hidden = false;
+  compareButton.setAttribute('aria-pressed', 'true');
+}
+
+function closeCompare() {
+  state.compareId = null;
+  state.compareWorld = null;
+  compareBar.hidden = true;
+  compareButton.setAttribute('aria-pressed', 'false');
+}
+
 function setupHud() {
   tourButton.addEventListener('click', function () {
     if (state.tourMode === 'tour') {
@@ -748,6 +899,7 @@ function setupHud() {
   });
   lowButton.addEventListener('click', toggleLowAngle);
   timeButton.addEventListener('click', cycleTime);
+  setupCompare();
 }
 
 /* ------------------------------ المدخلات ------------------------------ */
@@ -766,10 +918,13 @@ function setupInput() {
   const pointers = new Map();
   let pinchDistance = 0;
 
+  let pressPoint = null;
+
   canvas.addEventListener('pointerdown', function (event) {
     if (state.tourMode) {
       stopTour();          // الزائر مسك الكاميرا بنفسه، الجولة تقف
     }
+    pressPoint = { x: event.clientX, y: event.clientY, time: Date.now() };
     canvas.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.size === 2) {
@@ -801,6 +956,14 @@ function setupInput() {
   function endPointer(event) {
     pointers.delete(event.pointerId);
     pinchDistance = 0;
+    // لو دي كانت ضغطة قصيرة من غير سحب، نعتبرها اختيار جسم في المشهد
+    if (pressPoint && event.type === 'pointerup') {
+      const moved = Math.hypot(event.clientX - pressPoint.x, event.clientY - pressPoint.y);
+      if (moved < 8 && Date.now() - pressPoint.time < 450) {
+        pickObject(event.clientX, event.clientY);
+      }
+    }
+    pressPoint = null;
   }
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', endPointer);
@@ -911,6 +1074,9 @@ function start() {
   updateModeButton();
 
   // لينكات بتشغّل الجولة على طول: ?tour=1 جولة، ?quick=1 زيارة سريعة
+  if (params.get('compare')) {
+    setComparePlace(params.get('compare'));
+  }
   if (params.get('tour') === '1') {
     startTour('tour');
   } else if (params.get('quick') === '1') {
