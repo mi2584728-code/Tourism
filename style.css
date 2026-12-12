@@ -781,6 +781,21 @@ button {
 }
 
 /* ------------------------------- البوصلة والمقياس ------------------------------- */
+.here-pill {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  top: 14px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(13, 11, 8, 0.72);
+  color: #f6f1e8;
+  font-size: 13px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  pointer-events: none;
+}
+
 .compass {
   position: fixed;
   inset-inline-start: 16px;
@@ -853,7 +868,22 @@ button {
 
 @media (max-width: 520px) {
   .hud { max-width: 64vw; gap: 6px; }
-  .compass { bottom: 120px; }
+  .here-pill {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  top: 14px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(13, 11, 8, 0.72);
+  color: #f6f1e8;
+  font-size: 13px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  pointer-events: none;
+}
+
+.compass { bottom: 120px; }
   .scale { bottom: 94px; }
 }
 

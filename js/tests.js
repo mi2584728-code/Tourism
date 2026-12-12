@@ -219,8 +219,12 @@ function testDetailLevels() {
 function testMerge() {
   worldCache.clear();
   const world = worldFor(findLandmark('giza'));
-  check('دمج الأشكال قلل عدد الأجسام المرسومة', world.objects.length <= 20, String(world.objects.length));
-  const triangles = world.objects.reduce(function (sum, object) {
+  /* السحاب والطيور (٢٥٤، ٢٥٥) بتتحرك، فمش داخلة في الدمج ولا في العدّ. */
+  const statics = world.objects.filter(function (object) {
+    return !object.drift;
+  });
+  check('دمج الأشكال قلل عدد الأجسام المرسومة', statics.length <= 20, String(statics.length));
+  const triangles = statics.reduce(function (sum, object) {
     return sum + object.mesh.count / 3;
   }, 0);
   check('الدمج محافظ على عدد المثلثات', triangles > 500, String(Math.round(triangles)));
@@ -390,6 +394,21 @@ function testSpeech() {
   }
 }
 
+// ٣٢) مؤشر «أنت هنا» واهتزاز المشي (٢٥٨، ٢٦٢)
+function testWalkHere() {
+  const before = camera.mode;
+  camera.mode = 'walk';
+  camera.eye = [12, 1.7, 0];
+  updateHere();
+  const pill = document.getElementById('herePill');
+  check('مؤشر «أنت هنا» بيظهر في وضع المشي', pill && !pill.hidden, pill ? pill.textContent.trim() : 'مفيش عنصر');
+  check('المؤشر بيقيس المسافة من قلب المكان', pill && pill.textContent.indexOf('من قلب المكان') !== -1, pill ? pill.textContent.trim() : '');
+  camera.mode = 'orbit';
+  updateHere();
+  check('المؤشر بيختفي بره وضع المشي', pill && pill.hidden, '');
+  camera.mode = before;
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -402,7 +421,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

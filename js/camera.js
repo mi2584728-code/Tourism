@@ -50,7 +50,8 @@ function updateCamera(cam) {
     const w = cam.walk;
     const dir = lookDirection(w.yaw, w.pitch);
     // ارتفاع العين 1.7 متر
-    cam.eye = [w.pos[0], 1.7, w.pos[1]];
+    /* 1.7 متر ارتفاع عين إنسان + اهتزاز المشي (٢٥٨) */
+    cam.eye = [w.pos[0], 1.7 + (w.bob || 0), w.pos[1]];
     cam.target = [
       cam.eye[0] + dir[0],
       cam.eye[1] + dir[1],

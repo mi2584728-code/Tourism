@@ -777,6 +777,27 @@ function stopTour() {
 function updateCompass() {
   const yaw = camera.mode === 'orbit' ? camera.orbit.yaw : camera.walk.yaw;
   compassBox.style.transform = 'rotate(' + (yaw * 180 / Math.PI) + 'deg)';
+  updateHere();
+}
+
+/* مؤشر «أنت هنا» (٢٦٢): في وضع المشي بنقول للزائر هو بعيد قد إيه
+   عن قلب المكان، عشان ما يتوهش وهو بيمشي. */
+function updateHere() {
+  const pill = document.getElementById('herePill');
+  const dist = document.getElementById('hereDist');
+  if (!pill || !dist) {
+    return;
+  }
+  if (camera.mode !== 'walk' || !state.landmark) {
+    pill.hidden = true;
+    return;
+  }
+  const target = state.landmark.camera.target;
+  const dx = camera.eye[0] - target[0];
+  const dz = camera.eye[2] - target[2];
+  const meters = Math.round(Math.sqrt(dx * dx + dz * dz));
+  pill.hidden = false;
+  dist.textContent = arabicNumber(meters) + ' م من قلب المكان';
 }
 
 /* مقياس الرسم: بنحسب كام متر بيمثله البكسل عند مسافة الهدف،
@@ -968,6 +989,8 @@ function setupMenu() {
   });
 }
 
+let walkBobPhase = 0;
+
 let toastTimer = null;
 function showToast(text) {
   toastBox.textContent = text;
@@ -996,6 +1019,12 @@ function updateMovement(delta) {
 
   if (forward !== 0 || strafe !== 0) {
     walkCamera(camera, forward, strafe, delta);
+    /* اهتزاز المشي (٢٥٨): ارتفاع العين بيطلع وينزل شوية مع كل خطوة،
+       زي ما بتحصل في أي فيلم مصوّر بكاميرا محمولة. */
+    walkBobPhase += delta * 9;
+    camera.walk.bob = Math.sin(walkBobPhase) * 0.05;
+  } else {
+    camera.walk.bob = 0;
   }
 }
 
@@ -2085,6 +2114,11 @@ function startScene() {
   // لينكات بتشغّل الجولة على طول: ?tour=1 جولة، ?quick=1 زيارة سريعة
   if (params.get('compare')) {
     setComparePlace(params.get('compare'));
+  }
+  /* ?mode=walk بيفتح على وضع المشي على طول (مفيد للينك مشترك أو لاختبار). */
+  if (params.get('mode') === 'walk') {
+    setCameraMode(camera, 'walk');
+    updateModeButton();
   }
   if (params.get('tour') === '1') {
     startTour('tour');

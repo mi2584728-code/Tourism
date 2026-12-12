@@ -13,6 +13,7 @@ const I18N = {
   'الأماكن': 'Places',
   'وضع المشي': 'Walk mode',
   'إعادة الضبط': 'Reset view',
+  'أنت هنا ·': 'You are here ·',
   'جولة تلقائية': 'Auto tour',
   'زيارة سريعة': 'Quick visit',
   'زاوية منخفضة': 'Low angle',
