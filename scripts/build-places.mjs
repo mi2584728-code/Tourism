@@ -331,6 +331,41 @@ list.forEach(function (place) {
     geo: { '@type': 'GeoCoordinates', latitude: place.lat, longitude: place.lng },
     image: place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : undefined
   });
+  /* بيانات منظمة للأسئلة الشائعة (٢٤٢): كل إجابة مبنية على حقل موجود
+     في البيانات نفسها (المحافظة، النوع، رخصة الصورة) — مفيش معلومة متألفة. */
+  const faqItems = [];
+  faqItems.push({
+    '@type': 'Question',
+    name: 'المكان ده فين في مصر؟',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: place.gov
+        ? 'في محافظة ' + place.gov + '، وإحداثياته ' + place.lat.toFixed(3) + '، ' + place.lng.toFixed(3) + ' على الخريطة.'
+        : 'إحداثياته ' + place.lat.toFixed(3) + '، ' + place.lng.toFixed(3) + ' على الخريطة.'
+    }
+  });
+  if (place.types && place.types.length) {
+    faqItems.push({
+      '@type': 'Question',
+      name: 'المكان ده نوعه إيه؟',
+      acceptedAnswer: { '@type': 'Answer', text: 'مصنّف في قاعدة بياناتنا كـ' + place.types.join(' و') + '.' }
+    });
+  }
+  if (place.photo) {
+    faqItems.push({
+      '@type': 'Question',
+      name: 'الصورة اللي على الصفحة دي جاية منين؟',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'من ويكيميديا كومنز، تصوير ' + (place.artist || 'غير معروف') + '، ورخصتها ' + (place.license || 'غير معروفة') + '.'
+      }
+    });
+  }
+  const faqLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems
+  });
   const about = place.full
     ? '<p class="place-about">' + place.full + '</p>'
     : '';
@@ -400,6 +435,7 @@ list.forEach(function (place) {
     .replaceAll('{{OGIMAGE}}', place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : 'https://mi2584728-code.github.io/Tourism/assets/icons/icon-512.png')
     .replaceAll('{{OGURL}}', 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
     .replaceAll('{{JSONLD}}', jsonLd)
+    .replaceAll('{{FAQLD}}', faqLd)
     .replaceAll('{{BREADCRUMB}}', breadcrumbs);
   fs.writeFileSync('place/' + place.id + '.html', html);
 });

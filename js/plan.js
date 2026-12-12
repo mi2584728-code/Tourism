@@ -90,6 +90,50 @@ function nameOf(id) {
   return landmark ? landmark.name : id;
 }
 
+function nameEnOf(id) {
+  const landmark = findLandmark(id);
+  return landmark ? (landmark.nameEn || landmark.name) : id;
+}
+
+const REGION_EN = {
+  'أسوان': 'Aswan',
+  'الأقصر': 'Luxor',
+  'الإسكندرية': 'Alexandria',
+  'الجيزة': 'Giza',
+  'الغردقة ومرسى علم': 'Hurghada & Marsa Alam',
+  'القاهرة': 'Cairo',
+  'جنوب سيناء': 'South Sinai',
+  'مطروح': 'Matrouh',
+  'البحر الأحمر': 'Red Sea',
+  'الفيوم': 'Fayoum',
+  'بني سويف': 'Beni Suef',
+  'المنيا': 'Minya',
+  'أسيوط': 'Asyut',
+  'سوهاج': 'Sohag',
+  'قنا': 'Qena',
+  'البحرية': 'Beheira',
+  'كفر الشيخ': 'Kafr El Sheikh',
+  'الغربية': 'Gharbia',
+  'المنوفية': 'Monufia',
+  'القليوبية': 'Qalyubia',
+  'الشرقية': 'Sharqia',
+  'الدقهلية': 'Dakahlia',
+  'دمياط': 'Damietta',
+  'بورسعيد': 'Port Said',
+  'الإسماعيلية': 'Ismailia',
+  'السويس': 'Suez',
+  'شمال سيناء': 'North Sinai',
+  'الوادي الجديد': 'New Valley'
+};
+
+function regionEnOf(id) {
+  const landmark = findLandmark(id);
+  if (!landmark) {
+    return id;
+  }
+  return REGION_EN[landmark.region] || landmark.regionEn || landmark.region;
+}
+
 /* العناقيد (٤٦): بنلم الأماكن اللي في نفس المحافظة في مجموعة واحدة،
    وبعدها بندمج المجموعات اللي مراكزها قريبة من بعضها (أقل من ١٠٠ كم)
    زي الجيزة والقاهرة. كده كل يوم بيبقى في منطقة واحدة تقريبًا. */
@@ -856,15 +900,18 @@ function copyWhatsapp() {
 /* تصدير الخطة كملف CSV يفتح في إكسل (٢٧٤).
    الأعمدة: اليوم، الترتيب، المكان، المحافظة، خط العرض، خط الطول. */
 function planCsv() {
-  const rows = [['اليوم', 'الترتيب', 'المكان', 'المحافظة', 'خط العرض', 'خط الطول']];
+  const en = localStorage.getItem('misr360.lang') === 'en';
+  const rows = [en
+    ? ['Day', 'Order', 'Place', 'Region', 'Latitude', 'Longitude']
+    : ['اليوم', 'الترتيب', 'المكان', 'المحافظة', 'خط العرض', 'خط الطول']];
   planState.groups.forEach(function (group, day) {
     group.forEach(function (id, slot) {
       const coords = coordsOf(id) || [0, 0];
       rows.push([
         String(day + 1),
         String(slot + 1),
-        nameOf(id),
-        regionOf(id),
+        en ? nameEnOf(id) : nameOf(id),
+        en ? regionEnOf(id) : regionOf(id),
         String(coords[0]),
         String(coords[1])
       ]);
@@ -889,7 +936,9 @@ function downloadCsv() {
   setTimeout(function () {
     URL.revokeObjectURL(url);
   }, 1000);
-  toast('الخطة نزلت كملف CSV يفتح في إكسل.');
+  toast(localStorage.getItem('misr360.lang') === 'en'
+    ? 'Plan downloaded as a CSV file that opens in Excel.'
+    : 'الخطة نزلت كملف CSV يفتح في إكسل.');
 }
 
 function printPlan(compact, silent) {

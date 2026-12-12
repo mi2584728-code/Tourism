@@ -1151,6 +1151,7 @@ function renderInfo() {
         '<button class="info-link" type="button" id="shareLinkBtn">شارك لينك المكان</button>' +
         '<button class="info-link" type="button" id="shareCardBtn">شارك كارت المكان كصورة</button>' +
         '<button class="info-link" type="button" id="speakBtn">اقرا التفاصيل بصوت عالي</button>' +
+        '<button class="info-link" type="button" id="speakEnBtn">اسمع الاسم بالإنجليزي</button>' +
       '</p>' +
       disclaimer +
       priceReviewWarning(info) +
@@ -1169,6 +1170,10 @@ function renderInfo() {
 
   document.getElementById('speakBtn').addEventListener('click', function () {
     speakPlace(landmark, this);
+  });
+
+  document.getElementById('speakEnBtn').addEventListener('click', function () {
+    speakEnglishName(landmark, this);
   });
 
   document.getElementById('shareCardBtn').addEventListener('click', function () {
@@ -1879,6 +1884,29 @@ function speakPlace(landmark, button) {
   button.textContent = 'وقّف القراءة';
 }
 
+
+/* قاموس النطق (٢٣٦): بنسمع الاسم الإنجليزي بصوت إنجليزي من المتصفح،
+   فالنطق بيطلع من محرّك صوت حقيقي مش من كتابة تقديرية. */
+function speakEnglishName(landmark, button) {
+  const name = landmark.nameEn || landmark.name;
+  if (!('speechSynthesis' in window) || !name) {
+    showToast('المتصفح ده مش بيدعم القراءة الصوتية.');
+    return;
+  }
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    button.textContent = 'اسمع الاسم بالإنجليزي';
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(name);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.85;
+  utterance.onend = function () {
+    button.textContent = 'اسمع الاسم بالإنجليزي';
+  };
+  speechSynthesis.speak(utterance);
+  button.textContent = 'وقّف النطق';
+}
 
 /* تنبيه مراجعة السعر (٢٣٨): لو آخر مراجعة للسعر بقالها أكتر من ٦ شهور
    بنقول للزائر إن الرقم محتاج مراجعة، بدل ما نقدّمه كأنه حديث. */
