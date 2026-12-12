@@ -351,6 +351,58 @@ function suggestNearby() {
     DAY_NAMES[best.day] + ').');
 }
 
+/* خريطة مسار الخطة (٢٧٨ + ٢٧٩): بنرسم حدود مصر وخط بين الأماكن بالترتيب،
+   ونكتب المسافة الكلية تحت الخريطة. */
+function planRouteMap() {
+  if (typeof EGYPT_MAP === 'undefined') {
+    return '';
+  }
+  const map = EGYPT_MAP;
+  const sx = map.width / (map.maxLng - map.minLng);
+  const sy = map.height / (map.maxLat - map.minLat);
+
+  function pointOf(id) {
+    const coords = coordsOf(id);
+    if (!coords) {
+      return null;
+    }
+    return [
+      ((coords[1] - map.minLng) * sx).toFixed(1),
+      ((map.maxLat - coords[0]) * sy).toFixed(1)
+    ];
+  }
+
+  const lines = planState.groups.map(function (group, day) {
+    const points = group.map(pointOf).filter(Boolean);
+    if (points.length < 2) {
+      return '';
+    }
+    return '<polyline class="route-line route-day-' + day + '" fill="none" stroke-width="2" ' +
+      'points="' + points.map(function (point) { return point.join(','); }).join(' ') + '"></polyline>';
+  }).join('');
+
+  const dots = planState.groups.map(function (group, day) {
+    return group.map(function (id) {
+      const point = pointOf(id);
+      if (!point) {
+        return '';
+      }
+      return '<circle class="route-dot route-day-' + day + '" cx="' + point[0] + '" cy="' + point[1] +
+        '" r="4"><title>' + nameOf(id) + '</title></circle>';
+    }).join('');
+  }).join('');
+
+  return '<div class="plan-map">' +
+    '<svg viewBox="0 0 ' + map.width + ' ' + map.height + '" role="img" aria-label="خريطة مسار الخطة">' +
+      '<path d="' + map.path + '" fill="rgba(200,162,74,0.12)" stroke="rgba(200,162,74,0.45)" stroke-width="1.2"></path>' +
+      lines + dots +
+    '</svg>' +
+    '<p class="plan-map-note">إجمالي التنقل داخل أيام الخطة: ' + arabicNumber(Math.round(totalDistance())) +
+      ' كم تقريبًا · ' + arabicNumber(planState.places.length) + ' أماكن في ' +
+      arabicNumber(planState.days) + ' أيام</p>' +
+    '</div>';
+}
+
 function mapsUrl(id) {
   const coords = coordsOf(id);
   return 'https://www.google.com/maps/dir/?api=1&destination=' + coords[0] + ',' + coords[1];
@@ -673,6 +725,7 @@ function renderSheet() {
     (alerts.length ? '<ul class="plan-alerts">' + alerts.map(function (text) {
       return '<li>' + text + '</li>';
     }).join('') + '</ul>' : '') +
+    planRouteMap() +
     '<div class="plan-pack">' +
       '<h3>ماذا تحمل</h3>' +
       '<ul>' + packingList().map(function (item) {

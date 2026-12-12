@@ -320,6 +320,13 @@ function testContrastMode() {
   }
 }
 
+// ٢٦) خريطة مسار الخطة والمسافة الكلية (٢٧٨، ٢٧٩)
+function testRouteMap() {
+  const html = planRouteMap();
+  check('خريطة المسار فيها خط بين الأماكن', html.indexOf('polyline') !== -1 || planState.places.length < 2);
+  check('خريطة المسار بتكتب المسافة الكلية', html.indexOf('إجمالي التنقل') !== -1, html.length + ' حرف');
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -348,7 +355,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
