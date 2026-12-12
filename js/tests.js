@@ -367,6 +367,11 @@ function testLanguage() {
   check('الرجوع لعربي بيرجّع الاتجاه', document.documentElement.dir === 'rtl');
   const backToArabic = document.body.textContent.indexOf('كل المعالم') !== -1;
   check('النصوص بترجع عربي زي الأصل', backToArabic);
+
+  applyLanguage('en');
+  const englishName = document.getElementById('info').textContent.indexOf('Pyramids of Giza') !== -1;
+  check('اسم المكان بيتحول إنجليزي في لوحة التفاصيل', englishName, state.landmark.name);
+  applyLanguage('ar');
 }
 
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)

@@ -426,7 +426,7 @@ function buildScene(landmark) {
   resetCamera(camera, landmark.camera);
   renderTabs();
   renderInfo();
-  document.title = landmark.name + ' · مصر ٣٦٠';
+  document.title = landmarkName(landmark) + ' · مصر ٣٦٠';
 
   if (location.hash !== '#' + landmark.id) {
     history.replaceState(null, '', '#' + landmark.id);
@@ -1034,6 +1034,23 @@ function scenePageLink(landmark) {
   return SCENE_PAGES[landmark.id] || 'places.html';
 }
 
+/* في الوضع الإنجليزي بنستخدم الأسماء والوصف الإنجليزي لو موجود (٣١). */
+function isEnglish() {
+  return typeof i18nState !== 'undefined' && i18nState.lang === 'en';
+}
+
+function landmarkName(landmark) {
+  return isEnglish() && landmark.nameEn ? landmark.nameEn : landmark.name;
+}
+
+function landmarkTagline(landmark) {
+  return isEnglish() && landmark.taglineEn ? landmark.taglineEn : landmark.tagline;
+}
+
+function landmarkDescription(landmark) {
+  return isEnglish() && landmark.descriptionEn ? landmark.descriptionEn : landmark.description;
+}
+
 function renderInfo() {
   const landmark = state.landmark;
 
@@ -1108,12 +1125,12 @@ function renderInfo() {
 
   infoBox.innerHTML =
     '<button class="info-toggle" id="infoToggle" type="button" aria-expanded="true">' +
-      '<span class="info-head"><small>' + landmark.region + '</small><strong>' + landmark.name + '</strong></span>' +
+      '<span class="info-head"><small>' + landmark.region + '</small><strong>' + landmarkName(landmark) + '</strong></span>' +
       '<span class="info-toggle-text">التفاصيل</span>' +
     '</button>' +
     '<div class="info-body">' +
-      '<p class="info-tagline">' + landmark.tagline + '</p>' +
-      '<p class="info-text">' + landmark.description + '</p>' +
+      '<p class="info-tagline">' + landmarkTagline(landmark) + '</p>' +
+      '<p class="info-text">' + landmarkDescription(landmark) + '</p>' +
       '<div class="facts">' + facts + '</div>' +
       (practical ? '<h3 class="info-h3">معلومات عملية</h3><div class="facts">' + practical + '</div>' : '') +
       (info && info.long ? '<details class="info-more"><summary>الوصف الطويل</summary><p>' + info.long + '</p></details>' : '') +

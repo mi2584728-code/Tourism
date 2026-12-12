@@ -555,6 +555,9 @@ const LANDMARKS = [
   {
     id: 'giza',
     name: 'أهرامات الجيزة',
+    nameEn: 'Pyramids of Giza',
+    taglineEn: 'The last standing wonder of the ancient world',
+    descriptionEn: 'The Giza plateau complex: the Great Pyramid of Khufu, Khafre and Menkaure, and the Sphinx. Built during the Fourth Dynasty, around 2600-2500 BC.',
     short: 'الجيزة',
     region: 'الجيزة',
     tagline: 'آخر عجيبة باقية من عجائب الدنيا السبع',
@@ -579,6 +582,9 @@ const LANDMARKS = [
   {
     id: 'luxor',
     name: 'معبد الأقصر',
+    nameEn: 'Luxor Temple',
+    taglineEn: 'A temple that has been in use for three thousand years',
+    descriptionEn: 'Luxor Temple stands on the east bank of the Nile, built around 1400 BC and expanded by later kings.',
     short: 'الأقصر',
     region: 'الأقصر',
     tagline: 'معبد آمون رع على ضفة النيل الشرقية',
@@ -603,6 +609,9 @@ const LANDMARKS = [
   {
     id: 'sea',
     name: 'البحر الأحمر',
+    nameEn: 'The Red Sea',
+    taglineEn: 'Coral reefs and clear water',
+    descriptionEn: 'The Red Sea coast: reefs, diving sites and resort towns along the eastern shore.',
     short: 'البحر الأحمر',
     region: 'الغردقة ومرسى علم',
     tagline: 'شعاب مرجانية ومياه صافية',
@@ -627,6 +636,9 @@ const LANDMARKS = [
   {
     id: 'cairo',
     name: 'القاهرة الإسلامية',
+    nameEn: 'Islamic Cairo',
+    taglineEn: 'A thousand years of mosques and markets',
+    descriptionEn: 'Historic Cairo: mosques, madrasas and the old bazaar, one of the densest collections of Islamic monuments in the world.',
     short: 'القاهرة',
     region: 'القاهرة',
     tagline: 'قاهرة المعز: ألف سنة من العمارة',
@@ -652,6 +664,9 @@ const LANDMARKS = [
   {
     id: 'aswan',
     name: 'أسوان وجزيرة فيلة',
+    nameEn: 'Aswan and Philae',
+    taglineEn: 'Nubian colours on the Nile',
+    descriptionEn: 'Aswan and Philae island: the temple of Isis, granite quarries and Nubian villages along the Nile.',
     short: 'أسوان',
     region: 'أسوان',
     tagline: 'معبد فيلة على الميه والسد العالي',
@@ -678,6 +693,9 @@ const LANDMARKS = [
   {
     id: 'siwa',
     name: 'واحة سيوة',
+    nameEn: 'Siwa Oasis',
+    taglineEn: 'Palms and salt lakes in the Western Desert',
+    descriptionEn: 'Siwa: an oasis in the Western Desert with salt lakes, palm groves and the old mud-brick fortress.',
     short: 'سيوة',
     region: 'مطروح',
     tagline: 'نخيل وملح وميه فيروزي في قلب الصحرا',
@@ -704,6 +722,9 @@ const LANDMARKS = [
   {
     id: 'sinai',
     name: 'سيناء وجبل موسى',
+    nameEn: 'Sinai and Mount Moses',
+    taglineEn: 'Mountains and a monastery',
+    descriptionEn: 'South Sinai: the mountains around Saint Catherine monastery and Mount Sinai.',
     short: 'سيناء',
     region: 'جنوب سيناء',
     tagline: 'الجبل المقدس ودير سانت كاترين',
@@ -730,6 +751,9 @@ const LANDMARKS = [
   {
     id: 'alex',
     name: 'الإسكندرية',
+    nameEn: 'Alexandria',
+    taglineEn: 'The Mediterranean city',
+    descriptionEn: 'Alexandria: the Bibliotheca, the corniche and the Qaitbay citadel on the Mediterranean.',
     short: 'إسكندرية',
     region: 'الإسكندرية',
     tagline: 'قلعة قايتباي والمكتبة والكورنيش',

@@ -100,6 +100,10 @@ function cardPicture(place) {
     '</picture>';
 }
 
+function placeName(place) {
+  return (typeof i18nState !== 'undefined' && i18nState.lang === 'en' && place.en) ? place.en : place.ar;
+}
+
 function renderCards(list) {
   const slice = list.slice(0, view.shown);
   cardsBox.innerHTML = slice.map(function (place) {
@@ -109,7 +113,7 @@ function renderCards(list) {
       : '<span class="card-no-photo">مفيش صورة</span>';
     return '<a class="card" href="' + place.page + '">' +
       '<span class="card-photo">' + image + '</span>' +
-      '<span class="card-body"><strong>' + place.ar + '</strong>' +
+      '<span class="card-body"><strong>' + placeName(place) + '</strong>' +
       '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small>' +
       (km === null ? '' : '<span class="card-km">' + km.toFixed(1) + ' كم منك</span>') +
       (place.desc ? '<span class="card-desc">' + place.desc.slice(0, 90) + '…</span>' : '') + '</span>' +

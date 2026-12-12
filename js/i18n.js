@@ -174,6 +174,15 @@ function applyLanguage(lang) {
     // التخزين ممكن يكون مقفول
   }
 
+  /* إعادة رسم اللوحة والتبويبات عشان الأسماء والوصف يتحوّلوا للغة الجديدة. */
+  if (typeof renderInfo === 'function' && typeof state !== 'undefined' && state.landmark) {
+    renderInfo();
+    renderTabs();
+    if (isEnglish) {
+      translateTree(document.body, I18N);
+    }
+  }
+
   const button = document.querySelector('[data-act="lang"]');
   if (button) {
     button.textContent = isEnglish ? 'العربية' : 'English';
