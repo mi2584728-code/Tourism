@@ -648,7 +648,10 @@ const LANDMARKS = [
       { title: 'مدة الزيارة', value: '٣–٤ ساعات' }
     ],
     tip: 'روح فيلة بالليل، فيه عرض صوت وضوء على المعبد.',
-    photos: [],
+    photos: [
+      { src: 'assets/photos/aswan-1.jpg', caption: 'معبد فيلة على جزيرة أجيليكا', credit: 'Marc Ryckaert · CC BY 3.0' },
+      { src: 'assets/photos/aswan-2.jpg', caption: 'معابد أبو سمبل المنحوتة في الصخر', credit: 'Diego Delso · CC BY-SA 4.0' }
+    ],
     sky: { top: [0.30, 0.56, 0.88], bottom: [0.98, 0.86, 0.66] },
     fog: { color: [0.98, 0.86, 0.66], near: 110, far: 430 },
     shadow: [0.62, 0.55, 0.42],
@@ -671,7 +674,10 @@ const LANDMARKS = [
       { title: 'مدة الزيارة', value: 'يومين' }
     ],
     tip: 'العوم في بحيرة الملح بيخليك طافي لوحدك، وخد شاور ميه عادية بعدها.',
-    photos: [],
+    photos: [
+      { src: 'assets/photos/siwa-1.jpg', caption: 'قلعة شالي القديمة في سيوة', credit: 'Vyacheslav Argenberg · CC BY 4.0' },
+      { src: 'assets/photos/siwa-2.jpg', caption: 'واحة سيوة من فوق', credit: 'Michael Hermann · CC BY-SA 4.0' }
+    ],
     sky: { top: [0.34, 0.58, 0.86], bottom: [0.99, 0.90, 0.72] },
     fog: { color: [0.99, 0.90, 0.72], near: 120, far: 460 },
     shadow: [0.66, 0.58, 0.44],
@@ -694,7 +700,10 @@ const LANDMARKS = [
       { title: 'مدة الزيارة', value: 'يوم كامل' }
     ],
     tip: 'طلعة الجبل بتبدأ بعد نص الليل عشان تلحق الشروق من فوق.',
-    photos: [],
+    photos: [
+      { src: 'assets/photos/sinai-1.jpg', caption: 'دير سانت كاترين', credit: 'Berthold Werner · CC BY-SA 3.0' },
+      { src: 'assets/photos/sinai-2.jpg', caption: 'جبل موسى', credit: 'Tamerlan · ملك عام' }
+    ],
     sky: { top: [0.28, 0.48, 0.80], bottom: [0.96, 0.84, 0.70] },
     fog: { color: [0.96, 0.84, 0.70], near: 140, far: 500 },
     shadow: [0.60, 0.50, 0.40],
@@ -717,7 +726,10 @@ const LANDMARKS = [
       { title: 'مدة الزيارة', value: 'يوم كامل' }
     ],
     tip: 'امشي على الكورنيش بعد المغرب، الجو أحسن والدنيا بتنوّر.',
-    photos: [],
+    photos: [
+      { src: 'assets/photos/alex-1.jpg', caption: 'قلعة قايتباي', credit: 'Argenberg · CC BY 2.0' },
+      { src: 'assets/photos/alex-2.jpg', caption: 'مكتبة الإسكندرية من جوه', credit: 'Mono Abo-Abda · CC BY-SA 4.0' }
+    ],
     sky: { top: [0.24, 0.44, 0.74], bottom: [0.96, 0.86, 0.72] },
     fog: { color: [0.96, 0.86, 0.72], near: 120, far: 450 },
     shadow: [0.56, 0.53, 0.48],

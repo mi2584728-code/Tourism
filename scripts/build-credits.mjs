@@ -19,6 +19,17 @@ const rows = places
   })
   .join('\n');
 
+// صور المعالم الثمانية (assets/photos) ليها ملف تراخيص لوحده
+const landmarkCredits = JSON.parse(fs.readFileSync('assets/photos/credits.json', 'utf8'));
+const landmarkRows = landmarkCredits.map(function (row) {
+  return '<tr>' +
+    '<td>' + row.caption + '</td>' +
+    '<td>' + row.author + '</td>' +
+    '<td>' + row.license + '</td>' +
+    '<td><a href="' + row.page + '">المصدر على كومنز</a></td>' +
+    '</tr>';
+}).join('\n');
+
 const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -37,7 +48,17 @@ const html = `<!DOCTYPE html>
   </header>
 
   <main class="credits">
-    <p>عدد الصور: ${places.filter(function (p) { return p.photo; }).length}</p>
+    <p>عدد الصور: ${places.filter(function (p) { return p.photo; }).length + landmarkCredits.length}</p>
+
+    <h2>صور المعالم الثمانية</h2>
+    <table>
+      <thead><tr><th>الصورة</th><th>المصور</th><th>الترخيص</th><th>المصدر</th></tr></thead>
+      <tbody>
+${landmarkRows}
+      </tbody>
+    </table>
+
+    <h2>صور الأماكن</h2>
     <table>
       <thead>
         <tr><th>المكان</th><th>المصور</th><th>الترخيص</th><th>الصفحة</th></tr>

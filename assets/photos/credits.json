@@ -70,5 +70,77 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Cairo2026_19.jpg",
     "bytes": 131853
+  },
+  {
+    "file": "assets/photos/aswan-1.jpg",
+    "title": "File:Philae Temple R01.jpg",
+    "caption": "معبد فيلة في أسوان",
+    "author": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Philae_Temple_R01.jpg",
+    "bytes": 136536
+  },
+  {
+    "file": "assets/photos/aswan-2.jpg",
+    "title": "File:Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 128-130 HDR.jpg",
+    "caption": "Abu Simbel temple Egypt",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Nefertari,_Abu_Simbel,_Egipto,_2022-04-02,_DD_128-130_HDR.jpg",
+    "bytes": 189993
+  },
+  {
+    "file": "assets/photos/siwa-1.jpg",
+    "title": "File:Siwa Oasis, Temple of the Oracle of Amun, Egypt.jpg",
+    "caption": "Siwa Oasis Egypt",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Siwa_Oasis,_Temple_of_the_Oracle_of_Amun,_Egypt.jpg",
+    "bytes": 153327
+  },
+  {
+    "file": "assets/photos/siwa-2.jpg",
+    "title": "File:Shali (Historic Center of Siwa) 02.JPG",
+    "caption": "Shali Siwa",
+    "author": "Michael Hermann",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shali_(Historic_Center_of_Siwa)_02.JPG",
+    "bytes": 163287
+  },
+  {
+    "file": "assets/photos/sinai-1.jpg",
+    "title": "File:Katharinenkloster Sinai BW 2.jpg",
+    "caption": "Saint Catherine's Monastery Sinai",
+    "author": "Berthold Werner",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Katharinenkloster_Sinai_BW_2.jpg",
+    "bytes": 227953
+  },
+  {
+    "file": "assets/photos/sinai-2.jpg",
+    "title": "File:Mount Sinai Egypt.jpg",
+    "caption": "Mount Sinai Egypt",
+    "author": "Tamerlan at Polish Wikipedia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Sinai_Egypt.jpg",
+    "bytes": 180200
+  },
+  {
+    "file": "assets/photos/alex-1.jpg",
+    "title": "File:Citadel of Qaitbay, Alexandria, Egypt.jpg",
+    "caption": "Citadel of Qaitbay Alexandria",
+    "author": "Argenberg",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay,_Alexandria,_Egypt.jpg",
+    "bytes": 110616
+  },
+  {
+    "file": "assets/photos/alex-2.jpg",
+    "title": "File:Bibliotiqa Alexandria 9 edited.jpg",
+    "caption": "Bibliotheca Alexandrina building",
+    "author": "Original: Mono Abo-Abda Derivative work: Radomianin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bibliotiqa_Alexandria_9_edited.jpg",
+    "bytes": 174284
   }
 ]
