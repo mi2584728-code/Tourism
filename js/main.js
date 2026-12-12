@@ -308,12 +308,85 @@ function setupWebGL() {
    ونرجّعه تاني لو رجعنا لنفس المكان، وبنبني المشهد اللي بعده في وقت فراغ. */
 const worldCache = new Map();
 
+
+/* دمج الأشكال الثابتة (٦٩): بدل ما نرسم كل صندوق وعمود بنداء رسم لوحده،
+   بنجمّع كل الأجسام اللي ليها نفس الشكل ونفس اللون في جسم واحد،
+   فعدد نداءات الرسم بيقل والمشهد بيفضل زي ما هو بالظبط. */
+function mergeStatic(world) {
+  const groups = new Map();
+
+  world.objects.forEach(function (object) {
+    // الفوانيس بتترسم مرتين (عادي + منوّر)، فبنسيبها لوحدها
+    if (object.glow) {
+      return;
+    }
+    const key = object.mesh.count + '|' + object.color.join(',') + '|' + (object.noShadow ? 1 : 0);
+    if (!groups.has(key)) {
+      groups.set(key, []);
+    }
+    groups.get(key).push(object);
+  });
+
+  const merged = [];
+  const kept = world.objects.filter(function (object) {
+    return object.glow;
+  });
+
+  groups.forEach(function (list) {
+    if (list.length < 4) {
+      merged.push.apply(merged, list);
+      return;
+    }
+    const mesh = list[0].mesh;
+    const perVertex = 6;
+    const out = new Float32Array(mesh.data.length * list.length);
+    let offset = 0;
+
+    list.forEach(function (object) {
+      const matrix = object.model;
+      const normal = mat3NormalFromMat4(matrix);
+      for (let i = 0; i < mesh.data.length; i += perVertex) {
+        const x = mesh.data[i];
+        const y = mesh.data[i + 1];
+        const z = mesh.data[i + 2];
+        out[offset++] = matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12];
+        out[offset++] = matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13];
+        out[offset++] = matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14];
+        const nx = mesh.data[i + 3];
+        const ny = mesh.data[i + 4];
+        const nz = mesh.data[i + 5];
+        let tx = normal[0] * nx + normal[3] * ny + normal[6] * nz;
+        let ty = normal[1] * nx + normal[4] * ny + normal[7] * nz;
+        let tz = normal[2] * nx + normal[5] * ny + normal[8] * nz;
+        const length = Math.sqrt(tx * tx + ty * ty + tz * tz) || 1;
+        out[offset++] = tx / length;
+        out[offset++] = ty / length;
+        out[offset++] = tz / length;
+      }
+    });
+
+    const mergedMesh = { data: out, count: out.length / perVertex };
+    mergedMesh.buffer = createMeshBuffer(gl, mergedMesh);
+    merged.push({
+      mesh: mergedMesh,
+      color: list[0].color,
+      model: mat4Identity(),
+      noShadow: list[0].noShadow,
+      merged: true
+    });
+  });
+
+  world.objects = merged.concat(kept);
+  world.mergedGroups = groups.size;
+}
+
 function worldFor(landmark) {
   if (worldCache.has(landmark.id)) {
     return worldCache.get(landmark.id);
   }
   const world = createWorld();
   landmark.build(world);
+  mergeStatic(world);
 
   // فوانيس للوضع الليلي: لو المشهد ملوش فوانيس بنحط اتنين جنب الهدف
   const hasLantern = world.objects.some(function (object) {

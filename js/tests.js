@@ -215,6 +215,19 @@ function testDetailLevels() {
   buildScene(findLandmark('giza'));
 }
 
+// ١٨) دمج الأشكال الثابتة بيقلل عدد نداءات الرسم (٦٩)
+function testMerge() {
+  worldCache.clear();
+  const world = worldFor(findLandmark('giza'));
+  check('دمج الأشكال قلل عدد الأجسام المرسومة', world.objects.length <= 20, String(world.objects.length));
+  const triangles = world.objects.reduce(function (sum, object) {
+    return sum + object.mesh.count / 3;
+  }, 0);
+  check('الدمج محافظ على عدد المثلثات', triangles > 500, String(Math.round(triangles)));
+  worldCache.clear();
+  buildScene(findLandmark('giza'));
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -243,7 +256,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
