@@ -237,6 +237,15 @@ function testCsv() {
   check('ملف CSV فيه أعمدة الإحداثيات', lines[0].indexOf('خط العرض') !== -1 && lines[0].indexOf('خط الطول') !== -1, lines[0]);
 }
 
+// ٢٠) تنبيه مراجعة السعر لو بقاله أكتر من ٦ شهور (٢٣٨)
+function testPriceAge() {
+  const old = monthsSinceReview('مراجعة يناير ٢٠٢٥');
+  const fresh = monthsSinceReview('مراجعة ديسمبر ٢٠٢٦');
+  check('حساب عمر مراجعة السعر شغال', old > 6 && fresh !== null, old + ' / ' + fresh);
+  check('السعر القديم بيطلع عليه تنبيه', priceReviewWarning({ ticketDate: 'مراجعة يناير ٢٠٢٥' }).indexOf('محتاجة مراجعة') !== -1);
+  check('السعر الحديث مفيش عليه تنبيه', priceReviewWarning({ ticketDate: 'مراجعة ديسمبر ٢٠٢٦' }) === '');
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -265,7 +274,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

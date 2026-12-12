@@ -1110,6 +1110,7 @@ function renderInfo() {
         '<button class="info-link" type="button" id="speakBtn">اقرا التفاصيل بصوت عالي</button>' +
       '</p>' +
       disclaimer +
+      priceReviewWarning(info) +
     '</div>';
 
   infoBox.classList.toggle('is-open', window.innerWidth >= 900);
@@ -1760,6 +1761,39 @@ function speakPlace(landmark, button) {
   };
   speechSynthesis.speak(utterance);
   button.textContent = 'وقّف القراءة';
+}
+
+
+/* تنبيه مراجعة السعر (٢٣٨): لو آخر مراجعة للسعر بقالها أكتر من ٦ شهور
+   بنقول للزائر إن الرقم محتاج مراجعة، بدل ما نقدّمه كأنه حديث. */
+const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function arabicDigitsToNumber(text) {
+  return Number(String(text).replace(/[٠-٩]/g, function (digit) {
+    return String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit));
+  }));
+}
+
+function monthsSinceReview(ticketDate) {
+  const parts = String(ticketDate || '').split(' ');
+  const monthIndex = ARABIC_MONTHS.indexOf(parts[1]);
+  const year = arabicDigitsToNumber(parts[2]);
+  if (monthIndex === -1 || !year) {
+    return null;
+  }
+  const reviewed = new Date(year, monthIndex, 1);
+  const now = new Date();
+  return (now.getFullYear() - reviewed.getFullYear()) * 12 + (now.getMonth() - reviewed.getMonth());
+}
+
+function priceReviewWarning(info) {
+  const months = monthsSinceReview(info && info.ticketDate);
+  if (months === null || months < 6) {
+    return '';
+  }
+  return '<p class="info-stale">آخر مراجعة للسعر بقالها ' + months + ' شهر (' + info.ticketDate +
+    ')، الأرقام محتاجة مراجعة من المصدر الرسمي قبل الاعتماد عليها.</p>';
 }
 
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
