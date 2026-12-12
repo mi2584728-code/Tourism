@@ -78,12 +78,36 @@ function nameOf(id) {
   return landmark ? landmark.name : id;
 }
 
-/* العناقيد (٤٦): بنلم كل الأماكن القريبة من بعضها في مجموعة واحدة،
-   لو المسافة بين أي مكانين أقل من ٢٥٠ كم. كده الجيزة والقاهرة يبقوا
-   في يوم واحد، والأقصر وأسوان في يوم، والغردقة لوحدها. */
-function clusterPlaces(ids, maxKm) {
-  const clusters = ids.map(function (id) {
-    return [id];
+/* العناقيد (٤٦): بنلم الأماكن اللي في نفس المحافظة في مجموعة واحدة،
+   وبعدها بندمج المجموعات اللي مراكزها قريبة من بعضها (أقل من ١٠٠ كم)
+   زي الجيزة والقاهرة. كده كل يوم بيبقى في منطقة واحدة تقريبًا. */
+function regionOf(id) {
+  const landmark = findLandmark(id);
+  return landmark ? landmark.region : id;
+}
+
+function centroid(ids) {
+  let lat = 0;
+  let lng = 0;
+  ids.forEach(function (id) {
+    lat += coordsOf(id)[0];
+    lng += coordsOf(id)[1];
+  });
+  return [lat / ids.length, lng / ids.length];
+}
+
+function clusterPlaces(ids) {
+  const byRegion = {};
+  ids.forEach(function (id) {
+    const region = regionOf(id);
+    if (!byRegion[region]) {
+      byRegion[region] = [];
+    }
+    byRegion[region].push(id);
+  });
+
+  const clusters = Object.keys(byRegion).map(function (region) {
+    return byRegion[region];
   });
 
   let merged = true;
@@ -91,12 +115,7 @@ function clusterPlaces(ids, maxKm) {
     merged = false;
     for (let i = 0; i < clusters.length && !merged; i++) {
       for (let j = i + 1; j < clusters.length; j++) {
-        const near = clusters[i].some(function (a) {
-          return clusters[j].some(function (b) {
-            return distanceKm(coordsOf(a), coordsOf(b)) <= maxKm;
-          });
-        });
-        if (near) {
+        if (distanceKm(centroid(clusters[i]), centroid(clusters[j])) <= 100) {
           clusters[i] = clusters[i].concat(clusters[j]);
           clusters.splice(j, 1);
           merged = true;
@@ -134,7 +153,7 @@ function orderByProximity(ids) {
   if (ids.length < 3) {
     return ids.slice();
   }
-  const clusters = clusterPlaces(ids, 250).map(function (cluster) {
+  const clusters = clusterPlaces(ids).map(function (cluster) {
     return orderChain(cluster);
   });
   clusters.sort(function (a, b) {
@@ -185,7 +204,7 @@ function distribute(ids, days, locked, previous) {
     return groups;
   }
 
-  const clusters = clusterPlaces(free, 250).map(orderChain);
+  const clusters = clusterPlaces(free).map(orderChain);
   clusters.forEach(function (cluster) {
     openDays.sort(function (a, b) {
       return groups[a].length - groups[b].length;
