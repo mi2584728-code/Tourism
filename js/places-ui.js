@@ -138,3 +138,21 @@ if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = fal
 
 document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);
 update();
+
+/* حفظ موضع التمرير: لما ترجع من صفحة معلم، بترجع لنفس المكان في القايمة. */
+const SCROLL_KEY = 'misr360.placesScroll';
+
+window.addEventListener('scroll', function () {
+  sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+}, { passive: true });
+
+window.addEventListener('pageshow', function (event) {
+  // pageshow بيحصل كمان في الرجوع من الكاش (bfcache)، وساعتها بنرجّع المكان
+  if (!event.persisted && !sessionStorage.getItem(SCROLL_KEY)) {
+    return;
+  }
+  const saved = Number(sessionStorage.getItem(SCROLL_KEY) || 0);
+  if (saved > 0) {
+    window.scrollTo(0, saved);
+  }
+});
