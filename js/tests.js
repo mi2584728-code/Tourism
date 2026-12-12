@@ -246,6 +246,15 @@ function testPriceAge() {
   check('السعر الحديث مفيش عليه تنبيه', priceReviewWarning({ ticketDate: 'مراجعة ديسمبر ٢٠٢٦' }) === '');
 }
 
+// ٢١) وضع العرض ولقطة PNG (٢٦٤، ٢٦٥)
+function testPresentation() {
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f' }));
+  check('حرف F بيشغّل وضع العرض', document.body.classList.contains('presentation-mode'));
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  check('Esc بيرجّع الواجهة', !document.body.classList.contains('presentation-mode'));
+  check('زرار لقطة PNG موجود', typeof saveSceneShot === 'function');
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -274,7 +283,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

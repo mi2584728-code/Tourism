@@ -2104,3 +2104,14 @@ body.page {
   color: #f0d9c8;
   font-size: 12.5px;
 }
+
+/* وضع العرض (٢٦٥): كل الواجهة بتختفي ويفضل المشهد لوحده */
+body.presentation-mode .topbar,
+body.presentation-mode .tabs,
+body.presentation-mode .hud,
+body.presentation-mode .info,
+body.presentation-mode .stick,
+body.presentation-mode .toast,
+body.presentation-mode .compass,
+body.presentation-mode .first-time,
+body.presentation-mode .scale { display: none !important; }

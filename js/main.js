@@ -818,6 +818,14 @@ function setupMenu() {
     if (event.key === 't' || event.key === 'T') {
       startTour(state.tourMode === 'tour' ? null : 'tour');
     }
+    /* وضع العرض (٢٦٥): حرف F بيخفي كل الواجهة للعرض على شاشة كبيرة. */
+    if (event.key === 'f' || event.key === 'F') {
+      const on = document.body.classList.toggle('presentation-mode');
+      showToast(on ? 'وضع العرض: الواجهة اتخفت. اضغط F أو Esc للرجوع.' : 'رجعت الواجهة.');
+    }
+    if (event.key === 'Escape' && document.body.classList.contains('presentation-mode')) {
+      document.body.classList.remove('presentation-mode');
+    }
     if (event.key === 'Escape' && document.body.classList.contains('photo-mode')) {
       document.body.classList.remove('photo-mode');
       showToast('رجعت الواجهة.');
@@ -896,6 +904,10 @@ function setupMenu() {
       state.quality.water = !state.quality.water;
       saveQuality();
       updateQualityButtons();
+    }
+
+    if (action === 'shot') {
+      saveSceneShot();
     }
 
     if (action === 'offline') {
@@ -1794,6 +1806,21 @@ function priceReviewWarning(info) {
   }
   return '<p class="info-stale">آخر مراجعة للسعر بقالها ' + months + ' شهر (' + info.ticketDate +
     ')، الأرقام محتاجة مراجعة من المصدر الرسمي قبل الاعتماد عليها.</p>';
+}
+
+/* لقطة PNG من المشهد (٢٦٤): بناخد الـcanvas نفسه وننزّله كصورة. */
+function saveSceneShot() {
+  try {
+    const link = document.createElement('a');
+    link.download = 'misr360-' + state.landmark.id + '.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showToast('الصورة اتنزلت.');
+  } catch (error) {
+    showToast('المتصفح منع حفظ الصورة هنا. جرّب من الموقع المنشور.');
+  }
 }
 
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
