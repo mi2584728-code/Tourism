@@ -43,6 +43,17 @@ const planState = {
 
 let savedPlans = {};
 
+/* تنقية أي نص جاي من الزائر (١١٧): بنحوّل الرموز الخطرة لكيانات HTML
+   قبل ما ندخله في innerHTML، عشان محدش يقدر يحقن سكربت من اسم خطة أو ملاحظة. */
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // الأرقام بالعربي زي باقي الواجهة
 function arabicNumber(value) {
   return Number(value).toLocaleString('ar-EG');
@@ -534,7 +545,7 @@ function renderDay(group, day) {
     '<label class="lock"><input type="checkbox" data-lock="' + day + '"' + (locked ? ' checked' : '') + '> قفل اليوم</label></header>' +
     '<ul>' + (rows || '<li class="empty">يوم راحة أو رحلة نيلية.</li>') + '</ul>' +
     (group.length ? '<p class="day-line">المسافة داخل اليوم ' + arabicNumber(Math.round(dayDistance(group))) + ' كم</p>' : '') +
-    '<textarea class="day-note" data-note="' + day + '" rows="2" placeholder="ملاحظات اليوم (حجز، ميعاد، تليفون)">' + note + '</textarea>' +
+    '<textarea class="day-note" data-note="' + day + '" rows="2" placeholder="ملاحظات اليوم (حجز، ميعاد، تليفون)">' + escapeHtml(note) + '</textarea>' +
     '</article>';
 }
 
@@ -751,8 +762,8 @@ function renderSavedPlans() {
   }
   box.innerHTML = names.map(function (name) {
     return '<span class="saved-plan">' +
-      '<button type="button" data-open="' + name + '">' + name + '</button>' +
-      '<button type="button" class="mini" data-del="' + name + '" aria-label="حذف">×</button>' +
+      '<button type="button" data-open="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>' +
+      '<button type="button" class="mini" data-del="' + escapeHtml(name) + '" aria-label="حذف">×</button>' +
       '</span>';
   }).join('');
 

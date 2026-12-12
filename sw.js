@@ -9,6 +9,8 @@ const SHELL = [
   './',
   'index.html',
   'places.html',
+  'privacy.html',
+  'credits.html',
   'offline.html',
   'style.css',
   'manifest.webmanifest',
