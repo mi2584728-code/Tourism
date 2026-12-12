@@ -565,10 +565,28 @@ function drawHalf(x, width, landmark, world, viewProjection, lighting, basis, as
 
 /* ------------------------------ الحلقة ------------------------------ */
 
+/* سقف للإطارات (٧٤): بنرسم ٦٠ إطار في التانية كحد أقصى حتى لو الشاشة ١٢٠،
+   عشان البطارية ما تتصرفش على رسم مش باين. */
+const FRAME_MIN_MS = 1000 / 60;
+let lastDrawAt = 0;
+
 function frame(now) {
   const seconds = now / 1000;
   const delta = lastTime ? Math.min(0.05, seconds - lastTime) : 0;
   lastTime = seconds;
+
+  /* التاب في الخلفية (٧٣): بنوقف الرسم والحركة خالص،
+     ولما نرجع بنصفّر الوقت عشان ما يحصلش نقلة كبيرة. */
+  if (document.hidden) {
+    requestAnimationFrame(frame);
+    return;
+  }
+
+  if (now - lastDrawAt < FRAME_MIN_MS - 1) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  lastDrawAt = now;
 
   updateHour();
   updateMovement(delta);
