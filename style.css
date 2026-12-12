@@ -2128,3 +2128,20 @@ body.presentation-mode .scale { display: none !important; }
   font-size: 13px;
 }
 .card-km { display: block; margin-top: 4px; font-size: 12px; color: var(--gold); }
+
+/* خفض الحركة (٢٩٣): لو النظام طالب حركة أقل، بنشيل الانتقالات والأنيميشن. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* أحجام لمس متسقة (٢٩٤): كل زرار أو لينك تفاعلي ٤٤ بكسل على الأقل */
+button, .chip, .tab, .info-link, .near-btn, .places-brand, .back {
+  min-height: 44px;
+}
+
+.places-brand, .back, .info-link { display: inline-flex; align-items: center; }

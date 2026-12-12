@@ -294,6 +294,20 @@ function testSuggestAndTravel() {
   check('فيه تحذير لليوم الطويل', hasTravelWarning, warnings().join(' | ').slice(0, 80));
 }
 
+// ٢٤) أحجام اللمس وإعلان تغيير المكان (٢٩٤، ٢٩٠)
+function testTouchAndAnnounce() {
+  const small = [];
+  document.querySelectorAll('button, .chip, .tab').forEach(function (element) {
+    const box = element.getBoundingClientRect();
+    if (box.height > 0 && box.height < 40) {
+      small.push(element.textContent.trim().slice(0, 12) + ':' + Math.round(box.height));
+    }
+  });
+  check('كل الأزرار ٤٠ بكسل أو أكتر', small.length === 0, small.join(' '));
+  const info = document.getElementById('info');
+  check('لوحة التفاصيل بتعلن التغيير لقارئ الشاشة', info.getAttribute('aria-live') === 'polite');
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -322,7 +336,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
