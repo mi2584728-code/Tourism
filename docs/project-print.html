@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مصر ٣٦٠ — ملف المشروع</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Cairo", Tahoma, sans-serif; color: #0d0b08; font-size: 11.5pt; line-height: 1.75; }
+  h1 { font-size: 26pt; margin: 0 0 6px; }
+  h2 { font-size: 15pt; color: #8a6d24; margin: 0 0 8px; border-bottom: 2px solid #c8a24a; padding-bottom: 4px; }
+  h3 { font-size: 12pt; margin: 12px 0 4px; }
+  p, li { margin: 0 0 6px; }
+  ul { margin: 0 0 8px; padding-inline-start: 18px; }
+  .page { page-break-after: always; min-height: 250mm; }
+  .page:last-child { page-break-after: auto; }
+  .cover { display: flex; flex-direction: column; justify-content: center; height: 255mm; text-align: center; }
+  .cover p { font-size: 13pt; color: #5a4d33; }
+  .cover .rule { width: 120px; border-top: 3px solid #c8a24a; margin: 18px auto; }
+  .cover .url { font-size: 11pt; color: #0d0b08; direction: ltr; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .shots img { width: 100%; border: 1px solid #d8c9a8; border-radius: 6px; }
+  .shots figcaption { font-size: 9pt; color: #6b5b3e; }
+  .shots figure.tall img { max-height: 105mm; width: auto; display: block; margin: 0 auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th, td { border-bottom: 1px solid #ddd0b0; padding: 4px 6px; text-align: right; }
+  th { background: #f3ead7; }
+  .note { font-size: 9.5pt; color: #6b5b3e; }
+  code { font-family: monospace; font-size: 10pt; direction: ltr; display: inline-block; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <h1>مصر ٣٦٠</h1>
+  <div class="rule"></div>
+  <p>تجربة سياحية لمصر في المتصفح — ثمانية مشاهد ثلاثية الأبعاد بـ WebGL خام<br>
+  و٩١٥ مكان في كل محافظات مصر، وخطة رحلة بتتوزّع لوحدها</p>
+  <p class="url">mi2584728-code.github.io/Tourism</p>
+  <p class="note">مشروع تخرّج — Mohamed Ibrahem · ديسمبر ٢٠٢٦</p>
+</section>
+
+<section class="page">
+  <h2>الفكرة</h2>
+  <p>معظم مواقع السياحة بتعرض صور ثابتة وقوايم لينكات. المشروع ده بيخلي الزائر يلف حوالين المعلم أو يمشي جوّاه في المتصفح
+  من غير أي إضافة أو تطبيق، وبعد ما يشوف المكان يقدر يقرأ عنه بالعربي بصور حقيقية مرخّصة، ويبني خطة رحلة بالأيام
+  والمسافات والميزانية ويطبعها أو يصدّرها.</p>
+
+  <h3>اللي بيميّزه</h3>
+  <ul>
+    <li><b>WebGL مكتوب من الصفر:</b> مفيش Three.js ولا أي مكتبة 3D — المصفوفات والشيدرز والظل والموج كلهم في الكود، ومكتوبين بالرياضيات في التعليقات.</li>
+    <li><b>ثمانية مشاهد:</b> الجيزة، الأقصر، البحر الأحمر، القاهرة، أسوان، سيوة، سيناء، الإسكندرية — كل مشهد بكاميرا وساعة نهار خاصة.</li>
+    <li><b>قاعدة بيانات ٩١٥ مكان:</b> الاسم بالعربي والإنجليزي، المحافظة، النوع، الإحداثيات، صورة حقيقية بترخيصها، وصفحة لكل مكان.</li>
+    <li><b>خطة رحلة حقيقية:</b> توزيع جغرافي بالأيام (تجميع بالمناطق ثم الدمج بالمسافات)، ميزانية، دقايق سواقة، حفظ خطط، QR، تصدير PDF وICS.</li>
+    <li><b>شغل من غير إنترنت بعد أول زيارة،</b> ووضع طاقة منخفضة، وتباين عالي، وخط أكبر، ودعم قارئ شاشة ولوحة مفاتيح.</li>
+  </ul>
+
+  <h3>الأرقام</h3>
+  <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>أماكن في القاعدة</td><td>٩١٥ مكان في ٢٧ محافظة</td></tr>
+    <tr><td>صور بترخيص حر</td><td>٧٤١ صورة من ويكيميديا كومنز</td></tr>
+    <tr><td>أسطر الكود</td><td>~٧٣٠٠ سطر HTML + CSS + JS</td></tr>
+    <tr><td>الزيارة الأولى</td><td>٤٧ كيلوبايت مضغوطة</td></tr>
+    <tr><td>اختبارات</td><td>٣٠ اختبار في المتصفح + فحص ٩١٥ صفحة</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>الشكل</h2>
+  <div class="shots">
+    <figure><img src="screens/desktop-giza-dusk.jpg" alt="أهرامات الجيزة وقت الغروب"><figcaption>الجيزة — وضع الدوران، ١٤٤٠</figcaption></figure>
+    <figure><img src="screens/desktop-luxor-night.jpg" alt="معبد الأقصر بالليل"><figcaption>الأقصر — إضاءة ليلية، ١٤٤٠</figcaption></figure>
+    <figure><img src="screens/desktop-places.jpg" alt="صفحة الأماكن"><figcaption>صفحة الأماكن — بحث وفلاتر وخريطة</figcaption></figure>
+    <figure class="tall"><img src="screens/mobile-sea.jpg" alt="البحر الأحمر على الموبايل"><figcaption>البحر الأحمر — موبايل ٣٩٠</figcaption></figure>
+  </div>
+  <p class="note">اللقطات من الموقع المنشور نفسه، مش من نسخة محلية.</p>
+</section>
+
+<section class="page">
+  <h2>الرياضيات اللي في الكود</h2>
+  <ul>
+    <li><b>المنظور:</b> <code>f = 1 / tan(fov/2)</code> مع <code>aspect</code> عشان الدواير تفضل دواير.</li>
+    <li><b>كاميرا lookAt:</b> <code>z = eye − target</code> · <code>x = up × z</code> · <code>y = z × x</code>.</li>
+    <li><b>مصفوفة العمود:</b> مقلوب المصفوفة منقول للجزء ٣×٣، عشان الإضاءة تفضل صح لو الجسم متكبّر بشكل غير متساوي.</li>
+    <li><b>الموج:</b> <code>y = sin(x·0.22 + t·0.9)·0.5 + sin(z·0.16 − t·0.7)·0.4</code>، والميل مشتقة الدالة دي.</li>
+    <li><b>الظل:</b> النقطة على ارتفاع <code>y</code> بتقع على الأرض عند <code>x' = x − y·Lx/Ly</code> و <code>z' = z − y·Lz/Ly</code>.</li>
+    <li><b>المسافات:</b> هافرساين بين إحداثيات المكانين، ودقايق السواقة = المسافة ÷ سرعة متوسطة + وقت ثابت.</li>
+    <li><b>QR:</b> رموز Reed–Solomon على <code>GF(256)</code>، و٨ ماسكات مع حساب العقوبة، وترميز بايت.</li>
+  </ul>
+  <p class="note">كل معادلة مكتوبة في تعليق فوق الدالة اللي بتستخدمها، والملف الكامل في <code>docs/math.md</code>.</p>
+
+  <h3>البنية</h3>
+  <table>
+    <tr><th>الملف</th><th>بيعمل إيه</th></tr>
+    <tr><td><code>js/math.js</code></td><td>كل المصفوفات والتحويلات</td></tr>
+    <tr><td><code>js/gl.js</code> · <code>js/shapes.js</code></td><td>الشيدرز والمخازن، والأشكال الهندسية</td></tr>
+    <tr><td><code>js/scenes.js</code> · <code>js/light.js</code></td><td>المشاهد الثمانية، والشمس والظل</td></tr>
+    <tr><td><code>js/main.js</code> · <code>js/camera.js</code></td><td>حلقة الرسم والواجهة، والكاميرا بوضعين</td></tr>
+    <tr><td><code>js/plan.js</code> · <code>js/qr.js</code></td><td>خطة الرحلة والتصدير، ومولّد QR</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>الجودة والاختبار</h2>
+  <ul>
+    <li><b>٣٠ اختبار في المتصفح</b> على <code>?test=1</code>: فتح المشاهد، اكتمال البيانات، حركة الظل، التخزين، الهاش، ورقة الطباعة، QR، تنقية النص، التوزيع، المسافات، والإتاحة.</li>
+    <li><b>فحص ٩١٥ صفحة</b> بسكربت: الصفحة موجودة، الصورة وكارت الويب موجودين، الترخيص مذكور، الصفحة في sitemap، اللينكات الداخلية شغالة، عنوان ووصف ولغة و alt لكل صورة، مفيش سكربت خارجي.</li>
+    <li><b>تجربة فعلية:</b> كل لقطة في الملف ده من الموقع المنشور على ١٤٤٠ و٣٩٠ بكسل.</li>
+    <li><b>حاجات محتاجة جهاز أو حساب:</b> اختبار على آيفون وأندرويد حقيقيين، قارئ شاشة فعلي، وبروجيكتور القاعة.</li>
+  </ul>
+
+  <h3>إزاي تشغّله وتختبره</h3>
+  <ul>
+    <li>الموقع ملفات ثابتة: افتح <code>index.html</code> أو شغّل <code>python3 -m http.server</code> في مجلد المشروع.</li>
+    <li>الاختبارات: افتح <code>index.html?test=1</code> — ٣٠ اختبار بيظهروا في لوحة فوق المشهد.</li>
+    <li>فحص البيانات: <code>node scripts/test-data.mjs</code> — بيفحص ٩١٥ صفحة وصورها وتراخيصها ولينكاتها.</li>
+    <li>نسخة النشر: <code>node scripts/build-min.mjs</code> بيضغط ملفات js في <code>js/min/</code>.</li>
+  </ul>
+
+  <h3>الأسعار والمعلومات</h3>
+  <p>كل سعر تذكرة أو موعد مكتوب جنبه تاريخ المراجعة ومصدره، وموسوم <b>تقديري</b>، لأن الأسعار بتتغير كل موسم.
+  المعلومات التاريخية مبسطة لأغراض تعليمية، والصور كلها بترخيص حر واسم المصور مذكور معاها.</p>
+</section>
+
+<section class="page">
+  <h2>الخطوة الجاية</h2>
+  <ul>
+    <li>نسخة إنجليزية كاملة، لأن أكتر بحث عن سياحة مصر بالإنجليزي.</li>
+    <li>دومين خاص بالمشروع بدل لينك جيت هاب، عشان يتبعت لمكتب سياحة كمنتج.</li>
+    <li>اختبار على أجهزة حقيقية وتوثيق الأرقام، وتجربة المستخدمين الأولى.</li>
+  </ul>
+  <h3>أسئلة متوقعة في المناقشة</h3>
+  <ul>
+    <li><b>ليه من غير Three.js؟</b> عشان أفهم وأشرح كل سطر: المصفوفات والشيدرز والظل مكتوبين في المشروع نفسه، وحجم الصفحة فضل ٤٧ كيلوبايت.</li>
+    <li><b>إزاي المشهد بيتظبط على الموبايل؟</b> نفس حلقة الرسم، بس سقف ٣٠ إطار في وضع الطاقة المنخفضة، والماء بيتجمد، والصور بتتحمّل بعد كده.</li>
+    <li><b>الظل بيتحسب إزاي؟</b> إسقاط هندسي على مستوى الأرض في اتجاه الشمس، من غير خرائط ظل — رخيص وبيكفي للأشكال البسيطة.</li>
+    <li><b>الأسعار مضمونة؟</b> لأ، كلها تقديرية بتاريخ مراجعة ومصدر، وده مكتوب في الواجهة وفي صفحة الخصوصية.</li>
+  </ul>
+  <p class="note">الموقع: mi2584728-code.github.io/Tourism · الكود: github.com/mi2584728-code/Tourism</p>
+</section>
+
+</body>
+</html>
