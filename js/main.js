@@ -653,7 +653,9 @@ function updateTour(delta) {
   }
   if (state.tourMode === 'tour' && state.tourClock > 11) {
     state.tourClock = 0;
-    const index = LANDMARKS.indexOf(state.landmark);
+    const index = LANDMARKS.findIndex(function (landmark) {
+      return landmark.id === state.landmark.id;
+    });
     loadLandmark(LANDMARKS[(index + 1) % LANDMARKS.length].id, { fade: true });
   }
 }
@@ -1291,7 +1293,9 @@ function setupCompare() {
     if (state.compareId) {
       closeCompare();
     } else {
-      const index = LANDMARKS.indexOf(state.landmark);
+      const index = LANDMARKS.findIndex(function (landmark) {
+      return landmark.id === state.landmark.id;
+    });
       setComparePlace(LANDMARKS[(index + 1) % LANDMARKS.length].id);
       showToast('مقارنة: نفس الكاميرا على مكانين. اختار المكان التاني من الشريط تحت.');
     }

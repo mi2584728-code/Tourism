@@ -167,6 +167,32 @@ function testBackButton() {
   check('الرجوع بالهاش بيفتح المكان الصح', state.landmark.id === 'giza', state.landmark.id);
 }
 
+
+// ١٥) الجولة التلقائية بتمشي على كل الأماكن لوحدها وبترجع لأول مكان (٣١٢)
+function testTour() {
+  const start = state.landmark.id;
+  const realTimeout = window.setTimeout;
+  // بنخلي الانتقال الفوري بين المشاهد يحصل على طول بدل ما نستنى ٣٠٠ مللي.
+  window.setTimeout = function (fn) { fn(); return 0; };
+  startTour('tour');
+  const visited = [];
+  for (let step = 0; step < LANDMARKS.length; step++) {
+    updateTour(12);
+    visited.push(state.landmark.id);
+  }
+  const allVisited = LANDMARKS.every(function (landmark) {
+    return visited.indexOf(landmark.id) !== -1;
+  });
+  check('الجولة التلقائية بتزور كل الأماكن', allVisited, visited.join('>'));
+  check('الجولة التلقائية بترجع لأول مكان', state.landmark.id === start, state.landmark.id);
+
+  startTour('quick');
+  updateTour(31);
+  check('الزيارة السريعة بتقف لوحدها بعد ٣٠ ثانية', state.tourMode === null, String(state.tourMode));
+  window.setTimeout = realTimeout;
+  loadLandmark(start);
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -179,7 +205,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton].forEach(runSafely);
+    testBackButton, testTour].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
