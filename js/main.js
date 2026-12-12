@@ -869,6 +869,10 @@ function setupMenu() {
       applyLanguage(i18nState.lang === 'en' ? 'ar' : 'en');
     }
 
+    if (action === 'register') {
+      applyRegister(i18nState.register === 'fusha' ? 'ammeya' : 'fusha');
+    }
+
     if (action === 'contrast') {
       const on = document.body.classList.toggle('high-contrast');
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -2015,6 +2019,7 @@ function start() {
       loadQuality();
   loadContrast();
   loadLanguage();
+  loadRegister();
       document.getElementById('videoClose').addEventListener('click', closeVideo);
       document.getElementById('offlineClose').addEventListener('click', function () {
         document.getElementById('offlineBox').hidden = true;

@@ -97,8 +97,11 @@ const I18N = {
 const i18nState = { lang: 'ar' };
 const i18nOriginal = new Map();
 
-/* بنبدّل نصوص العناصر اللي ليها ترجمة، وبنحفظ الأصل عشان نرجّعه. */
-function translateTree(root, dictionary) {
+/* بنبدّل نصوص العناصر اللي ليها ترجمة، وبنحفظ الأصل عشان نرجّعه.
+   store اختياري: لو مش موجود بنستخدم مخزن اللغة، ولو موجود بنحفظ فيه
+   (بنستخدمه في تبديل الفصحى/العامية عشان المخزنين ما يتلخبطوش). */
+function translateTree(root, dictionary, store) {
+  const saved = store || i18nOriginal;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: function (node) {
       const parent = node.parentElement;
@@ -119,8 +122,8 @@ function translateTree(root, dictionary) {
     if (!dictionary[text]) {
       return;
     }
-    if (!i18nOriginal.has(node)) {
-      i18nOriginal.set(node, node.nodeValue);
+    if (!saved.has(node)) {
+      saved.set(node, node.nodeValue);
     }
     node.nodeValue = node.nodeValue.replace(text, dictionary[text]);
   });
@@ -199,5 +202,110 @@ function loadLanguage() {
   }
   if (saved === 'en') {
     applyLanguage('en');
+  }
+}
+
+/* ==========================================================================
+   الفصحى/العامية (٣٢).
+   الموقع مكتوب بالعامية المصرية عشان يبقى قريب من الزائر. اللي عايز فصحى
+   بيدوس زر، فبنبدّل نصوص الواجهة بقاموس فصحى، وبيرجع زي ما كان لما يدوس تاني.
+   ========================================================================== */
+
+const FUSHA = {
+  'إزاي تستخدم الموقع': 'كيف تستخدم الموقع',
+  'حمّل للأوفلاين': 'نزّل للاستخدام دون اتصال',
+  'حالة الأوفلاين (إيه المحفوظ)': 'حالة العمل دون اتصال (ما هو محفوظ)',
+  'امسح البيانات المحفوظة': 'احذف البيانات المحفوظة',
+  'بنجهّز المشهد…': 'جارٍ تجهيز المشهد…',
+  'إعادة الضبط': 'إعادة التعيين',
+  'زيارة سريعة': 'زيارة سريعة',
+  'اسحب للدوران · بإصبعين للتكبير': 'اسحب للدوران · بإصبعين للتكبير',
+  'اقرا التفاصيل بصوت عالي': 'اقرأ التفاصيل بصوت عالٍ',
+  'اسمع الاسم بالإنجليزي': 'اسمع الاسم بالإنجليزية',
+  'وقّف القراءة': 'أوقف القراءة',
+  'وقّف النطق': 'أوقف النطق',
+  'شارك لينك المكان': 'شارك رابط المكان',
+  'صفحة المعلم الكاملة': 'صفحة المعلم الكاملة',
+  'بعد كده زور': 'بعد ذلك زر',
+  'معلومات عملية': 'معلومات عملية',
+  'الخطة نزلت كملف CSV يفتح في إكسل.': 'نُزّلت الخطة كملف CSV يُفتح في إكسل.',
+  'اتنسخ لينك الخطة': 'نُسخ رابط الخطة',
+  'اتنسخ نص الواتساب': 'نُسخ نص واتساب',
+  'مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.': 'لا توجد صورة حرة متاحة لهذا المكان حتى الآن.',
+  'المتصفح ده مش بيدعم القراءة الصوتية.': 'هذا المتصفح لا يدعم القراءة الصوتية.',
+  'وضع التصوير شغال. دوس Esc أو افتح الخيارات تاني عشان ترجع.': 'وضع التصوير مُفعّل. اضغط Esc أو افتح الخيارات مرة أخرى للعودة.',
+  'رجعت الواجهة.': 'عادت الواجهة.',
+  'رجعنا الألوان الأساسية.': 'عُدنا إلى الألوان الأساسية.',
+  'ألوان عالية التباين.': 'ألوان عالية التباين.',
+  'تفاصيل أعلى': 'تفاصيل أعلى',
+  'خط أكبر': 'خط أكبر',
+  'وضع الإثبات (أرقام الأداء)': 'وضع الإثبات (أرقام الأداء)',
+  'ملء الشاشة': 'ملء الشاشة',
+  'فيديو تعريفي (٣٠ ثانية)': 'فيديو تعريفي (٣٠ ثانية)',
+  'الظل: مفتوح': 'الظل: مُفعّل',
+  'ماء متحرك: مفتوح': 'ماء متحرك: مُفعّل',
+  'الوقت: تلقائي': 'الوقت: تلقائي',
+  'تخطي للمحتوى': 'تخطَّ إلى المحتوى',
+  'إيه الجديد': 'ما الجديد',
+  'حقوق الصور': 'حقوق الصور',
+  'الخصوصية والشروط': 'الخصوصية والشروط',
+  'ساهم': 'ساهم',
+  'خطة جاهزة': 'خطة جاهزة',
+  'عدد الأيام': 'عدد الأيام',
+  'فئة التذاكر': 'فئة التذاكر'
+};
+
+const registerOriginal = new Map();
+
+/* بنرجّع النصوص الأصلية اللي بدّلها قاموس الفصحى. */
+function restoreRegister() {
+  registerOriginal.forEach(function (original, node) {
+    node.nodeValue = original;
+  });
+  registerOriginal.clear();
+}
+
+function applyRegister(register) {
+  restoreRegister();
+  i18nState.register = register;
+  try {
+    localStorage.setItem('misr360.register', register);
+  } catch (error) {
+    // التخزين ممكن يكون مقفول
+  }
+  /* الفصحى مالها معنى في النسخة الإنجليزية، فبنطبقها في العربي بس. */
+  if (register === 'fusha' && i18nState.lang !== 'en') {
+    translateTree(document.body, FUSHA, registerOriginal);
+  }
+  if (typeof renderInfo === 'function' && typeof state !== 'undefined' && state.landmark) {
+    renderInfo();
+    renderTabs();
+    if (i18nState.lang === 'en') {
+      translateTree(document.body, I18N);
+    } else if (register === 'fusha') {
+      translateTree(document.body, FUSHA, registerOriginal);
+    }
+  }
+  const button = document.querySelector('[data-act="register"]');
+  if (button) {
+    button.textContent = register === 'fusha' ? 'عامية' : 'فصحى';
+    button.setAttribute('aria-pressed', register === 'fusha' ? 'true' : 'false');
+  }
+}
+
+function loadRegister() {
+  let saved = 'ammeya';
+  try {
+    saved = localStorage.getItem('misr360.register') || 'ammeya';
+  } catch (error) {
+    saved = 'ammeya';
+  }
+  /* لينك فيه ?reg=fusha بيفتح الموقع فصحى على طول، مفيد للمشاركة والاختبار. */
+  const param = new URLSearchParams(location.search).get('reg');
+  if (param === 'fusha' || param === 'ammeya') {
+    saved = param;
+  }
+  if (saved === 'fusha') {
+    applyRegister('fusha');
   }
 }
