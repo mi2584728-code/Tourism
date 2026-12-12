@@ -4,6 +4,8 @@
 
 **الموقع شغال:** https://mi2584728-code.github.io/Tourism/
 
+الترخيص: الكود MIT، والصور بتراخيصها من ويكيميديا كومنز (في [صفحة الحقوق](credits.html)).
+
 مكتوب بـ **WebGL خام** — من غير Three.js ولا أي مكتبة 3D — و **HTML / CSS / JavaScript** في ملفات منفصلة، عربي و RTL، وموبايل أولًا.
 
 ---
@@ -20,7 +22,7 @@
 
 ![صفحة الأماكن على الموبايل](docs/screens/mobile-places.jpg)
 
-اللقطات دي متاخدة من الموقع المنشور على ١٤٤٠×٩٠٠ و٣٩٠×٨٤٤. فيديو ٦٠ ثانية و٣٠ ثانية في [صفحة الفيديو](tour.html)، وملف المشروع في ٦ صفحات: [docs/project.pdf](docs/project.pdf)، ودليل الاستخدام للعميل: [docs/guide.pdf](docs/guide.pdf). التوثيق الكامل: [الرياضيات](docs/math.md) · [الدفاع](docs/defence.md) · [الفرق عن مشاريع WebGL التانية](docs/comparison.md) · [خطة لو جيت هاب وقف](docs/fallback-plan.md).
+اللقطات دي متاخدة من الموقع المنشور على ١٤٤٠×٩٠٠ و٣٩٠×٨٤٤. فيديو ٦٠ ثانية و٣٠ ثانية في [صفحة الفيديو](tour.html)، وملف المشروع في ٦ صفحات: [docs/project.pdf](docs/project.pdf)، ودليل الاستخدام للعميل: [docs/guide.pdf](docs/guide.pdf). التوثيق الكامل: [الرياضيات](docs/math.md) · [الدفاع](docs/defence.md) · [الفرق عن مشاريع WebGL التانية](docs/comparison.md) · [خطة لو جيت هاب وقف](docs/fallback-plan.md) · [قبل/بعد](docs/before-after.md) · [أخطاء وحلول](docs/bugs.md).
 
 ---
 
