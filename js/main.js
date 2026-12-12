@@ -467,7 +467,8 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   }
   gl.useProgram(waterProgram);
   gl.uniformMatrix4fv(waterUniforms.uViewProjection, false, viewProjection);
-  gl.uniform1f(waterUniforms.uTime, seconds);
+  // في وضع توفير الطاقة بنجمّد الموج (الوقت ثابت = مياه ساكنة)
+  gl.uniform1f(waterUniforms.uTime, state.lowPower ? 0 : seconds);
   // كل مشهد بيقدر يحدد لون مياهه وقوة الموج بتاعته
   const water = landmark.water || {};
   // بالليل الميه بتغمق مع ضوء القمر بدل ما تفضل بنفس لون النهار
@@ -567,7 +568,6 @@ function drawHalf(x, width, landmark, world, viewProjection, lighting, basis, as
 
 /* سقف للإطارات (٧٤): بنرسم ٦٠ إطار في التانية كحد أقصى حتى لو الشاشة ١٢٠،
    عشان البطارية ما تتصرفش على رسم مش باين. */
-const FRAME_MIN_MS = 1000 / 60;
 let lastDrawAt = 0;
 
 function frame(now) {
@@ -582,7 +582,8 @@ function frame(now) {
     return;
   }
 
-  if (now - lastDrawAt < FRAME_MIN_MS - 1) {
+  const frameMinMs = state.lowPower ? 1000 / 30 : 1000 / 60;
+  if (now - lastDrawAt < frameMinMs - 1) {
     requestAnimationFrame(frame);
     return;
   }
@@ -1310,6 +1311,27 @@ function setupStick() {
 
 /* ------------------------------ التشغيل ------------------------------ */
 
+/* وضع توفير الطاقة (١١٣ + ١١٤): لو البطارية أقل من ٢٠٪ ومش بتتشحن،
+   أو المستخدم طالب تقليل الحركة، بنوقف الموج المتحرك وننزل لـ٣٠ إطار. */
+function setupPowerMode() {
+  state.lowPower = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!navigator.getBattery) {
+    return;
+  }
+  navigator.getBattery().then(function (battery) {
+    function update() {
+      state.lowPower = (battery.level <= 0.2 && !battery.charging) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    update();
+    battery.addEventListener('levelchange', update);
+    battery.addEventListener('chargingchange', update);
+  }).catch(function () {
+    // المتصفح مش مدعم، بنكمل عادي
+  });
+}
+
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
    في الذاكرة المحلية، ويظهر في وضع الإثبات. */
 function setupErrorLog() {
@@ -1366,6 +1388,7 @@ function start() {
       setupFirstTime();
       setupInstallNotice();
       setupErrorLog();
+      setupPowerMode();
     } },
     { label: 'بنرسم المشهد…', run: function () {
       startScene();
