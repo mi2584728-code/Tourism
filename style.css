@@ -39,6 +39,11 @@ button {
   color: inherit;
 }
 
+/* أي عنصر متعَلّم hidden يختفي مهما كان الـ display بتاعه */
+[hidden] {
+  display: none !important;
+}
+
 /* ------------------------------- المشهد ------------------------------- */
 
 .stage {

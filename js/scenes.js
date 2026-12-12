@@ -122,6 +122,16 @@ function buildGiza(world) {
   addBox(world, stoneDark, -14, -20, 10, 2.5, 6);
   addBox(world, stoneDark, -14, -28, 8, 2, 5);
   addBox(world, stoneDark, 24, 28, 9, 2.2, 5);
+  addBox(world, stoneDark, 30, 24, 8, 1.8, 5);
+  addBox(world, stoneDark, -30, 26, 9, 2, 5);
+  addBox(world, stoneDark, -38, 18, 7, 1.6, 4);
+
+  // معبد الوادي: صندوق حجري جنب أبو الهول
+  addBox(world, stoneDark, 20, -22, 14, 6, 10);
+  addBoxAt(world, stone, 20, 6.6, -22, 15, 1.2, 11);
+
+  // الطريق الصاعد من معبد الوادي للهرم التاني
+  addBox(world, stone, 26, -6, 5, 2.4, 30, { y: 0.15 });
 
 }
 
@@ -164,6 +174,22 @@ function buildLuxor(world) {
   addBoxAt(world, sandstone, -15, 3.6, 2, 4.6, 3.6, 4.8);
   addBoxAt(world, sandstone, -15, 7.6, 2, 4, 4.4, 3.2);
   addSphere(world, sandstone, -15, 10.4, 2, 2.6, 2.8, 2.6);
+
+  // صالة أعمدة تانية أعمق في المعبد
+  for (let i = 0; i < 4; i++) {
+    const z = -38 - i * 5.5;
+    addColumn(world, sandstone, -8, z, 1.1, 9);
+    addColumn(world, sandstone, 0, z, 1.1, 9);
+    addColumn(world, sandstone, 8, z, 1.1, 9);
+  }
+  // قدس الأقداس في الآخر
+  addBox(world, sandstoneDark, 0, -66, 22, 10, 14);
+  addBoxAt(world, goldTop, 0, 11, -66, 23, 1.4, 15);
+
+  // بوابة الدخول: عمودين وكمرة فوقهم
+  addColumn(world, sandstone, -9, 30, 1.4, 12);
+  addColumn(world, sandstone, 9, 30, 1.4, 12);
+  addBoxAt(world, sandstoneDark, 0, 12.6, 30, 22, 1.8, 3);
 
   // سور المعبد على الجانبين، وجدار في الآخر
   addBox(world, sandstoneDark, -24, -12, 2, 5, 50);
@@ -261,6 +287,20 @@ function buildCairo(world) {
     addColumn(world, stone, x, 16, 0.9, 5);
     addBoxAt(world, stone, x + 2.6, 5.4, 16, 5.4, 1.2, 1.6);
   }
+
+  // سوق خان الخليلي: دكاكين صغيرة ومظلات ملوّنة
+  const stalls = [[-12, 8], [-6, 10], [0, 8], [6, 10], [12, 8]];
+  stalls.forEach(function (spot, index) {
+    addBox(world, [0.55, 0.42, 0.28], spot[0], spot[1], 5, 2.6, 4);
+    add(world, MESHES.box, index % 2 ? [0.72, 0.28, 0.24] : [0.24, 0.44, 0.40],
+      spot[0], 2.9, spot[1], 6.4, 0.22, 5.4);
+  });
+
+  // قبة تانية صغيرة ومئذنة تالتة، عشان المجمع يبان مليان
+  addBox(world, wall, -30, -14, 14, 9, 12);
+  addSphere(world, domeColor, -30, 9, -14, 9, 6, 9);
+  addColumn(world, wall, -30, -14, 1.2, 19);
+  add(world, MESHES.cone, gold, -30, 19, -14, 2.6, 4.5, 2.6);
 
   // فوانيس مضيئة (لون فاتح جدًا عشان تبان زي نور)
   addSphere(world, [1.0, 0.93, 0.68], -8, 3.4, 16, 0.8, 1, 0.8);
