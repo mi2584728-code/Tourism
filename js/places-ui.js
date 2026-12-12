@@ -1,0 +1,127 @@
+/* ==========================================================================
+   places-ui.js — صفحة كل معالم مصر: بحث وفلترة بالمحافظة والنوع، وخريطة، وكروت.
+   البيانات جاية من js/places.js اللي بيتولد من سكربتات data/.
+   ========================================================================== */
+
+const allPlaces = typeof PLACES !== 'undefined' ? PLACES : [];
+const PAGE_SIZE = 48;
+
+const searchInput = document.getElementById('searchInput');
+const govSelect = document.getElementById('govSelect');
+const typeSelect = document.getElementById('typeSelect');
+const photoOnly = document.getElementById('photoOnly');
+const cardsBox = document.getElementById('cards');
+const countText = document.getElementById('placesCount');
+const moreButton = document.getElementById('moreBtn');
+const mapDots = document.getElementById('mapDots');
+
+const view = { query: '', gov: '', type: '', photoOnly: true, shown: PAGE_SIZE };
+
+function fillSelect(select, values, firstLabel) {
+  select.innerHTML = '<option value="">' + firstLabel + '</option>' + values.map(function (value) {
+    return '<option value="' + value + '">' + value + '</option>';
+  }).join('');
+}
+
+const governorates = Array.from(new Set(allPlaces.map(function (place) { return place.gov; }).filter(Boolean))).sort(function (a, b) {
+  return a.localeCompare(b, 'ar');
+});
+const types = Array.from(new Set(allPlaces.reduce(function (all, place) {
+  return all.concat(place.types);
+}, []))).sort(function (a, b) {
+  return a.localeCompare(b, 'ar');
+});
+
+fillSelect(govSelect, governorates, 'كل المحافظات');
+fillSelect(typeSelect, types, 'كل الأنواع');
+
+function filtered() {
+  const query = view.query.trim().toLowerCase();
+  return allPlaces.filter(function (place) {
+    if (view.photoOnly && !place.photo) { return false; }
+    if (view.gov && place.gov !== view.gov) { return false; }
+    if (view.type && place.types.indexOf(view.type) === -1) { return false; }
+    if (!query) { return true; }
+    return (place.ar || '').toLowerCase().indexOf(query) !== -1 ||
+      (place.en || '').toLowerCase().indexOf(query) !== -1;
+  });
+}
+
+function renderCards(list) {
+  const slice = list.slice(0, view.shown);
+  cardsBox.innerHTML = slice.map(function (place) {
+    const image = place.photo
+      ? '<img src="' + place.photo + '" alt="' + place.ar + '" loading="lazy" width="260" height="170">'
+      : '<span class="card-no-photo">مفيش صورة</span>';
+    return '<a class="card" href="' + place.page + '">' +
+      '<span class="card-photo">' + image + '</span>' +
+      '<span class="card-body"><strong>' + place.ar + '</strong>' +
+      '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small></span>' +
+      '</a>';
+  }).join('');
+  moreButton.hidden = list.length <= view.shown;
+  moreButton.textContent = 'عرض المزيد (' + (list.length - view.shown) + ' فاضل)';
+}
+
+/* الخريطة: بنحوّل خطوط الطول والعرض لإحداثيات SVG بنفس حدود egypt-map.js */
+function renderMap(list) {
+  const map = EGYPT_MAP;
+  const sx = map.width / (map.maxLng - map.minLng);
+  const sy = map.height / (map.maxLat - map.minLat);
+  const dots = list.slice(0, 900).map(function (place) {
+    const x = ((place.lng - map.minLng) * sx).toFixed(1);
+    const y = ((map.maxLat - place.lat) * sy).toFixed(1);
+    return '<a href="' + place.page + '" class="dot"><title>' + place.ar + '</title>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="3.4"></circle></a>';
+  }).join('');
+  mapDots.innerHTML = dots;
+}
+
+function update() {
+  const list = filtered();
+  countText.textContent = list.length + ' معلم' + (view.photoOnly ? ' بصور حقيقية' : '') +
+    (view.gov ? ' في ' + view.gov : ' في كل المحافظات');
+  renderCards(list);
+  renderMap(list);
+
+  const params = new URLSearchParams();
+  if (view.query) { params.set('q', view.query); }
+  if (view.gov) { params.set('gov', view.gov); }
+  if (view.type) { params.set('type', view.type); }
+  if (!view.photoOnly) { params.set('all', '1'); }
+  history.replaceState(null, '', params.toString() ? '?' + params.toString() : location.pathname);
+}
+
+searchInput.addEventListener('input', function () {
+  view.query = searchInput.value;
+  view.shown = PAGE_SIZE;
+  update();
+});
+govSelect.addEventListener('change', function () {
+  view.gov = govSelect.value;
+  view.shown = PAGE_SIZE;
+  update();
+});
+typeSelect.addEventListener('change', function () {
+  view.type = typeSelect.value;
+  view.shown = PAGE_SIZE;
+  update();
+});
+photoOnly.addEventListener('change', function () {
+  view.photoOnly = photoOnly.checked;
+  view.shown = PAGE_SIZE;
+  update();
+});
+moreButton.addEventListener('click', function () {
+  view.shown += PAGE_SIZE;
+  update();
+});
+
+const params = new URLSearchParams(location.search);
+if (params.get('q')) { view.query = params.get('q'); searchInput.value = view.query; }
+if (params.get('gov')) { view.gov = params.get('gov'); govSelect.value = view.gov; }
+if (params.get('type')) { view.type = params.get('type'); typeSelect.value = view.type; }
+if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = false; }
+
+document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);
+update();
