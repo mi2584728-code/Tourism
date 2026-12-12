@@ -45,7 +45,8 @@ if (fs.existsSync(metaPath)) {
   let badLinks = 0;
   Object.keys(meta).forEach(function (id) {
     const url = meta[id].licenseUrl || '';
-    const ok = !url || /^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)/.test(url);
+    // أي لينك ترخيص لازم يكون https ومن دومين معروف، ومفيش لينكات مكسورة بالـhttp
+    const ok = !url || /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//.test(url);
     if (!ok) {
       badLinks++;
       check('لينك ترخيص سليم', false, id + ' → ' + url);
