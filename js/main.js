@@ -720,6 +720,29 @@ function renderInfo() {
       '</figure>';
   }).join('');
 
+  // معلومات عملية من data.js: تذاكر ومواعيد ومطار ومحطة
+  const info = (typeof PLACE_INFO !== 'undefined' && PLACE_INFO[landmark.id]) || null;
+  const practical = info ? [
+    { title: 'التذكرة', value: info.ticket },
+    { title: 'المواعيد', value: info.hours },
+    { title: 'أقرب مطار', value: info.airport },
+    { title: 'أقرب محطة', value: info.station }
+  ].map(function (row) {
+    return '<div class="fact"><span>' + row.title + '</span><strong>' + row.value + '</strong></div>';
+  }).join('') : '';
+
+  const sources = info && info.sources ? info.sources.map(function (source) {
+    return '<li><a href="' + source.url + '" target="_blank" rel="noopener noreferrer">' + source.label + '</a></li>';
+  }).join('') : '';
+
+  const tips = info && info.tips ? info.tips.map(function (tip) {
+    return '<li>' + tip + '</li>';
+  }).join('') : '';
+
+  const disclaimer = info
+    ? '<p class="info-note">الأسعار تقديرية (' + info.ticketDate + ') وبتتغير، راجع الموقع الرسمي قبل الزيارة. المعلومات التاريخية مبسطة لأغراض تعليمية.</p>'
+    : '';
+
   infoBox.innerHTML =
     '<button class="info-toggle" id="infoToggle" type="button" aria-expanded="true">' +
       '<span class="info-head"><small>' + landmark.region + '</small><strong>' + landmark.name + '</strong></span>' +
@@ -729,8 +752,13 @@ function renderInfo() {
       '<p class="info-tagline">' + landmark.tagline + '</p>' +
       '<p class="info-text">' + landmark.description + '</p>' +
       '<div class="facts">' + facts + '</div>' +
+      (practical ? '<h3 class="info-h3">معلومات عملية</h3><div class="facts">' + practical + '</div>' : '') +
+      (info && info.long ? '<details class="info-more"><summary>الوصف الطويل</summary><p>' + info.long + '</p></details>' : '') +
       '<div class="photos">' + photos + '</div>' +
       '<p class="info-tip"><b>نصيحة:</b> ' + landmark.tip + '</p>' +
+      (tips ? '<h3 class="info-h3">نصايح عملية</h3><ul class="info-list">' + tips + '</ul>' : '') +
+      (sources ? '<h3 class="info-h3">المصادر</h3><ul class="info-list info-sources">' + sources + '</ul>' : '') +
+      disclaimer +
     '</div>';
 
   infoBox.classList.toggle('is-open', window.innerWidth >= 900);

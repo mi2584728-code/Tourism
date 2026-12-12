@@ -884,3 +884,46 @@ button {
   pointer-events: none;
   z-index: 24;
 }
+
+/* ------------------------------- تفاصيل إضافية في الكارت ------------------------------- */
+.info-h3 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.info-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(246, 241, 232, 0.88);
+}
+
+.info-sources a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.info-more {
+  margin: 10px 0;
+  font-size: 13px;
+  color: rgba(246, 241, 232, 0.88);
+}
+
+.info-more summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+.info-note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(246, 241, 232, 0.6);
+}
