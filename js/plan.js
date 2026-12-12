@@ -595,6 +595,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="sharePlan" type="button">لينك المشاركة</button>' +
       '<button class="btn-ghost" id="waPlan" type="button">نص واتساب</button>' +
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
+      '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
     '</div>';
 
   bindSheetEvents();
@@ -602,6 +603,7 @@ function renderSheet() {
 
 function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
+  document.getElementById('csvPlan').addEventListener('click', downloadCsv);
   document.getElementById('printOne').addEventListener('click', function () {
     printPlan(true);
   });
@@ -694,6 +696,45 @@ function copyWhatsapp() {
   }).catch(function () {
     window.prompt('انسخ النص:', whatsappText());
   });
+}
+
+/* تصدير الخطة كملف CSV يفتح في إكسل (٢٧٤).
+   الأعمدة: اليوم، الترتيب، المكان، المحافظة، خط العرض، خط الطول. */
+function planCsv() {
+  const rows = [['اليوم', 'الترتيب', 'المكان', 'المحافظة', 'خط العرض', 'خط الطول']];
+  planState.groups.forEach(function (group, day) {
+    group.forEach(function (id, slot) {
+      const coords = coordsOf(id) || [0, 0];
+      rows.push([
+        String(day + 1),
+        String(slot + 1),
+        nameOf(id),
+        regionOf(id),
+        String(coords[0]),
+        String(coords[1])
+      ]);
+    });
+  });
+  return rows.map(function (row) {
+    return row.map(function (cell) {
+      return '"' + String(cell).replace(/"/g, '""') + '"';
+    }).join(',');
+  }).join('\r\n');
+}
+
+function downloadCsv() {
+  const blob = new Blob(['\ufeff' + planCsv()], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'misr360-plan.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 1000);
+  toast('الخطة نزلت كملف CSV يفتح في إكسل.');
 }
 
 function printPlan(compact, silent) {

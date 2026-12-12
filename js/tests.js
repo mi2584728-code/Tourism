@@ -228,6 +228,15 @@ function testMerge() {
   buildScene(findLandmark('giza'));
 }
 
+// ١٩) تصدير الخطة CSV فيه صف لكل مكان (٢٧٤)
+function testCsv() {
+  const csv = planCsv();
+  const lines = csv.split('\r\n');
+  const places = planState.groups.reduce(function (sum, group) { return sum + group.length; }, 0);
+  check('ملف CSV فيه صف عناوين وصف لكل مكان', lines.length === places + 1, lines.length + ' سطر / ' + places + ' مكان');
+  check('ملف CSV فيه أعمدة الإحداثيات', lines[0].indexOf('خط العرض') !== -1 && lines[0].indexOf('خط الطول') !== -1, lines[0]);
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -256,7 +265,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
