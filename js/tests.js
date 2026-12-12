@@ -327,6 +327,35 @@ function testRouteMap() {
   check('خريطة المسار بتكتب المسافة الكلية', html.indexOf('إجمالي التنقل') !== -1, html.length + ' حرف');
 }
 
+// ٢٧) ترتيب التركيز ومؤشر التحميل والتكبير ٢٠٠٪ (٢٩٥، ٢٨٣، ٢٩٦)
+function testFocusAndLoader() {
+  const positive = Array.prototype.slice.call(document.querySelectorAll('[tabindex]')).filter(function (element) {
+    return Number(element.getAttribute('tabindex')) > 0;
+  });
+  check('مفيش tabindex موجب بيكسر ترتيب التركيز', positive.length === 0, String(positive.length));
+
+  const focusables = Array.prototype.slice.call(
+    document.querySelectorAll('#planSheet button, #planSheet input, #planSheet select')
+  ).filter(function (element) {
+    return element.offsetParent !== null;
+  });
+  /* بنسمح إن عنصرين في نفس الصف يبقوا بنفس الارتفاع تقريبًا (فرق ٣٠ بكسل). */
+  const tops = focusables.map(function (element) { return element.getBoundingClientRect().top; });
+  let jumps = 0;
+  for (let i = 1; i < tops.length; i++) {
+    if (tops[i] < tops[i - 1] - 30) {
+      jumps++;
+    }
+  }
+  check('ترتيب التركيز في لوحة الخطة من فوق لتحت', jumps === 0, jumps + ' قفزة / ' + focusables.length + ' عنصر');
+
+  const loader = document.getElementById('loader');
+  check('مؤشر التحميل موجود وليه نص', !!loader && loader.textContent.trim().length > 0);
+
+  const overflow = document.documentElement.scrollWidth - window.innerWidth;
+  check('مفيش تمرير أفقي في الصفحة', overflow <= 2, String(overflow));
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -355,7 +384,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
