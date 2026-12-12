@@ -127,19 +127,59 @@ function testQuality() {
   updateQualityButtons();
 }
 
+// ١٢) الكاميرا في الوضعين: سحب بيلف، عجلة بتقرّب، والمشي بيحرك المكان
+function testCameraInputs() {
+  setCameraMode(camera, 'orbit');
+  const yawBefore = camera.orbit.yaw;
+  rotateCamera(camera, 40, 0);
+  check('سحب الماوس/اللمس بيلف الكاميرا', Math.abs(camera.orbit.yaw - yawBefore) > 0.01);
+
+  const distanceBefore = camera.orbit.distance;
+  zoomCamera(camera, 200);
+  check('عجلة الماوس بتقرّب وتبعّد', Math.abs(camera.orbit.distance - distanceBefore) > 0.5);
+
+  // التقريب ليه حد أدنى وحد أقصى، فمش بيدخل جوّه المكان ولا بيهرب لبعيد
+  zoomCamera(camera, 100000);
+  const far = camera.orbit.distance;
+  zoomCamera(camera, -100000);
+  const near = camera.orbit.distance;
+  check('التقريب محدود بحد أدنى وأقصى', far > near && near > 0);
+
+  setCameraMode(camera, 'walk');
+  const walkBefore = camera.walk.pos.slice();
+  walkCamera(camera, 1, 0, 0.5);
+  const moved = Math.hypot(camera.walk.pos[0] - walkBefore[0], camera.walk.pos[1] - walkBefore[1]);
+  check('وضع المشي بيحرك الكاميرا', camera.mode === 'walk' && moved > 0.1);
+
+  setCameraMode(camera, 'orbit');
+  resetCamera(camera, state.landmark.camera);
+}
+
+/* ١٣) زرار الرجوع في المتصفح: الرجوع بيغيّر الهاش، والصفحة بتسمع التغيير
+   وبتفتح المكان الجديد — بنجرّبEventListener نفسه بـ hashchange مستعار
+   عشان الاختبار ما يعملش تنقّل حقيقي. */
+function testBackButton() {
+  loadLandmark('luxor');
+  check('فتح مكان بيغيّر الهاش', location.hash === '#luxor', location.hash);
+
+  location.hash = '#giza';
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  check('الرجوع بالهاش بيفتح المكان الصح', state.landmark.id === 'giza', state.landmark.id);
+}
+
+// لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
+function runSafely(testFunction) {
+  try {
+    testFunction();
+  } catch (error) {
+    check('اختبار وقع: ' + testFunction.name, false, error.message);
+  }
+}
+
 function runTests() {
-  testScenes();
-  testData();
-  testShadow();
-  testStorage();
-  testHash();
-  testPrintSheet();
-  testQr();
-  testEscape();
-  testDistribute();
-  testDistance();
-  testA11y();
-  testQuality();
+  [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
+    testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
+    testBackButton].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
