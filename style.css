@@ -2074,7 +2074,7 @@ body.page {
 .how-to p { line-height: 1.9; }
 
 /* موبايل ضيق: صف الأماكن يفضل سطر واحد بيتزحلق بدل ما يتلخبط مع أزرار التحكم */
-@media (max-width: 430px) {
+@media (max-width: 520px) {
   .topbar { padding: 8px 10px 6px; gap: 8px; }
   .brand-text { font-size: 15px; }
   .brand-text small { font-size: 9.5px; }
