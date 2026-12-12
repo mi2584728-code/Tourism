@@ -758,3 +758,80 @@ button {
     transition: none;
   }
 }
+
+/* ------------------------------- البوصلة والمقياس ------------------------------- */
+.compass {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: 96px;
+  color: var(--cream);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.scale {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: 68px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cream);
+  font-size: 11px;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.scale-bar {
+  display: block;
+  height: 6px;
+  border: 1.5px solid var(--cream);
+  border-top: 0;
+  width: 90px;
+}
+
+/* ------------------------------- إشعار قصير ------------------------------- */
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 150px;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 80vw;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(13, 11, 8, 0.86);
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  color: var(--cream);
+  font-size: 13px;
+  z-index: 30;
+}
+
+/* ستارة الانتقال بين المشاهد */
+.veil {
+  position: fixed;
+  inset: 0;
+  background: #0d0b08;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 25;
+}
+
+.veil.is-on {
+  opacity: 1;
+}
+
+/* أزرار التحكم بتلف على أكتر من سطر على الموبايل */
+.hud {
+  flex-wrap: wrap;
+  max-width: min(78vw, 620px);
+}
+
+@media (max-width: 520px) {
+  .hud { max-width: 64vw; gap: 6px; }
+  .compass { bottom: 120px; }
+  .scale { bottom: 94px; }
+}

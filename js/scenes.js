@@ -61,6 +61,18 @@ function noShadow(world) {
   world.objects[world.objects.length - 1].noShadow = true;
 }
 
+// بنعلّم آخر جسم إنه فانوس: بينوّر لوحده بالليل (بيترسم من غير إضاءة)
+function glow(world) {
+  world.objects[world.objects.length - 1].glow = true;
+}
+
+// فانوس: كرة لونها دافي على ارتفاع معين
+function addLantern(world, x, y, z) {
+  addSphere(world, [1.0, 0.92, 0.66], x, y, z, 1.4, 1.7, 1.4);
+  glow(world);
+  noShadow(world);
+}
+
 // كرة: الحجم هنا قطر الكرة في كل اتجاه
 function addSphere(world, color, x, y, z, sx, sy, sz) {
   add(world, MESHES.sphere, color, x, y, z, sx, sy, sz);

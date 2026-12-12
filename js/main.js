@@ -15,6 +15,15 @@ const stickBox = document.getElementById('stick');
 const stickKnob = document.getElementById('stickKnob');
 const loader = document.getElementById('loader');
 const fallback = document.getElementById('fallback');
+const veil = document.getElementById('veil');
+const compassBox = document.getElementById('compass');
+const scaleBar = document.getElementById('scaleBar');
+const scaleText = document.getElementById('scaleText');
+const tourButton = document.getElementById('tourBtn');
+const quickButton = document.getElementById('quickBtn');
+const lowButton = document.getElementById('lowBtn');
+const timeButton = document.getElementById('timeBtn');
+const toastBox = document.getElementById('toast');
 
 /* ------------------------------ الشيدرز ------------------------------ */
 
@@ -137,25 +146,64 @@ void main() {
 }
 `;
 
-// شيدر السماء: مستطيل بيغطي الشاشة، لونه بيتدرج من فوق لتحت
+// شيدر السماء: مستطيل بيغطي الشاشة، وكل بكسل بيحسب شعاعه في العالم
+// عشان التدرج والشمس والنجوم يتحركوا مع الكاميرا مش مع الشاشة.
 const SKY_VERTEX_SHADER = `
 attribute vec2 aPosition;
-varying float vHeight;
+varying vec2 vNdc;
 
 void main() {
-  vHeight = aPosition.y * 0.5 + 0.5;
+  vNdc = aPosition;
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }
 `;
 
 const SKY_FRAGMENT_SHADER = `
 precision mediump float;
-varying float vHeight;
+
+varying vec2 vNdc;
+
 uniform vec3 uTopColor;
 uniform vec3 uBottomColor;
+uniform vec3 uSunColor;
+uniform vec3 uSunDirection;
+uniform vec3 uRight;
+uniform vec3 uUp;
+uniform vec3 uForward;
+uniform float uFovTan;
+uniform float uAspect;
+uniform float uNight;
+
+// دالة عشوائية صغيرة: نفس المدخل بيدي نفس الرقم، عشان النجوم تبقى ثابتة.
+// بنستخدم ٣ معاملات مختلفة عشان النجوم تتنثر ومتصفش في خطوط قطرية.
+float starHash(vec3 p) {
+  return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+}
 
 void main() {
-  gl_FragColor = vec4(mix(uBottomColor, uTopColor, vHeight), 1.0);
+  // شعاع الكاميرا عبر البكسل = قدام + يمين × x + فوق × y
+  vec3 dir = normalize(uForward
+    + uRight * (vNdc.x * uFovTan * uAspect)
+    + uUp * (vNdc.y * uFovTan));
+
+  // التدرج بيتبع ارتفاع الشعاع فوق الأفق
+  float height = clamp(dir.y * 6.0 + 0.02, 0.0, 1.0);
+  vec3 color = mix(uBottomColor, uTopColor, height);
+
+  // قرص الشمس وتوهجها حولين المكان اللي هي فيه
+  float sunAmount = max(dot(dir, uSunDirection), 0.0);
+  color += uSunColor * pow(sunAmount, 220.0) * 1.5;
+  color += uSunColor * pow(sunAmount, 10.0) * 0.20;
+
+  // نجوم بالليل: شبكة في السما، وأي خلية رقمها قريب من ١ تبقى نجمة
+  if (uNight > 0.02) {
+    vec3 cell = floor(dir * 260.0);
+    float star = step(0.994, starHash(cell));
+    float fade = smoothstep(0.0, 0.35, uNight) * smoothstep(0.02, 0.30, dir.y);
+    color += vec3(star * fade);
+  }
+
+  gl_FragColor = vec4(color, 1.0);
 }
 `;
 
@@ -166,7 +214,15 @@ const gl = canvas.getContext('webgl', { antialias: true });
 const camera = createCamera();
 const state = {
   landmark: LANDMARKS[0],
-  world: null
+  world: null,
+  hour: 12,             // الساعة اللي بنحسب عليها الإضاءة
+  hourMode: 'auto',     // auto = ساعة الزائر، أو وقت ثابت من زرار الوقت
+  manualHour: 12,
+  timeIndex: 0,
+  tourMode: null,       // 'tour' جولة، 'quick' زيارة سريعة
+  tourClock: 0,
+  lowAngle: false,
+  fov: Math.PI / 3
 };
 
 const keys = {};
@@ -198,7 +254,10 @@ function setupWebGL() {
     'uLightDirection', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
   ]);
 
-  skyUniforms = getUniforms(gl, skyProgram, ['uTopColor', 'uBottomColor']);
+  skyUniforms = getUniforms(gl, skyProgram, [
+    'uTopColor', 'uBottomColor', 'uSunColor', 'uSunDirection',
+    'uRight', 'uUp', 'uForward', 'uFovTan', 'uAspect', 'uNight'
+  ]);
 
   // كل شكل بيترفع على الكارت مرة واحدة وبيتخزن جوه نفسه
   Object.keys(MESHES).forEach(function (name) {
@@ -217,14 +276,25 @@ function setupWebGL() {
   gl.clearColor(0, 0, 0, 1);
 }
 
-// بنجهّز مشهد المعلم المختار
-function loadLandmark(id) {
-  const landmark = findLandmark(id);
+// بنبني المشهد: الجيومترى + الكاميرا + التبويبات + الكارت
+function buildScene(landmark) {
   const world = createWorld();
   landmark.build(world);
 
+  // فوانيس للوضع الليلي: لو المشهد ملوش فوانيس بنحط اتنين جنب الهدف
+  const hasLantern = world.objects.some(function (object) {
+    return object.glow;
+  });
+  if (!hasLantern) {
+    const spot = landmark.camera.target;
+    addLantern(world, spot[0] - 9, 3.4, spot[2] + 12);
+    addLantern(world, spot[0] + 9, 3.4, spot[2] + 12);
+  }
+
   state.landmark = landmark;
   state.world = world;
+  state.lowAngle = false;
+  lowButton.setAttribute('aria-pressed', 'false');
 
   resetCamera(camera, landmark.camera);
   renderTabs();
@@ -234,6 +304,28 @@ function loadLandmark(id) {
   if (location.hash !== '#' + landmark.id) {
     history.replaceState(null, '', '#' + landmark.id);
   }
+
+  // بنفتكر آخر مكان، عشان الزائر يرجع يفتح عليه المرة الجاية
+  try {
+    localStorage.setItem('misr360.lastPlace', landmark.id);
+  } catch (error) {
+    // التخزين ممكن يكون مقفول في التصفح الخاص، ومش مشكلة
+  }
+}
+
+/* فتح مكان. لو fade موجود، بنغطي الشاشة بستارة ونبدّل المشهد في النص،
+   فالانتقال يبان ناعم بدل قطع مفاجئ. */
+function loadLandmark(id, options) {
+  const landmark = findLandmark(id) || LANDMARKS[0];
+  if (!(options && options.fade)) {
+    buildScene(landmark);
+    return;
+  }
+  veil.classList.add('is-on');
+  setTimeout(function () {
+    buildScene(landmark);
+    veil.classList.remove('is-on');
+  }, 300);
 }
 
 /* ------------------------------ الرسم ------------------------------ */
@@ -249,14 +341,31 @@ function resizeCanvas() {
   gl.viewport(0, 0, canvas.width, canvas.height);
 }
 
-function drawSky(landmark) {
+// أساس الكاميرا: قدام ويمين وفوق. بنستخدمه في شيدر السماء عشان كل بكسل
+// يعرف شعاعه في العالم.
+function cameraBasis() {
+  const forward = vecNormalize(vecSubtract(camera.target, camera.eye));
+  const right = vecNormalize(vecCross(forward, [0, 1, 0]));
+  const up = vecCross(right, forward);
+  return { forward: forward, right: right, up: up };
+}
+
+function drawSky(lighting, basis) {
   gl.useProgram(skyProgram);
   const position = gl.getAttribLocation(skyProgram, 'aPosition');
   gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-  gl.uniform3fv(skyUniforms.uTopColor, landmark.sky.top);
-  gl.uniform3fv(skyUniforms.uBottomColor, landmark.sky.bottom);
+  gl.uniform3fv(skyUniforms.uTopColor, lighting.skyTop);
+  gl.uniform3fv(skyUniforms.uBottomColor, lighting.skyBottom);
+  gl.uniform3fv(skyUniforms.uSunColor, lighting.color);
+  gl.uniform3fv(skyUniforms.uSunDirection, lighting.sun);
+  gl.uniform3fv(skyUniforms.uRight, basis.right);
+  gl.uniform3fv(skyUniforms.uUp, basis.up);
+  gl.uniform3fv(skyUniforms.uForward, basis.forward);
+  gl.uniform1f(skyUniforms.uFovTan, Math.tan(state.fov / 2));
+  gl.uniform1f(skyUniforms.uAspect, canvas.width / Math.max(1, canvas.height));
+  gl.uniform1f(skyUniforms.uNight, lighting.night);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
 }
 
@@ -275,18 +384,18 @@ function shadowMatrix(lightDirection) {
   ]);
 }
 
-function drawObjects(landmark, viewProjection) {
+function drawObjects(landmark, viewProjection, lighting) {
   gl.useProgram(mainProgram);
   gl.uniformMatrix4fv(mainUniforms.uViewProjection, false, viewProjection);
-  gl.uniform3fv(mainUniforms.uLightDirection, landmark.light.dir);
-  gl.uniform3fv(mainUniforms.uLightColor, landmark.light.color);
-  gl.uniform1f(mainUniforms.uAmbient, landmark.light.ambient);
-  gl.uniform3fv(mainUniforms.uFogColor, landmark.fog.color);
+  gl.uniform3fv(mainUniforms.uLightDirection, lighting.dir);
+  gl.uniform3fv(mainUniforms.uLightColor, lighting.color);
+  gl.uniform1f(mainUniforms.uAmbient, lighting.ambient);
+  gl.uniform3fv(mainUniforms.uFogColor, lighting.fog);
   gl.uniform1f(mainUniforms.uFogNear, landmark.fog.near);
   gl.uniform1f(mainUniforms.uFogFar, landmark.fog.far);
   gl.uniform3fv(mainUniforms.uCameraPosition, camera.eye);
 
-  const shadow = shadowMatrix(landmark.light.dir);
+  const shadow = shadowMatrix(lighting.dir);
 
   state.world.objects.forEach(function (object) {
     if (object.mesh === MESHES.water) {
@@ -308,10 +417,20 @@ function drawObjects(landmark, viewProjection) {
     gl.uniform3fv(mainUniforms.uColor, object.color);
     gl.uniform1f(mainUniforms.uFlat, 0);
     gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+
+    // الفوانيس بالليل: بنرسمها من غير إضاءة وبلون أقوى، فتبان منوّرة
+    if (object.glow && lighting.night > 0.25) {
+      const bright = object.color.map(function (channel) {
+        return Math.min(1, channel * (1 + lighting.night * 1.2));
+      });
+      gl.uniform3fv(mainUniforms.uColor, bright);
+      gl.uniform1f(mainUniforms.uFlat, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, object.mesh.buffer.count);
+    }
   });
 }
 
-function drawWater(landmark, viewProjection, seconds) {
+function drawWater(landmark, viewProjection, seconds, lighting) {
   if (!state.world.water) {
     return;
   }
@@ -323,9 +442,9 @@ function drawWater(landmark, viewProjection, seconds) {
   gl.uniform3fv(waterUniforms.uDeepColor, water.deep || [0.03, 0.22, 0.34]);
   gl.uniform3fv(waterUniforms.uShallowColor, water.shallow || [0.12, 0.62, 0.66]);
   gl.uniform1f(waterUniforms.uWaveScale, water.waves === undefined ? 1 : water.waves);
-  gl.uniform3fv(waterUniforms.uLightDirection, landmark.light.dir);
+  gl.uniform3fv(waterUniforms.uLightDirection, lighting.dir);
   gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
-  gl.uniform3fv(waterUniforms.uFogColor, landmark.fog.color);
+  gl.uniform3fv(waterUniforms.uFogColor, lighting.fog);
   gl.uniform1f(waterUniforms.uFogNear, landmark.fog.near);
   gl.uniform1f(waterUniforms.uFogFar, landmark.fog.far);
 
@@ -349,20 +468,25 @@ function draw(seconds) {
      ولو بقت أقل من 50 درجة بنوسّع الرأسي لحد ما ترجع 50. */
   const horizontal = 2 * Math.atan(Math.tan(camera.fov / 2) * aspect);
   const fov = horizontal < 0.87 ? 2 * Math.atan(Math.tan(0.435) / aspect) : camera.fov;
+  state.fov = fov;
   const projection = mat4Perspective(fov, aspect, 0.1, 500);
   const viewProjection = mat4Multiply(projection, cameraView(camera));
+
+  // الإضاءة بتتحسب من ساعة الزائر، فالضوء والظل بيتحركوا مع الوقت
+  const lighting = lightingFor(landmark, state.hour);
+  const basis = cameraBasis();
 
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
   // السماء الأول، من غير اختبار عمق عشان تغطي الشاشة كلها
   gl.disable(gl.DEPTH_TEST);
   gl.depthMask(false);
-  drawSky(landmark);
+  drawSky(lighting, basis);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
 
-  drawObjects(landmark, viewProjection);
-  drawWater(landmark, viewProjection, seconds);
+  drawObjects(landmark, viewProjection, lighting);
+  drawWater(landmark, viewProjection, seconds, lighting);
 }
 
 /* ------------------------------ الحلقة ------------------------------ */
@@ -372,10 +496,93 @@ function frame(now) {
   const delta = lastTime ? Math.min(0.05, seconds - lastTime) : 0;
   lastTime = seconds;
 
+  updateHour();
   updateMovement(delta);
+  updateTour(delta);
   draw(seconds);
+  updateCompass();
+  updateScale();
 
   requestAnimationFrame(frame);
+}
+
+// الساعة اللي بنحسب عليها: ساعة الزائر الحقيقية، أو وقت ثابت لو اختار وقت
+function updateHour() {
+  state.hour = state.hourMode === 'auto' ? localHour() : state.manualHour;
+}
+
+/* الجولة التلقائية والزيارة السريعة:
+   - tour: بيلف حوالين كل الأماكن لوحده.
+   - quick: ٣٠ ثانية على أهم مكان، بكاميرا بتلف أسرع. */
+function updateTour(delta) {
+  if (!state.tourMode) {
+    return;
+  }
+  state.tourClock += delta;
+  camera.orbit.yaw += delta * (state.tourMode === 'quick' ? 0.42 : 0.16);
+  updateCamera(camera);
+
+  if (state.tourMode === 'quick' && state.tourClock > 30) {
+    stopTour();
+    showToast('خلصت الزيارة السريعة. جرّب باقي الأماكن من التبويبات فوق.');
+    return;
+  }
+  if (state.tourMode === 'tour' && state.tourClock > 11) {
+    state.tourClock = 0;
+    const index = LANDMARKS.indexOf(state.landmark);
+    loadLandmark(LANDMARKS[(index + 1) % LANDMARKS.length].id, { fade: true });
+  }
+}
+
+function startTour(mode) {
+  state.tourMode = mode;
+  state.tourClock = 0;
+  if (mode === 'quick') {
+    loadLandmark('giza', { fade: true });
+    showToast('زيارة سريعة ٣٠ ثانية: بنلف حوالين الأهرامات.');
+  } else {
+    showToast('جولة تلقائية بين الأماكن. أي لمسة بتوقفها.');
+  }
+  tourButton.setAttribute('aria-pressed', mode === 'tour' ? 'true' : 'false');
+}
+
+function stopTour() {
+  state.tourMode = null;
+  state.tourClock = 0;
+  tourButton.setAttribute('aria-pressed', 'false');
+}
+
+// البوصلة: بيلف عكس الكاميرا، فسهم الشمال بيفضل في اتجاه الشمال الحقيقي
+function updateCompass() {
+  const yaw = camera.mode === 'orbit' ? camera.orbit.yaw : camera.walk.yaw;
+  compassBox.style.transform = 'rotate(' + (yaw * 180 / Math.PI) + 'deg)';
+}
+
+/* مقياس الرسم: بنحسب كام متر بيمثله البكسل عند مسافة الهدف،
+   وبعدين نختار أقرب رقم مدور ونرسم شريط بالمقاس ده. */
+function updateScale() {
+  const distance = camera.mode === 'orbit' ? camera.orbit.distance : 34;
+  const metersPerPixel = (2 * Math.tan(state.fov / 2) * distance) / Math.max(1, canvas.clientHeight);
+  const wanted = 90 * metersPerPixel;
+  const steps = [5, 10, 25, 50, 100, 200, 500];
+  let chosen = steps[0];
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] <= wanted) {
+      chosen = steps[i];
+    }
+  }
+  scaleBar.style.width = Math.round(chosen / metersPerPixel) + 'px';
+  scaleText.textContent = arabicNumber(chosen) + ' م';
+}
+
+let toastTimer = null;
+function showToast(text) {
+  toastBox.textContent = text;
+  toastBox.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toastBox.hidden = true;
+  }, 4500);
 }
 
 // حركة المشي: الكيبورد + عصاية اللمس
@@ -492,6 +699,57 @@ function updateModeButton() {
   }
 }
 
+/* ------------------------------ أدوات الواجهة ------------------------------ */
+
+// أوقات جاهزة للزائر: تلقائي (ساعته) أو وقت ثابت يختاره
+const TIME_MODES = [
+  { id: 'auto', label: 'الوقت: تلقائي' },
+  { id: 'noon', label: 'الوقت: نهار', hour: 12 },
+  { id: 'sunset', label: 'الوقت: غروب', hour: 18.2 },
+  { id: 'night', label: 'الوقت: ليل', hour: 21.5 }
+];
+
+function cycleTime() {
+  state.timeIndex = (state.timeIndex + 1) % TIME_MODES.length;
+  const mode = TIME_MODES[state.timeIndex];
+  state.hourMode = mode.id;
+  state.manualHour = mode.hour;
+  timeButton.textContent = mode.label;
+  timeButton.setAttribute('aria-pressed', mode.id === 'night' ? 'true' : 'false');
+}
+
+// زاوية منخفضة: الكاميرا تنزل قريب من الأرض فالمباني تبان أضخم
+function toggleLowAngle() {
+  const preset = state.landmark.camera;
+  state.lowAngle = !state.lowAngle;
+  if (state.lowAngle) {
+    camera.orbit.pitch = 0.03;
+    camera.orbit.distance = preset.distance * 0.6;
+    camera.orbit.target[1] = preset.target[1] * 0.4;
+  } else {
+    camera.orbit.pitch = preset.pitch;
+    camera.orbit.distance = preset.distance;
+    camera.orbit.target[1] = preset.target[1];
+  }
+  updateCamera(camera);
+  lowButton.setAttribute('aria-pressed', state.lowAngle ? 'true' : 'false');
+}
+
+function setupHud() {
+  tourButton.addEventListener('click', function () {
+    if (state.tourMode === 'tour') {
+      stopTour();
+    } else {
+      startTour('tour');
+    }
+  });
+  quickButton.addEventListener('click', function () {
+    startTour('quick');
+  });
+  lowButton.addEventListener('click', toggleLowAngle);
+  timeButton.addEventListener('click', cycleTime);
+}
+
 /* ------------------------------ المدخلات ------------------------------ */
 
 function setupHint() {
@@ -509,6 +767,9 @@ function setupInput() {
   let pinchDistance = 0;
 
   canvas.addEventListener('pointerdown', function (event) {
+    if (state.tourMode) {
+      stopTour();          // الزائر مسك الكاميرا بنفسه، الجولة تقف
+    }
     canvas.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.size === 2) {
@@ -627,8 +888,34 @@ function start() {
   setupWebGL();
   setupInput();
   setupHint();
-  loadLandmark((location.hash || '#giza').slice(1));
+  setupHud();
+
+  // ممكن نثبّت الساعة من اللينك (?hour=21) للاختبار أو للعرض
+  const params = new URLSearchParams(location.search);
+  const forcedHour = parseFloat(params.get('hour'));
+  if (!isNaN(forcedHour)) {
+    state.hourMode = 'manual';
+    state.manualHour = forcedHour;
+  }
+
+  // آخر مكان زاره الزائر، وإلا المكان اللي في اللينك، وإلا الجيزة
+  let startId = (location.hash || '').slice(1);
+  if (!startId) {
+    try {
+      startId = localStorage.getItem('misr360.lastPlace') || '';
+    } catch (error) {
+      startId = '';
+    }
+  }
+  loadLandmark(startId || 'giza');
   updateModeButton();
+
+  // لينكات بتشغّل الجولة على طول: ?tour=1 جولة، ?quick=1 زيارة سريعة
+  if (params.get('tour') === '1') {
+    startTour('tour');
+  } else if (params.get('quick') === '1') {
+    startTour('quick');
+  }
 
   window.addEventListener('hashchange', function () {
     const id = location.hash.slice(1);
