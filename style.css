@@ -1827,3 +1827,50 @@ body.text-lg .hint {
 .skip-link:focus {
   top: 12px;
 }
+
+/* في وضع التصوير مفيش أي رسالة أو شرح على الشاشة */
+body.photo-mode .first-time,
+body.photo-mode .hint,
+body.photo-mode .loader {
+  display: none;
+}
+
+/* نافذة الفيديو التعريفي */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 4, 3, 0.9);
+}
+
+.video-modal[hidden] {
+  display: none;
+}
+
+.video-box {
+  position: relative;
+  width: min(960px, 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(200, 162, 74, 0.5);
+}
+
+.video-box video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-box .sheet-close {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 2;
+  background: rgba(13, 11, 8, 0.7);
+  border-radius: 50%;
+}

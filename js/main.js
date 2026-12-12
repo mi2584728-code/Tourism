@@ -745,6 +745,9 @@ function setupMenu() {
       document.body.classList.remove('photo-mode');
       showToast('رجعت الواجهة.');
     }
+    if (event.key === 'Escape') {
+      closeVideo();
+    }
     if (event.key === 'Escape' && !menuBox.hidden) {
       menuBox.hidden = true;
       menuButton.setAttribute('aria-expanded', 'false');
@@ -757,6 +760,11 @@ function setupMenu() {
       return;
     }
     const action = button.dataset.act;
+
+    if (action === 'video') {
+      openVideo();
+      return;
+    }
 
     if (action === 'fullscreen') {
       if (document.fullscreenElement) {
@@ -1360,6 +1368,26 @@ function setupPowerMode() {
   });
 }
 
+/* الفيديو التعريفي: بيتفتح في نافذة، وبيتوقف لما تتقفل. */
+function openVideo() {
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('tourVideo');
+  modal.hidden = false;
+  video.play().catch(function () {
+    // المتصفح ممكن يمنع التشغيل التلقائي، والمستخدم بيضغط تشغيل
+  });
+}
+
+function closeVideo() {
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('tourVideo');
+  if (!modal || modal.hidden) {
+    return;
+  }
+  video.pause();
+  modal.hidden = true;
+}
+
 /* سجل أخطاء بسيط (١٤٥): أي خطأ جافاسكريبت بيتسجل في آخر ٢٠ خطأ
    في الذاكرة المحلية، ويظهر في وضع الإثبات. */
 function setupErrorLog() {
@@ -1417,6 +1445,12 @@ function start() {
       setupInstallNotice();
       setupErrorLog();
       setupPowerMode();
+      document.getElementById('videoClose').addEventListener('click', closeVideo);
+      document.getElementById('videoModal').addEventListener('click', function (event) {
+        if (event.target.id === 'videoModal') {
+          closeVideo();
+        }
+      });
     } },
     { label: 'بنرسم المشهد…', run: function () {
       startScene();
@@ -1464,6 +1498,11 @@ function startScene() {
       loadLandmark(id);
     }
   });
+
+  // وضع التصوير من اللينك (?photo=1) — بيخفي الواجهة كلها للتصوير أو الفيديو
+  if (params.get('photo') === '1') {
+    document.body.classList.add('photo-mode');
+  }
 
   // لوحة خطة الرحلة موجودة في plan.js
   if (typeof setupPlan === 'function') {

@@ -37,6 +37,7 @@
     </div>
 
     <div class="menu" id="menu" hidden>
+      <button type="button" data-act="video">فيديو تعريفي (٣٠ ثانية)</button>
       <button type="button" data-act="fullscreen">ملء الشاشة</button>
       <button type="button" data-act="photo" aria-pressed="false">وضع التصوير (إخفاء الواجهة)</button>
       <button type="button" data-act="contrast" aria-pressed="false">تباين عالي</button>
@@ -209,5 +210,12 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+  <div class="video-modal" id="videoModal" hidden>
+    <div class="video-box">
+      <button class="sheet-close" id="videoClose" type="button" aria-label="إغلاق">×</button>
+      <video id="tourVideo" src="assets/video/tour-30.mp4" poster="assets/video/tour-poster.jpg" controls preload="none" playsinline></video>
+    </div>
+  </div>
+
 </body>
 </html>
