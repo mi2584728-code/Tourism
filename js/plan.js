@@ -301,6 +301,11 @@ function warnings() {
     if (group.length > 3) {
       list.push('اليوم ' + DAY_NAMES[day] + ' فيه ' + arabicNumber(group.length) + ' أماكن، ده مزدحم.');
     }
+    const km = dayDistance(group);
+    if (km > 250) {
+      list.push('اليوم ' + DAY_NAMES[day] + ' فيه ' + arabicNumber(Math.round(km)) +
+        ' كم سفر، ده يوم تنقّل طويل — ممكن تقسمه على يومين.');
+    }
     const hours = group.length * 2 + dayDistance(group) / 70;
     if (hours > 8) {
       list.push('اليوم ' + DAY_NAMES[day] + ' محتاج ' + arabicNumber(Math.round(hours)) + ' ساعات، أكتر من وقت يوم مريح (٨ ساعات).');
@@ -311,6 +316,39 @@ function warnings() {
       DAY_NAMES[Math.floor(planState.days / 2)] + ') بدل ما تزور كل يوم.');
   }
   return list;
+}
+
+/* اقتراح مكان قريب من خطة اليوم (٢٦٩): بنجيب أقرب مكان مش مختار
+   لأقرب مكان في الخطة، وبنضيفه في اليوم اللي فيه مكانه. */
+function suggestNearby() {
+  let best = null;
+  planState.groups.forEach(function (group, day) {
+    group.forEach(function (id) {
+      const from = coordsOf(id);
+      if (!from) {
+        return;
+      }
+      Object.keys(PLACE_INFO).forEach(function (otherId) {
+        if (planState.places.indexOf(otherId) !== -1 || !coordsOf(otherId)) {
+          return;
+        }
+        const km = distanceKm(from, coordsOf(otherId));
+        if (km < 15 && (!best || km < best.km)) {
+          best = { id: otherId, km: km, day: day };
+        }
+      });
+    });
+  });
+
+  if (!best) {
+    toast('مفيش مكان قريب من خطتك لسه. جرّب تضيف مكان كبير الأول.');
+    return;
+  }
+  planState.places.push(best.id);
+  recalculate();
+  renderAll();
+  toast('اقترحنا ' + nameOf(best.id) + ' (' + Math.round(best.km) + ' كم من خطة اليوم ' +
+    DAY_NAMES[best.day] + ').');
 }
 
 function mapsUrl(id) {
@@ -652,6 +690,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
       '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
       '<button class="btn-ghost" id="importPlan" type="button">استورد من لينك</button>' +
+      '<button class="btn-ghost" id="suggestNear" type="button">اقترح مكان قريب</button>' +
     '</div>';
 
   bindSheetEvents();
@@ -660,6 +699,7 @@ function renderSheet() {
 function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
+  document.getElementById('suggestNear').addEventListener('click', suggestNearby);
   document.getElementById('importPlan').addEventListener('click', function () {
     const link = window.prompt('الصق لينك الخطة اللي وصلك:');
     if (link) {

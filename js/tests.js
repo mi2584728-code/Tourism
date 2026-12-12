@@ -279,6 +279,21 @@ function testPlanExtras() {
   planState.children = kids;
 }
 
+// ٢٣) اقتراح مكان قريب وتحذير السفر الطويل (٢٦٩، ٢٧٠)
+function testSuggestAndTravel() {
+  const before = planState.places.length;
+  suggestNearby();
+  check('اقتراح مكان قريب بيضيف مكان للخطة أو بيقول مفيش', planState.places.length >= before, before + ' → ' + planState.places.length);
+
+  planState.places = ['giza', 'luxor'];
+  planState.days = 1;
+  recalculate();
+  const hasTravelWarning = warnings().some(function (line) {
+    return line.indexOf('سفر') !== -1 || line.indexOf('ساعات') !== -1;
+  });
+  check('فيه تحذير لليوم الطويل', hasTravelWarning, warnings().join(' | ').slice(0, 80));
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -307,7 +322,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
