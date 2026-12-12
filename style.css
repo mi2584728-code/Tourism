@@ -224,7 +224,7 @@ button {
 .hint {
   position: fixed;
   left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom));
+  bottom: calc(104px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 17;
   margin: 0;

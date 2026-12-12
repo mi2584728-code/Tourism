@@ -409,6 +409,12 @@ function renderTabs() {
     });
     tabsBox.appendChild(button);
   });
+
+  // بنخلي التبويب المختار يبان في وسط الشريط (مهم على الموبايل)
+  const active = tabsBox.querySelector('.tab.is-active');
+  if (active) {
+    tabsBox.scrollLeft = active.offsetLeft - tabsBox.clientWidth / 2 + active.clientWidth / 2;
+  }
 }
 
 function renderInfo() {
