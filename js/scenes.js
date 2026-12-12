@@ -18,6 +18,43 @@ const MESHES = {
   obelisk: shapeFrustum(0.28)
 };
 
+/* سحاب متحرك (٢٥٤) وطيور (٢٥٥): أجسام بتتحرك لوحدها في السما.
+   كل جسم بياخد مكانه الأصلي (home) وسرعة، والحلقة بتزحزحه كل إطار. */
+function addDrift(world, mesh, color, x, y, z, sx, sy, sz, speed) {
+  add(world, mesh, color, x, y, z, sx, sy, sz);
+  const object = world.objects[world.objects.length - 1];
+  object.noShadow = true;
+  object.home = object.model;
+  object.drift = { speed: speed, span: 260, offset: 0 };
+}
+
+/* سحاب: سبع سحابات على ارتفاعات مختلفة، أشكالها مسطّحة وبيضاء. */
+function addClouds(world) {
+  /* كل سحابة ٣ صناديق فوق بعض بمقاسات مختلفة، فتبان كتلة ملبّدة
+     مش مستطيل مسطّح. الارتفاع عالي والمسافة بعيدة عشان تفضل في السما. */
+  const rows = [
+    [-150, 118, -300, 46, 3, 30, 1.6],
+    [-40, 140, -360, 60, 3.4, 40, 2.1],
+    [80, 108, -280, 36, 2.6, 24, 1.4],
+    [170, 152, -390, 66, 3.8, 34, 2.4],
+    [-200, 126, -180, 50, 3, 30, 1.8],
+    [20, 168, -420, 78, 4.2, 44, 2.7],
+    [210, 112, -230, 38, 2.4, 26, 1.5]
+  ];
+  rows.forEach(function (row) {
+    addDrift(world, MESHES.box, [1, 1, 1], row[0], row[1], row[2], row[3], row[4], row[5], row[6]);
+    addDrift(world, MESHES.box, [1, 1, 1], row[0] + row[3] * 0.35, row[1] + row[4] * 0.6, row[2], row[3] * 0.6, row[4] * 0.9, row[5] * 0.7, row[6]);
+    addDrift(world, MESHES.box, [1, 1, 1], row[0] - row[3] * 0.4, row[1] - row[4] * 0.35, row[2] + 4, row[3] * 0.55, row[4] * 0.8, row[5] * 0.65, row[6]);
+  });
+}
+
+/* طيور: ستة أشكال صغيرة عالية، أسرع من السحاب. */
+function addBirds(world) {
+  for (let i = 0; i < 6; i += 1) {
+    addDrift(world, MESHES.box, [0.16, 0.15, 0.16], -90 + i * 34, 40 + (i % 3) * 7, -70 - i * 12, 2.2, 0.5, 2.2, 6 + i);
+  }
+}
+
 /* مستويات التفصيل (٧٠): على الأجهزة الضعيفة بنستخدم أشكال بعدد أضلاع أقل
    لنفس الشكل، فالمشهد بيفضل هو هو بس بعدد مثلثات أقل. */
 const LOW_MESH = new Map([
@@ -580,7 +617,7 @@ const LANDMARKS = [
     build: buildGiza
   },
   {
-    id: 'luxor',
+    id: 'luxor', birds: true,
     name: 'معبد الأقصر',
     nameEn: 'Luxor Temple',
     taglineEn: 'A temple that has been in use for three thousand years',
@@ -662,7 +699,7 @@ const LANDMARKS = [
   }
   ,
   {
-    id: 'aswan',
+    id: 'aswan', birds: true,
     name: 'أسوان وجزيرة فيلة',
     nameEn: 'Aswan and Philae',
     taglineEn: 'Nubian colours on the Nile',

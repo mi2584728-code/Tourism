@@ -317,7 +317,7 @@ function mergeStatic(world) {
 
   world.objects.forEach(function (object) {
     // الفوانيس بتترسم مرتين (عادي + منوّر)، فبنسيبها لوحدها
-    if (object.glow) {
+    if (object.glow || object.drift) {
       return;
     }
     const key = object.mesh.count + '|' + object.color.join(',') + '|' + (object.noShadow ? 1 : 0);
@@ -329,7 +329,7 @@ function mergeStatic(world) {
 
   const merged = [];
   const kept = world.objects.filter(function (object) {
-    return object.glow;
+    return object.glow || object.drift;
   });
 
   groups.forEach(function (list) {
@@ -387,6 +387,10 @@ function worldFor(landmark) {
   const world = createWorld();
   landmark.build(world);
   mergeStatic(world);
+  addClouds(world);
+  if (landmark.birds) {
+    addBirds(world);
+  }
 
   // فوانيس للوضع الليلي: لو المشهد ملوش فوانيس بنحط اتنين جنب الهدف
   const hasLantern = world.objects.some(function (object) {
@@ -599,6 +603,21 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   });
 }
 
+/* حركة السحاب والطيور (٢٥٤، ٢٥٥): بنزحزح الجسم أفقياً، ولما يخرج من
+   حدود المشهد بنرجّعه للناحية التانية عشان الحركة تفضل مستمرة. */
+function driftObjects(world, delta) {
+  world.objects.forEach(function (object) {
+    if (!object.drift) {
+      return;
+    }
+    object.drift.offset += object.drift.speed * delta;
+    if (object.drift.offset > object.drift.span) {
+      object.drift.offset -= object.drift.span * 2;
+    }
+    object.model = mat4Multiply(mat4Translate(object.drift.offset, 0, 0), object.home);
+  });
+}
+
 function draw(seconds) {
   resizeCanvas();
   const landmark = state.landmark;
@@ -695,6 +714,9 @@ function frame(now) {
   updateHour();
   updateMovement(delta);
   updateTour(delta);
+  if (state.world) {
+    driftObjects(state.world, delta);
+  }
   draw(seconds);
   updateCompass();
   updateScale();
