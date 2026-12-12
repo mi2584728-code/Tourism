@@ -7,6 +7,11 @@ const PLAN_STORAGE_KEY = 'misr360.plan';
 const DAY_NAMES = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس', 'السابع'];
 const SLOT_NAMES = ['صباحًا', 'بعد الضهر', 'بالليل'];
 
+// الأرقام بالعربي زي باقي الواجهة (٣ بدل 3)
+function arabicNumber(value) {
+  return value.toLocaleString('ar-EG');
+}
+
 const planState = {
   selected: ['giza', 'luxor', 'sea', 'cairo'],
   days: 3
@@ -67,7 +72,7 @@ function buildPlanMarkup() {
       '</article>';
   }).join('');
 
-  const summary = planState.days + ' أيام · ' + places.length + ' أماكن';
+  const summary = arabicNumber(planState.days) + ' أيام · ' + arabicNumber(places.length) + ' أماكن';
 
   return '<p class="plan-summary">' + summary + '</p>' + daysMarkup;
 }
@@ -99,7 +104,7 @@ function printPlan() {
   sheet.innerHTML =
     '<header class="print-head">' +
       '<h1>خطة رحلتي في مصر</h1>' +
-      '<p>' + today + ' · ' + places.length + ' أماكن · ' + planState.days + ' أيام</p>' +
+      '<p>' + today + ' · ' + arabicNumber(places.length) + ' أماكن · ' + arabicNumber(planState.days) + ' أيام</p>' +
     '</header>' +
     buildPlanMarkup() +
     '<footer class="print-foot">اتعملت على موقع «مصر ٣٦٠» — تجربة سياحية ثلاثية الأبعاد</footer>';
@@ -143,7 +148,7 @@ function renderPicks() {
 }
 
 function renderDays() {
-  document.getElementById('daysOut').textContent = planState.days;
+  document.getElementById('daysOut').textContent = arabicNumber(planState.days);
 }
 
 function changeDays(step) {
