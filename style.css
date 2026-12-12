@@ -1793,3 +1793,18 @@ body.text-lg .sheet-note,
 body.text-lg .hint {
   font-size: 15px;
 }
+
+/* كود QR في ورقة الطباعة */
+.print-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 6px;
+  font-size: 11.5px;
+}
+
+.print-qr svg {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 auto;
+}

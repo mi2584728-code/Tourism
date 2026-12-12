@@ -714,7 +714,13 @@ function printPlan(compact) {
         (planState.notes[day] ? '<p>ملاحظة: ' + planState.notes[day] + '</p>' : '') +
         '</article>';
     }).join('') +
-    '<footer class="print-foot">اتعملت على موقع «مصر ٣٦٠» — ' + shareUrl() + '</footer>';
+    '<footer class="print-foot">' +
+      '<div class="print-qr">' +
+        (typeof qrSvg === 'function' ? qrSvg(shareUrl(), 104) : '') +
+        '<span>امسح الكود تفتح الخطة على الموبايل</span>' +
+      '</div>' +
+      '<p>اتعملت على موقع «مصر ٣٦٠» — ' + shareUrl() + '</p>' +
+    '</footer>';
   window.print();
 }
 

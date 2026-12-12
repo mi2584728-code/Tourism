@@ -63,6 +63,18 @@ function testPrintSheet() {
   check('ورقة الطباعة مفيهاش أزرار', sheet.querySelectorAll('button').length === 0);
 }
 
+// ٦ب) كود QR في ورقة الطباعة
+function testQr() {
+  const url = 'https://mi2584728-code.github.io/Tourism/?plan=giza&days=1';
+  const matrix = qrMatrix(url);
+  const size = matrix.length;
+  const finderOk = matrix[0][0] === 1 && matrix[0][6] === 1 && matrix[6][0] === 1 && matrix[1][1] === 0;
+  check('كود QR: مقاس سليم', size === 17 + 4 * Math.round((size - 17) / 4), size);
+  check('كود QR: أنماط الزوايا صح', finderOk);
+  const svg = qrSvg(url, 100);
+  check('كود QR: بيتحول لـSVG', svg.indexOf('<svg') === 0 && svg.indexOf('<rect') !== -1);
+}
+
 // ٧) التوزيع بيحط كل الأماكن على الأيام
 function testDistribute() {
   const ids = ['giza', 'cairo', 'luxor', 'aswan', 'sea'];
@@ -96,6 +108,7 @@ function runTests() {
   testStorage();
   testHash();
   testPrintSheet();
+  testQr();
   testDistribute();
   testDistance();
   testA11y();

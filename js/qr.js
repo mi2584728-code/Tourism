@@ -240,7 +240,8 @@ function placeFunctionPatterns(matrix, version) {
     });
   });
 
-  matrix[size - 8][8] = 1;
+  matrix[size - 8][8] = 1;   // الخلية الغامقة الثابتة
+  markReserved(matrix, size - 8, 8);
   reserveFormat(matrix);
 }
 
@@ -469,15 +470,19 @@ function qrMatrix(text) {
   return best;
 }
 
-/* بترسم الكود كـSVG جاهز للطباعة */
+/* بترسم الكود كـSVG جاهز للطباعة.
+   بنسيب هامش أبيض ٤ خلايا (quiet zone) لأن أي ماسح محتاجه عشان يقرأ الكود. */
 function qrSvg(text, sizePx) {
   const matrix = qrMatrix(text);
+  const margin = 4;
+  const total = matrix.length + margin * 2;
   const cells = matrix.map(function (row, rowIndex) {
     return row.map(function (cell, colIndex) {
-      return cell ? '<rect x="' + colIndex + '" y="' + rowIndex + '" width="1" height="1"/>' : '';
+      return cell ? '<rect x="' + (colIndex + margin) + '" y="' + (rowIndex + margin) + '" width="1" height="1"/>' : '';
     }).join('');
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + matrix.length + ' ' + matrix.length +
-    '" width="' + sizePx + '" height="' + sizePx + '" role="img" aria-label="كود QR للخطة"><rect width="100%" height="100%" fill="#fff"/>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total +
+    '" width="' + sizePx + '" height="' + sizePx + '" shape-rendering="crispEdges" role="img" aria-label="كود QR يفتح الخطة">' +
+    '<rect width="100%" height="100%" fill="#fff"/>' +
     '<g fill="#000">' + cells + '</g></svg>';
 }
