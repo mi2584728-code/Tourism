@@ -759,6 +759,36 @@ function renderInfo() {
     ? '<p class="info-note">الأسعار تقديرية (' + info.ticketDate + ') وبتتغير، راجع الموقع الرسمي قبل الزيارة. المعلومات التاريخية مبسطة لأغراض تعليمية.</p>'
     : '';
 
+  // الموسم، والأكل القريب، والأماكن اللي بعدها، والمواصلات
+  const seasonal = info && info.seasonal
+    ? '<p class="info-season"><b>أحسن موسم:</b> ' + info.seasonal + '</p>'
+    : '';
+
+  const food = info && info.food ? info.food.map(function (item) {
+    return '<li>' + item.name + ' — <span>' + item.note + '</span></li>';
+  }).join('') : '';
+
+  const transport = info && info.transport ? info.transport.map(function (row) {
+    const target = findLandmark(row.to);
+    const name = target ? target.name : row.to;
+    return '<li>إلى ' + name + ': ' + row.time + ' · ' + row.price + '</li>';
+  }).join('') : '';
+
+  const nearby = info && info.nearby ? info.nearby.map(function (id) {
+    const target = findLandmark(id);
+    if (!target) {
+      return '';
+    }
+    return '<a class="info-chip" href="#' + target.id + '">' + target.name + '</a>';
+  }).join('') : '';
+
+  // الخط الزمني: بنعرض المحطات اللي ليها علاقة بالمكان ده + المحطات العامة
+  const timeline = (typeof TIMELINE !== 'undefined' ? TIMELINE : []).filter(function (row) {
+    return !row.places || row.places.indexOf(landmark.id) !== -1;
+  }).map(function (row) {
+    return '<li><b>' + row.year + '</b> ' + row.text + '</li>';
+  }).join('');
+
   infoBox.innerHTML =
     '<button class="info-toggle" id="infoToggle" type="button" aria-expanded="true">' +
       '<span class="info-head"><small>' + landmark.region + '</small><strong>' + landmark.name + '</strong></span>' +
@@ -773,6 +803,13 @@ function renderInfo() {
       '<div class="photos">' + photos + '</div>' +
       '<p class="info-tip"><b>نصيحة:</b> ' + landmark.tip + '</p>' +
       (tips ? '<h3 class="info-h3">نصايح عملية</h3><ul class="info-list">' + tips + '</ul>' : '') +
+      seasonal +
+      (food ? '<h3 class="info-h3">أكل قريب</h3><ul class="info-list">' + food + '</ul>' : '') +
+      (transport ? '<h3 class="info-h3">المواصلات</h3><ul class="info-list">' + transport + '</ul>' : '') +
+      (nearby ? '<h3 class="info-h3">بعد كده زور</h3><p class="info-chips">' + nearby + '</p>' : '') +
+      (timeline ? '<details class="info-more"><summary>المكان في التاريخ</summary><ul class="info-list">' + timeline + '</ul></details>' : '') +
+      (typeof GLOSSARY !== 'undefined' ? '<details class="info-more"><summary>قاموس مصطلحات سياحية</summary><ul class="info-list">' +
+        GLOSSARY.map(function (row) { return '<li>' + row.ar + ' — ' + row.en + '</li>'; }).join('') + '</ul></details>' : '') +
       (sources ? '<h3 class="info-h3">المصادر</h3><ul class="info-list info-sources">' + sources + '</ul>' : '') +
       '<p class="info-links"><a class="info-link" href="' + scenePageLink(landmark) + '">صفحة المعلم الكاملة</a>' +
       '<a class="info-link" href="places.html">كل معالم مصر</a></p>' +

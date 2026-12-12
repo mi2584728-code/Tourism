@@ -148,6 +148,8 @@ list.forEach(function (place) {
     .replaceAll('{{MAP}}', mapLink)
     .replaceAll('{{ABOUT}}', about)
     .replaceAll('{{SCENE}}', scene)
+    .replaceAll('{{OGIMAGE}}', place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : 'https://mi2584728-code.github.io/Tourism/assets/icons/icon-512.png')
+    .replaceAll('{{OGURL}}', 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
     .replaceAll('{{JSONLD}}', jsonLd);
   fs.writeFileSync('place/' + place.id + '.html', html);
 });
