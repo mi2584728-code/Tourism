@@ -906,6 +906,10 @@ function setupMenu() {
       updateQualityButtons();
     }
 
+    if (action === 'download') {
+      downloadForOffline(button);
+    }
+
     if (action === 'shot') {
       saveSceneShot();
     }
@@ -1698,6 +1702,65 @@ function updateQualityButtons() {
     detailButton.textContent = state.quality.detail === 'low' ? 'تفاصيل أقل (جهاز ضعيف)' : 'تفاصيل أعلى';
     detailButton.setAttribute('aria-pressed', state.quality.detail === 'low' ? 'true' : 'false');
   }
+}
+
+
+/* تحميل الموقع للأوفلاين (٢٩٧ + ٢٩٨): بنحفظ الصفحات الأساسية وصور المعالم
+   اللي على الشاشة، وبنقول للزائر الحجم التقريبي اللي اتحفظ. */
+const OFFLINE_SHELL = [
+  './', 'index.html', 'places.html', 'how-to.html', 'privacy.html',
+  'credits.html', 'contribute.html', 'offline.html', 'style.css', 'manifest.webmanifest',
+  'js/min/math.js', 'js/min/gl.js', 'js/min/shapes.js', 'js/min/scenes.js',
+  'js/min/light.js', 'js/min/data.js', 'js/min/camera.js', 'js/min/plan.js',
+  'js/min/main.js', 'js/min/egypt-map.js', 'js/min/places-ui.js'
+];
+
+function offlinePhotos() {
+  const photos = state.landmark.photos || [];
+  return photos.map(function (photo) {
+    return photo.src;
+  });
+}
+
+function downloadForOffline(button) {
+  if (!('caches' in window)) {
+    showToast('المتصفح ده مش بيدعم التخزين للأوفلاين.');
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'بنحمّل…';
+  caches.open('misr360-v2').then(function (cache) {
+    const files = OFFLINE_SHELL.concat(offlinePhotos());
+    let done = 0;
+    let bytes = 0;
+    return Promise.all(files.map(function (file) {
+      return fetch(file).then(function (response) {
+        if (!response.ok) {
+          return null;
+        }
+        const clone = response.clone();
+        return cache.put(file, response).then(function () {
+          return clone.blob();
+        });
+      }).then(function (blob) {
+        done++;
+        bytes += blob ? blob.size : 0;
+      }).catch(function () {
+        done++;
+      });
+    })).then(function () {
+      const size = bytes > 1024 * 1024
+        ? (bytes / (1024 * 1024)).toFixed(1) + ' ميجا'
+        : Math.round(bytes / 1024) + ' كيلو';
+      button.textContent = 'حمّل للأوفلاين (' + size + ')';
+      button.disabled = false;
+      showToast('اتحفظ ' + arabicNumber(done) + ' ملف (' + size + ') وتقدر تفتح الموقع من غير نت.');
+    });
+  }).catch(function () {
+    button.textContent = 'حمّل للأوفلاين';
+    button.disabled = false;
+    showToast('التخزين مش متاح في المتصفح ده.');
+  });
 }
 
 /* حالة الأوفلاين: بنقرا الكاش الفعلي بتاع الـService Worker
