@@ -50,6 +50,9 @@ const html = `<!DOCTYPE html>
   <main class="credits">
     <p>عدد الصور: ${places.filter(function (p) { return p.photo; }).length + landmarkCredits.length}</p>
 
+    <p class="thanks">شكر خاص لكل المصورين اللي صورهم هنا: كل صورة من ويكيميديا كومنز بترخيص حر،
+    واسم المصور مكتوب جنبها. من غير شغلهم ده المشروع كان هيفضل رسومات بس.</p>
+
     <h2>صور المعالم الثمانية</h2>
     <table>
       <thead><tr><th>الصورة</th><th>المصور</th><th>الترخيص</th><th>المصدر</th></tr></thead>

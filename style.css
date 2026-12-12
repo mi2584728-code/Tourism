@@ -1926,3 +1926,57 @@ body.photo-mode .loader {
   padding: 8px 14px;
   font-size: 14px;
 }
+
+/* سطر شكر المصورين في صفحة الحقوق */
+.thanks {
+  max-width: 720px;
+  margin: 10px auto 18px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--gold);
+  background: rgba(200, 162, 74, 0.1);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+/* صفحة الحقوق: نفس هوية الموقع، وبعمود مقروء على الشاشة الكبيرة */
+body.page {
+  background: var(--ink);
+  color: var(--cream);
+  overflow: auto;
+  height: auto;
+}
+
+.page-head,
+.credits {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+.page-head h1 {
+  margin: 12px 0 6px;
+  font-size: 26px;
+}
+
+.page-head p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.page-head .back {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.credits h2 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+.credits p {
+  font-size: 14px;
+}
