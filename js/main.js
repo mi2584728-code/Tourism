@@ -1378,6 +1378,16 @@ function startScene() {
   if (typeof setupPlan === 'function') {
     setupPlan();
   }
+
+  // اختبارات سريعة: ?test=1 (بتفتح js/tests.js وبتشغلها)
+  if (params.get('test') === '1') {
+    const script = document.createElement('script');
+    script.src = 'js/tests.js';
+    script.onload = function () {
+      runTests();
+    };
+    document.body.appendChild(script);
+  }
 }
 
 start();
