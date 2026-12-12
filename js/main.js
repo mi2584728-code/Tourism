@@ -76,6 +76,7 @@ attribute vec3 aNormal;
 uniform mat4 uModel;
 uniform mat4 uViewProjection;
 uniform float uTime;
+uniform float uWaveScale;       // 1 = بحر مفتوح، أقل = ميه ضحلة زي بحيرات الملح
 
 varying vec3 vNormal;
 varying vec3 vWorld;
@@ -85,13 +86,13 @@ void main() {
   vec4 world = uModel * vec4(aPosition, 1.0);
 
   // موجتين باتجاهين مختلفين، والوقت بيزوّد الطور فتبان متحركة
-  float wave1 = sin(world.x * 0.22 + uTime * 0.9) * 0.5;
-  float wave2 = sin(world.z * 0.16 - uTime * 0.7) * 0.4;
+  float wave1 = sin(world.x * 0.22 + uTime * 0.9) * 0.5 * uWaveScale;
+  float wave2 = sin(world.z * 0.16 - uTime * 0.7) * 0.4 * uWaveScale;
   world.y += wave1 + wave2;
 
   // ميل السطح = مشتقة الموجة بالنسبة للمكان
-  float slopeX = cos(world.x * 0.22 + uTime * 0.9) * 0.22 * 0.5;
-  float slopeZ = cos(world.z * 0.16 - uTime * 0.7) * 0.16 * 0.4;
+  float slopeX = cos(world.x * 0.22 + uTime * 0.9) * 0.22 * 0.5 * uWaveScale;
+  float slopeZ = cos(world.z * 0.16 - uTime * 0.7) * 0.16 * 0.4 * uWaveScale;
   vNormal = normalize(vec3(-slopeX, 1.0, -slopeZ));
 
   vWorld = world.xyz;
@@ -193,7 +194,7 @@ function setupWebGL() {
   ]);
 
   waterUniforms = getUniforms(gl, waterProgram, [
-    'uModel', 'uViewProjection', 'uTime', 'uDeepColor', 'uShallowColor',
+    'uModel', 'uViewProjection', 'uTime', 'uWaveScale', 'uDeepColor', 'uShallowColor',
     'uLightDirection', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
   ]);
 
@@ -317,8 +318,11 @@ function drawWater(landmark, viewProjection, seconds) {
   gl.useProgram(waterProgram);
   gl.uniformMatrix4fv(waterUniforms.uViewProjection, false, viewProjection);
   gl.uniform1f(waterUniforms.uTime, seconds);
-  gl.uniform3fv(waterUniforms.uDeepColor, [0.03, 0.22, 0.34]);
-  gl.uniform3fv(waterUniforms.uShallowColor, [0.12, 0.62, 0.66]);
+  // كل مشهد بيقدر يحدد لون مياهه وقوة الموج بتاعته
+  const water = landmark.water || {};
+  gl.uniform3fv(waterUniforms.uDeepColor, water.deep || [0.03, 0.22, 0.34]);
+  gl.uniform3fv(waterUniforms.uShallowColor, water.shallow || [0.12, 0.62, 0.66]);
+  gl.uniform1f(waterUniforms.uWaveScale, water.waves === undefined ? 1 : water.waves);
   gl.uniform3fv(waterUniforms.uLightDirection, landmark.light.dir);
   gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
   gl.uniform3fv(waterUniforms.uFogColor, landmark.fog.color);
@@ -420,6 +424,24 @@ function renderTabs() {
   }
 }
 
+/* رسمة بديلة بنفس هوية الموقع (كريمي ودهبي) لما المكان ملوش صورة.
+   بترجع SVG مكتوب بالإيد ومتحوّل لـ data URI، فمفيش أي طلب شبكة. */
+function fallbackPhoto(landmark) {
+  const motifs = {
+    pyramid: '<path d="M30 150 L110 55 L190 150 Z" fill="#c8a24a"/>',
+    temple: '<path d="M45 150 V80 L110 52 L175 80 V150 Z" fill="#c8a24a"/><rect x="95" y="105" width="30" height="45" fill="#1a1712"/>',
+    water: '<path d="M20 118 q45 -20 90 0 t90 0 V150 H20 Z" fill="#c8a24a"/><path d="M20 132 q45 -16 90 0 t90 0 V150 H20 Z" fill="#e0c07a"/>',
+    dome: '<path d="M110 58 a52 52 0 0 0 -52 52 h104 a52 52 0 0 0 -52 -52 Z" fill="#c8a24a"/><rect x="58" y="110" width="104" height="40" fill="#c8a24a"/>',
+    fort: '<rect x="50" y="92" width="120" height="58" fill="#c8a24a"/><rect x="84" y="58" width="52" height="38" fill="#c8a24a"/><rect x="60" y="80" width="14" height="14" fill="#1a1712"/><rect x="146" y="80" width="14" height="14" fill="#1a1712"/>'
+  };
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">' +
+    '<rect width="220" height="180" fill="#1a1712"/>' +
+    '<circle cx="172" cy="42" r="17" fill="#c8a24a" opacity="0.45"/>' +
+    (motifs[landmark.silhouette] || motifs.pyramid) +
+    '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
 function renderInfo() {
   const landmark = state.landmark;
 
@@ -427,7 +449,12 @@ function renderInfo() {
     return '<div class="fact"><span>' + fact.title + '</span><strong>' + fact.value + '</strong></div>';
   }).join('');
 
-  const photos = landmark.photos.map(function (photo) {
+  // لو المكان ملوش صور حقيقية بنرسم شكل بنفس هوية الموقع بدل ما الكارت يبقى فاضي
+  const photoList = landmark.photos.length
+    ? landmark.photos
+    : [{ src: fallbackPhoto(landmark), caption: 'رسمة توضيحية لـ' + landmark.name, credit: 'رسمة من المشروع' }];
+
+  const photos = photoList.map(function (photo) {
     return '<figure class="photo">' +
       '<img src="' + photo.src + '" alt="' + photo.caption + '" loading="lazy">' +
       '<figcaption>' + photo.caption + '<small>' + photo.credit + '</small></figcaption>' +

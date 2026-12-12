@@ -66,6 +66,18 @@ function addSphere(world, color, x, y, z, sx, sy, sz) {
   add(world, MESHES.sphere, color, x, y, z, sx, sy, sz);
 }
 
+// نخلة كاملة: جذع + سعف مروحي + بلح. بنستخدمها في كل مشهد فيه نخيل.
+function addPalm(world, x, z, height, trunkColor, leafColor) {
+  addColumn(world, trunkColor, x, z, 0.34, height);
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2;
+    add(world, MESHES.box, leafColor,
+      x + Math.sin(angle) * 1.3, height, z + Math.cos(angle) * 1.3,
+      2.8, 0.14, 0.75, { y: -angle, z: 0.3 });
+  }
+  addSphere(world, [0.32, 0.21, 0.12], x, height - 0.1, z, 0.5, 0.5, 0.5);
+}
+
 // ---------------------------------------------------------------------------
 // 1) أهرامات الجيزة
 // ---------------------------------------------------------------------------
@@ -254,6 +266,222 @@ function buildCairo(world) {
 }
 
 // ---------------------------------------------------------------------------
+// 5) أسوان: جزيرة فيلة والسد العالي
+// ---------------------------------------------------------------------------
+function buildAswan(world) {
+  const sand = [0.90, 0.80, 0.62];
+  const stone = [0.88, 0.77, 0.57];
+  const stoneDark = [0.70, 0.59, 0.42];
+  const granite = [0.54, 0.45, 0.40];
+  const trunk = [0.45, 0.34, 0.22];
+  const leaf = [0.24, 0.48, 0.26];
+
+  // النيل حوالين الجزيرة
+  world.water = true;
+  add(world, MESHES.water, [0.10, 0.42, 0.52], 0, 0, 0, 900, 1, 900);
+
+  // الجزيرة: هضبة رملية فوق الميه
+  addBox(world, sand, 0, -6, 150, 2.4, 120);
+  noShadow(world);
+  addBox(world, sand, 0, -60, 110, 1.6, 44);
+  noShadow(world);
+
+  // معبد فيلة: صرح بمبرجين وباب في النص
+  add(world, MESHES.tower, stone, -8, 2.4, 6, 9, 15, 5.5);
+  add(world, MESHES.tower, stone, 8, 2.4, 6, 9, 15, 5.5);
+  addBoxAt(world, stoneDark, 0, 17.4, 6, 26, 1.6, 5.5);
+  addBoxAt(world, [0.22, 0.18, 0.14], 0, 8.4, 4.2, 7, 12, 0.8);
+
+  // كشك تراجان: أربع أعمدة وسقف
+  [[-6, -8], [6, -8], [-6, -20], [6, -20]].forEach(function (spot) {
+    addColumn(world, stone, spot[0], spot[1], 1.2, 10);
+  });
+  addBoxAt(world, stoneDark, 0, 10.9, -14, 17, 1.6, 15);
+  addBoxAt(world, stone, 0, 12.3, -14, 18, 1.2, 16);
+
+  // قدس الأقداس في الآخر
+  addBox(world, stoneDark, 0, -32, 22, 9, 16);
+
+  // السد العالي: جسم مائل طويل في الخلف
+  add(world, MESHES.tower, [0.78, 0.76, 0.72], 0, 0, -170, 220, 26, 20);
+  noShadow(world);
+  addBox(world, [0.70, 0.69, 0.66], 0, -186, 240, 4, 14);
+  noShadow(world);
+
+  // فلوكة: بدن + صاري + شراع مثلث
+  addBoxAt(world, [0.52, 0.34, 0.18], 42, 1.4, 24, 12, 2, 4);
+  addColumn(world, [0.40, 0.28, 0.16], 42, 24, 0.18, 9);
+  add(world, MESHES.pyramid, [0.97, 0.95, 0.90], 42, 8.5, 24, 0.4, 8, 7, { y: 0.2 });
+
+  // صخور جرانيت
+  addSphere(world, granite, -34, 1.2, 20, 9, 5, 8);
+  addSphere(world, granite, -22, 0.8, 30, 6, 3.5, 5);
+
+  // نخيل على الشط
+  [[-46, -4, 6], [-40, 8, 5], [-52, 12, 6.5], [34, -2, 5.5], [48, 6, 6]].forEach(function (spot) {
+    addPalm(world, spot[0], spot[1], spot[2], trunk, leaf);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 6) سيوة: نخيل وبحيرات ملح وقلعة شالي
+// ---------------------------------------------------------------------------
+function buildSiwa(world) {
+  const sand = [0.93, 0.84, 0.64];
+  const dune = [0.97, 0.90, 0.73];
+  const mud = [0.74, 0.59, 0.42];
+  const mudDark = [0.61, 0.47, 0.34];
+  const salt = [0.96, 0.97, 0.94];
+  const trunk = [0.44, 0.33, 0.21];
+  const leaf = [0.26, 0.50, 0.28];
+
+  add(world, MESHES.ground, sand, 0, 0, 0, 900, 1, 900);
+  noShadow(world);
+
+  // بحيرة الملح على شمال الواحة: ميه هادية (موج صغير جدًا)
+  world.water = true;
+  add(world, MESHES.water, [0.34, 0.78, 0.74], -52, 0.35, -38, 130, 1, 95);
+
+  // قشرة ملح رقيقة على حافة البحيرة
+  addBox(world, salt, -52, 12, 130, 0.5, 8);
+  noShadow(world);
+  addBox(world, salt, -114, -38, 6, 0.5, 95);
+  noShadow(world);
+
+  // قلعة شالي: طبقات طينية فوق بعض، شكلها مهدوم
+  addBox(world, mud, 40, -34, 34, 10, 26);
+  addBox(world, mudDark, 40, -34, 22, 6.5, 16);
+  addBox(world, mud, 40, -34, 12, 4.5, 9);
+  addBox(world, mudDark, 47, -26, 9, 12, 7);
+  addBox(world, mud, 33, -41, 10, 5, 9);
+
+  // بيوت طينية صغيرة حوالين الواحة
+  [[10, -6, 8, 5], [18, -12, 6, 4], [3, -15, 7, 5], [24, -3, 5, 4]].forEach(function (b) {
+    addBox(world, mud, b[0], b[1], b[2], b[3], b[2]);
+    addBox(world, mudDark, b[0], b[1], b[2] * 0.5, b[3] * 0.5, b[2] * 0.6);
+  });
+
+  // نخيل كتير، الواحة كلها
+  [[-16, 8, 7], [-8, 16, 6], [0, 6, 7.5], [8, 14, 6], [-22, 18, 5.5], [16, 10, 6.5],
+   [-28, 4, 6], [22, 18, 5], [-4, 26, 6], [12, 24, 7]].forEach(function (spot) {
+    addPalm(world, spot[0], spot[1], spot[2], trunk, leaf);
+  });
+
+  // كثبان رملية بعيدة ورا الواحة
+  addSphere(world, dune, -150, -14, -230, 260, 42, 150);
+  addSphere(world, dune, 140, -18, -250, 220, 48, 140);
+  addSphere(world, dune, 0, -16, -300, 340, 40, 130);
+}
+
+// ---------------------------------------------------------------------------
+// 7) سيناء: جبل موسى ودير سانت كاترين والبحر
+// ---------------------------------------------------------------------------
+function buildSinai(world) {
+  const sand = [0.88, 0.78, 0.60];
+  const rock = [0.68, 0.50, 0.40];
+  const rockDark = [0.55, 0.40, 0.33];
+  const wall = [0.82, 0.76, 0.66];
+  const roof = [0.70, 0.58, 0.42];
+  const bush = [0.30, 0.40, 0.26];
+
+  add(world, MESHES.ground, sand, 0, 0, 0, 900, 1, 900);
+  noShadow(world);
+
+  // جبل موسى: قمة عالية وقمتين أقل
+  add(world, MESHES.cone, rock, 0, 0, -125, 150, 88, 150);
+  add(world, MESHES.cone, rockDark, 95, 0, -100, 90, 56, 90);
+  add(world, MESHES.cone, rock, -100, 0, -105, 76, 44, 76);
+
+  // دير سانت كاترين: سور مربع بأربع حواجز
+  addBox(world, wall, 40, 34, 40, 8, 1.6);
+  addBox(world, wall, 40, 14, 40, 8, 1.6);
+  addBox(world, wall, 21, 24, 1.6, 8, 20);
+  addBox(world, wall, 59, 24, 1.6, 8, 20);
+
+  // الكنيسة والقبة
+  addBox(world, wall, 40, 26, 18, 11, 13);
+  addSphere(world, roof, 40, 13, 26, 12, 8, 12);
+  addSphere(world, [0.90, 0.78, 0.45], 40, 19, 26, 1.2, 1.4, 1.2);
+
+  // مئذنة الدير
+  addColumn(world, wall, 27, 26, 1, 15);
+  add(world, MESHES.cone, roof, 27, 15, 26, 2.2, 4, 2.2);
+
+  // شجيرات قليلة
+  [[10, 44], [66, 46], [4, 12], [74, 8]].forEach(function (spot) {
+    addSphere(world, bush, spot[0], 0.8, spot[1], 3.6, 2, 3.6);
+  });
+
+  // خليج العقبة في البعيد
+  world.water = true;
+  add(world, MESHES.water, [0.14, 0.44, 0.56], 0, 0.12, -260, 900, 1, 190);
+}
+
+// ---------------------------------------------------------------------------
+// 8) الإسكندرية: قلعة قايتباي والمكتبة والكورنيش
+// ---------------------------------------------------------------------------
+function buildAlexandria(world) {
+  const stone = [0.87, 0.83, 0.75];
+  const stoneDark = [0.70, 0.66, 0.58];
+  const sand = [0.90, 0.84, 0.70];
+  const glass = [0.34, 0.47, 0.56];
+  const trunk = [0.45, 0.34, 0.22];
+  const leaf = [0.24, 0.46, 0.28];
+
+  // البحر قدام، والكورنيش وراه ناحية الكاميرا
+  world.water = true;
+  add(world, MESHES.water, [0.09, 0.36, 0.50], 0, 0, -160, 900, 1, 300);
+
+  // الكورنيش: شريط رملية وجدار حماية على حافة البحر
+  addBox(world, sand, 0, 25, 420, 1.6, 70);
+  noShadow(world);
+  addBox(world, stoneDark, 0, -6, 400, 0.9, 8);
+  noShadow(world);
+
+  // جزيرة صغيرة شايلة قلعة قايتباي
+  addBox(world, sand, -4, -34, 60, 1.4, 52);
+  noShadow(world);
+
+  // قلعة قايتباي: سور مربع + أربع أبراج دائرية + حصن في النص
+  addBox(world, stone, -4, -34, 30, 10, 26);
+  [[-18, -46], [10, -46], [-18, -22], [10, -22]].forEach(function (t) {
+    addColumn(world, stone, t[0], t[1], 3, 12);
+    add(world, MESHES.cone, stoneDark, t[0], 12, t[1], 6.6, 3, 6.6);
+  });
+  addBox(world, stoneDark, -4, -34, 14, 15, 12);
+  add(world, MESHES.cone, stone, -4, 15, -34, 14, 5, 12);
+
+  // أسنان السور (شرفات) على الوش القبلي
+  for (let i = 0; i < 6; i++) {
+    addBox(world, stoneDark, -16 + i * 5, -46, 2.2, 1.4, 2.2);
+  }
+
+  // مكتبة الإسكندرية: قرص مائل
+  addBox(world, sand, 62, -30, 56, 1.2, 48);
+  noShadow(world);
+  add(world, MESHES.column, glass, 62, 4, -30, 32, 7, 32, { x: 0.52 });
+  addBox(world, stone, 62, -30, 26, 3, 26);
+  addBox(world, [0.95, 0.92, 0.84], 62, -38, 18, 1, 7);
+
+  // عمارات الكورنيش على الجناب، عشان تفتح النص على البحر
+  const blocks = [[-132, 45, 15, 24], [-106, 50, 13, 30], [-80, 46, 14, 22], [80, 46, 14, 26], [106, 50, 13, 32], [132, 45, 15, 22]];
+  blocks.forEach(function (b) {
+    addBox(world, [0.82, 0.78, 0.70], b[0], b[1], b[2], b[3], b[2]);
+    addBox(world, [0.55, 0.62, 0.66], b[0], b[1], b[2] + 0.2, 1.4, b[2] * 0.6);
+  });
+
+  // نخيل على الكورنيش
+  [[-18, 12, 6], [-4, 14, 5.5], [12, 12, 6], [26, 14, 5], [-32, 14, 5.5]].forEach(function (spot) {
+    addPalm(world, spot[0], spot[1], spot[2], trunk, leaf);
+  });
+
+  // مراكب في المية
+  addBoxAt(world, [0.55, 0.40, 0.24], 62, 1.2, -96, 11, 2, 4);
+  addColumn(world, [0.42, 0.30, 0.18], 62, -96, 0.18, 7);
+  addBoxAt(world, [0.55, 0.40, 0.24], -18, 1.2, -120, 10, 1.8, 3.6);
+}
+
+// ---------------------------------------------------------------------------
 // بيانات المعالم
 // ---------------------------------------------------------------------------
 const LANDMARKS = [
@@ -352,6 +580,98 @@ const LANDMARKS = [
     light: { dir: [-0.55, -0.66, -0.42], color: [1.0, 0.93, 0.82], ambient: 0.36 },
     camera: { target: [0, 12, -8], yaw: 0.45, pitch: 0.26, distance: 88, walk: [0, 50], walkYaw: Math.PI },
     build: buildCairo
+  }
+  ,
+  {
+    id: 'aswan',
+    name: 'أسوان وجزيرة فيلة',
+    short: 'أسوان',
+    region: 'أسوان',
+    tagline: 'معبد فيلة على الميه والسد العالي',
+    silhouette: 'temple',
+    description: 'جزيرة فيلة في أسوان فيها معبد إيزيس، واتنقل حجر حجر في الستينات لما ارتفعت مية السد العالي. والسد نفسه من أكبر مشاريع القرن العشرين.',
+    facts: [
+      { title: 'المكان', value: 'أسوان، أول كتاراكت' },
+      { title: 'أفضل وقت', value: 'من أكتوبر لمارس' },
+      { title: 'مدة الزيارة', value: '٣–٤ ساعات' }
+    ],
+    tip: 'روح فيلة بالليل، فيه عرض صوت وضوء على المعبد.',
+    photos: [],
+    sky: { top: [0.30, 0.56, 0.88], bottom: [0.98, 0.86, 0.66] },
+    fog: { color: [0.98, 0.86, 0.66], near: 110, far: 430 },
+    shadow: [0.62, 0.55, 0.42],
+    light: { dir: [-0.50, -0.60, -0.45], color: [1.0, 0.94, 0.84], ambient: 0.36 },
+    water: { deep: [0.06, 0.30, 0.30], shallow: [0.16, 0.58, 0.50], waves: 0.35 },
+    camera: { target: [0, 10, -10], yaw: 0.70, pitch: 0.26, distance: 112, walk: [0, 42], walkYaw: Math.PI },
+    build: buildAswan
+  },
+  {
+    id: 'siwa',
+    name: 'واحة سيوة',
+    short: 'سيوة',
+    region: 'مطروح',
+    tagline: 'نخيل وملح وميه فيروزي في قلب الصحرا',
+    silhouette: 'water',
+    description: 'واحة سيوة في الصحرا الغربية، فيها بحيرات ملح طبيعية وعيون ونخيل، وقلعة شالي الطينية اللي بناها أهل الواحة من قرون.',
+    facts: [
+      { title: 'المكان', value: 'الصحرا الغربية، مطروح' },
+      { title: 'أفضل وقت', value: 'من أكتوبر لأبريل' },
+      { title: 'مدة الزيارة', value: 'يومين' }
+    ],
+    tip: 'العوم في بحيرة الملح بيخليك طافي لوحدك، وخد شاور ميه عادية بعدها.',
+    photos: [],
+    sky: { top: [0.34, 0.58, 0.86], bottom: [0.99, 0.90, 0.72] },
+    fog: { color: [0.99, 0.90, 0.72], near: 120, far: 460 },
+    shadow: [0.66, 0.58, 0.44],
+    light: { dir: [-0.45, -0.68, -0.38], color: [1.0, 0.96, 0.86], ambient: 0.38 },
+    water: { deep: [0.10, 0.52, 0.52], shallow: [0.52, 0.88, 0.86], waves: 0.08 },
+    camera: { target: [0, 6, -22], yaw: 0.45, pitch: 0.30, distance: 135, walk: [0, 46], walkYaw: Math.PI },
+    build: buildSiwa
+  },
+  {
+    id: 'sinai',
+    name: 'سيناء وجبل موسى',
+    short: 'سيناء',
+    region: 'جنوب سيناء',
+    tagline: 'الجبل المقدس ودير سانت كاترين',
+    silhouette: 'pyramid',
+    description: 'جبل موسى في جنوب سيناء، وجنبه دير سانت كاترين اللي بناه الإمبراطور جستنيان في القرن السادس، وهو من أقدم الأديرة اللي لسه شغالة في العالم.',
+    facts: [
+      { title: 'المكان', value: 'جنوب سيناء' },
+      { title: 'أفضل وقت', value: 'من سبتمبر لمايو' },
+      { title: 'مدة الزيارة', value: 'يوم كامل' }
+    ],
+    tip: 'طلعة الجبل بتبدأ بعد نص الليل عشان تلحق الشروق من فوق.',
+    photos: [],
+    sky: { top: [0.28, 0.48, 0.80], bottom: [0.96, 0.84, 0.70] },
+    fog: { color: [0.96, 0.84, 0.70], near: 140, far: 500 },
+    shadow: [0.60, 0.50, 0.40],
+    light: { dir: [-0.58, -0.55, -0.40], color: [1.0, 0.93, 0.82], ambient: 0.36 },
+    water: { deep: [0.04, 0.26, 0.42], shallow: [0.14, 0.56, 0.68], waves: 0.5 },
+    camera: { target: [0, 16, -40], yaw: 0.45, pitch: 0.24, distance: 165, walk: [0, 54], walkYaw: Math.PI },
+    build: buildSinai
+  },
+  {
+    id: 'alex',
+    name: 'الإسكندرية',
+    short: 'إسكندرية',
+    region: 'الإسكندرية',
+    tagline: 'قلعة قايتباي والمكتبة والكورنيش',
+    silhouette: 'fort',
+    description: 'الإسكندرية على البحر المتوسط: قلعة قايتباي اللي اتبنت في مكان فنار الإسكندرية القديم، ومكتبة الإسكندرية الجديدة، وكورنيش طويل على البحر.',
+    facts: [
+      { title: 'المكان', value: 'الساحل الشمالي' },
+      { title: 'أفضل وقت', value: 'من مايو لأكتوبر' },
+      { title: 'مدة الزيارة', value: 'يوم كامل' }
+    ],
+    tip: 'امشي على الكورنيش بعد المغرب، الجو أحسن والدنيا بتنوّر.',
+    photos: [],
+    sky: { top: [0.24, 0.44, 0.74], bottom: [0.96, 0.86, 0.72] },
+    fog: { color: [0.96, 0.86, 0.72], near: 120, far: 450 },
+    shadow: [0.56, 0.53, 0.48],
+    light: { dir: [-0.52, -0.62, -0.44], color: [1.0, 0.94, 0.86], ambient: 0.38 },
+    camera: { target: [0, 8, -26], yaw: 0.30, pitch: 0.26, distance: 152, walk: [0, 48], walkYaw: Math.PI },
+    build: buildAlexandria
   }
 ];
 
