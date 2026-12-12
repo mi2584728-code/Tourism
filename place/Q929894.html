@@ -8,6 +8,7 @@
 <meta property="og:title" content="حفن · مصر ٣٦٠">
 <meta property="og:description" content="حفن — أثري في المنيا.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"حفن","alternateName":"Hebenu","address":{"@type":"PostalAddress","addressRegion":"المنيا","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.05,"longitude":30.83333333}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Hebenu</p>
   <p class="place-meta">أثري · المنيا</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية حفن هي قرية مندثرة تقع على البر الشرقى لنهر النيل في محافظة المنيا الحالية بصعيد مصر، ومكانها اليوم حوض الكوم الأحمر رقم 19 التابع للمطاهرة البحرية بالقرب من زاوية سلطان. لكنها معروفة بأنها مسقط السيدة ماريا القبطية زوجة الرسول صلى الله عليه وسلم، والتي أهداها له المقوقس حاكم مصر في العام السابع للهجرة. قرية حفن بصعيد مصر تُعرف في المصادر التاريخية باعتبارها مسقط رأس ماريا القبطية، الجارية التي أهداها المقوقس للنبي محمد وكذلك مسقط رأس أختها سيرين التي أُهديت لحسان بن ثابت، وابن عمهما مأبور القبطي، الذي رافقهما كخادم.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.05,30.83333333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

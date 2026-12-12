@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد السلطان قايتباي · مصر ٣٦٠">
 <meta property="og:description" content="مسجد السلطان قايتباي — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد السلطان قايتباي","alternateName":"Sultan Qaitbay Mosque","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.3091,"longitude":30.8346}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Sultan Qaitbay Mosque</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">مسجد قايتباي أو مسجد خوند أصلباي بني المسجد في العصر المملوكي عام 1476 على يد «خوند أصلباي» زوجة السلطان الأشرف قايتباي في زمن سلطنة ابنها السلطان الناصر محمد بن قايتباي. يقع المسجد في أقصى الطرف الشمالي للقسم الغربي من مدينة الفيوم على ضفاف ترعة بحر يوسف. والمسجد معالم أثرية مميزة مثل دكة المقرئ والباب والمنبر الذي يمكن فكه وتركيبه والمطعم بسن الفيل الذي استورد خصيصاً له من الصومال.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.3091,30.8346" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

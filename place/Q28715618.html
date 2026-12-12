@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف هيئة قناة السويس · مصر ٣٦٠">
 <meta property="og:description" content="متحف هيئة قناة السويس — متحف في بورسعيد.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف هيئة قناة السويس","alternateName":"Suez Canal Authority Museum","address":{"@type":"PostalAddress","addressRegion":"بورسعيد","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.25717,"longitude":32.3086}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Suez Canal Authority Museum</p>
   <p class="place-meta">متحف · بورسعيد</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف هيئة قناة السويس ببورسعيد هو أحد متاحف مدينة بورسعيد في مصر، افتُتِح يوم الخميس الموافق 6 أغسطس 2015 بمناسبة احتفال مصر بافتتاح قناة السويس الجديدة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.25717,32.3086" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

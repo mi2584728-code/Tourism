@@ -8,6 +8,7 @@
 <meta property="og:title" content="معبد الطود · مصر ٣٦٠">
 <meta property="og:description" content="معبد الطود — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"معبد الطود","alternateName":"Temple of Montu in Tod","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.58302778,"longitude":32.53358333}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Temple of Montu in Tod</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">معبد الطود هو معبد مصري قديم يقع في قرية الطود بمحافظة الأقصر، مصر. بني المعبد في عهد الأسرة الرابعة لعبادة الإله منتو إله الحرب واعتمد في بناؤه على الحجر الرملى لقربه من محاجر الحجر الرملي في إدفو بأسوان كما استُخدم أيضًا لسهولة الحفر والكتابة عليه، ومن ثم تلوينه بحجر البازلت والجرانيت.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.58302778,32.53358333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

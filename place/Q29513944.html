@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد المصطفى · مصر ٣٦٠">
 <meta property="og:description" content="مسجد المصطفى — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد المصطفى","alternateName":"Al-Mostafa Mosque","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.8925,"longitude":34.299577}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Al-Mostafa Mosque</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">مسجد المصطفى هو أحد أشهر مساجد مدينة شرم الشيخ. افتتح في 26 أكتوبر 2007 ليصبح أحد معالم المدينة السياحية بتكلفة بلغت 17 مليون جنيه جمعت عن طريق التبرعات المقدمة إلى جمعية أحباب المصطفى بشرم الشيخ بالإضافة إلى تمويل حكومي. تبلغ مساحة المسجد 27 ألف متر وارتفاعه 12 متر ويبلغ ارتفاع مآذنه 71 متر وارتفاع قبته 31 متر وتضم حديقته 143 نخلة و85 شجرة مثمرة و10 نخلات زينة، وبالمسجد 30 عمود إضاءة خرساني و49 عمود إضاءة حديدي، ويحتوي على 31 دورة مياه، ويستوعب بالداخل نحو 3000 مصلٍ و1000 مصلٍ بمنطقة القباء الملحقة به.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.8925,34.299577" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

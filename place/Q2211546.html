@@ -8,6 +8,7 @@
 <meta property="og:title" content="صفط الحنا · مصر ٣٦٠">
 <meta property="og:description" content="صفط الحنا — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"صفط الحنا","alternateName":"Saft el-Hinna","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.552777777,"longitude":31.608333333}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Saft el-Hinna</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية صفط الحنا هي إحدى القرى التابعة لمركز أبو حماد في محافظة الشرقية في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في صفط الحنا 7598 نسمة، منهم 3861 رجل و3737 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.552777777,31.608333333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -6,6 +6,9 @@ const places = JSON.parse(fs.readFileSync('data/raw/places-merged.json', 'utf8')
 const photoMeta = fs.existsSync('data/raw/photo-meta.json')
   ? JSON.parse(fs.readFileSync('data/raw/photo-meta.json', 'utf8'))
   : {};
+const extracts = fs.existsSync('data/raw/extracts.json')
+  ? JSON.parse(fs.readFileSync('data/raw/extracts.json', 'utf8'))
+  : {};
 
 const GOVERNORATES = [
   'القاهرة', 'الجيزة', 'الإسكندرية', 'الدقهلية', 'البحر الأحمر', 'البحيرة', 'الفيوم',
@@ -85,7 +88,9 @@ places.forEach(function (place) {
     photo: hasPhoto ? 'assets/places/' + place.id + '.jpg' : '',
     license: meta ? meta.license : '',
     artist: meta ? meta.artist : '',
-    page: 'place/' + place.id + '.html'
+    page: 'place/' + place.id + '.html',
+    desc: (extracts[place.id] || '').slice(0, 240),
+    full: extracts[place.id] || ''
   });
 });
 
@@ -98,9 +103,14 @@ fs.mkdirSync('js', { recursive: true });
 const header = '/* places.js — مولّد آليًا من scripts/build-places.mjs. متعدلش الملف ده بإيدك. */\n';
 fs.writeFileSync('js/places.js', header + 'const PLACES = ' + JSON.stringify(list) + ';\n');
 
+// ربط بعض صفحات المعالم بالمشهد ثلاثي الأبعاد بتاعها
 const SCENE_LINKS = {
-  giza: 'giza', luxor: 'luxor', sea: 'sea', cairo: 'cairo',
-  aswan: 'aswan', siwa: 'siwa', sinai: 'sinai', alex: 'alex'
+  Q3613336: 'giza',    // هضبة الجيزة
+  Q319841: 'luxor',    // معبد الأقصر
+  Q1503673: 'aswan',   // معبد فيلة
+  Q2008735: 'siwa',    // سيوة
+  Q185362: 'sinai',    // دير سانت كاترين
+  Q312342: 'cairo'     // الجامع الأزهر
 };
 fs.mkdirSync('place', { recursive: true });
 const template = fs.readFileSync('scripts/place-template.html', 'utf8');
@@ -121,6 +131,9 @@ list.forEach(function (place) {
     geo: { '@type': 'GeoCoordinates', latitude: place.lat, longitude: place.lng },
     image: place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : undefined
   });
+  const about = place.full
+    ? '<p class="place-about">' + place.full + '</p>'
+    : '';
   const scene = SCENE_LINKS[place.id]
     ? '<p><a class="btn" href="../index.html#' + SCENE_LINKS[place.id] + '">شوف المكان في المشهد ثلاثي الأبعاد</a></p>'
     : '';
@@ -133,6 +146,7 @@ list.forEach(function (place) {
     .replaceAll('{{PHOTO}}', photo)
     .replaceAll('{{CREDIT}}', credit)
     .replaceAll('{{MAP}}', mapLink)
+    .replaceAll('{{ABOUT}}', about)
     .replaceAll('{{SCENE}}', scene)
     .replaceAll('{{JSONLD}}', jsonLd);
   fs.writeFileSync('place/' + place.id + '.html', html);

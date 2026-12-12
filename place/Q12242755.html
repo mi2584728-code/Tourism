@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد علي الروبي · مصر ٣٦٠">
 <meta property="og:description" content="مسجد علي الروبي — ديني في الفيوم.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد علي الروبي","alternateName":"مسجد علي الروبي","address":{"@type":"PostalAddress","addressRegion":"الفيوم","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.307972066,"longitude":30.842921313}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">مسجد علي الروبي</p>
   <p class="place-meta">ديني · الفيوم</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">مسجد وضريح الشيخ علي الروبى هو مسجد تاريخي يقع في محافظة الفيوم.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.307972066,30.842921313" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد الطباخ · مصر ٣٦٠">
 <meta property="og:description" content="مسجد الطباخ — ديني في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد الطباخ","alternateName":"at-Tabbach mosque","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.04501,"longitude":31.24434}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">at-Tabbach mosque</p>
   <p class="place-meta">ديني · القاهرة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">مسجد الطباخ (الإنجليزية: Al-Tabbakh Mosque) هو واحد من أقدم المساجد المملوكية بالقاهرة. أسسه جمال الدين آقوش الشمسي، من ماله الخاص، عام 1243، وجدده علي الطباخ. وبُني المسجد من الطوب الأحمر، وله باب واحد رئيس يطل على ميدان محمد فريد، وبه مُنبر خشبي مٌزخرف تتخلله فتحات من الأرابيسك.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04501,31.24434" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

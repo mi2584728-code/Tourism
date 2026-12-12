@@ -8,6 +8,7 @@
 <meta property="og:title" content="ريفا · مصر ٣٦٠">
 <meta property="og:description" content="ريفا — أثري في أسيوط.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"ريفا","alternateName":"Rifeh","address":{"@type":"PostalAddress","addressRegion":"أسيوط","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.1,"longitude":31.175},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q1686128.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Rifeh</p>
   <p class="place-meta">أثري · أسيوط</p>
   <figure class="place-photo"><img src="../assets/places/Q1686128.jpg" alt="ريفا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">قرية ريفا هي إحدى القرى التابعة لمركز أسيوط في محافظة أسيوط في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في ريفا 18732 نسمة، منهم 9773 رجل و8959 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.1,31.175" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

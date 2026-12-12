@@ -8,6 +8,7 @@
 <meta property="og:title" content="قصر البنات · مصر ٣٦٠">
 <meta property="og:description" content="قصر البنات — أثري في الفيوم.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"قصر البنات","alternateName":"Qasr el-Banat","address":{"@type":"PostalAddress","addressRegion":"الفيوم","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.373722222,"longitude":30.543138888}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Qasr el-Banat</p>
   <p class="place-meta">أثري · الفيوم</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قصر البنات هو موقع أثري يقع بين موقعي ثيادلفيا وفيلوتيريس الأثريين في محافظة الفيوم في مصر، على بعد نحو 5 كم جنوب بحيرة قارون. وهو موقع قرية أوهيميريا القديمة. ولم يتبقَّ من الموقع اليوم سوى حمامين مستديرين، وبقايا سور قديم، وأجزاء من عدة مبانٍ، إضافة إلى قطع متناثرة من الطوب والفخار، وذلك بعد استصلاح مساحة كبيرة من الأراضي في العقود الأولى من القرن العشرين مع انحسار الرقعة الصحراوية. تأسست المستوطنة في عهد بطليموس الأول أو بطليموس الثاني، وهُجرت في وقت ما من القرن الرابع الميلادي.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.373722222,30.543138888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{NAME}} — {{TYPES}} في {{GOV}}.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">{{NAME_EN}}</p>
   <p class="place-meta">{{TYPES}} · {{GOV}}</p>
   <figure class="place-photo">{{PHOTO}}{{CREDIT}}</figure>
+  {{ABOUT}}
   {{SCENE}}
   <p><a class="btn" href="{{MAP}}" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="آثار مير · مصر ٣٦٠">
 <meta property="og:description" content="آثار مير — أثري في أسيوط.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"آثار مير","alternateName":"Tombs of Mir","address":{"@type":"PostalAddress","addressRegion":"أسيوط","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.409023728,"longitude":30.7147908}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Tombs of Mir</p>
   <p class="place-meta">أثري · أسيوط</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">آثار مير، منطقة أثرية تقع غرب قرية مير في مركز القوصية وتبعد 65 كم شمال غرب أسيوط. تضم مجموعة من المقابر المنحوتة في جسم الجبل لتكون جبانة عاصمة الإقليم القديم لأمراء وحكام المقاطعة الرابعة عشرة التي كانت تعرف باسم «كيس» وفي العصور الرومانية كانت تعرف باسم «كوساي» وكان معبودها الإله حتحور.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.409023728,30.7147908" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف دنشواي · مصر ٣٦٠">
 <meta property="og:description" content="متحف دنشواي — متحف في المنوفية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف دنشواي","alternateName":"Denshway Museum","address":{"@type":"PostalAddress","addressRegion":"المنوفية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.60194444,"longitude":30.85361111}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Denshway Museum</p>
   <p class="place-meta">متحف · المنوفية</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف دنشواي متحف مصري بقرية دنشواي بمحافظة المنوفية، تم بناؤه تخليدا وتكريما لشهداء حادثة دنشواي الشهيرة التي وقعت أحداثها عام 1906.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.60194444,30.85361111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

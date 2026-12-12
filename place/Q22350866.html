@@ -8,6 +8,7 @@
 <meta property="og:title" content="معبد دندور · مصر ٣٦٠">
 <meta property="og:description" content="معبد دندور — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"معبد دندور","alternateName":"Dendur","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":23.38305556,"longitude":32.95}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Dendur</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">هو معبد مصري قديم من العصر الروماني كان موجودا بالنوبة المصرية ويوجد الآن في متحف المتروبوليتان بنيويورك منذ عام 1978م</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=23.38305556,32.95" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

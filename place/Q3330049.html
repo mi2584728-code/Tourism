@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف التحنيط · مصر ٣٦٠">
 <meta property="og:description" content="متحف التحنيط — متحف في الأقصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف التحنيط","alternateName":"Mummification Museum","address":{"@type":"PostalAddress","addressRegion":"الأقصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.708055555,"longitude":32.644444444}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Mummification Museum</p>
   <p class="place-meta">متحف · الأقصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف التحنيط هو متحف أثري في الأقصر بصعيد مصر. إنه مخصص لفن التحنيط المصري القديم، لأن المصريين القدماء كانوا يؤمنون بأهمية الحفاظ على الجسد بعد الوفاة لضمان الخلود في العالم الآخر، لذا كان التحنيط عنصرًا أساسيًا في الممارسات الجنائزية للمصريين القدماء، وكان يشرف عليه رمزيًا المعبود أنوبيس.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.708055555,32.644444444" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

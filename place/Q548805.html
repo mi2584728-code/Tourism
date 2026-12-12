@@ -8,6 +8,7 @@
 <meta property="og:title" content="الحيبة · مصر ٣٦٠">
 <meta property="og:description" content="الحيبة — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"الحيبة","alternateName":"El Hiba","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.8,"longitude":30.91666667}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">El Hiba</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية الحيبة هي إحدى القرى التابعة لمركز الفشن في محافظة بني سويف في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في الحيبة 16209 نسمة، منهم 8205 رجل و 8004 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.8,30.91666667" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

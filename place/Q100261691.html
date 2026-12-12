@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد المحلي · مصر ٣٦٠">
 <meta property="og:description" content="مسجد المحلي — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد المحلي","alternateName":"Al-Mahaly Mosque","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.4041,"longitude":30.4211}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Al-Mahaly Mosque</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">مسجد المحلي يرجع تاريخ إنشاء مسجد المحلى برشيد لتاريخ 1134هـ– 1722م في العصر العثمانى وهو ثانى أكبر مسجد أثرى بمحافظة البحيرة، بعد مسجد زغلول ويقع في وسط السوق العمومى بمدينة رشيد وتبلغ مساحته نحو 2300 متر ويضم 4 مداخل رئيسية وبه 99 عمودًا ويبلغ ارتفاع مئذنته نحو 19 مترًا ويوجد به ضريح سيدى «على المحلى» المتوفى سنة 90 هجرية ويضم المسجد مكتبة زاخرة بالكتب والمخطوطات الإسلامية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.4041,30.4211" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

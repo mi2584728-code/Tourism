@@ -8,6 +8,7 @@
 <meta property="og:title" content="سنور، بني سويف · مصر ٣٦٠">
 <meta property="og:description" content="سنور، بني سويف — طبيعة في بني سويف.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"سنور، بني سويف","alternateName":"Sannur Cave","address":{"@type":"PostalAddress","addressRegion":"بني سويف","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.62305556,"longitude":31.28638889}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Sannur Cave</p>
   <p class="place-meta">طبيعة · بني سويف</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">كهف وادي سنور عبارة عن كهف من الحجر الجيري مغطى بالمرمر ناتج عن الينابيع الحرارية، يقع على بعد 10 كم جنوب شرق مدينة بني سويف المصرية</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.62305556,31.28638889" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

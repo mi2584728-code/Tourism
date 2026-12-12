@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل معالم مصر · مصر ٣٦٠</title>
 <meta name="description" content="دليل معالم مصر السياحية: بحث وفلترة بالمحافظة والنوع، وخريطة، وصفحة لكل معلم.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="places-page">
@@ -37,5 +39,13 @@
 <script src="js/egypt-map.js"></script>
 <script src="js/places.js"></script>
 <script src="js/places-ui.js"></script>
+<script>
+// تسجيل الـ service worker عشان الموقع يفتح من غير نت بعد أول زيارة
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

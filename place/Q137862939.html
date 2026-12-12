@@ -8,6 +8,7 @@
 <meta property="og:title" content="حديقة الفيروز · مصر ٣٦٠">
 <meta property="og:description" content="حديقة الفيروز — طبيعة في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"حديقة الفيروز","alternateName":"Al-Fayrouz Garden","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.848076,"longitude":31.334367}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Al-Fayrouz Garden</p>
   <p class="place-meta">طبيعة · القاهرة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">حديقة الفيروز هي متنزه أخضر وعام يقع بحي حلوان بالقاهرة، يرجع تاريخ إنشائها إلى عام 2003، تبلغ مساحتها 5300 متر مربع.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.848076,31.334367" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

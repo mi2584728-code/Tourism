@@ -8,6 +8,7 @@
 <meta property="og:title" content="أتريب · مصر ٣٦٠">
 <meta property="og:description" content="أتريب — أثري في القليوبية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"أتريب","alternateName":"Athribis","address":{"@type":"PostalAddress","addressRegion":"القليوبية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.466667,"longitude":31.183333},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q755734.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Athribis</p>
   <p class="place-meta">أثري · القليوبية</p>
   <figure class="place-photo"><img src="../assets/places/Q755734.jpg" alt="أتريب" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · Public domain · Wikimedia Commons</p></figure>
+  <p class="place-about">أتريب (العربية: أتريب؛ باليونانية: Ἄθριβις، واسمها الأصلي بالمصرية القديمة المصرية القديمة: Ḥw.t-tꜣ-ḥry-jb، وبالقبطية القبطية: Ⲁⲑⲣⲏⲃⲓ) هي مدينة أثرية في مصر السفلى. تقع في موقع تل أتريب الحالي، شمال شرقي بنها مباشرةً، على تل كوم سيدي يوسف. تبعد المدينة نحو 40 كم شمال القاهرة، على الضفة الشرقية لفرع دمياط من نهر النيل. شهدت المدينة استيطاناً ونشاطاً عمرانياً بشكل رئيسي خلال العصور البطلمية والرومانية والبيزنطية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.466667,31.183333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

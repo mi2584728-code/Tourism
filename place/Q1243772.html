@@ -8,6 +8,7 @@
 <meta property="og:title" content="سمنود · مصر ٣٦٠">
 <meta property="og:description" content="سمنود — أثري في الغربية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"سمنود","alternateName":"Samannud","address":{"@type":"PostalAddress","addressRegion":"الغربية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.96222222,"longitude":31.2425},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q1243772.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Samannud</p>
   <p class="place-meta">أثري · الغربية</p>
   <figure class="place-photo"><img src="../assets/places/Q1243772.jpg" alt="سمنود" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">سَمَنُّود مدينة مصرية تتبع محافظة الغربية إداريا وهي عاصمة مركز سمنود. يُعتقد أن سمنود كانت تحتل مكانة هامة في العصور الفرعونية فقد كانت مركز اقتصادي وديني كبير. وكانت عاصمة لمصر كلها عندما تولى نخت إنبو الأول عرش مصر عام 380 قبل الميلاد من الأسرة المصرية الثلاثون. تشتهر سمنود بآثارها الفريدة من مثل كنيسة الشهيد أبانوب وحمام سمنود. تقع المدينة على فرع دمياط وتبعد المدينة 10 كم عن المحلة الكبرى و130 كم شمال القاهرة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.96222222,31.2425" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

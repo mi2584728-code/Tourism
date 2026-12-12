@@ -8,6 +8,7 @@
 <meta property="og:title" content="برنيس · مصر ٣٦٠">
 <meta property="og:description" content="برنيس — أثري في البحر الأحمر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"برنيس","alternateName":"Berenice Troglodytica","address":{"@type":"PostalAddress","addressRegion":"البحر الأحمر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":23.943055555,"longitude":35.489444444},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q819050.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Berenice Troglodytica</p>
   <p class="place-meta">أثري · البحر الأحمر</p>
   <figure class="place-photo"><img src="../assets/places/Q819050.jpg" alt="برنيس" width="520" height="340" loading="lazy"><p class="credit">الصورة: US Government, damit frei verfuegbar · Public domain · Wikimedia Commons</p></figure>
+  <p class="place-about">قرية برنيس هي إحدى القرى التابعة لمدينة مرسى علم في محافظة البحر الأحمر في جمهورية مصر العربية. حسب إحصاءات سنة 2018، بلغ إجمالي السكان في برنيس 869 نسمة، منهم 454 رجل و 415 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=23.943055555,35.489444444" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

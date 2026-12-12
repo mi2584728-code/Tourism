@@ -8,6 +8,7 @@
 <meta property="og:title" content="إسنا · مصر ٣٦٠">
 <meta property="og:description" content="إسنا — أثري في الأقصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"إسنا","alternateName":"Esna","address":{"@type":"PostalAddress","addressRegion":"الأقصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.293333,"longitude":32.556389},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q626031.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Esna</p>
   <p class="place-meta">أثري · الأقصر</p>
   <figure class="place-photo"><img src="../assets/places/Q626031.jpg" alt="إسنا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Badics · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">إسنا مدينة ومركز رئيسي بمحافظة الأقصر بمصر، تبعد 55 كم جنوب الأقصر على الضفة الغربية لنهر النيل. كان لإسنا عدداً من الأسماء في القدم: أيونيت، تا-سـِنـِت، ولاتوبوليس. فاز مشروع تطوير قلب المدينة التاريخي بجائزة آغا خان للعمارة (دورة 2023–2025)، وهو مشروع نفذته وزارة السياحة والآثار ومحافظة الأقصر بالتعاون مع الوكالة الأمريكية للتنمية الدولية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.293333,32.556389" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

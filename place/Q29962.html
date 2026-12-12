@@ -8,6 +8,7 @@
 <meta property="og:title" content="أسيوط · مصر ٣٦٠">
 <meta property="og:description" content="أسيوط — أثري في أسيوط.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"أسيوط","alternateName":"Asyut","address":{"@type":"PostalAddress","addressRegion":"أسيوط","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.186944444,"longitude":31.171388888},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q29962.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Asyut</p>
   <p class="place-meta">أثري · أسيوط</p>
   <figure class="place-photo"><img src="../assets/places/Q29962.jpg" alt="أسيوط" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hypatia Foundation · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">أَسيُوط أو سُيوط هي كبرى مدن صعيد مصر. وهي عاصمة محافظة أسيوط وتحتضن أول جامعة إقليمية (جامعة أسيوط)، وفرع للأزهر بكلياته العلمية والدينية المختلفة. بينها وبين القاهرة 375 كم على طريق الصعيد الحر. وهي بداية درب الأربعين. وفيها أحد أعلى الكثافات السكانية من الأقباط على مستوى الجمهورية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.186944444,31.171388888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

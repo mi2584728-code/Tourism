@@ -701,6 +701,22 @@ function fallbackPhoto(landmark) {
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
+// صفحات المعالم اللي ليها مشهد ثلاثي الأبعاد (باقي الأماكن بنوديها لصفحة المحافظة)
+const SCENE_PAGES = {
+  giza: 'place/Q3613336.html',
+  luxor: 'place/Q319841.html',
+  aswan: 'place/Q1503673.html',
+  siwa: 'place/Q2008735.html',
+  sinai: 'place/Q185362.html',
+  cairo: 'place/Q312342.html',
+  sea: 'places.html?gov=%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%20%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1',
+  alex: 'places.html?gov=%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9'
+};
+
+function scenePageLink(landmark) {
+  return SCENE_PAGES[landmark.id] || 'places.html';
+}
+
 function renderInfo() {
   const landmark = state.landmark;
 
@@ -758,6 +774,8 @@ function renderInfo() {
       '<p class="info-tip"><b>نصيحة:</b> ' + landmark.tip + '</p>' +
       (tips ? '<h3 class="info-h3">نصايح عملية</h3><ul class="info-list">' + tips + '</ul>' : '') +
       (sources ? '<h3 class="info-h3">المصادر</h3><ul class="info-list info-sources">' + sources + '</ul>' : '') +
+      '<p class="info-links"><a class="info-link" href="' + scenePageLink(landmark) + '">صفحة المعلم الكاملة</a>' +
+      '<a class="info-link" href="places.html">كل معالم مصر</a></p>' +
       disclaimer +
     '</div>';
 

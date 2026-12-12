@@ -8,6 +8,7 @@
 <meta property="og:title" content="دير البلص · مصر ٣٦٠">
 <meta property="og:description" content="دير البلص — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"دير البلص","alternateName":"Deir el-Ballas","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":26.01678611,"longitude":32.76672222}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Deir el-Ballas</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">دير البلص موقع أثري في صعيد مصر. كان موقع القصر الملكي ومركز الإدارة الذي كان يشغله حكام الأسرة السابعة عشرة في أواخر الفترة الانتقالية الثانية لمصر القديمة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.01678611,32.76672222" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

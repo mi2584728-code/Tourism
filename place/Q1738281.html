@@ -8,6 +8,7 @@
 <meta property="og:title" content="كيليا · مصر ٣٦٠">
 <meta property="og:description" content="كيليا — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"كيليا","alternateName":"Kellia","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.776003,"longitude":30.368868},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q1738281.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Kellia</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><img src="../assets/places/Q1738281.jpg" alt="كيليا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Geo24 · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">كانت كيليا ("الخلايا")، التي يشار إليها باسم "الصحراء الداخلية"، جماعة رهبانية مسيحية مصرية من القرن الرابع منتشرة على مساحة عدة كيلومترات مربعة في صحراء نيتريا على بعد 40 ميلاً جنوب الإسكندرية. كانت واحدة من ثلاثة مراكز للنشاط الرهباني في المنطقة، إلى جانب نيتريا وسيتيس (وادي النطرون). يُطلق عليها اسم المنى باللغة العربية وكانت مأهولة بالسكان حتى القرن التاسع. المواقع الأثرية فقط تبقى هناك اليوم.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.776003,30.368868" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

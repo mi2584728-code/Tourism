@@ -8,6 +8,7 @@
 <meta property="og:title" content="قصر محمد علي · مصر ٣٦٠">
 <meta property="og:description" content="قصر محمد علي — قصر في السويس.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"قصر محمد علي","alternateName":"Palace of Muḥammad ʿAlī","address":{"@type":"PostalAddress","addressRegion":"السويس","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.9695068,"longitude":32.5553601}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Palace of Muḥammad ʿAlī</p>
   <p class="place-meta">قصر · السويس</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قصر محمد علي هو قصر على ساحل ميناء الخور القديم بالسويس في مصر، بني في أوائل القرن التاسع عشر على الطراز التركي. استخدم محمد علي باشا القصر كمقر له في ذلك الوقت، وأصبح القصر الآن خاو.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.9695068,32.5553601" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

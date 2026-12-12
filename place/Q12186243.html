@@ -8,6 +8,7 @@
 <meta property="og:title" content="الحديقة الدولية · مصر ٣٦٠">
 <meta property="og:description" content="الحديقة الدولية — طبيعة في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"الحديقة الدولية","alternateName":"International Park","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.04905,"longitude":31.33649},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q12186243.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">International Park</p>
   <p class="place-meta">طبيعة · مصر</p>
   <figure class="place-photo"><img src="../assets/places/Q12186243.jpg" alt="الحديقة الدولية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Sunny lov cats · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">الحديقة الدولية هي حديقة عامة في شارع عباس العقاد في مدينة نصر في القاهرة. سميت بالدولية لأن لكل دولة جزء من الحديقة، بحيث توجد بها أشهر أشجارها وحيواناتها وأبرز ما تتميز به. يوجد فيها قسم خاص لدولة الإمارات، وآخر للسعودية والبحرين، وآخر لليابان، ولجميع الدول العربية أو الأجنبية. تدعمها الحكومة المصرية بشكل كبير حتى أنها تجعل رسوم دخولها منخفضة ليستمتع بها الجميع.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04905,31.33649" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

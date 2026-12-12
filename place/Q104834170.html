@@ -8,6 +8,7 @@
 <meta property="og:title" content="تل رأس بدران · مصر ٣٦٠">
 <meta property="og:description" content="تل رأس بدران — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"تل رأس بدران","alternateName":"Tell Ras Budran","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.9843264,"longitude":33.1814203}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Tell Ras Budran</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">تل رأس بدران هو موقع أثري مصري يضم حصناً قديماً، يقع الموقع في شبه جزيرة سيناء على بعد 150 متراً عن ساحل خليج السويس، بالقرب من واحدة من أهم وأقدم مناطق تعدين النحاس والفيروز المعروفة في شبه جزيرة سيناء، ويبعد أقل من 50 كيلومتراً عن وادي المغارة (إلى الجنوب الشرقي) ومجمع معبد سرابيت الخادم (إلى الشرق).</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.9843264,33.1814203" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

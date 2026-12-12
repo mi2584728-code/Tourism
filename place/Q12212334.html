@@ -8,6 +8,7 @@
 <meta property="og:title" content="دير الميمون · مصر ٣٦٠">
 <meta property="og:description" content="دير الميمون — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"دير الميمون","alternateName":"Dayr al-Maymun","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.2276,"longitude":31.2185}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Dayr al-Maymun</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية دير الميمون هي إحدى القرى التابعة لمركز أطفيح في محافظة الجيزة في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في دير الميمون 1966 نسمة، منهم 1006 رجل و960 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.2276,31.2185" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد الخضيري · مصر ٣٦٠">
 <meta property="og:description" content="مسجد الخضيري — ديني في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد الخضيري","alternateName":"Al-Khudayri mosque","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.02999,"longitude":31.24908}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Al-Khudayri mosque</p>
   <p class="place-meta">ديني · القاهرة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">جامع الخضيرى بقلعة الكبش بطولون أمام مدرسة صرغتمش (965هجرية /1560م).</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.02999,31.24908" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

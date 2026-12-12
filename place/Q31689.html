@@ -8,6 +8,7 @@
 <meta property="og:title" content="أكواريوم الإسكندرية · مصر ٣٦٠">
 <meta property="og:description" content="أكواريوم الإسكندرية — معلم في الإسكندرية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"أكواريوم الإسكندرية","alternateName":"Alexandria Aquarium","address":{"@type":"PostalAddress","addressRegion":"الإسكندرية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.2128,"longitude":29.8851},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q31689.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Alexandria Aquarium</p>
   <p class="place-meta">معلم · الإسكندرية</p>
   <figure class="place-photo"><img src="../assets/places/Q31689.jpg" alt="أكواريوم الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hatem Moushir · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">أكواريوم الإسكندرية أو متحف ومعرض الأحياء المائية هو أحد أبرز الوجهات السياحية والترفيهية في مدينة الإسكندرية، حيث يتيح للزوار استكشاف العالم البحري عبر عرض مجموعة متنوعة من الأسماك والكائنات المائية النادرة في 32 حوضًا مختلفًا الحجم يتحدد حجمها حسب نوع وحجم وعدد الأسماك والكائنات البحرية التي تعيش فيها. وبالإضافة إلى دوره كمعلم سياحي، فإنه يؤدي وظيفة علمية وبحثية محورية؛ كونه يتبع المعهد القومي لعلوم البحار والمصايد. ويُعد هذا الأكواريوم مركزاً متخصصاً لدراسة الأحياء البحرية وتوثيق التنوع البيولوجي في البحرين المتوسط والأحمر وأيضا نهر النيل.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.2128,29.8851" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

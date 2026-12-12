@@ -8,6 +8,7 @@
 <meta property="og:title" content="تل الفرخة · مصر ٣٦٠">
 <meta property="og:description" content="تل الفرخة — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"تل الفرخة","alternateName":"Tell el-Farkha","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.875017167,"longitude":31.601647062}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Tell el-Farkha</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">تل الفرخة هو تل أثري قديم يقع في شرق دلتا نهر النيل بالقرب من قرية غزالة الواقعة بمحافظة الدقهلية، على بُعد نحو 120 كيلومترًا شمال شرق من القاهرة. قد سُكن الموقع من قرابة 3700 قبل الميلاد حتى نحو 2600 قبل الميلاد، وهي فترات ثقافة مصر السفلى وثقافة نقادة الأولى حتى بلغ ذروته في عصر ما قبل الأسرات، ثم أخذ الاستيطان يقل تدريجيًا إلى أن انقطع كليًا في مطلع الأسرة الرابعة. وعلى مدار فترة الاستيطان كله، شهد الموقع تجارةً رائجة مع بلاد الشرق الأدنى القديم ومصر العليا، إذ كان يقع على أحد أبرز طرق التجارة الرئيسية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.875017167,31.601647062" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

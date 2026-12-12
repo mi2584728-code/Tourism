@@ -8,6 +8,7 @@
 <meta property="og:title" content="بيت الأمة · مصر ٣٦٠">
 <meta property="og:description" content="بيت الأمة — متحف في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"بيت الأمة","alternateName":"Beit El-Umma","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.0375,"longitude":31.2378},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q4881432.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Beit El-Umma</p>
   <p class="place-meta">متحف · القاهرة</p>
   <figure class="place-photo"><img src="../assets/places/Q4881432.jpg" alt="بيت الأمة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ashashyou · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">بيت الأمة هو مكان متحف سعد زغلول في منطقة المنيرة بالقرب من منطقة السيدة زينب في مدينة القاهرة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.0375,31.2378" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

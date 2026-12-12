@@ -8,6 +8,7 @@
 <meta property="og:title" content="مقبرة 65 · مصر ٣٦٠">
 <meta property="og:description" content="مقبرة 65 — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مقبرة 65","alternateName":"KV65","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.7408,"longitude":32.6022}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">KV65</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">المقبرة رقم 65 و المعروفة علمياً بالرمز KV65 هي مقبرة مصرية قديمة غير منقبة بعد ولاتزال في مرحلة الإكتشاف تقع في وادي الملوك في مصر. أُعلن عن اكتشافها في أغسطس 2008، لا يُعرف الكثير عن تصميمها أو زخرفتها أو مالكها. مدخل القبر يبدو من طراز الأسرة الثامنة عشرة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7408,32.6022" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

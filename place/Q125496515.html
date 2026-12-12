@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف العريش · مصر ٣٦٠">
 <meta property="og:description" content="متحف العريش — متحف في شمال سيناء.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف العريش","alternateName":"Al-Arish National Museum","address":{"@type":"PostalAddress","addressRegion":"شمال سيناء","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.144277,"longitude":33.832743}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Al-Arish National Museum</p>
   <p class="place-meta">متحف · شمال سيناء</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف العريش هو متحف يقع في مدينة العريش بمحافظة شمال سيناء، مصر. أفتتح المتحف في 16 مارس 2008 من قبل سوزان مبارك وبلغت تكلفة إنشائه حوالي 45 مليون جنيه ويضم 8 قاعات وهى تجسد تاريخ سيناء من عصر الإنسان الأول والعصور القديمة والوسطى والحديثة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.144277,33.832743" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="إدفا · مصر ٣٦٠">
 <meta property="og:description" content="إدفا — أثري في سوهاج.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"إدفا","alternateName":"Idfa","address":{"@type":"PostalAddress","addressRegion":"سوهاج","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":26.571453,"longitude":31.638624}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Idfa</p>
   <p class="place-meta">أثري · سوهاج</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية إدفا هي إحدى القرى التابعة لمركز سوهاج بمحافظة سوهاج في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في إدفا 32659 نسمة، منهم 16840 رجل و15819 امرأة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.571453,31.638624" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

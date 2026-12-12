@@ -8,6 +8,7 @@
 <meta property="og:title" content="أرمنت · مصر ٣٦٠">
 <meta property="og:description" content="أرمنت — أثري في الأقصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"أرمنت","alternateName":"Hermonthis","address":{"@type":"PostalAddress","addressRegion":"الأقصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.6167,"longitude":32.5333},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q679056.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Hermonthis</p>
   <p class="place-meta">أثري · الأقصر</p>
   <figure class="place-photo"><img src="../assets/places/Q679056.jpg" alt="أرمنت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">أرمنت مدينة مصرية وعاصمة مركز أرمنت بمحافظة الأقصر وتقع على الضفة الغربية للنيل. وهي قريبة من عاصمة مصر الفرعونية طيبة (الأقصر حاليا). وتبعد عنها نحو 20 كم.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.6167,32.5333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

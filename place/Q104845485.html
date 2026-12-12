@@ -8,6 +8,7 @@
 <meta property="og:title" content="تل تبلة · مصر ٣٦٠">
 <meta property="og:description" content="تل تبلة — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"تل تبلة","alternateName":"Phernouphis","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.05775,"longitude":31.581583333}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Phernouphis</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">تل تبلة أو تل تبللة (فرنوفيس تاريخياً، بالإغريقية: Φερνουφις) كانت مدينة في مصر القديمة، على مصب الفرع المنديسي لنهر النيل، عند حافة اللسان الممتد من بحيرة المنزلة التى تقع إلى الشمال. كانت عاصمة المقاطعة الفرنوفية العليا التي حملت نفس الاسم. وُجدت المدينة في موقع برنوفا، وهي قناة أو حوض للري يقع على بعد 3.5 كم (2.2 ميل) جنوب غرب دكرنس، داخل أراضي طناح، ولكن غطى العمران الحديث الموقع منذ ذلك الحين.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.05775,31.581583333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

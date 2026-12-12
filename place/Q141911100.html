@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف آدم حنين · مصر ٣٦٠">
 <meta property="og:description" content="متحف آدم حنين — متحف في الجيزة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف آدم حنين","alternateName":"Adam Haneen Museum","address":{"@type":"PostalAddress","addressRegion":"الجيزة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.971713269,"longitude":31.175849097}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Adam Haneen Museum</p>
   <p class="place-meta">متحف · الجيزة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">يُعد متحف آدم حنين مبادرة أنشأها الفنان المصري آدم حنين بتمويل ذاتي، وأقام من خلالها متحفًا خاصًا يضم جانبًا من أعماله الفنية التي أنجزها خلال مسيرته الفنية. ويضم المتحف مجموعة من الأعمال الفنية المتنوعة في أشكالها وخاماتها ورؤيتها البصرية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.971713269,31.175849097" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

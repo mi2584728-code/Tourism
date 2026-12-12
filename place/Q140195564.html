@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف الفنون الشعبية · مصر ٣٦٠">
 <meta property="og:description" content="متحف الفنون الشعبية — متحف في الجيزة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف الفنون الشعبية","alternateName":"Museum of Folklore Arts","address":{"@type":"PostalAddress","addressRegion":"الجيزة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.002430555,"longitude":31.197}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Museum of Folklore Arts</p>
   <p class="place-meta">متحف · الجيزة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف الفنون الشعبية هو متحف مصري مخصص للتراث والفنون الشعبية المصرية يتبع المعهد العالي للفنون الشعبية ويقع داخل حرم أكاديمية الفنون، الهرم، محافظة الجيزة. المتحف مختص في جمع وعرض عناصر الثقافة الشعبية المصرية والحفاظ عليها ، بما يشمل الأزياء التقليدية، والحرف اليدوية، والأدوات المرتبطة بالحياة اليومية في البيئات المصرية المختلفة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.002430555,31.197" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

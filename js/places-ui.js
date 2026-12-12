@@ -56,7 +56,8 @@ function renderCards(list) {
     return '<a class="card" href="' + place.page + '">' +
       '<span class="card-photo">' + image + '</span>' +
       '<span class="card-body"><strong>' + place.ar + '</strong>' +
-      '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small></span>' +
+      '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small>' +
+      (place.desc ? '<span class="card-desc">' + place.desc.slice(0, 90) + '…</span>' : '') + '</span>' +
       '</a>';
   }).join('');
   moreButton.hidden = list.length <= view.shown;

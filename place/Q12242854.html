@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد الدمرداش · مصر ٣٦٠">
 <meta property="og:description" content="مسجد الدمرداش — ديني في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد الدمرداش","alternateName":"Demerdash Mosque","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.074911972,"longitude":31.278018613},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q12242854.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Demerdash Mosque</p>
   <p class="place-meta">ديني · القاهرة</p>
   <figure class="place-photo"><img src="../assets/places/Q12242854.jpg" alt="مسجد الدمرداش" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ashashyou · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">مسجد الدمرداش يقع جامع الدمرداش بجوار مستشفى الدمرداش التابعة لكلية طب جامعة عين شمس بأول العباسية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.074911972,31.278018613" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

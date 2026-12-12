@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف آثار طابا · مصر ٣٦٠">
 <meta property="og:description" content="متحف آثار طابا — متحف في جنوب سيناء.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف آثار طابا","alternateName":"Taba Museum","address":{"@type":"PostalAddress","addressRegion":"جنوب سيناء","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.492946344,"longitude":34.895646715}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Taba Museum</p>
   <p class="place-meta">متحف · جنوب سيناء</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف آثار طابا أو متحف طابا الكبير ويُختصر إلى متحف طابا هو متحف أثري يقع بعد حوالى 2 كم من فندق موفينبيك طابا ريزورت، في مدينة طابا، بمحافظة جنوب سيناء.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.492946344,34.895646715" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

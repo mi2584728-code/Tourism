@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف القطن · مصر ٣٦٠">
 <meta property="og:description" content="متحف القطن — متحف في الجيزة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف القطن","alternateName":"Cotton Museum","address":{"@type":"PostalAddress","addressRegion":"الجيزة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.04588,"longitude":31.20918},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q136304780.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Cotton Museum</p>
   <p class="place-meta">متحف · الجيزة</p>
   <figure class="place-photo"><img src="../assets/places/Q136304780.jpg" alt="متحف القطن" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr F.Nagy · Public domain · Wikimedia Commons</p></figure>
+  <p class="place-about">متحف القطن هو متحف للقطن يعرض تاريخ القطن في مصر والعالم ويقع داخل حرم المتحف الزراعي المصري.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04588,31.20918" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

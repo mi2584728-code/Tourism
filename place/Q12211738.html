@@ -8,6 +8,7 @@
 <meta property="og:title" content="دريم بارك · مصر ٣٦٠">
 <meta property="og:description" content="دريم بارك — معلم في الجيزة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"دريم بارك","alternateName":"Dream Park","address":{"@type":"PostalAddress","addressRegion":"الجيزة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":29.9675,"longitude":31.06}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Dream Park</p>
   <p class="place-meta">معلم · الجيزة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">دريم بارك مدينة ملاهٍ تقع على طريق الواحات في مدينة السادس من أكتوبر بمحافظة الجيزة في مصر، على بعد نحو 8 كم من أهرام الجيزة. أُقيمت على مساحة 150 فدانًا (نحو 63 هكتارًا)، ووُصفت عند افتتاحها بأنها من أكبر مدن الملاهي في الشرق الأوسط. طوّر المدينةَ رجلُ الأعمال المصري أحمد بهجت وافتُتحت عام 1999، ووضعت مخططها العام شركة فوريك الكندية التي شاركت أيضًا في تصميم يونيفرسال ستوديوز فلوريدا. وتتسع المدينة لنحو 30 ألف زائر يوميًا. تتبع المدينةُ مشروعَ دريم لاند الأوسع الذي أنشأه بهجت، والذي غرق في ديون ثقيلة خلال عقد 2010. وبعد نزاع قضائي استمر أكثر من عقد، انتقلت الملكية في عام 2021 إلى شركة مملوكة لبنكين حكوميين، سعت منذ ذلك الحين إلى بيع الأرض أو تطويرها بالشراكة مع مستثمرين.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.9675,31.06" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

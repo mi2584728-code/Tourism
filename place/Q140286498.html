@@ -8,6 +8,7 @@
 <meta property="og:title" content="متحف مضبوطات الآثار · مصر ٣٦٠">
 <meta property="og:description" content="متحف مضبوطات الآثار — متحف في القاهرة.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"متحف مضبوطات الآثار","alternateName":"متحف مضبوطات الآثار","address":{"@type":"PostalAddress","addressRegion":"القاهرة","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.029220335,"longitude":31.264206308}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">متحف مضبوطات الآثار</p>
   <p class="place-meta">متحف · القاهرة</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">متحف مضبوطات الآثار هو أحد المتاحف المصرية المتخصصة التي أُسست لحفظ وحماية التراث الوطني الثقافي. يقع المقر التاريخي للمتحف في منطقة السيدة عائشة بالقاهرة، وتحديداً في القسم الشمالي داخل أسوار قلعة صلاح الدين الأيوبي.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.029220335,31.264206308" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

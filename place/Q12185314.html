@@ -8,6 +8,7 @@
 <meta property="og:title" content="الجامع العمري · مصر ٣٦٠">
 <meta property="og:description" content="الجامع العمري — ديني في قنا.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"الجامع العمري","alternateName":"al-Amri mosque","address":{"@type":"PostalAddress","addressRegion":"قنا","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":25.91548,"longitude":32.76328}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">al-Amri mosque</p>
   <p class="place-meta">ديني · قنا</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">الجامع العمرى من أشهر مساجد مدينة قوص وأقدمها الجامع المعروف يالعمرى، وهذه التسمية لا تعنى بالضرورة أن منشأه هو عمرو بن العاص، ولكنها تعنى أنه أقدم مسجد في المدينة نسبة إلى أن الجامع العمرى بالفسطاط هو أقدم مساجد مصر. ويرجع تاريخ هذا المسجد إلى العصر الفاطمي إلا أن التغيرات والتجديدات التي أدخلت عليه أفقدته الكثير من معالمه الأصلية، فقد تغير كثير من عقوده الداخلة في إيوان القبلة في العمارة التي قام بها محمد بك قهوجى سنة 1233 هجرية، كما أن التجديد التي حدث للمئذنة أفقد الجامع وجهاته الرئيسية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.91548,32.76328" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta property="og:title" content="الأشمونين · مصر ٣٦٠">
 <meta property="og:description" content="الأشمونين — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"الأشمونين","alternateName":"Hermopolis","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.774438888,"longitude":30.801111111}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Hermopolis</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قرية الأشمونين هي إحدى القرى التابعة لمركز ملوى بمحافظة المنيا في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في الأشمونين 12650 نسمة، منهم 6137 رجلا و 6513 امرأة. وهي تجاور أطلال مدينة «خمون» الفرعونية (والتي سماها الإغريق: هيرموبوليس (الإغريقية: Ἑρμοῦ πόλις) أي مدينة هرمس، وسموها أيضا هيرموبوليس ماجنا (الإغريقية: Ἑρμοῦ πόλις μεγάλη))، (القبطية: Ϣⲙⲟⲩⲛ). والأشمونين ذات تاريخ قديم حيث كانت مزدهرة على طول التاريخ الفرعوني والعصر اليوناني الروماني، وما زال بها بعض الآثار الفرعونية واليونانية. تقع تل العمارنة والتي كانت في الماضي العاصمة الجديدة التي بناها إخناتون وتسمى أخيتاتون على الضفة الغربية تقريبا لمدينة الأشمونين. عثر في الأشمونين على مقبرة «أمير المقاطعة» في عهد الفراعنة واسمه تحوت حتب، وهي مقبرة من أجمل مقابر قدماء المصريين.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.774438888,30.801111111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

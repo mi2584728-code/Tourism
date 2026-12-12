@@ -8,6 +8,7 @@
 <meta property="og:title" content="قصر عبد المجيد باشا · مصر ٣٦٠">
 <meta property="og:description" content="قصر عبد المجيد باشا — قصر في المنيا.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"قصر عبد المجيد باشا","alternateName":"قصر عبد المجيد باشا","address":{"@type":"PostalAddress","addressRegion":"المنيا","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.7333973,"longitude":30.8428105}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">قصر عبد المجيد باشا</p>
   <p class="place-meta">قصر · المنيا</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قصر عبد المجيد باشا هو قصر في حي غرب السرايات بمدينة ملوي في محافظة المنيا بمصر. بنى القصر في عام 1914 على طراز فرنسي، على مساحة 16 قيراطًا، وصاحبه عبد المجيد سيف النصر. سجل القصر في الآثار عام 2002، وآلت ملكيته مؤخرًا إلى عائلة آل كريم، وتحول القصر إلى مخزن للسجاد.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.7333973,30.8428105" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

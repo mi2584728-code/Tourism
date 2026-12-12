@@ -8,6 +8,7 @@
 <meta property="og:title" content="مسجد المالك الجوكندار · مصر ٣٦٠">
 <meta property="og:description" content="مسجد المالك الجوكندار — ديني في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"مسجد المالك الجوكندار","alternateName":"Mosque of Almalik al-Gukandar","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.04743,"longitude":31.26399}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Mosque of Almalik al-Gukandar</p>
   <p class="place-meta">ديني · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">يقع مسجد المالك الجوكندار بالقرب من مسجد الحسين وجامع الأزهر في المنطقة التاريخية بالقاهرة. تأسس المسجد في عصر المماليك البحرية في العهد الثالث للسلطانالناصر محمد بن قلاوون، ويعتبر المسجد من أقل المساجد ذكرًا وتوثيقًا من قبل الباحثين والمؤرخين المعاصرين.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04743,31.26399" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

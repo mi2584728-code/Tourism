@@ -8,6 +8,7 @@
 <meta property="og:title" content="فنار الإسكندرية · مصر ٣٦٠">
 <meta property="og:description" content="فنار الإسكندرية — نصب في الإسكندرية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"فنار الإسكندرية","alternateName":"Lighthouse of Alexandria","address":{"@type":"PostalAddress","addressRegion":"الإسكندرية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.214167,"longitude":29.885},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q43244.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Lighthouse of Alexandria</p>
   <p class="place-meta">نصب · الإسكندرية</p>
   <figure class="place-photo"><img src="../assets/places/Q43244.jpg" alt="فنار الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Prof. Hermann Thiersch (1874–1939) · Public domain · Wikimedia Commons</p></figure>
+  <p class="place-about">فنار الإسكندرية أو منارة الإسكندرية (اليونانية: Φάρος της Αλεξάνδρειας) - فاروس الإسكندرية - من عجائب الدنيا السبع التي ذكرها الإغريق، وكان موقعها على طرف شبه جزيرة فاروس وهي المكان الحالي لقلعة قايتباي بمدينة الإسكندرية المصرية. تعتبر أول منارة في العالم. أقامها سوستراتوس في عهد بطليموس الثاني عام 270 ق.م وكانت ترتفع 120 مترًا ودمرت في زلزال عام 1323.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.214167,29.885" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

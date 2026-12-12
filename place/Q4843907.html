@@ -8,6 +8,7 @@
 <meta property="og:title" content="باريس · مصر ٣٦٠">
 <meta property="og:description" content="باريس — طبيعة في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"باريس","alternateName":"Baris","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":24.674280555,"longitude":30.602288888},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q4843907.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Baris</p>
   <p class="place-meta">طبيعة · مصر</p>
   <figure class="place-photo"><img src="../assets/places/Q4843907.jpg" alt="باريس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">باريس، هي مدينة صغيرة تقع على بعد 90 كيلومترا من واحة الخارجة عاصمة محافظة الوادي الجديد جنوبي غرب مصر. من أشهر آثارها معبد إيزيس بدوش ويعرف أحيانا بمعبد دوش الذي بُني في العصر الروماني ويوجد بجواره قلعة تركية قديمة مبنية من الطوب اللبن وكنيسة قبطية قديمة. تعتمد المنطقة على السياحة الأثرية إضافة إلى السياحة العلاجية حيث توجد بها مجموعة من العيون الكبريتية والمعدنية التي تشتهر بتميزها من حيث المركبات الكيميائية وعلاجها لبعض الأمراض مثل الروماتيزم والحساسية والتي يتوافد عليها السياح خصوصا من أوروبا إضافة إلى الزراعة.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.674280555,30.602288888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

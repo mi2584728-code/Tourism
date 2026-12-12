@@ -8,6 +8,7 @@
 <meta property="og:title" content="لونا بارك · مصر ٣٦٠">
 <meta property="og:description" content="لونا بارك — معلم في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"لونا بارك","alternateName":"Luna Park, Cairo","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.092718,"longitude":31.315358}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Luna Park, Cairo</p>
   <p class="place-meta">معلم · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">لونا بارك هو متنزه على طراز الترام في مصر الجديدة. افتتح لونا بارك في عام 1911 وكان أول حديقة ملاهي بنمط غربي في افريقيا وأول متنزه في الشرق الأوسط، وفي عام 1915 حُول لمستشفى مساعد أثناء الحرب العالمية الأولى وقد أُغلق في 10 يوليو عام 1916.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.092718,31.315358" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

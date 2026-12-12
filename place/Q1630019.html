@@ -8,6 +8,7 @@
 <meta property="og:title" content="بيتوم · مصر ٣٦٠">
 <meta property="og:description" content="بيتوم — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"بيتوم","alternateName":"Pithom","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.551944444,"longitude":32.098611111},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q1630019.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Pithom</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><img src="../assets/places/Q1630019.jpg" alt="بيتوم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Sailko · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">بيتوم (pithom) أو بيت أتوم (الإله الشمس ) هي مدينة تقع علي حدود مصر الشرقية في الوادي الذي شقت به قناة السويس الحالية. وكانت مقرا للقوافل التجارية. وقد اكتشف موقع آثارها أثناء حفر القناة في منطقة تل المسخوطة، وعثر به علي تماثيل علي هيئة أبو الهول ولوحات حجرية منقوشة. وعثر بها على آنية فضية نقش عليها اسم قينو بن جشم ملك قيدار تدل على امتداد نفوذ مملكة قيدار إلى شرقي مصر في نهاية القرن الخامس قبل الميلاد، وهو ما يدعم ما ذكره المؤرخ هيرودوت من أن قبائل قيدار بن إسماعيل بن إبراهيم عاشت في شمالي سيناء وشرقي الحدود المصرية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.551944444,32.098611111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

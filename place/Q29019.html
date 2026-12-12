@@ -8,6 +8,7 @@
 <meta property="og:title" content="دندرة · مصر ٣٦٠">
 <meta property="og:description" content="دندرة — أثري في قنا.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"دندرة","alternateName":"Dendera","address":{"@type":"PostalAddress","addressRegion":"قنا","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":26.142194,"longitude":32.669722},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q29019.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Dendera</p>
   <p class="place-meta">أثري · قنا</p>
   <figure class="place-photo"><img src="../assets/places/Q29019.jpg" alt="دندرة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Bernard Gagnon · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">دندره قرية تابعة لمركز قنا في محافظة قنا في جمهورية مصر العربية. يوجد بها واحد من أهم معابد قدماء المصريين، وهو معبد هاتور أو معبد دندره. تقع دندره نحو 55 كيلومتر شمال الأقصر على شاطيء النيل الشرقي والغربي ، مقابلة مدينة قنا تقريبا على الضفة الأخرى من النيل. وتوجد آثار المدينة المصرية القديمة قريبا من المدينة الجديدة في المنطقة الصحراوية الجبلية .</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.142194,32.669722" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

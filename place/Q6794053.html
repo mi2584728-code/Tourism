@@ -8,6 +8,7 @@
 <meta property="og:title" content="ضريح سعد زغلول · مصر ٣٦٠">
 <meta property="og:description" content="ضريح سعد زغلول — نصب في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"ضريح سعد زغلول","alternateName":"Mausoleum of Saad Zaghloul","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.037583,"longitude":31.237894}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Mausoleum of Saad Zaghloul</p>
   <p class="place-meta">نصب · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">ضريح سعد زغلول أو (على سبيل الاختصار) ضريح سعد هو الضريح الذي يضم رفات الزعيم المصري سعد زغلول. بدأ إنشاؤه عقب وفاة سعد زغلول سنة 1927، ونُقل إليه رفاته بعد أن تم إنشاؤه بعد ذلك بتسعة أعوام.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.037583,31.237894" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

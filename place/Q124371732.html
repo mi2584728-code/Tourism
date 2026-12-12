@@ -8,6 +8,7 @@
 <meta property="og:title" content="قصرويت · مصر ٣٦٠">
 <meta property="og:description" content="قصرويت — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"قصرويت","alternateName":"Qasrawet","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.93575,"longitude":32.823694444}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Qasrawet</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">قصرويت موقع أثري لمدينة نبطية قديمة كانت بمثابة مركزاً تجارياً في شمال سيناء ونقطة عبور للقوافل النبطية في طريقها إلى خليج السويس ويوجد في الموقع حالياً قرية بنفس الاسم تتبع مركز بئر العبد بمحافظة شمال سيناء.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.93575,32.823694444" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

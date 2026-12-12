@@ -8,6 +8,7 @@
 <meta property="og:title" content="حصن أبو شعر · مصر ٣٦٠">
 <meta property="og:description" content="حصن أبو شعر — أثري · ديني في البحر الأحمر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"حصن أبو شعر","alternateName":"Dayr Umm Duhays","address":{"@type":"PostalAddress","addressRegion":"البحر الأحمر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":27.368961,"longitude":33.682773}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Dayr Umm Duhays</p>
   <p class="place-meta">أثري · ديني · البحر الأحمر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">حصن أبو شعر ويُعرف أيضاً باسم دير أبو شعر أو دير أم دهيس هو حصن روماني قديم على ساحل البحر الأحمر، يقع أقصى جنوب مدينة الجونة وعلى بعد حوالي 20 كم شمال الغردقة بمحافظة البحر الأحمر.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.368961,33.682773" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

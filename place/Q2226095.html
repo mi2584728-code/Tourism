@@ -8,6 +8,7 @@
 <meta property="og:title" content="معبد ساتت · مصر ٣٦٠">
 <meta property="og:description" content="معبد ساتت — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"معبد ساتت","alternateName":"Temple of Satet","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":24.08444444,"longitude":32.88722222}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Temple of Satet</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">كان معبد ساتيت أو ساتيس معبدًا مصريًا قديمًا مخصصًا للإلهة ساتيت، وهو تجسيد لفيضان النيل. يقع المعبد في جزيرة إلفنتين في وادي النيل بمصر. تأسس خلال فترة ما قبل الأسرات المتأخرة حوالي 3200 قبل الميلاد ، تم توسيعه وتجديده عدة مرات خلال عصر الأسرة المبكرة وما بعدها على مدى 3000 عام حتى الفترة البطلمية. معبد ساتيت هو أفضل مثال على معبد مصري قديم يشهد بناءه طوال الفترة الفرعونية بأكملها.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.08444444,32.88722222" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

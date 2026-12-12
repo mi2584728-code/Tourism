@@ -8,6 +8,7 @@
 <meta property="og:title" content="تل الكوع · مصر ٣٦٠">
 <meta property="og:description" content="تل الكوع — أثري في الشرقية.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"تل الكوع","alternateName":"Tell el-Kuʿ","address":{"@type":"PostalAddress","addressRegion":"الشرقية","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.509,"longitude":31.911}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Tell el-Kuʿ</p>
   <p class="place-meta">أثري · الشرقية</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">تل الكوع هو تل وموقع أثري يقع بعزبة تل االرخم، بمركز التل الكبير محافظة الإسماعيلية، مصر.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.509,31.911" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

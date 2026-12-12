@@ -8,6 +8,7 @@
 <meta property="og:title" content="أبو ماضي · مصر ٣٦٠">
 <meta property="og:description" content="أبو ماضي — أثري في مصر.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"أبو ماضي","alternateName":"Abu Madi","address":{"@type":"PostalAddress","addressRegion":"مصر","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.5555,"longitude":33.9762}}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">Abu Madi</p>
   <p class="place-meta">أثري · مصر</p>
   <figure class="place-photo"><p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p></figure>
+  <p class="place-about">أبو ماضي، هو مجموعة من التلال من عصور ما قبل التاريخ، ومن العصر الحجري الحديث في جنوب سيناء، مصر. تقع شرق دير سانت كاترين في أسفل سلسلة من التلال الجرانيتية. تم اقتراح أنه كان معسكرًا موسميًا لمجموعات من الصيادين وجامعين الثمار ويحتوي على بقايا مستوطنتين رئيسيتين؛ أبو ماضي الأول وأبو ماضي الثالث. أبو ماضي الأول هو موقع صغير يحتوي على بقايا مدفونة جزئيًا إلى 4 متر (13 قدم) ومبنى يحتوي على رواسب يصل عمقها إلى 1.3 متر (4.3 قدم). تبلغ مساحة أبو ماضي الثالث حوالي 20 متر مربع (220 قدم2) التي تم حفرها بالقرب من صخرة كبيرة بالقرب منه. تم العثور على مساكن بها صوامع مبنية من الحجر. تم أيضا التنقيب عنه لأول مرة في أوائل الثمانينيات من قبل عوفر بار يوسف.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.5555,33.9762" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

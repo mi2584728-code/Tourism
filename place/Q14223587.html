@@ -8,6 +8,7 @@
 <meta property="og:title" content="الزبو · مصر ٣٦٠">
 <meta property="og:description" content="الزبو — أثري في الوادي الجديد.">
 <meta property="og:type" content="article">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"الزبو","alternateName":"el-Zabu","address":{"@type":"PostalAddress","addressRegion":"الوادي الجديد","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":28.369388888,"longitude":28.936738888},"image":"https://mi2584728-code.github.io/Tourism/assets/places/Q14223587.jpg"}</script>
 </head>
@@ -18,9 +19,17 @@
   <p class="place-en">el-Zabu</p>
   <p class="place-meta">أثري · الوادي الجديد</p>
   <figure class="place-photo"><img src="../assets/places/Q14223587.jpg" alt="الزبو" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <p class="place-about">الزبو هي إحدى القرى التابعة لمركز الواحات البحرية في محافظة الجيزة في جمهورية مصر العربية.</p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.369388888,28.936738888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
