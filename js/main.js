@@ -1000,6 +1000,10 @@ function renderInfo() {
       (sources ? '<h3 class="info-h3">المصادر</h3><ul class="info-list info-sources">' + sources + '</ul>' : '') +
       '<p class="info-links"><a class="info-link" href="' + scenePageLink(landmark) + '">صفحة المعلم الكاملة</a>' +
       '<a class="info-link" href="places.html">كل معالم مصر</a></p>' +
+      '<p class="info-links share-row">' +
+        '<button class="info-link" type="button" id="shareLinkBtn">شارك لينك المكان</button>' +
+        '<button class="info-link" type="button" id="shareCardBtn">شارك كارت المكان كصورة</button>' +
+      '</p>' +
       disclaimer +
     '</div>';
 
@@ -1009,6 +1013,147 @@ function renderInfo() {
     const open = infoBox.classList.toggle('is-open');
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+
+  document.getElementById('shareLinkBtn').addEventListener('click', function () {
+    sharePlaceLink(landmark);
+  });
+
+  document.getElementById('shareCardBtn').addEventListener('click', function () {
+    sharePlaceCard(landmark);
+  });
+}
+
+/* لينك المكان الحالي: بنستخدم مشاركة النظام لو موجودة، وإلا بننسخ اللينك. */
+function placeLink(landmark) {
+  return location.origin + location.pathname + '#' + landmark.id;
+}
+
+function sharePlaceLink(landmark) {
+  const url = placeLink(landmark);
+  const data = { title: landmark.name + ' — مصر ٣٦٠', text: landmark.tagline, url: url };
+
+  if (navigator.share) {
+    navigator.share(data).catch(function () {
+      // المستخدم قفل نافذة المشاركة، مفيش حاجة نعملها
+    });
+    return;
+  }
+
+  navigator.clipboard.writeText(url).then(function () {
+    showToast('اتنسخ لينك المكان');
+  }).catch(function () {
+    showToast('اللينك: ' + url);
+  });
+}
+
+/* كارت المكان كصورة: بنرسمه على canvas (١٠٨٠×١٣٥٠) وبنشاركه أو بننزّله. */
+function sharePlaceCard(landmark) {
+  const canvas = document.getElementById('cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const photo = landmark.photos && landmark.photos.length ? landmark.photos[0].src : null;
+
+  const draw = function (image) {
+    ctx.fillStyle = '#f6f1e8';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // الصورة فوق بنسبة ٤:٣، ولو مفيش صورة بنسيب مساحة بهوية الموقع
+    const photoHeight = 760;
+    if (image) {
+      const scale = Math.max(canvas.width / image.width, photoHeight / image.height);
+      const w = image.width * scale;
+      const h = image.height * scale;
+      ctx.drawImage(image, (canvas.width - w) / 2, (photoHeight - h) / 2, w, h);
+    } else {
+      ctx.fillStyle = '#e7dcc4';
+      ctx.fillRect(0, 0, canvas.width, photoHeight);
+    }
+
+    // شريط ذهبي فاصل
+    ctx.fillStyle = '#c8a24a';
+    ctx.fillRect(0, photoHeight, canvas.width, 8);
+
+    ctx.textAlign = 'right';
+    ctx.direction = 'rtl';
+    ctx.fillStyle = '#0d0b08';
+    ctx.font = 'bold 62px Cairo, Tahoma, sans-serif';
+    ctx.fillText(landmark.name, canvas.width - 60, photoHeight + 110);
+
+    ctx.fillStyle = '#6b5b3e';
+    ctx.font = '34px Cairo, Tahoma, sans-serif';
+    ctx.fillText(landmark.region, canvas.width - 60, photoHeight + 168);
+
+    ctx.fillStyle = '#0d0b08';
+    ctx.font = '38px Cairo, Tahoma, sans-serif';
+    wrapText(ctx, landmark.tagline, canvas.width - 60, photoHeight + 240, canvas.width - 120, 52);
+
+    // سطرين معلومات عملية يملوا المساحة تحت
+    const info = (typeof PLACE_INFO !== 'undefined' && PLACE_INFO[landmark.id]) || null;
+    if (info) {
+      ctx.fillStyle = '#0d0b08';
+      ctx.font = '32px Cairo, Tahoma, sans-serif';
+      ctx.fillText('التذكرة: ' + info.ticket, canvas.width - 60, photoHeight + 360);
+      ctx.fillText('المواعيد: ' + info.hours, canvas.width - 60, photoHeight + 420);
+    }
+
+    ctx.fillStyle = '#8a7a5c';
+    ctx.font = '28px Cairo, Tahoma, sans-serif';
+    ctx.fillText('مصر ٣٦٠ · mi2584728-code.github.io/Tourism', canvas.width - 60, canvas.height - 60);
+
+    canvas.toBlob(function (blob) {
+      if (!blob) {
+        showToast('مش قادر أعمل الصورة');
+        return;
+      }
+      const file = new File([blob], 'place-' + landmark.id + '.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: landmark.name }).catch(function () {
+          // قفل نافذة المشاركة
+        });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 4000);
+      showToast('اتنزّل كارت المكان');
+    }, 'image/png');
+  };
+
+  if (!photo) {
+    draw(null);
+    return;
+  }
+
+  const image = new Image();
+  image.onload = function () {
+    draw(image);
+  };
+  image.onerror = function () {
+    draw(null);
+  };
+  image.src = photo;
+}
+
+// تقسيم النص على سطور بعرض معيّن (بنقيس العرض قبل ما نرسم)
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '';
+  let cursorY = y;
+  words.forEach(function (word) {
+    const test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, cursorY);
+      line = word;
+      cursorY += lineHeight;
+      return;
+    }
+    line = test;
+  });
+  ctx.fillText(line, x, cursorY);
 }
 
 function updateModeButton() {
