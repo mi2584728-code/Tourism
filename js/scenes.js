@@ -18,6 +18,18 @@ const MESHES = {
   obelisk: shapeFrustum(0.28)
 };
 
+/* مستويات التفصيل (٧٠): على الأجهزة الضعيفة بنستخدم أشكال بعدد أضلاع أقل
+   لنفس الشكل، فالمشهد بيفضل هو هو بس بعدد مثلثات أقل. */
+const LOW_MESH = new Map([
+  [MESHES.column, shapeCylinder(7)],
+  [MESHES.cone, shapeCone(8)],
+  [MESHES.sphere, shapeSphere(10, 7)]
+]);
+
+function lowDetail() {
+  return typeof state !== 'undefined' && state.quality && state.quality.detail === 'low';
+}
+
 // مشهد جديد: قايمة فاضية من الأجسام
 function createWorld() {
   return { objects: [], water: false };
@@ -27,6 +39,9 @@ function createWorld() {
    المصفوفة بتتبني بالترتيب: نقل × دوران Y × دوران X × دوران Z × تكبير.
    يعني الجسم بيتكبّر الأول، بعدين بيلف، بعدين بيتنقل لمكانه. */
 function add(world, mesh, color, x, y, z, sx, sy, sz, rotation) {
+  if (lowDetail() && LOW_MESH.has(mesh)) {
+    mesh = LOW_MESH.get(mesh);
+  }
   const rot = rotation || {};
   let model = mat4Translate(x, y, z);
   model = mat4Multiply(model, mat4RotateY(rot.y || 0));

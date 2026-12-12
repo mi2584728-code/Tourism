@@ -244,7 +244,7 @@ const state = {
   viewProjection: null,   // آخر مصفوفة كاميرا، بنستخدمها في تحديد الأجسام بالضغط
   compareId: null,        // المكان التاني في وضع المقارنة
   compareWorld: null,
-  quality: { shadows: true, water: true }   // جودة الرسم من الخيارات
+  quality: { shadows: true, water: true, detail: 'high' }   // جودة الرسم من الخيارات
 };
 
 // أسماء بسيطة لكل شكل، عشان لما الزائر يضغط على جسم نعرف نقول له إيه
@@ -806,6 +806,17 @@ function setupMenu() {
       state.quality.shadows = !state.quality.shadows;
       saveQuality();
       updateQualityButtons();
+    }
+
+    if (action === 'detail') {
+      state.quality.detail = state.quality.detail === 'low' ? 'high' : 'low';
+      saveQuality();
+      updateQualityButtons();
+      worldCache.clear();
+      buildScene(state.landmark);
+      showToast(state.quality.detail === 'low'
+        ? 'تفاصيل أقل: المشهد أخف على الأجهزة الضعيفة.'
+        : 'تفاصيل أعلى: أشكال أنعم.');
     }
 
     if (action === 'water') {
@@ -1571,7 +1582,8 @@ function loadQuality() {
   }
   state.quality = {
     shadows: !saved || saved.shadows !== false,
-    water: !saved || saved.water !== false
+    water: !saved || saved.water !== false,
+    detail: saved && saved.detail === 'low' ? 'low' : 'high'
   };
   updateQualityButtons();
 }
@@ -1594,6 +1606,11 @@ function updateQualityButtons() {
   if (waterButton) {
     waterButton.textContent = 'ماء متحرك: ' + (state.quality.water ? 'مفتوح' : 'مقفول');
     waterButton.setAttribute('aria-pressed', state.quality.water ? 'true' : 'false');
+  }
+  const detailButton = document.querySelector('[data-act="detail"]');
+  if (detailButton) {
+    detailButton.textContent = state.quality.detail === 'low' ? 'تفاصيل أقل (جهاز ضعيف)' : 'تفاصيل أعلى';
+    detailButton.setAttribute('aria-pressed', state.quality.detail === 'low' ? 'true' : 'false');
   }
 }
 

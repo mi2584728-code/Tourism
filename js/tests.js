@@ -194,6 +194,27 @@ function testTour() {
 }
 
 
+// ١٧) مستويات التفصيل بتقلل عدد المثلثات على الأجهزة الضعيفة (٧٠)
+function testDetailLevels() {
+  function trianglesOf(world) {
+    return world.objects.reduce(function (sum, object) {
+      return sum + object.mesh.count / 3;
+    }, 0);
+  }
+
+  state.quality.detail = 'high';
+  worldCache.clear();
+  const high = trianglesOf(worldFor(findLandmark('giza')));
+  state.quality.detail = 'low';
+  worldCache.clear();
+  const low = trianglesOf(worldFor(findLandmark('giza')));
+  check('التفاصيل الأقل بتقلل المثلثات', low < high, Math.round(high) + ' → ' + Math.round(low));
+
+  state.quality.detail = 'high';
+  worldCache.clear();
+  buildScene(findLandmark('giza'));
+}
+
 // ١٦) الوصف الصوتي: الزرار موجود وبيشتغل أو بيتعامل مع غياب الدعم (٨٤)
 function testSpeech() {
   const supported = 'speechSynthesis' in window;
@@ -222,7 +243,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
