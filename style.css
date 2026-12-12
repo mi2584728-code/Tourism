@@ -635,9 +635,20 @@ button {
     padding-inline: 26px;
   }
 
+  /* الأزرار بتبدأ بعد لوحة التفاصيل عشان متغطيهاش (لوحة ٣٩٢ + ٢٤ مسافة) */
   .hud {
     top: calc(122px + env(safe-area-inset-top));
-    left: 26px;
+    left: 440px;
+    right: 26px;
+    max-width: none;
+  }
+
+  .first-time {
+    left: 440px;
+    right: 26px;
+    bottom: 24px;
+    max-width: 560px;
+    margin-inline: auto;
   }
 
   .info {
