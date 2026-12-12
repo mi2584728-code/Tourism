@@ -902,3 +902,8 @@ if (new URLSearchParams(location.search).get('print') === '1') {
   renderAll();
   printPlan(false, true);
 }
+
+/* لينك مباشر لتاب الخطة: index.html?tab=plan يفتحها على طول. */
+if (new URLSearchParams(location.search).get('tab') === 'plan') {
+  openPlanSheet(true);
+}
