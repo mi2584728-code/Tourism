@@ -57,7 +57,10 @@
   <main class="stage">
     <canvas id="scene" aria-label="مشهد ثلاثي الأبعاد للمكان المختار"></canvas>
 
-    <p class="loader" id="loader">بنجهّز المشهد…</p>
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <span id="loaderText">بنجهّز المشهد…</span>
+      <span class="loader-bar"><i id="loaderFill"></i></span>
+    </div>
     <p class="fallback" id="fallback" hidden>
       المتصفح ده مش بيدعم WebGL. جرّب Chrome أو Safari أو Firefox حديث.
     </p>

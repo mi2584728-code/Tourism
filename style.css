@@ -1448,3 +1448,22 @@ summary:focus-visible,
     display: none;
   }
 }
+
+/* شاشة التحميل: شريط تقدم بيوضح الخطوة الحقيقية اللي بنعملها */
+.loader-bar {
+  display: block;
+  width: 160px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: rgba(246, 241, 232, 0.18);
+  overflow: hidden;
+}
+
+.loader-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width 180ms ease;
+}

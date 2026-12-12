@@ -1259,6 +1259,25 @@ function setupStick() {
 
 /* ------------------------------ التشغيل ------------------------------ */
 
+/* التشغيل على خطوات (٧٨): كل خطوة بتتكتب على شاشة التحميل
+   والشريط بيتقدم بنسبة الخطوات اللي خلصت، وبننسيب فرصة للمتصفح
+   يرسم الشاشة بين الخطوات. */
+function runStartSteps(steps, index) {
+  const loaderText = document.getElementById('loaderText');
+  const loaderFill = document.getElementById('loaderFill');
+  if (index >= steps.length) {
+    loader.hidden = true;
+    requestAnimationFrame(frame);
+    return;
+  }
+  loaderText.textContent = steps[index].label;
+  loaderFill.style.width = Math.round((index / steps.length) * 100) + '%';
+  setTimeout(function () {
+    steps[index].run();
+    runStartSteps(steps, index + 1);
+  }, 16);
+}
+
 function start() {
   if (!gl) {
     fallback.hidden = false;
@@ -1266,12 +1285,24 @@ function start() {
     return;
   }
 
-  setupWebGL();
-  setupInput();
-  setupHint();
-  setupHud();
-  setupMenu();
+  const steps = [
+    { label: 'بنجهّز WebGL…', run: setupWebGL },
+    { label: 'بنظبط الكاميرا واللمس…', run: setupInput },
+    { label: 'بنبني الواجهة…', run: function () {
+      setupHint();
+      setupHud();
+      setupMenu();
+    } },
+    { label: 'بنرسم المشهد…', run: function () {
+      startScene();
+    } }
+  ];
 
+  runStartSteps(steps, 0);
+}
+
+// كل حاجة بعد تجهيز الأساسيات: الساعة، المكان الأول، اللينكات، لوحة الخطة
+function startScene() {
   // ممكن نثبّت الساعة من اللينك (?hour=21) للاختبار أو للعرض
   const params = new URLSearchParams(location.search);
   const forcedHour = parseFloat(params.get('hour'));
@@ -1313,9 +1344,6 @@ function start() {
   if (typeof setupPlan === 'function') {
     setupPlan();
   }
-
-  loader.hidden = true;
-  requestAnimationFrame(frame);
 }
 
 start();
