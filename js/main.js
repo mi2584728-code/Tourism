@@ -303,8 +303,14 @@ function setupWebGL() {
   gl.clearColor(0, 0, 0, 1);
 }
 
-// بنبني المشهد: الجيومترى + الكاميرا + التبويبات + الكارت
-function buildScene(landmark) {
+/* كاش المشاهد (١٠٩): بناء المشهد شغل حسابي، فبنحفظه أول مرة
+   ونرجّعه تاني لو رجعنا لنفس المكان، وبنبني المشهد اللي بعده في وقت فراغ. */
+const worldCache = new Map();
+
+function worldFor(landmark) {
+  if (worldCache.has(landmark.id)) {
+    return worldCache.get(landmark.id);
+  }
   const world = createWorld();
   landmark.build(world);
 
@@ -317,6 +323,26 @@ function buildScene(landmark) {
     addLantern(world, spot[0] - 9, 3.4, spot[2] + 12);
     addLantern(world, spot[0] + 9, 3.4, spot[2] + 12);
   }
+
+  worldCache.set(landmark.id, world);
+  return world;
+}
+
+/* تحميل مسبق في الخلفية: بنجهّز المشهد اللي بعده بعد ما الصفحة تهدى. */
+function prefetchNextScene(landmark) {
+  const index = LANDMARKS.indexOf(landmark);
+  const next = LANDMARKS[(index + 1) % LANDMARKS.length];
+  const idle = window.requestIdleCallback || function (callback) {
+    setTimeout(callback, 1200);
+  };
+  idle(function () {
+    worldFor(next);
+  });
+}
+
+// بنبني المشهد: الجيومترى + الكاميرا + التبويبات + الكارت
+function buildScene(landmark) {
+  const world = worldFor(landmark);
 
   state.landmark = landmark;
   state.world = world;
@@ -331,6 +357,8 @@ function buildScene(landmark) {
   if (location.hash !== '#' + landmark.id) {
     history.replaceState(null, '', '#' + landmark.id);
   }
+
+  prefetchNextScene(landmark);
 
   // بنفتكر آخر مكان، عشان الزائر يرجع يفتح عليه المرة الجاية
   try {

@@ -38,5 +38,21 @@ shell.forEach(function (file) {
   check('ملف أساسي موجود', fs.existsSync(file), file);
 });
 
+// فحص لينكات التراخيص في ملف بيانات الصور
+const metaPath = 'data/raw/photo-meta.json';
+if (fs.existsSync(metaPath)) {
+  const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+  let badLinks = 0;
+  Object.keys(meta).forEach(function (id) {
+    const url = meta[id].licenseUrl || '';
+    const ok = !url || /^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)/.test(url);
+    if (!ok) {
+      badLinks++;
+      check('لينك ترخيص سليم', false, id + ' → ' + url);
+    }
+  });
+  console.log('تراخيص: ' + Object.keys(meta).length + ' · لينكات غريبة: ' + badLinks);
+}
+
 console.log('أماكن: ' + places.length + ' · فشل: ' + failed);
 process.exit(failed ? 1 : 0);
