@@ -55,5 +55,35 @@ if (fs.existsSync(metaPath)) {
   console.log('تراخيص: ' + Object.keys(meta).length + ' · لينكات غريبة: ' + badLinks);
 }
 
+// فحص صفحات HTML: لينكات داخلية، عنوان ووصف، alt لكل صورة، ومفيش سكربت خارجي
+const pages = ['index.html', 'places.html', 'privacy.html', 'credits.html', 'offline.html', '404.html'];
+pages.forEach(function (file) {
+  if (!fs.existsSync(file)) {
+    return;
+  }
+  const html = fs.readFileSync(file, 'utf8');
+  check('عنوان الصفحة', /<title>[^<]{5,}<\/title>/.test(html), file);
+  check('وصف الصفحة', /<meta name="description"/.test(html), file);
+  check('لغة عربية واتجاه RTL', html.indexOf('lang="ar"') !== -1 && html.indexOf('dir="rtl"') !== -1, file);
+
+  const externalScripts = html.match(/<script[^>]+src="https?:\/\/[^"]+"/g) || [];
+  check('مفيش سكربت خارجي', externalScripts.length === 0, file + ': ' + externalScripts.join(' '));
+
+  const images = html.match(/<img[^>]*>/g) || [];
+  images.forEach(function (tag) {
+    check('صورة ليها alt', /alt="[^"]+"/.test(tag), file + ': ' + tag.slice(0, 60));
+  });
+
+  const links = html.match(/href="([^"#][^"]*)"/g) || [];
+  links.forEach(function (link) {
+    const target = link.slice(6, -1).split('?')[0].split('#')[0];
+    if (!target || /^(https?:|mailto:|tel:|data:)/.test(target)) {
+      return;
+    }
+    const path = target.replace(/^\.\//, '');
+    check('رابط داخلي موجود', fs.existsSync(path) || fs.existsSync(path + 'index.html'), file + ' → ' + target);
+  });
+});
+
 console.log('أماكن: ' + places.length + ' · فشل: ' + failed);
 process.exit(failed ? 1 : 0);
