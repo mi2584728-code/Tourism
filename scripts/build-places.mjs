@@ -67,6 +67,43 @@ const TYPE_MAP = {
 
 
 
+
+/* ملاحظات مشتقة من نوع المكان (٢٢٥–٢٢٧) + تاريخ آخر تحديث (٢٣٩). */
+const DATA_REVIEW = 'ديسمبر ٢٠٢٦';
+
+function photoTimeFor(types, gov) {
+  if (types.indexOf('ديني') !== -1) {
+    return 'وقت الغروب أو أول الليل، الإضاءة بتطلع تفاصيل النقوش.';
+  }
+  if (UPPER.indexOf(gov) !== -1) {
+    return 'أول الصبح (٦–٨) أو قبل الغروب بساعة، الشمس في الضهر قوية.';
+  }
+  return 'قبل الغروب بساعة (الساعة الذهبية) أو أول الصبح.';
+}
+
+function dressFor(types) {
+  if (types.indexOf('ديني') !== -1) {
+    return 'كتف وركبة مغطيين، والستات بحجاب جوه المسجد أو الدير.';
+  }
+  if (types.indexOf('طبيعة') !== -1) {
+    return 'هدوم خفيفة وقبعة، والجو بيبرد بعد الغروب.';
+  }
+  return 'هدوم مريحة وحذاء للمشي، والأرض ترابية في الأغلب.';
+}
+
+function safetyFor(types, gov) {
+  if (types.indexOf('طبيعة') !== -1 && (RED_SEA.indexOf(gov) !== -1 || COASTAL.indexOf(gov) !== -1)) {
+    return 'السباحة في الأماكن المسموح بيها بس، وخد بالك من التيار والشعب المرجانية.';
+  }
+  if (UPPER.indexOf(gov) !== -1) {
+    return 'اشرب مية كتير في الصيف، وتجنّب المشي وقت الضهر.';
+  }
+  if (types.indexOf('أثري') !== -1 || types.indexOf('تحصين') !== -1) {
+    return 'سلالم وأرض غير مستوية، خد بالك من الأطفال ومتطلعش على حواف.';
+  }
+  return 'مكان عادي، خد بالك من متعلقاتك في الزحمة.';
+}
+
 /* حكاية المكان: أول جملتين من نص المصدر، من غير أي تأليف (٢١٦). */
 function storyFor(full) {
   if (!full) { return ''; }
@@ -276,6 +313,15 @@ list.forEach(function (place) {
     ? '<p class="credit">الصورة: ' + (place.artist || 'غير معروف') + ' · ' + (place.license || 'رخصة غير معروفة') + ' · Wikimedia Commons</p>'
     : '';
   const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + place.lat + ',' + place.lng;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'مصر ٣٦٠', item: 'https://mi2584728-code.github.io/Tourism/' },
+      { '@type': 'ListItem', position: 2, name: 'كل المعالم', item: 'https://mi2584728-code.github.io/Tourism/places.html' },
+      { '@type': 'ListItem', position: 3, name: place.ar }
+    ]
+  });
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'TouristAttraction',
@@ -301,11 +347,15 @@ list.forEach(function (place) {
 
   const facts = [
     ['أفضل وقت للزيارة', seasonFor(place.gov)],
+    ['أحسن وقت تصوير', photoTimeFor(place.types, place.gov)],
+    ['اللبس', dressFor(place.types)],
+    ['تنبيه أمان', safetyFor(place.types, place.gov)],
     ['متوسط وقت الزيارة', visitFor(place.types)],
     ['الزحمة', crowdFor(place.types, place.gov)],
     ['المناسبة', occasionsFor(place.types).join(' · ') || 'عامة'],
     ['كرسي متحرك وكبار السن', accessFor(place.types)],
-    ['الأطفال', kidsFor(place.types)]
+    ['الأطفال', kidsFor(place.types)],
+    ['آخر تحديث للبيانات', DATA_REVIEW]
   ].map(function (row) {
     return '<div class="fact"><span class="fact-key">' + row[0] + '</span><span class="fact-val">' + row[1] + '</span></div>';
   }).join('');
@@ -346,7 +396,8 @@ list.forEach(function (place) {
     .replaceAll('{{SCENE}}', scene)
     .replaceAll('{{OGIMAGE}}', place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : 'https://mi2584728-code.github.io/Tourism/assets/icons/icon-512.png')
     .replaceAll('{{OGURL}}', 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
-    .replaceAll('{{JSONLD}}', jsonLd);
+    .replaceAll('{{JSONLD}}', jsonLd)
+    .replaceAll('{{BREADCRUMB}}', breadcrumbs);
   fs.writeFileSync('place/' + place.id + '.html', html);
 });
 
