@@ -55,6 +55,7 @@
 | `js/tests.js` | 138 | ٣٠ اختبار في المتصفح على `?test=1` |
 | `scripts/build-min.mjs` | — | ضغط ملفات js لنسخة النشر |
 | `scripts/test-data.mjs` | — | فحص ٩١٥ صفحة: صور، تراخيص، لينكات، عنوان ووصف |
+| `scripts/check-links.mjs` | — | فحص كل اللينكات الداخلية والخارجية (يتشغّل كل شهر) |
 
 ## الرياضيات اللي في الكود (ومكتوبة في التعليقات)
 
@@ -90,6 +91,9 @@
 الموقع ملفات ثابتة، مفيش build ولا dependencies:
 
 ```bash
+# فحص اللينكات كلها (داخلي وخارجي)
+node scripts/check-links.mjs
+
 python3 -m http.server 8000
 # بعدها افتح http://localhost:8000
 ```
