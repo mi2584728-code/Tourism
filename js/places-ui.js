@@ -47,11 +47,23 @@ function filtered() {
   });
 }
 
+/* صورة الكارت (٦٧): بنجرب WebP الأول (أخف بكتير) وبعدها JPEG
+   كبديل لأي متصفح قديم، والمقاس ٣٢٠ بكسل عرض يكفي كارت ٢٦٠. */
+function cardPicture(place) {
+  const webp = place.photo
+    .replace('/places/', '/places/card/')
+    .replace(/\.jpg$/, '.webp');
+  return '<picture>' +
+    '<source type="image/webp" srcset="' + webp + '">' +
+    '<img src="' + place.photo + '" alt="' + place.ar + '" loading="lazy" decoding="async" width="260" height="170">' +
+    '</picture>';
+}
+
 function renderCards(list) {
   const slice = list.slice(0, view.shown);
   cardsBox.innerHTML = slice.map(function (place) {
     const image = place.photo
-      ? '<img src="' + place.photo + '" alt="' + place.ar + '" loading="lazy" width="260" height="170">'
+      ? cardPicture(place)
       : '<span class="card-no-photo">مفيش صورة</span>';
     return '<a class="card" href="' + place.page + '">' +
       '<span class="card-photo">' + image + '</span>' +
