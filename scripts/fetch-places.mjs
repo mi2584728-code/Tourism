@@ -67,10 +67,19 @@ function pointOf(wkt) {
 
 const places = new Map();
 const entries = Object.entries(ROOTS);
+fs.mkdirSync('data/raw', { recursive: true });
 for (let i = 0; i < entries.length; i++) {
   const root = entries[i][0];
   const typeName = entries[i][1];
-  const rows = await runQuery(root);
+  const cacheFile = 'data/raw/root-' + root + '.json';
+  // لو النوع ده اتجاب قبل كده، بنقراه من الملف بدل ما نسأل تاني (الشغل بيكمل من حيث وقف)
+  let rows;
+  if (fs.existsSync(cacheFile)) {
+    rows = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+  } else {
+    rows = await runQuery(root);
+    fs.writeFileSync(cacheFile, JSON.stringify(rows));
+  }
   console.log(root, typeName, rows.length);
   rows.forEach(function (row) {
     const id = row.item.value.split('/').pop();
