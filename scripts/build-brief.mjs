@@ -213,16 +213,28 @@ const museumRows = Object.keys(museumByGov)
   })
   .join('\n        ');
 
+/* أسماء المحافظات اللي ليها بلوك في PLACE_INFO (المخطط بيشتغل بالبلوكات دي). */
+const PLAN_KEY = {
+  'الجيزة': 'giza', 'الأقصر': 'luxor', 'أسوان': 'aswan', 'القاهرة': 'cairo',
+  'الإسكندرية': 'alex', 'البحر الأحمر': 'sea', 'سيناء': 'sinai', 'سيوة': 'siwa'
+};
+
 /* المسارات: أقرب ترتيب للزيارة في كل محافظة */
 const routeRows = govs.map(function (gov) {
   const result = bestRoute(gov.places);
   const names = result.route.map(function (p) { return p.name; }).join(' ← ');
-  const ids = result.route.map(function (p) { return p.id; }).join(',');
+  /* المخطط بيشتغل بمفاتيح PLACE_INFO (محافظات)، مش بـQID. فبنبني اللينك
+     بمفتاح المحافظة، ولو المحافظة ملهاش مفتاح في بيانات المخطط منحطّش لينك
+     بدل ما نحط لينك بيرمي كل الأماكن ويفتح خطة فاضية (٥٠٢). */
+  const planKey = PLAN_KEY[gov.name] || '';
   const days = Math.max(1, Math.ceil(result.route.length / 3));
+  const planCell = planKey
+    ? '<a href="experience.html?plan=' + planKey + '&amp;days=' + days + '">افتحها خطة</a>'
+    : '<span class="muted">مش مدعومة في المخطط</span>';
   return '<tr><th scope="row"><a href="gov/' + gov.file + '">' + gov.name + '</a></th>'
     + '<td>' + names + '</td>'
     + '<td>' + ar(result.total) + ' كم</td>'
-    + '<td><a href="experience.html?plan=' + ids + '&amp;days=' + days + '">افتحها خطة</a></td></tr>';
+    + '<td>' + planCell + '</td></tr>';
 }).join('\n        ');
 
 const arrivalRows = Object.keys(PLACE_INFO).map(function (id) {

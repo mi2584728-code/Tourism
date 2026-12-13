@@ -106,5 +106,24 @@ svgPages.forEach(function (file) {
   });
 });
 
+/* ٦) لينكات الخطة (٥٠٢): أي id في ?plan= لازم يكون مفتاح موجود في PLACE_INFO
+   جوه js/data.js — وإلا المخطط بيرميه من غير ما يقول لحد. */
+const dataSrc = fs.readFileSync('js/data.js', 'utf8');
+const PLAN_KEYS = new Set((dataSrc.split(/\n  ([a-z_]+): \{/).slice(1)
+  .filter(function (_, i) { return i % 2 === 0; })));
+
+fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); }).forEach(function (file) {
+  const html = fs.readFileSync(file, 'utf8');
+  const links = html.match(/[?&]plan=[^"'&]+/g) || [];
+  links.forEach(function (link) {
+    link.replace(/^[?&]plan=/, '').split(',').forEach(function (id) {
+      if (id && !PLAN_KEYS.has(id)) {
+        console.log('✗ مكان مش موجود في الخطة: ' + file + ' · ' + id);
+        bad++;
+      }
+    });
+  });
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);

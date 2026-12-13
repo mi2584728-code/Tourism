@@ -909,3 +909,6 @@ body.plain-mode .section { background: #fff !important; }
   .check-col { break-inside: avoid; margin-bottom: 12px; }
   #pack .trip-doc-head h2 { font-size: 18pt; }
 }
+
+/* نص ثانوي (٥٠٢): خلايا البرِيف اللي ملهاش لينك مخطط. */
+.muted { opacity: 0.6; font-size: 13.5px; }
