@@ -29,10 +29,12 @@ PAGES.forEach(function (page) {
   const assets = assetsOf(html).map(function (asset) {
     return asset.indexOf('http') === 0 ? asset : base + asset;
   });
-  const total = gzipSize(page) + assets.reduce(function (sum, asset) {
+  /* صفحة المعالم بتحمّل بياناتها من JSON بعد أول رسم، فبنحسبها معاها. */
+  const extra = page === 'places.html' && fs.existsSync('data/places.json') ? ['data/places.json'] : [];
+  const total = gzipSize(page) + assets.concat(extra).reduce(function (sum, asset) {
     return fs.existsSync(asset) ? sum + gzipSize(asset) : sum;
   }, 0);
   worst = Math.max(worst, total);
-  console.log(page + ' · ' + (total / 1024).toFixed(1) + ' ك.ب (gzip) · ' + assets.length + ' ملف');
+  console.log(page + ' · ' + (total / 1024).toFixed(1) + ' ك.ب (gzip) · ' + (assets.length + extra.length) + ' ملف');
 });
 console.log('أتقل صفحة: ' + (worst / 1024).toFixed(1) + ' ك.ب — الهدف أقل من ٢٠٠ ك.ب');

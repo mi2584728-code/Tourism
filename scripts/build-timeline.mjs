@@ -1,12 +1,10 @@
 /* build-timeline.mjs — بيبني صفحة «مصر عبر الزمن».
    التواريخ من data/raw/timeline.json، وكل تاريخ متأكد منه من ويكيداتا (خاصية P571 إنشاء أو P1619 تاريخ افتتاح).
-   الصور والأسماء من js/places.js. مفيش تاريخ مكتوب بالإيد هنا. */
+   الصور والأسماء من data/places-build.json. مفيش تاريخ مكتوب بالإيد هنا. */
 
 import fs from 'node:fs';
 
-const PLACES = new Function(
-  fs.readFileSync('js/places.js', 'utf8').replace('const PLACES', 'var PLACES') + '; return PLACES;'
-)();
+const PLACES = JSON.parse(fs.readFileSync('data/places-build.json', 'utf8'));
 const TIMELINE = JSON.parse(fs.readFileSync('data/raw/timeline.json', 'utf8'));
 
 const byId = {};

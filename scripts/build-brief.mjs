@@ -13,7 +13,7 @@ function loadObject(file, name) {
   return loadArray(file, name);
 }
 
-const PLACES = loadArray('js/places.js', 'PLACES');
+const PLACES = JSON.parse(fs.readFileSync('data/places-build.json', 'utf8'));
 const PLACE_INFO = loadObject('js/data.js', 'PLACE_INFO');
 
 /* أرقام عربية هندية عشان الصفحة كلها بنفس الشكل */

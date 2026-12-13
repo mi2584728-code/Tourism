@@ -1,12 +1,11 @@
 /* check-content.mjs — فحص المحتوى قبل النشر:
    ١) كارت صورته خريطة/رسمة/شعار = مرفوض.
    ٢) صيغة العدد في صفحات المحافظات لازم تطابق العدد (مفرد/مثنى/جمع/تمييز).
-   ٣) أي عدد معالم مكتوب في نص الصفحات لازم يساوي العدد الحقيقي في js/places.js
+   ٣) أي عدد معالم مكتوب في نص الصفحات لازم يساوي العدد الحقيقي في data/places.json
    التشغيل: node scripts/check-content.mjs */
 import fs from 'node:fs';
 
-const places = JSON.parse(fs.readFileSync('js/places.js', 'utf8')
-  .slice(fs.readFileSync('js/places.js', 'utf8').indexOf('['), fs.readFileSync('js/places.js', 'utf8').lastIndexOf(']') + 1));
+const places = JSON.parse(fs.readFileSync('data/places.json', 'utf8'));
 const pm = JSON.parse(fs.readFileSync('data/raw/photo-meta.json', 'utf8'));
 const byId = new Map(places.map(function (p) { return [p.id, p]; }));
 

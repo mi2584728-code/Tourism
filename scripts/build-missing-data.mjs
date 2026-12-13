@@ -3,7 +3,7 @@
    التشغيل: node scripts/build-missing-data.mjs */
 import fs from 'node:fs';
 
-const source = fs.readFileSync('js/places.js', 'utf8');
+const source = fs.readFileSync('data/places-build.json', 'utf8');
 const places = JSON.parse(source.slice(source.indexOf('['), source.lastIndexOf(']') + 1));
 
 const rows = places.map(function (place) {

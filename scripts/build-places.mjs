@@ -30,6 +30,23 @@ const MARKAZ = {
   'أبو سمبل': 'أسوان', 'النوبة': 'أسوان', 'إدفو': 'أسوان', 'كوم أمبو': 'أسوان'
 };
 
+/* نصوص أجنبية جوه قوس (يوناني، قبطي، لاتيني) بتقلب اتجاه العربي حواليها،
+   فبنعزلها بـbdi على صفحة المكان، وبنشيلها من كارت القايمة. */
+const FOREIGN = /\(([^()]*[\u0370-\u03FF\u2C80-\u2CFF\u0041-\u024F][^()]*)\)/g;
+
+function isolateForeign(text) {
+  return text.replace(FOREIGN, function (match, inner) {
+    return '(<bdi>' + inner + '</bdi>)';
+  });
+}
+
+function stripForeign(text) {
+  return text.replace(FOREIGN, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([،.؛])/g, '$1')
+    .trim();
+}
+
 function normalizeGovernorate(raw) {
   const text = raw || '';
   for (let i = 0; i < GOVERNORATES.length; i++) {
@@ -261,6 +278,15 @@ function nearbyFor(place, all) {
   return found.slice(0, 5);
 }
 
+/* معالم مصرية أصلها في مصر ومكانها الحالي بره البلد (متحف أو موقع اتنقل).
+   بنقول للزائر هي فين بدل ما نشيل الصفحة. */
+const ABROAD = {
+  Q1188062: 'المتحف البريطاني في لندن',
+  Q1140249: 'مدينة مدريد في إسبانيا',
+  Q496002: 'شمال السودان',
+  Q1485667: 'شمال السودان قرب وادي حلفا'
+};
+
 const list = [];
 places.forEach(function (place) {
   const gov = normalizeGovernorate(place.governorate);
@@ -291,8 +317,8 @@ places.forEach(function (place) {
     artist: meta ? meta.artist : '',
     page: 'place/' + place.id + '.html',
     occ: occasionsFor(types.length ? types : ['معلم']),
-    desc: (extracts[place.id] || '').slice(0, 240),
-    full: extracts[place.id] || ''
+    desc: stripForeign(extracts[place.id] || '').slice(0, 240),
+    full: isolateForeign(extracts[place.id] || '')
   });
 });
 
@@ -303,7 +329,38 @@ list.sort(function (a, b) {
 
 fs.mkdirSync('js', { recursive: true });
 const header = '/* places.js — مولّد آليًا من scripts/build-places.mjs. متعدلش الملف ده بإيدك. */\n';
-fs.writeFileSync('js/places.js', header + 'const PLACES = ' + JSON.stringify(list) + ';\n');
+/* البيانات نفسها بقت ملف JSON بيتحمّل بعد أول رسم، عشان صفحة القايمة تفضل
+   خفيفة على الموبايل. js/places.js بقى محمّل صغير بيجيب الملف ويشغّل الواجهة. */
+fs.mkdirSync('data', { recursive: true });
+/* ملف البناء فيه كل حاجة (ومنه النص الكامل) للسكربتات التانية، وملف
+   القايمة أخف عشان المتصفح. */
+fs.writeFileSync('data/places-build.json', JSON.stringify(list));
+
+/* النص الكامل بيتحط في صفحة المكان نفسه، فمش محتاجينه في ملف القايمة. */
+fs.writeFileSync('data/places.json', JSON.stringify(list.map(function (place) {
+  const copy = Object.assign({}, place);
+  delete copy.full;
+  return copy;
+})));
+
+const loader = header +
+  '/* بيقرا بيانات المعالم من data/places.json بعد أول رسم للصفحة، وبعدين\n' +
+  '   بيشغّل واجهة القايمة. البيانات مش جوه الملف عشان الصفحة تفضل خفيفة. */\n' +
+  '(function () {\n' +
+  '  fetch("data/places.json")\n' +
+  '    .then(function (response) { return response.json(); })\n' +
+  '    .then(function (data) {\n' +
+  '      window.PLACES = data;\n' +
+  '      const script = document.createElement("script");\n' +
+  '      script.src = "js/min/places-ui.js";\n' +
+  '      document.body.appendChild(script);\n' +
+  '    })\n' +
+  '    .catch(function () {\n' +
+  '      const count = document.getElementById("placesCount");\n' +
+  '      if (count) { count.textContent = "مش قادر أجيب بيانات المعالم دلوقتي — جرّب تحديث الصفحة."; }\n' +
+  '    });\n' +
+  '})();\n';
+fs.writeFileSync('js/places.js', loader);
 
 // ربط بعض صفحات المعالم بالمشهد ثلاثي الأبعاد بتاعها
 const SCENE_LINKS = {
@@ -414,8 +471,11 @@ list.forEach(function (place) {
   if (!place.gov) { missing.push('محافظة'); }
   if (!place.full) { missing.push('وصف'); }
   const outsideNote = place.outside
-    ? '<p class="place-outside">الأثر ده الإحداثيات المسجّلة له على ويكيداتا بره حدود مصر، ' +
-      'وغالبًا القطعة اتنقلت لمتحف بره البلد. عشان كده مش ظاهر على خريطة الموقع ولا في الخطة.</p>'
+    ? (ABROAD[place.id]
+      ? '<p class="place-outside">أصل المكان مصري، وهو دلوقتي في ' + ABROAD[place.id] +
+        '. عشان كده مفيش له دبوس على خريطة مصر، بس حكايته مصرية زي ما هي.</p>'
+      : '<p class="place-outside">الإحداثيات المسجّلة للمكان مش جوه مصر ومش مؤكدة، ' +
+        'فمش ظاهر على خريطة الموقع ولا في الخطة لحد ما نلاقي مصدر يحدد مكانه.</p>')
     : '';
   const missingBadge = missing.length
     ? '<p class="place-missing">البيانات الناقصة هنا: ' + missing.join('، ') + ' — لو عندك مصدر، ابعت من صفحة «ساهم».</p>'

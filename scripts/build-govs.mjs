@@ -5,7 +5,7 @@
    ========================================================================== */
 import fs from 'node:fs';
 
-const raw = fs.readFileSync('js/places.js', 'utf8');
+const raw = fs.readFileSync('data/places-build.json', 'utf8');
 const PLACES = JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1));
 
 const GOVS = [

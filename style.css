@@ -1184,7 +1184,7 @@ button {
 /* صفحة المعلم الواحد */
 .photo-grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
 .photo-card { margin: 0; background: #14110c; border: 1px solid rgba(200,162,74,0.25); border-radius: var(--radius); overflow: hidden; }
-.photo-card img { display: block; width: 100%; height: auto; }
+.photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .photo-card figcaption { display: grid; gap: 4px; padding: 12px 14px; font-size: calc(12px * var(--fs-scale)); }
 .photo-card figcaption span { color: #9a8f7a; }
 @media (min-width: 760px) { .photo-grid { grid-template-columns: 1fr 1fr; } }
