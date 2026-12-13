@@ -2599,3 +2599,20 @@ body.plain-mode h2,
 body.plain-mode h3,
 body.plain-mode p,
 body.plain-mode li { color: #111; }
+
+/* أزرار أكبر على شاشات اللمس (٦٦٢): ٤٨ بكسل على الأقل عشان تتضغط بإيد واحدة. */
+@media (pointer: coarse) {
+  .plan-actions .btn-ghost,
+  .plan-actions .btn-primary,
+  .sheet-head .sheet-close,
+  .mobile-bar a,
+  .place-links .btn-ghost,
+  .place-actions .btn-ghost,
+  .near-btn,
+  .btn-more {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

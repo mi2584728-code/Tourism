@@ -1002,6 +1002,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
       '<button class="btn-ghost" id="textPlan" type="button">نسخ الخطة كنص</button>' +
       '<button class="btn-ghost" id="textPlanEn" type="button">English text</button>' +
+      '<button class="btn-ghost" id="imagePlan" type="button">حمّل الخطة صورة</button>' +
       '<button class="btn-ghost" id="bwPlan" type="button">طباعة أبيض وأسود</button>' +
       '<button class="btn-ghost" id="fillDay" type="button">املأ اليوم الأول</button>' +
       '<button class="btn-ghost" id="farFirst" type="button" aria-pressed="false">ابدأ بالأبعد</button>' +
@@ -1071,6 +1072,7 @@ function bindSheetEvents() {
   document.getElementById('textPlan').addEventListener('click', copyPlanText);
   document.getElementById('restDay').addEventListener('click', toggleRestDay);
   document.getElementById('textPlanEn').addEventListener('click', copyPlanTextEn);
+  document.getElementById('imagePlan').addEventListener('click', downloadPlanImage);
   document.getElementById('bwPlan').addEventListener('click', function () {
     document.body.classList.add('print-bw');
     window.print();
@@ -1293,6 +1295,51 @@ function planText() {
     lines.push('');
   });
   return lines.join('\n');
+}
+
+/* الخطة في صورة واحدة (٦١١ + ٦٣٤): بنرسم الخطة على canvas وننزّلها PNG،
+   تتبعت واتساب أو تتطبع. مفيش أي مكتبة خارجية. */
+function downloadPlanImage() {
+  const width = 1080;
+  const lineHeight = 46;
+  const rows = [];
+  planState.groups.forEach(function (group, day) {
+    rows.push({ text: 'اليوم ' + DAY_NAMES[day], bold: true });
+    group.forEach(function (id, slot) {
+      rows.push({ text: '   ' + SLOT_NAMES[slot % SLOT_NAMES.length] + ': ' + nameOf(id), bold: false });
+    });
+  });
+  const height = 380 + rows.length * lineHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#14110e';
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#c8a24a';
+  ctx.font = 'bold 54px Amiri, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('خطة رحلتي في مصر', width / 2, 100);
+  ctx.font = '30px "IBM Plex Sans Arabic", sans-serif';
+  ctx.fillStyle = 'rgba(250,246,238,0.75)';
+  ctx.fillText(arabicNumber(planState.days) + ' أيام · ' + arabicNumber(planState.places.length) + ' أماكن · مصر ٣٦٠', width / 2, 152);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#faf6ee';
+  let y = 240;
+  rows.forEach(function (row) {
+    ctx.font = (row.bold ? 'bold 36px' : '30px') + ' "IBM Plex Sans Arabic", sans-serif';
+    ctx.fillStyle = row.bold ? '#c8a24a' : '#faf6ee';
+    ctx.fillText(row.text, width - 70, y);
+    y += lineHeight;
+  });
+  canvas.toBlob(function (blob) {
+    const link = document.createElement('a');
+    link.download = 'misr360-plan.png';
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+    toast('نزّلنا الخطة كصورة.');
+  });
 }
 
 /* نسخة إنجليزي من الخطة (٥٩٠): للسواق والفندق وأي حد مش بيقرا عربي. */
