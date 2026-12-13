@@ -1,6 +1,7 @@
 /* بيبني ملف المعالم اللي الموقع بيقراه (js/places.js) وصفحة لكل معلم،
    من البيانات الخام اللي جت من Wikidata وWikimedia Commons. */
 import fs from 'node:fs';
+import { bdiRanges, isolateRanges } from './lib/bdi.mjs';
 
 const places = JSON.parse(fs.readFileSync('data/raw/places-merged.json', 'utf8'));
 // معالم محددة اتجابت لوحدها (scripts/fetch-extra.mjs) وبنضيفها للقايمة الكبيرة.
@@ -138,7 +139,7 @@ function photoTimeFor(types, gov) {
     return 'وقت الغروب أو أول الليل، الإضاءة بتطلع تفاصيل النقوش.';
   }
   if (UPPER.indexOf(gov) !== -1) {
-    return 'أول الصبح (٦–٨) أو قبل الغروب بساعة، الشمس في الضهر قوية.';
+    return bdiRanges('أول الصبح (٦–٨) أو قبل الغروب بساعة، الشمس في الضهر قوية.');
   }
   return 'قبل الغروب بساعة (الساعة الذهبية) أو أول الصبح.';
 }
@@ -557,10 +558,10 @@ list.forEach(function (place) {
     .replace('aria-label="كود QR يفتح الخطة"', 'aria-label="كود QR يفتح صفحة المكان"');
 
   const about = place.full
-    ? '<p class="place-about">' + place.full + '</p>'
+    ? '<p class="place-about">' + bdiRanges(place.full) + '</p>'
     : '';
   const story = place.full
-    ? '<section class="place-story"><h2>حكاية المكان</h2><p>' + storyFor(place.full) + '</p></section>'
+    ? '<section class="place-story"><h2>حكاية المكان</h2><p>' + bdiRanges(storyFor(place.full)) + '</p></section>'
     : '';
 
   const timeline = timelineFor(place.full);
@@ -594,7 +595,7 @@ list.forEach(function (place) {
     : '';
 
   const speak = '<p><button class="btn speak" type="button" data-speak="' +
-    (place.ar + '. ' + (place.full || place.desc || '')).replace(/"/g, '&quot;').slice(0, 700) +
+    isolateRanges(place.ar + '. ' + (place.full || place.desc || '')).replace(/"/g, '&quot;').slice(0, 700) +
     '">اقرا الوصف بصوت عالي</button></p>';
 
   const scene = SCENE_LINKS[place.id]

@@ -3,6 +3,7 @@
    وبتكتب tickets.html، فالصفحة بتتحدّث لوحدها مع أي تعديل في البيانات.
    التشغيل: node scripts/build-tickets.mjs */
 import fs from 'node:fs';
+import { bdiRanges } from './lib/bdi.mjs';
 
 const NAMES = {
   giza: 'الجيزة والأهرامات', luxor: 'الأقصر', aswan: 'أسوان', cairo: 'القاهرة',
@@ -25,13 +26,6 @@ for (let i = 0; i < parts.length; i += 2) {
   while ((m = re.exec(body)) !== null) { sources.push({ label: m[1], url: m[2] }); }
   rows.push({ key: key, name: NAMES[key] || key, hours: field('hours'),
     ticket: field('ticket'), date: field('ticketDate'), sources: sources });
-}
-
-/* المدى في نص عربي بيتقلب (بيتقري من الكبير للصغير)، فبنعزله في bdi dir=ltr. */
-function bdiRanges(text) {
-  /* LRM حوالين الشرطة ضروري: من غيره الأرقام العربية بتقلب الترتيب جوه bdi. */
-  return String(text).replace(/([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)\s*–\s*([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)/g,
-    '<bdi dir="ltr">$1\u200e–\u200e$2</bdi>');
 }
 
 const table = rows.map(function (r) {

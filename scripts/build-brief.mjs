@@ -3,6 +3,7 @@
    مفيش نص مكتوب بالإيد غير العناوين. */
 
 import fs from 'node:fs';
+import { bdiRanges } from './lib/bdi.mjs';
 
 function loadArray(file, name) {
   const src = fs.readFileSync(file, 'utf8').replace('const ' + name, 'var ' + name);
@@ -160,7 +161,7 @@ const full = [];
 const half = [];
 Object.keys(PLACE_INFO).forEach(function (id) {
   const info = PLACE_INFO[id];
-  const row = { id: id, name: id, duration: info.duration, airport: info.airport, station: info.station };
+  const row = { id: id, name: id, duration: bdiRanges(info.duration), airport: info.airport, station: info.station };
   if (/يوم/.test(info.duration)) {
     full.push(row);
   } else {
@@ -385,7 +386,7 @@ ${numbers.map(function (row) {
       <div>
         <h4>لو الحر شديد</h4>
         <ul>
-          <li>ابدأ ٦–٩ الصبح للأماكن المكشوفة، وريّح من ١٢ لـ٤.</li>
+          <li>ابدأ ${bdiRanges('٦–٩')} الصبح للأماكن المكشوفة، وريّح من ١٢ لـ٤.</li>
           <li>ارجع تاني بعد العصر لحد الغروب.</li>
           <li>الأهرامات وأبيدوس ووادي الحيتان على أول الصبح، مش في الضهر.</li>
           <li>خد مياه وقبعة، والأماكن المكشوفة مفيهاش ظل كتير.</li>

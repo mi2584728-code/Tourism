@@ -125,5 +125,21 @@ fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); }).forEach(f
   });
 });
 
+/* ٧) المدى الرقمي (٦–٨، ٠٧:٠٠–١٦:٠٠): لازم يكون جوه bdi dir=ltr، وإلا بيتقري
+   من الكبير للصغير في نص عربي. الحارس بيمسك أي مدى سايب بره العزل. */
+const RANGE_RE = /[\u0660-\u0669]+(?::[\u0660-\u0669]+)?\s*–\s*[\u0660-\u0669]+(?::[\u0660-\u0669]+)?/g;
+const guardPages = fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); })
+  .concat(fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'gov/' + f; }))
+  .concat(fs.readdirSync('place').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'place/' + f; }));
+
+guardPages.forEach(function (file) {
+  const html = fs.readFileSync(file, 'utf8').replace(/<bdi[^>]*>[\s\S]*?<\/bdi>/g, '');
+  const found = html.match(RANGE_RE) || [];
+  if (found.length) {
+    console.log('✗ مدى مش معزول: ' + file + ' · ' + found.slice(0, 3).join(' · '));
+    bad++;
+  }
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);
