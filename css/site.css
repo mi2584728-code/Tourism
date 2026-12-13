@@ -874,3 +874,20 @@ a[target="_blank"]::after {
   content: " ↗";
   font-size: 0.85em;
 }
+
+/* نسخة نصية بلينك (٨٣٦): الصفحات اللي بتقرا من site.css (البداية، الرحلات، البرِيف)
+   مش بتقرا style.css، فمحتاجة نفس القواعد عشان ?plain=1 تشتغل عليها. */
+body.plain-mode { background: #fff; color: #111; }
+
+body.plain-mode img,
+body.plain-mode canvas,
+body.plain-mode svg,
+body.plain-mode video { display: none !important; }
+
+body.plain-mode a { color: #0b4f9c !important; text-decoration: underline; }
+
+body.plain-mode h1,
+body.plain-mode h2,
+body.plain-mode h3,
+body.plain-mode p,
+body.plain-mode li { color: #111; }
