@@ -943,6 +943,19 @@ function setupMenu() {
       applyLanguage(i18nState.lang === 'en' ? 'ar' : 'en');
     }
 
+    if (action === 'motion') {
+      /* إيقاف الحركة (٤٧١): بيوقف الانتقالات والحركات في الواجهة،
+         وبيتحفظ عشان يفضل شغال في الزيارة اللي بعدها. */
+      const off = document.body.classList.toggle('reduce-motion');
+      button.setAttribute('aria-pressed', off ? 'true' : 'false');
+      try {
+        localStorage.setItem('misr360.motion', off ? 'off' : 'on');
+      } catch (error) {
+        // التخزين ممكن يكون مقفول
+      }
+      showToast(off ? 'الحركة اتوقفت.' : 'الحركة رجعت.');
+    }
+
     if (action === 'register') {
       applyRegister(i18nState.register === 'fusha' ? 'ammeya' : 'fusha');
     }
@@ -2187,6 +2200,18 @@ function start() {
   loadContrast();
   loadLanguage();
   loadRegister();
+  /* استرجاع إعداد إيقاف الحركة (٤٧١) */
+  try {
+    if (localStorage.getItem('misr360.motion') === 'off') {
+      document.body.classList.add('reduce-motion');
+      const motionButton = document.querySelector('[data-act="motion"]');
+      if (motionButton) {
+        motionButton.setAttribute('aria-pressed', 'true');
+      }
+    }
+  } catch (error) {
+    // التخزين مقفول
+  }
       document.getElementById('videoClose').addEventListener('click', closeVideo);
       document.getElementById('offlineClose').addEventListener('click', function () {
         document.getElementById('offlineBox').hidden = true;

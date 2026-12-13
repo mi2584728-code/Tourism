@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حالة الموقع — مصر ٣٦٠</title>
+  <meta name="description" content="فحص سريع من المتصفح لأهم ملفات مصر ٣٦٠.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icons/icon-192.png">
+</head>
+<body class="doc">
+  <header class="doc-head">
+    <a class="back" href="./">رجوع للمشهد</a>
+    <h1>حالة الموقع</h1>
+    <p>بنفحص الملفات الأساسية دلوقتي.</p>
+  </header>
+  <main class="legal">
+    <section>
+      <h2>حالة الموقع</h2>
+      <p>الصفحة دي بتفحص أهم الملفات من المتصفح نفسه وتقول لك كل واحد رد ولا لأ.</p>
+      <ul id="statusList"><li>بنفحص…</li></ul>
+      <p class="place-note">الفحص بيتم من جهازك، فلو النت عندك واقف كله هيبان أحمر.</p>
+    </section>
+    <script>
+      const files = ['index.html', 'places.html', 'js/min/main.js', 'assets/video/tour-30s.mp4', 'place/Q3613336.html', 'feed.xml'];
+      const list = document.getElementById('statusList');
+      list.innerHTML = '';
+      files.forEach(function (file) {
+        const row = document.createElement('li');
+        row.textContent = file + ' — بنفحص…';
+        list.appendChild(row);
+        fetch(file, { method: 'HEAD' }).then(function (response) {
+          row.textContent = file + ' — ' + (response.ok ? 'شغال (' + response.status + ')' : 'مش شغال (' + response.status + ')');
+        }).catch(function () {
+          row.textContent = file + ' — مش قادر أوصله';
+        });
+      });
+    </script>
+  </main>
+  <footer class="doc-foot">
+    <a href="./">المشهد</a> · <a href="places.html">كل المعالم</a> · <a href="about.html">عن المشروع</a> · <a href="faq.html">أسئلة شائعة</a> · <a href="status.html">حالة الموقع</a> · <a href="a11y.html">الإتاحة</a> · <a href="pages.html">كل الصفحات</a> · <a href="login.html">دخول ديمو</a>
+  </footer>
+</body>
+</html>

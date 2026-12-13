@@ -1,0 +1,4 @@
+Contact: https://github.com/mi2584728-code/Tourism/issues
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: ar, en
+Canonical: https://mi2584728-code.github.io/Tourism/.well-known/security.txt
