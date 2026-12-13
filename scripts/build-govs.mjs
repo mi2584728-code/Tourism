@@ -295,7 +295,20 @@ const GOVS = [
     highlights: ['Q20415697', 'Q899'],
     arrive: 'السويس على ساعة ونص بالعربية من القاهرة عن طريق نفق أحمد حمدي، وفيها محطة قطار. عيون موسى على ٤٠ دقيقة جنوب المدينة.',
     when: 'من أكتوبر لأبريل الجو معتدل. الصيف حر جدًا، والمدينة مكشوفة للشمس.',
-    trips: ['trips.html#d3']
+    trips: ['trips.html#d3'],
+    story: {
+      title: 'قناة السويس في ٦ سطور',
+      lines: [
+        'القناة ممر مائي اصطناعي طوله ١٩٣٫٣ كم، بيربط البحر المتوسط بالبحر الأحمر، وأغلب أجزائه مزدوج المرور.',
+        'الفكرة بدأت سنة ١٧٩٨ مع الحملة الفرنسية، والامتياز اتمنح سنة ١٨٥٤.',
+        'الحفر خد ١٠ سنين (١٨٥٩–١٨٦٩)، وشارك فيه حوالي مليون عامل مصري.',
+        'الافتتاح كان سنة ١٨٦٩ في عهد الخديوي إسماعيل.',
+        'التأميم في يوليو ١٩٥٦، وبعده إغلاق بعد ١٩٦٧ لأكتر من ٨ سنين لحد إعادة الافتتاح في يونيو ١٩٧٥.',
+        'قناة السويس الجديدة اتفتحت ٦ أغسطس ٢٠١٥، وبيعدي منها بين ٨٪ و١٢٪ من التجارة العالمية.'
+      ],
+      source: { label: 'ويكيبيديا العربية — قناة السويس', url: 'https://ar.wikipedia.org/wiki/قناة_السويس' },
+      date: 'مراجعة ديسمبر ٢٠٢٦'
+    }
   }
 ];
 
@@ -379,6 +392,12 @@ GOVS.forEach(function (gov) {
     + '    <div class="gov-grid">\n      ' + picked.map(card).join('\n      ') + '\n    </div>\n'
     + '    <p class="check-count">' + countLine(all.length, gov.name) + ' <a href="../places.html?gov=' + encodeURIComponent(placesGov) + '">شوف القايمة كلها</a>.</p>\n'
     + '  </section>\n\n'
+    + (gov.story ? '  <section class="gov-story">\n'
+      + '    <p class="kicker">حكاية</p>\n'
+      + '    <h2>' + gov.story.title + '</h2>\n'
+      + '    <ol>' + gov.story.lines.map(function (line) { return '<li>' + line + '</li>'; }).join('') + '</ol>\n'
+      + '    <p class="story-src">المصدر: <a href="' + gov.story.source.url + '" target="_blank" rel="noopener">' + gov.story.source.label + '</a> · ' + gov.story.date + '</p>\n'
+      + '  </section>\n\n' : '')
     + '  <section class="gov-info">\n'
     + '    <div><h3>إزاي توصل</h3><p>' + gov.arrive + '</p></div>\n'
     + '    <div><h3>امتى تروح</h3><p>' + gov.when + '</p></div>\n'

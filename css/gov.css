@@ -116,3 +116,21 @@
 /* تغميق أخف + ظل للنص: الصورة تفضل باينة والكلام يفضل مقروء */
 .trip-hero::after { background: linear-gradient(180deg, rgba(20, 17, 14, 0.66), rgba(20, 17, 14, 0.42)); }
 .trip-hero h1, .trip-hero p, .trip-hero .eyebrow { text-shadow: 0 1px 20px rgba(20, 17, 14, 0.55); }
+
+.gov-story {
+  margin: 0 0 8px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.gov-story h2 { font-size: clamp(22px, 2.6vw, 30px); margin: 6px 0 14px; }
+
+.gov-story ol { margin: 0; padding-inline-start: 24px; display: grid; gap: 10px; font-size: 15.5px; color: var(--ink-2); list-style-type: arabic-indic; }
+
+.gov-story li::marker { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+.gov-story .story-src { margin: 16px 0 0; font-size: 12.5px; color: var(--ink-3); }
+
+.gov-story .story-src a { color: inherit; text-decoration: underline; }
