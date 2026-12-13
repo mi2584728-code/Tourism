@@ -85,5 +85,22 @@ pages.forEach(function (file) {
   });
 });
 
+/* ٥) نصوص بديلة للمخططات (٨٢٧): كل <svg> لازم يقول هو إيه (role="img" + aria-label)
+   أو يتعلّم إنه زخرفة (aria-hidden="true"). مفيش SVG سايب من غير قرار. */
+const svgPages = fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); })
+  .concat(fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'gov/' + f; }))
+  .concat(fs.readdirSync('place').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'place/' + f; }));
+
+svgPages.forEach(function (file) {
+  const html = fs.readFileSync(file, 'utf8');
+  const tags = html.match(/<svg[^>]*>/g) || [];
+  tags.forEach(function (tag) {
+    if (tag.indexOf('aria-hidden') !== -1) { return; }
+    if (tag.indexOf('role="img"') !== -1 && tag.indexOf('aria-label') !== -1) { return; }
+    console.log('✗ SVG من غير وصف ولا aria-hidden: ' + file + ' · ' + tag.slice(0, 70));
+    bad++;
+  });
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);
