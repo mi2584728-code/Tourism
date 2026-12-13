@@ -644,7 +644,7 @@ const STATIC_PAGES = [
   'trips.html', 'first-time.html', 'places.html', 'experience.html', 'how-to.html',
   'faq.html', 'about.html', 'credits.html', 'privacy.html', 'contribute.html',
   'status.html', 'a11y.html', 'login.html', 'brief.html', 'timeline.html',
-  'photos.html', 'open-data.html', 'tickets.html', 'map.html', 'card.html'
+  'photos.html', 'open-data.html', 'tickets.html', 'map.html', 'card.html', 'glossary.html'
 ];
 const govPages = fs.existsSync('gov')
   ? fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f) && f.indexOf('shot') !== 0 && f.indexOf('s-') !== 0; })
