@@ -194,34 +194,80 @@ function renderMapLabels(list) {
     return b.count - a.count;
   }).slice(0, 6);
 
+  /* المواضع المحتملة للحبة: بنبدأ في الاتجاه البعيد عن أقرب تجمع تاني،
+     وبنجرّب لف حواليها، وبنختار أقل تصادم مع حبة موجودة وأقل تغطية للنقط. */
+  const dotPoints = list.map(function (place) {
+    return { x: (place.lng - map.minLng) * sx, y: (map.maxLat - place.lat) * sy };
+  });
+  const anchors = top.map(function (row) {
+    return { x: (row.anchor.lng - map.minLng) * sx, y: (map.maxLat - row.anchor.lat) * sy };
+  });
+
+  function overlapArea(a, b) {
+    const dx = Math.min(a.x + a.width / 2, b.x + b.width / 2) - Math.max(a.x - a.width / 2, b.x - b.width / 2);
+    const dy = Math.min(a.y + a.height / 2, b.y + b.height / 2) - Math.max(a.y - a.height / 2, b.y - b.height / 2);
+    return dx > 0 && dy > 0 ? dx * dy : 0;
+  }
+
   const placed = [];
   const parts = [];
-  top.forEach(function (row) {
-    const anchorX = (row.anchor.lng - map.minLng) * sx;
-    const anchorY = (map.maxLat - row.anchor.lat) * sy;
+  top.forEach(function (row, index) {
+    const anchor = anchors[index];
     const width = row.label.length * 8 + 14;
     const height = 20;
-    let x = anchorX;
-    let y = anchorY - 20;
-    for (let tries = 0; tries < 14; tries++) {
-      const clash = placed.some(function (pill) {
-        return Math.abs(pill.x - x) < (pill.width + width) / 2 + 4 &&
-          Math.abs(pill.y - y) < (pill.height + height) / 2 + 4;
-      });
-      if (!clash) {
-        break;
+
+    /* اتجاه بعيد عن أقرب تجمع تاني. */
+    let awayX = 0;
+    let awayY = -1;
+    let nearest = null;
+    anchors.forEach(function (other, otherIndex) {
+      if (otherIndex === index) {
+        return;
       }
-      y -= 24;
-      if (y < anchorY - 90) {
-        y = anchorY - 20;
-        x += width / 2 + 8;
+      const distance = Math.hypot(other.x - anchor.x, other.y - anchor.y);
+      if (!nearest || distance < nearest.distance) {
+        nearest = { x: other.x, y: other.y, distance: distance };
       }
+    });
+    if (nearest) {
+      awayX = anchor.x - nearest.x;
+      awayY = anchor.y - nearest.y;
+      const length = Math.hypot(awayX, awayY) || 1;
+      awayX /= length;
+      awayY /= length;
     }
+
+    const turns = [0, 40, -40, 80, -80, 120, -120, 160, -160, 180];
+    const radii = [28, 44, 60];
+    let best = null;
+    turns.forEach(function (turn) {
+      const angle = (turn * Math.PI) / 180;
+      const dx = awayX * Math.cos(angle) - awayY * Math.sin(angle);
+      const dy = awayX * Math.sin(angle) + awayY * Math.cos(angle);
+      radii.forEach(function (radius) {
+        const candidate = { x: anchor.x + dx * radius, y: anchor.y + dy * radius, width: width, height: height };
+        let score = radius * 0.4;
+        placed.forEach(function (pill) {
+          score += overlapArea(candidate, pill) * 40;
+        });
+        dotPoints.forEach(function (dot) {
+          if (Math.abs(dot.x - candidate.x) < width / 2 && Math.abs(dot.y - candidate.y) < height / 2) {
+            score += 8;
+          }
+        });
+        if (!best || score < best.score) {
+          best = { x: candidate.x, y: candidate.y, score: score };
+        }
+      });
+    });
+
+    const x = Math.max(width / 2 + 4, Math.min(map.width - width / 2 - 4, best.x));
+    const y = Math.max(height / 2 + 4, Math.min(map.height - height / 2 - 4, best.y));
     placed.push({ x: x, y: y, width: width, height: height });
-    /* خط واضح من تحت الحبة لنقطة المعلم نفسها. */
-    parts.push('<line class="map-leader" x1="' + x.toFixed(1) + '" y1="' + (y + height / 2).toFixed(1) +
-      '" x2="' + anchorX.toFixed(1) + '" y2="' + anchorY.toFixed(1) + '"></line>');
-    parts.push('<circle class="map-anchor" cx="' + anchorX.toFixed(1) + '" cy="' + anchorY.toFixed(1) + '" r="4.2"></circle>');
+    /* خط واضح من الحبة لنقطة المعلم نفسها. */
+    parts.push('<line class="map-leader" x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) +
+      '" x2="' + anchor.x.toFixed(1) + '" y2="' + anchor.y.toFixed(1) + '"></line>');
+    parts.push('<circle class="map-anchor" cx="' + anchor.x.toFixed(1) + '" cy="' + anchor.y.toFixed(1) + '" r="4.2"></circle>');
     parts.push('<rect class="map-pill" x="' + (x - width / 2).toFixed(1) + '" y="' + (y - height / 2).toFixed(1) +
       '" width="' + width.toFixed(1) + '" height="' + height + '" rx="9"></rect>');
     parts.push('<text class="map-label" x="' + x.toFixed(1) + '" y="' + (y + 4.5).toFixed(1) +
