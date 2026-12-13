@@ -5921,11 +5921,11 @@
   "artist": "sir john gardner wilkinson"
  },
  "Q5254573": {
-  "title": "File:Nile Barrage (1906) - TIMEA.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Nile_Barrage_%281906%29_-_TIMEA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "license": "CC BY-SA 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-  "artist": "Lekegian, G."
+  "title": "File:El Qanater El Khayreya.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/El_Qanater_El_Khayreya.jpg/960px-El_Qanater_El_Khayreya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Hossam Mohamed1"
  },
  "Q7266461": {
   "title": "File:كوبري القناطر الخيرية.jpg",
@@ -5989,5 +5989,12 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "artist": "youssef_alam"
+ },
+ "Q899": {
+  "title": "File:EG-ismailia-suezkanal.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/EG-ismailia-suezkanal.jpg/960px-EG-ismailia-suezkanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Balou46"
  }
 }
