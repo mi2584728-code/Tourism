@@ -24,6 +24,39 @@
     return Math.round(n).toLocaleString('ar-EG') + ' ج';
   }
 
+  /* أرقام هندية للعدّ العادي (٧٧٤): الأرقام اللاتينية في نص عربي بتبان غريبة. */
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+
+  /* صيغة العدد العربي: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ تمييز منصوب. */
+  function countAr(n, one, two, few, many) {
+    if (n === 1) { return one; }
+    if (n === 2) { return two; }
+    if (n >= 3 && n <= 10) { return ar(n) + ' ' + few; }
+    return ar(n) + ' ' + many;
+  }
+
+  /* آخر اختيار للزائر (٧٧٤): بنحفظه في المتصفح ونرجّعه لما يفتح الصفحة تاني. */
+  var STORE = 'misr360.budget';
+
+  function saveChoice() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        days: daysInput.value, people: peopleInput.value, level: levelInput.value
+      }));
+    } catch (error) { /* التخزين ممكن يكون مقفول */ }
+  }
+
+  function loadChoice() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+      if (saved.days) { daysInput.value = saved.days; }
+      if (saved.people) { peopleInput.value = saved.people; }
+      if (saved.level) { levelInput.value = saved.level; }
+    } catch (error) { /* تجاهل ونكمل بالأرقام الافتراضية */ }
+  }
+
   function calc() {
     var days = Math.max(1, Math.min(30, parseInt(daysInput.value, 10) || 3));
     var people = Math.max(1, Math.min(20, parseInt(peopleInput.value, 10) || 1));
@@ -39,18 +72,19 @@
     var total = perPerson * people;
 
     out.innerHTML =
-      '<tr><th>إقامة ' + nights + ' ليالي</th><td>' + money(hotel) + '</td></tr>' +
-      '<tr><th>أكل وشرب ' + days + ' أيام</th><td>' + money(food) + '</td></tr>' +
+      '<tr><th>إقامة ' + countAr(nights, 'ليلة واحدة', 'ليلتين', 'ليالي', 'ليلة') + '</th><td>' + money(hotel) + '</td></tr>' +
+      '<tr><th>أكل وشرب ' + countAr(days, 'يوم واحد', 'يومين', 'أيام', 'يومًا') + '</th><td>' + money(food) + '</td></tr>' +
       '<tr><th>تنقل داخلي</th><td>' + money(transport) + '</td></tr>' +
       '<tr><th>تذاكر دخول تقديرية</th><td>' + money(tickets) + '</td></tr>' +
       '<tr class="total"><th>للفرد (' + rate.label + ')</th><td>' + money(perPerson) + '</td></tr>' +
-      '<tr class="total"><th>الإجمالي لـ' + people + ' أفراد</th><td>' + money(total) + '</td></tr>';
+      '<tr class="total"><th>الإجمالي لـ' + countAr(people, 'فرد واحد', 'فردين', 'أفراد', 'فردًا') + '</th><td>' + money(total) + '</td></tr>';
   }
 
   [daysInput, peopleInput, levelInput].forEach(function (el) {
-    el.addEventListener('input', calc);
-    el.addEventListener('change', calc);
+    el.addEventListener('input', function () { calc(); saveChoice(); });
+    el.addEventListener('change', function () { calc(); saveChoice(); });
   });
 
+  loadChoice();
   calc();
 })();
