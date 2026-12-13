@@ -472,6 +472,18 @@ function testFirstPaint() {
   check('زمن تحميل الصفحة مسجل', !!nav, nav ? 'DOM ' + Math.round(nav.domContentLoadedEventEnd) + ' مللي' : 'مش متاح');
 }
 
+// ٣٨) النسخة التجريبية والهوية المخصصة (١٧٣، ١٧٦)
+function testDemoAndBrand() {
+  startDemo();
+  const shown = tabsBox.querySelectorAll('.tab').length;
+  check('النسخة التجريبية بتعرض مشهد واحد', shown === 1, String(shown));
+  LANDMARKS.forEach(function (landmark) {
+    landmark.demoHidden = false;
+  });
+  renderTabs();
+  check('كل التبويبات بترجع في النسخة الكاملة', tabsBox.querySelectorAll('.tab').length === LANDMARKS.length, String(tabsBox.querySelectorAll('.tab').length));
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -484,7 +496,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

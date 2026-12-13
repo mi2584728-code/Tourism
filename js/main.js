@@ -1064,6 +1064,9 @@ function updateMovement(delta) {
 function renderTabs() {
   tabsBox.innerHTML = '';
   LANDMARKS.forEach(function (landmark) {
+    if (landmark.demoHidden) {
+      return;
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tab' + (landmark.id === state.landmark.id ? ' is-active' : '');
@@ -1270,6 +1273,41 @@ function renderInfo() {
   document.getElementById('shareCardBtn').addEventListener('click', function () {
     sharePlaceCard(landmark);
   });
+}
+
+/* النسخة المخصصة للعميل (١٧٦) */
+function applyBrand(file) {
+  fetch('assets/' + file + '.json')
+    .then(function (response) { return response.json(); })
+    .then(function (brand) {
+      const root = document.documentElement.style;
+      if (brand.colors) {
+        if (brand.colors.gold) { root.setProperty('--gold', brand.colors.gold); }
+        if (brand.colors.cream) { root.setProperty('--cream', brand.colors.cream); }
+        if (brand.colors.dark) { root.setProperty('--dark', brand.colors.dark); }
+      }
+      if (brand.name) {
+        document.title = brand.name + ' — ' + (brand.tagline || '');
+        const title = document.querySelector('.brand-title');
+        if (title) { title.textContent = brand.name; }
+      }
+      showToast('النسخة المخصصة اتظبطت على ألوان العميل.');
+    })
+    .catch(function () {
+      showToast('ملف الهوية مش موجود، رجعنا الألوان الأساسية.');
+    });
+}
+
+/* النسخة التجريبية لمكان واحد (١٧٣) */
+function startDemo() {
+  const keep = state.landmark ? state.landmark.id : 'giza';
+  LANDMARKS.filter(function (landmark) {
+    return landmark.id !== keep;
+  }).forEach(function (landmark) {
+    landmark.demoHidden = true;
+  });
+  renderTabs();
+  showToast('دي نسخة تجريبية بمكان واحد. النسخة الكاملة فيها كل المشاهد.');
 }
 
 /* لينك المكان الحالي: بنستخدم مشاركة النظام لو موجودة، وإلا بننسخ اللينك. */
@@ -2193,6 +2231,28 @@ function startScene() {
   if (params.get('compare')) {
     setComparePlace(params.get('compare'));
   }
+  /* ?offline=1 بيبدأ تحميل الأوفلاين على طول (مفيد للينك واختبار التحقق). */
+  if (params.get('offline') === '1') {
+    setTimeout(function () {
+      const button = document.getElementById('offlineBtn') || document.querySelector('[data-act="offline"]');
+      if (button) {
+        downloadForOffline(button);
+      }
+    }, 600);
+  }
+
+  /* النسخة المخصصة (١٧٦): ?brand=اسم ملف بيقرا منه الاسم واللوجو والألوان،
+     عشان أي عميل يبقى ليه نسخة بألوانه من غير ما نلمس الكود. */
+  if (params.get('brand')) {
+    applyBrand(params.get('brand'));
+  }
+
+  /* نسخة تجريبية (١٧٣): ?demo=1 بتخلي الموقع على مشهد واحد كعينة مجانية
+     لمكتب سياحة، وباقي المشاهد بتختفي من التبويبات. */
+  if (params.get('demo') === '1') {
+    startDemo();
+  }
+
   /* ?mode=walk بيفتح على وضع المشي على طول (مفيد للينك مشترك أو لاختبار). */
   if (params.get('mode') === 'walk') {
     setCameraMode(camera, 'walk');
