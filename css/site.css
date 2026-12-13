@@ -836,3 +836,13 @@ img { display: block; max-width: 100%; }
   .brand span { font-size: 9px; letter-spacing: 0.16em; }
   .menu { flex: 0 0 auto; }
 }
+
+/* ------------------- زر «كل المحافظات» تحت كروت الوجهات ------------------- */
+.places-more { margin: 26px 0 0; text-align: center; }
+
+.places-more .btn-line.dark {
+  border-color: rgba(20, 17, 14, 0.28);
+  color: var(--ink);
+}
+
+.places-more .btn-line.dark:hover { border-color: var(--ink); background: rgba(20, 17, 14, 0.05); }

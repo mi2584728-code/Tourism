@@ -10246,7 +10246,7 @@
   "id": "Q101583",
   "nameAr": "طيبة",
   "nameEn": "Thebes",
-  "governorate": "محافظة قنا",
+  "governorate": "محافظة الأقصر",
   "types": [
    "موقع أثري"
   ],
@@ -10254,7 +10254,8 @@
    25.720555555,
    32.610277777
   ],
-  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20temple27.JPG"
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Luxor%20temple27.JPG",
+  "gov": "الأقصر"
  },
  {
   "id": "Q6109927",

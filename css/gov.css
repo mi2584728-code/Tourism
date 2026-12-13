@@ -56,3 +56,44 @@
   transition: border-color .25s ease, color .25s ease;
 }
 .gov-chips a:hover { border-color: var(--gold); color: var(--ink); }
+
+/* ------------------------- فهرس المحافظات ------------------------- */
+.trip-hero.plain { background: var(--ink); padding: 118px 0 56px; }
+.trip-hero.plain::after { display: none; }
+
+.gov-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 8px 0 18px;
+}
+
+.gov-index-card {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.gov-index-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.gov-index-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+
+.gov-index-body { display: grid; gap: 4px; padding: 14px 16px 16px; }
+
+.gov-index-body h3 { margin: 0; font-size: 19px; }
+
+.gov-index-body span { font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .gov-index-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gov-index-body h3 { font-size: 17px; }
+  .trip-hero.plain { padding: 96px 0 44px; }
+}
+
+/* تغميق زيادة للهيرو: صور المحافظات فيها تفاصيل كتير والكلام لازم يبان عليها */
+.trip-hero::after { background: linear-gradient(180deg, rgba(20, 17, 14, 0.84), rgba(20, 17, 14, 0.62)); }

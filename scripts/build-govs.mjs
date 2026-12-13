@@ -120,6 +120,50 @@ const GOVS = [
     arrive: 'الطريق من أسيوط أو المنيا للخارجة طويل بس مستقيم، وفي مطار صغير للخارجة. التنقل بين الواحات بالعربية.',
     when: 'من أكتوبر لأبريل، والليل في الصحرا بارد. الصيف حرارته عالية جدًا.',
     trips: ['trips.html#d5']
+  },
+  {
+    slug: 'minya',
+    name: 'المنيا',
+    hero: 'assets/heroes/wide/minya.webp',
+    title: 'المنيا: عاصمة أخناتون ومقابر منقورة في الجبل',
+    intro: 'المنيا فيها حاجة مش موجودة في مكان تاني بنفس الشكل: تل العمارنة، المدينة اللي بناها أخناتون لما نقل عاصمته بعيد عن طيبة، ومقابر بني حسن المنقورة في الجبل على الضفة الشرقية. ومعاهم آثار يونانية ورومانية زي أوكسيرينخوس وأنتينوبوليس، ودير أبو فانا اللي لسه شغال لحد النهارده.',
+    highlights: ['Q5736', 'Q817286', 'Q622640', 'Q124281', 'Q378253', 'Q11256333'],
+    arrive: 'المنيا على الطريق الصحراوي الغربي جنوب القاهرة، وفي قطارات من القاهرة. تل العمارنة ومقابر بني حسن الاتنين على شريط واحد جنوب المدينة، فتقدر تعملهم في يوم واحد بعربية.',
+    when: 'من أكتوبر لأبريل الجو معقول للمشي في الجبل. الصيف حر، والمقابر جوه الجبل بتبقى أبرد من برّا.',
+    trips: ['trips.html#d5', 'trips.html#d7']
+  },
+  {
+    slug: 'sohag',
+    name: 'سوهاج',
+    hero: 'assets/heroes/wide/sohag.webp',
+    title: 'سوهاج: أبيدوس، أقدس مكان في مصر القديمة',
+    intro: 'أبيدوس في سوهاج مش مكان عادي. المصريين القدماء كانوا بيعتبروها مقر أوزيريس، وكانوا بيروحوها حج. معبد سيتي الأول فيها فيه قايمة الملوك منقوشة على الحيطة، وجنبه الأوزيريون اللي المية الأرضية بتغرق أرضه. وفي نفس المحافظة ديرين قبطيين قدام بعض: الأبيض والأحمر.',
+    highlights: ['Q192268', 'Q2033435', 'Q202661', 'Q7304611', 'Q749187', 'Q61685729'],
+    arrive: 'سوهاج على النيل في الصعيد، وفيها مطار وقطارات من القاهرة. أبيدوس قريبة من جرجا على الضفة الغربية، والديرين الأبيض والأحمر على الضفة الشرقية.',
+    when: 'من أكتوبر لـمارس أحسن جو. الصيف حرارته عالية، فابدأ يومك بدري.',
+    trips: ['trips.html#d5', 'trips.html#d7']
+  },
+  {
+    slug: 'qena',
+    name: 'قنا',
+    hero: 'assets/heroes/wide/qena.webp',
+    title: 'قنا: دندرة، المعبد اللي سقفه لسه فيه لون',
+    intro: 'معبد دندرة في قنا من أحسن المعابد المحفوظة في مصر. السقف فيه نقوش فلكية ووشوش وألوان لسه باينة، ومحمول على أعمدة بحتش. المحافظة فيها كمان قفط ونقادة وسومينو، وقصر الأمير يوسف كمال.',
+    highlights: ['Q29019', 'Q935454', 'Q1479250', 'Q23952057', 'Q118640137', 'Q12204370'],
+    arrive: 'قنا على النيل شمال الأقصر، ودندرة على الضفة التانية من النيل قصاد المدينة. القطار من القاهرة للأقصر بيعدّي على قنا، وأقرب مطار هو مطار الأقصر.',
+    when: 'من أكتوبر لأبريل. المعبد مفتوح بالنهار، وبيبقى هادي في الصبح بدري.',
+    trips: ['trips.html#d5', 'trips.html#d7']
+  },
+  {
+    slug: 'beheira',
+    name: 'البحيرة',
+    hero: 'assets/heroes/wide/beheira.webp',
+    title: 'البحيرة: رشيد وأديرة وادي النطرون',
+    intro: 'البحيرة بتجمع حاجتين مختلفين. رشيد على مصب النيل: مدينة فيها بيوت قديمة بطراز خاص ومسجد العباسي اللي مناره باين من بعيد. ووادي النطرون في الصحرا: أديرة قبطية قديمة لسه شغالة زي دير الأنبا مقار ودير البراموس. وفي المحافظة كمان مواقع من أقدم فترات الزراعة في مصر.',
+    highlights: ['Q109255932', 'Q45108397', 'Q3320218', 'Q4120046', 'Q1885762', 'Q12242807'],
+    arrive: 'دمنهور عاصمة المحافظة وعلى الطريق بين القاهرة والإسكندرية. رشيد على ساحل البحر المتوسط عند مصب النيل، ووادي النطرون على الطريق الصحراوي بين القاهرة والإسكندرية.',
+    when: 'من نوفمبر لأبريل الجو حلو. الصيف حر ورطب على الساحل.',
+    trips: ['trips.html#d3', 'trips.html#d5']
   }
 ];
 
@@ -199,3 +243,41 @@ GOVS.forEach(function (gov) {
   console.log(gov.name, '→ gov/' + gov.slug + '.html', '· معالم:', all.length, '· مختار:', picked.length);
 });
 console.log('صفحات محافظات:', made);
+
+// ---------- صفحة فهرس: كل المحافظات في مكان واحد ----------
+const indexCards = GOVS.map(function (gov) {
+  const names = gov.govs || [gov.name];
+  const count = PLACES.filter(function (p) { return names.indexOf(p.gov) !== -1; }).length;
+  return '<a class="gov-index-card" href="' + gov.slug + '.html">'
+    + '<img src="../assets/heroes/gov-card/' + gov.slug + '.webp" alt="' + gov.name + '" loading="lazy" decoding="async" width="480" height="320">'
+    + '<span class="gov-index-body"><h3>' + gov.name + '</h3>'
+    + '<span>' + arabicNumber(count) + ' معلم موثق</span></span></a>';
+}).join('\n      ');
+
+const indexHtml = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
+  + '  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+  + '  <title>محافظات مصر · مصر ٣٦٠</title>\n'
+  + '  <meta name="description" content="صفحة لكل محافظة مصرية فيها أهم المعالم بالصور، وإزاي توصل، وامتى تزور.">\n'
+  + '  <link rel="icon" href="../assets/icons/icon-192.png">\n'
+  + '  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Amiri-700-arabic.woff2" crossorigin>\n'
+  + '  <link rel="stylesheet" href="../css/fonts.css">\n'
+  + '  <link rel="stylesheet" href="../css/site.css">\n'
+  + '  <link rel="stylesheet" href="../css/trips.css">\n'
+  + '  <link rel="stylesheet" href="../css/gov.css">\n'
+  + '</head>\n<body>\n\n'
+  + siteHeader.replace(/href="(?!http|#|\.\.)/g, 'href="../') + '\n\n'
+  + '<section class="trip-hero plain">\n  <div class="wrap">\n'
+  + '    <p class="eyebrow">خريطة الوجهات</p>\n'
+  + '    <h1>مصر مش محافظة واحدة.</h1>\n'
+  + '    <p>من سينا لأسوان، ومن البحر المتوسط للوادي الجديد. كل محافظة ليها صفحة فيها أهم معالمها بالصور، وإزاي توصل، وامتى تزور. اختار اللي يناسبك وابدأ منها.</p>\n'
+  + '  </div>\n</section>\n\n'
+  + '<main class="wrap trip-wrap">\n  <section>\n'
+  + '    <div class="gov-index-grid">\n      ' + indexCards + '\n    </div>\n'
+  + '    <p class="check-count">بندّي تفاصيل أكتر لكل معلم على حدة في <a href="../places.html">قايمة المعالم</a>، ولو مش عارف تبدأ منين شوف <a href="../trips.html">الرحلات الجاهزة</a>.</p>\n'
+  + '  </section>\n</main>\n\n'
+  + siteFooter.replace(/href="(?!http|#|\.\.)/g, 'href="../') + '\n\n'
+  + '<nav class="mobile-bar" aria-label="اختصارات">\n  <a class="primary" href="../trips.html#d3">ابنِ خطتك</a>\n  <a href="../places.html">كل المعالم</a>\n</nav>\n'
+  + '</body>\n</html>\n';
+
+fs.writeFileSync('gov/index.html', indexHtml);
+console.log('فهرس المحافظات → gov/index.html');
