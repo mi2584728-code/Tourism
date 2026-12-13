@@ -912,3 +912,6 @@ body.plain-mode .section { background: #fff !important; }
 
 /* نص ثانوي (٥٠٢): خلايا البرِيف اللي ملهاش لينك مخطط. */
 .muted { opacity: 0.6; font-size: 13.5px; }
+
+/* اقتراح الأسبوع (٦٣٥): زرارين تحت العنوان. */
+.week-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }

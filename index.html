@@ -228,6 +228,17 @@
   </div>
 </section>
 
+<section class="section" id="week">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">اقتراح الأسبوع</p>
+      <h2 id="weekTitle">محافظة الأسبوع</h2>
+      <p id="weekText">كل أسبوع بنقترح محافظة تبدأ بيها. الاقتراح بيتغيّر لوحده يوم الجمعة.</p>
+    </div>
+    <p class="week-actions" id="weekActions"></p>
+  </div>
+</section>
+
 <section class="section" id="when" style="background:var(--sand)">
   <div class="wrap">
     <div class="section-head reveal">
@@ -444,6 +455,42 @@
 </nav>
 
 <script>
+/* اقتراح الأسبوع (٦٣٥): بنختار محافظة من قايمة ثابتة برقم الأسبوع في السنة،
+   فالاقتراح بيتغيّر لوحده كل جمعة من غير سيرفر ومن غير ما نكتب محتوى جديد. */
+(function () {
+  var WEEK = [
+    { name: 'الأقصر', slug: 'luxor', key: 'luxor' },
+    { name: 'أسوان', slug: 'aswan', key: 'aswan' },
+    { name: 'القاهرة', slug: 'cairo', key: 'cairo' },
+    { name: 'الجيزة', slug: 'giza', key: 'giza' },
+    { name: 'البحر الأحمر', slug: 'red-sea', key: 'sea' },
+    { name: 'الإسكندرية', slug: 'alexandria', key: 'alex' },
+    { name: 'سيناء', slug: 'sinai', key: 'sinai' },
+    { name: 'الفيوم', slug: 'fayoum' },
+    { name: 'الوادي الجديد', slug: 'new-valley' },
+    { name: 'مطروح', slug: 'matrouh' }
+  ];
+  /* رقم الأسبوع: بنحسبه من أول يناير (كل ٧ أيام أسبوع) — أبسط من ISO ومش محتاج مكتبة. */
+  var now = new Date();
+  var start = new Date(now.getFullYear(), 0, 1);
+  var week = Math.floor((now - start) / (7 * 86400000)) % WEEK.length;
+  var pick = WEEK[week];
+
+  var title = document.getElementById('weekTitle');
+  var text = document.getElementById('weekText');
+  var actions = document.getElementById('weekActions');
+  if (!title || !text || !actions) { return; }
+
+  title.textContent = 'الأسبوع ده: ' + pick.name;
+  text.textContent = 'لو محتار تبدأ منين، ابدأ من ' + pick.name + '. صفحة المحافظة فيها المعالم والأماكن الأقل شهرة، والمخطط بيحسب لك المسافات والميزانية.';
+
+  var links = '<a class="btn btn-solid" href="gov/' + pick.slug + '.html">صفحة ' + pick.name + '</a>';
+  if (pick.key) {
+    links += ' <a class="btn btn-line" href="experience.html?plan=' + pick.key + '&amp;days=3">اعمل خطة ٣ أيام</a>';
+  }
+  actions.innerHTML = links;
+})();
+
 /* نسخة نصية بلينك (٨٣٦): ?plain=1 بتفتح الصفحة نص بس — تنفع تتبعت لحد على نت بطيء. */
 if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }
 </script>
