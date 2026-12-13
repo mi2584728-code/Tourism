@@ -2763,11 +2763,3 @@ a[target="_blank"]::after {
   content: " ↗";
   font-size: 0.85em;
 }
-
-/* طباعة قايمة التحضير (٧٧٨): الزرار مش بيتطبع، والبنود بتطلع بعرض الصفحة. */
-@media print {
-  .check-actions { display: none !important; }
-  .checklist { display: block !important; }
-  .check-col { break-inside: avoid; margin-bottom: 12px; }
-  #pack .trip-doc-head h2 { font-size: 18pt; }
-}

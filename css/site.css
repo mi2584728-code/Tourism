@@ -901,3 +901,11 @@ body.plain-mode .hero p,
 body.plain-mode .hero .eyebrow { color: #111 !important; text-shadow: none !important; }
 body.plain-mode .stats,
 body.plain-mode .section { background: #fff !important; }
+
+/* طباعة قايمة التحضير (٧٧٨): الزرار مش بيتطبع، والبنود بتطلع بعرض الصفحة. */
+@media print {
+  .check-actions { display: none !important; }
+  .checklist { display: block !important; }
+  .check-col { break-inside: avoid; margin-bottom: 12px; }
+  #pack .trip-doc-head h2 { font-size: 18pt; }
+}
