@@ -104,6 +104,23 @@
 
 .price-table .total th, .price-table .total td { font-weight: 600; border-bottom: 2px solid var(--ink); }
 
+/* جدول بأكتر من عمودين: بياخد العرض كله وبيعمل سطر لكل صف على الموبايل */
+.price-table.wide { max-width: none; }
+
+.price-table.wide th, .price-table.wide td { padding-inline-start: 16px; vertical-align: top; }
+
+.price-table.wide thead th { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+
+@media (max-width: 700px) {
+  .price-table.wide thead { display: none; }
+
+  .price-table.wide tr { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+
+  .price-table.wide th, .price-table.wide td { padding: 0; border: 0; text-align: start; }
+
+  .price-table.wide tr:last-child { border-bottom: 0; }
+}
+
 .trip-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .btn-line.dark { border-color: rgba(20, 17, 14, 0.3); color: var(--ink); }
