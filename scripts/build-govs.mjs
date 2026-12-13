@@ -363,6 +363,13 @@ GOVS.forEach(function (gov) {
   const all = PLACES.filter(function (p) { return names.indexOf(p.gov) !== -1; });
   const placesGov = names[0];
   const picked = gov.highlights.map(findPlace).filter(Boolean).slice(0, 6);
+  /* معالم أقل شهرة في نفس المحافظة (٧٣٩): اللي مش في «أهم اللي تشوفه»،
+     بس عندها صورة، عشان الزائر يلاقي حاجة تانية غير المشهور. */
+  const others = all
+    .filter(function (place) { return picked.indexOf(place) === -1 && place.photo; })
+    .sort(function (a, b) { return a.ar.localeCompare(b.ar, 'ar'); })
+    .slice(0, 10);
+
   const tripLinks = gov.trips.map(function (href, i) {
     return '<a class="btn btn-line dark" href="' + href + '">' + (i === 0 ? 'شوف رحلة جاهزة' : 'رحلة تانية') + '</a>';
   }).join('\n      ');
@@ -391,6 +398,14 @@ GOVS.forEach(function (gov) {
     + '    <div class="trip-doc-head"><p class="kicker">أهم اللي تشوفه</p><h2>' + heading(picked.length) + '</h2></div>\n'
     + '    <div class="gov-grid">\n      ' + picked.map(card).join('\n      ') + '\n    </div>\n'
     + '    <p class="check-count">' + countLine(all.length, gov.name) + ' <a href="../places.html?gov=' + encodeURIComponent(placesGov) + '">شوف القايمة كلها</a>.</p>\n'
+    + (others.length
+      ? '    <div class="gov-others">\n'
+        + '      <h3>معالم أقل شهرة في ' + gov.name + '</h3>\n'
+        + '      <div class="gov-chips">' + others.map(function (place) {
+            return '<a href="../place/' + place.id + '.html">' + place.ar + '</a>';
+          }).join('') + '</div>\n'
+        + '    </div>\n'
+      : '')
     + '  </section>\n\n'
     + (gov.story ? '  <section class="gov-story">\n'
       + '    <p class="kicker">حكاية</p>\n'

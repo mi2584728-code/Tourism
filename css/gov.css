@@ -176,3 +176,7 @@
 }
 
 .gov-empty { margin: 18px 0; font-size: 15px; }
+
+/* معالم أقل شهرة تحت أهم المعالم (٧٣٩) */
+.gov-others { margin-top: 26px; }
+.gov-others h3 { font-size: 18px; margin: 0 0 10px; }
