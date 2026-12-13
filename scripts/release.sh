@@ -24,6 +24,7 @@ node scripts/check-contrast.mjs
 node scripts/check-coords.mjs
 node scripts/check-weight.mjs
 node scripts/check-build.mjs
+python3 scripts/check-fonts.py
 
 echo "٤) الكوميت"
 git add -A
