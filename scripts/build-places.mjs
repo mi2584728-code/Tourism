@@ -53,6 +53,11 @@ function arabicDigits(text) {
     });
 }
 
+/* نقاط ثلاث لاتينية بتتحول لعلامة الحذف «…» عشان تبان كحرف واحد. */
+function oneEllipsis(text) {
+  return text.replace(/\.{3,}/g, '…');
+}
+
 /* علامات التنصيص اللاتينية بتتقلب «» زي باقي الموقع. */
 function arabicQuotes(text) {
   return text.replace(/"([^"]+)"/g, '«$1»');
@@ -347,8 +352,8 @@ places.forEach(function (place) {
     occ: occasionsFor(types.length ? types : ['معلم']),
     /* الأقواس الأول وبعدها الأرقام، عشان دالة الأرقام بتحط وسم bdi فيه
        علامات تنصيص ما تتقلبش لـ«». */
-    desc: clampWords(arabicDigits(arabicQuotes(stripForeign(extracts[place.id] || ''))), 240),
-    full: arabicDigits(arabicQuotes(isolateForeign(extracts[place.id] || '')))
+    desc: clampWords(arabicDigits(arabicQuotes(oneEllipsis(stripForeign(extracts[place.id] || '')))), 240),
+    full: arabicDigits(arabicQuotes(oneEllipsis(isolateForeign(extracts[place.id] || ''))))
   });
 });
 

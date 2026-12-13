@@ -1358,7 +1358,8 @@ button {
 }
 
 .card-desc { font-size: calc(11.5px * var(--fs-scale)); line-height: 1.55; color: rgba(246, 241, 232, 0.55); display: block; }
-.place-about { font-size: calc(15px * var(--fs-scale)); line-height: 1.9; color: rgba(246, 241, 232, 0.9); }
+.place-about {
+  text-align: start; font-size: calc(15px * var(--fs-scale)); line-height: 1.9; color: rgba(246, 241, 232, 0.9); }
 
 .info-season { margin: 10px 0; font-size: calc(13px * var(--fs-scale)); line-height: 1.7; color: rgba(246, 241, 232, 0.88); }
 .info-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
@@ -2619,6 +2620,7 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
   font-size: calc(16px * var(--fs-scale));
   opacity: 0.92;
   margin: 6px 0 12px;
+  text-align: start;
 }
 
 .place-missing {

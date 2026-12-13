@@ -40,8 +40,10 @@ function minifyCss(text) {
 }
 
 const cssFiles = ['style.css'].concat(
-  fs.readdirSync(path.join(root, 'css')).filter(function (name) { return name.endsWith('.css'); })
-    .map(function (name) { return path.join('css', name); })
+  fs.readdirSync(path.join(root, 'css')).filter(function (name) {
+    /* ملفات .min.css ناتجة من البناء نفسه، مش مصدر. */
+    return name.endsWith('.css') && !name.endsWith('.min.css');
+  }).map(function (name) { return path.join('css', name); })
 );
 let cssBefore = 0;
 let cssAfter = 0;
@@ -50,6 +52,14 @@ cssFiles.forEach(function (rel) {
   const out = path.join(root, rel.replace(/\.css$/, '.min.css'));
   const original = fs.readFileSync(src, 'utf8');
   const small = minifyCss(original);
+  /* حارس (طلب محمد): لو التصغير رجّع فاضي أو نص ناقص، البناء يقف بصوت عالي
+     بدل ما ينشر ستايل مقطوع على ٩٤١ صفحة. */
+  const openBraces = (small.match(/\{/g) || []).length;
+  const closeBraces = (small.match(/\}/g) || []).length;
+  if (!small || small.length < original.length * 0.5 || openBraces !== closeBraces) {
+    throw new Error('تصغير CSS فشل في ' + rel + ' — الأصل ' + original.length +
+      ' حرف، الناتج ' + small.length + ' حرف، أقواس ' + openBraces + '/' + closeBraces);
+  }
   fs.writeFileSync(out, small);
   cssBefore += original.length;
   cssAfter += small.length;

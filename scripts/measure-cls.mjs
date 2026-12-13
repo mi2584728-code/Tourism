@@ -5,6 +5,9 @@ import { spawn } from 'node:child_process';
 
 const PORT = 8261;
 const DEBUG_PORT = 9421;
+/* --3g بيمشي على شبكة 3G بطيئة (٤٠٠ ك.ب/ث و٤٠٠ms تأخير) عشان نشوف
+   سرعة التحميل الحقيقية (٨٨٣). */
+const SLOW = process.argv.includes('--3g');
 const PAGES = ['index.html', 'places.html', 'trips.html', 'brief.html', 'place/Q1004589.html', 'gov/cairo.html'];
 
 const server = spawn('python3', ['-m', 'http.server', String(PORT)], { stdio: 'ignore' });
@@ -40,6 +43,15 @@ async function run() {
   await new Promise(function (resolve) { ws.addEventListener('open', resolve); });
   await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  if (SLOW) {
+    await send('Network.enable');
+    await send('Network.emulateNetworkConditions', {
+      offline: false,
+      latency: 400,
+      downloadThroughput: (400 * 1024) / 8,
+      uploadThroughput: (400 * 1024) / 8
+    });
+  }
 
   /* المراقب بيتحط قبل أي سكربت في الصفحة، عشان يقيس من أول لحظة. */
   await send('Page.addScriptToEvaluateOnNewDocument', {
@@ -59,14 +71,18 @@ async function run() {
 
   for (const page of PAGES) {
     await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/' + page });
-    await sleep(3100);
+    /* على 3G بنستنى أطول عشان أكبر عنصر يترسم ويتقاس. */
+    await sleep(SLOW ? 7000 : 3100);
     const result = await send('Runtime.evaluate', {
       expression: 'JSON.stringify({ cls: Math.round(window.__cls * 1000) / 1000, lcp: Math.round(window.__lcp) })',
       returnByValue: true
     });
     const values = JSON.parse(result.result.value);
     const verdict = values.cls <= 0.05 ? '✓' : values.cls <= 0.1 ? '!' : '✗';
-    console.log(verdict + ' ' + page + ' · CLS ' + values.cls + ' · LCP ' + values.lcp + 'ms');
+    /* على 3G المهم إن الصفحة تبقى قابلة للقراءة في أقل من ٣ ثواني. */
+    const slowVerdict = values.lcp <= 3000 ? '✓' : values.lcp <= 5000 ? '!' : '✗';
+    console.log((SLOW ? slowVerdict : verdict) + ' ' + page + ' · CLS ' + values.cls +
+      ' · LCP ' + values.lcp + 'ms' + (SLOW ? ' (3G)' : ''));
   }
   ws.close();
 }
