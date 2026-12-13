@@ -331,8 +331,20 @@ function budget() {
   const transport = Math.round(totalDistance() * 8);
   const nights = Math.max(0, planState.days - 1);
   const stay = nights * 1200;
+  /* تكلفة الأكل (٣٣٧): ١٥٠ ج للفرد في اليوم، رقم تقديري للتخطيط. */
+  const food = Math.round(planState.days * (planState.visitors + planState.children) * 150);
+  /* البصمة الكربونية (٣٥٢): ١٢٠ جرام CO₂ لكل كيلومتر بالعربية. */
+  const carbon = Math.round(totalDistance() * 0.12);
 
-  return { tickets: tickets, transport: transport, stay: stay, nights: nights, total: tickets + transport + stay };
+  return {
+    tickets: tickets,
+    transport: transport,
+    stay: stay,
+    nights: nights,
+    food: food,
+    carbon: carbon,
+    total: tickets + transport + stay + food
+  };
 }
 
 /* تنبيهات (٦٤ + ٦٥): يوم فاضي، يوم مزدحم، ويوم أطول من الوقت المتاح.
@@ -765,6 +777,20 @@ function dayMapUrl(group) {
   return url;
 }
 
+/* اقتراح وسيلة المواصلات (٣٥٣): قاعدة بسيطة حسب المسافة */
+function transportHint(km) {
+  if (km < 3) {
+    return 'مشي';
+  }
+  if (km < 60) {
+    return 'عربية أو تاكسي';
+  }
+  if (km < 350) {
+    return 'قطر أو باص';
+  }
+  return 'طيران داخلي';
+}
+
 function renderDay(group, day) {
   const locked = planState.locked.indexOf(day) !== -1;
   const rows = group.map(function (id, slot) {
@@ -777,7 +803,7 @@ function renderDay(group, day) {
       '<em>' + (info.duration || '') + '</em></span>' +
       '<a class="mini" href="' + mapsUrl(id) + '" target="_blank" rel="noopener">الاتجاهات</a>' +
       moveSelect(id, day) +
-      (next ? '<span class="hop">' + arabicNumber(Math.round(hop)) + ' كم · ' + arabicNumber(driveMinutes(hop)) + ' دقيقة</span>' : '') +
+      (next ? '<span class="hop">' + arabicNumber(Math.round(hop)) + ' كم · ' + arabicNumber(driveMinutes(hop)) + ' دقيقة · ' + transportHint(hop) + '</span>' : '') +
       '</li>';
   }).join('');
 
@@ -828,8 +854,10 @@ function renderSheet() {
         '<li><span>تذاكر الدخول</span><strong>' + arabicNumber(cost.tickets) + ' ج</strong></li>' +
         '<li><span>المواصلات (٨ ج/كم)</span><strong>' + arabicNumber(cost.transport) + ' ج</strong></li>' +
         '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
+        '<li><span>الأكل (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.food) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
       '</ul>' +
+      '<p class="sheet-note">البصمة الكربونية التقديرية للتنقل: ' + arabicNumber(cost.carbon) + ' كجم CO₂.</p>' +
       '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع. للـPDF اختار «حفظ كـ PDF» في نافذة الطباعة.</p>' +
     '</div>' +
     (alerts.length ? '<ul class="plan-alerts">' + alerts.map(function (text) {
@@ -853,6 +881,9 @@ function renderSheet() {
       '<button class="btn-ghost" id="waPlan" type="button">نص واتساب</button>' +
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
       '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
+      '<button class="btn-ghost" id="textPlan" type="button">نسخ الخطة كنص</button>' +
+      '<button class="btn-ghost" id="bwPlan" type="button">طباعة أبيض وأسود</button>' +
+      '<button class="btn-ghost" id="fillDay" type="button">املأ اليوم الأول</button>' +
       '<button class="btn-ghost" id="importPlan" type="button">استورد من لينك</button>' +
       '<button class="btn-ghost" id="suggestNear" type="button">اقترح مكان قريب</button>' +
     '</div>';
@@ -913,6 +944,15 @@ function bindSheetEvents() {
   });
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
+  document.getElementById('textPlan').addEventListener('click', copyPlanText);
+  document.getElementById('bwPlan').addEventListener('click', function () {
+    document.body.classList.add('print-bw');
+    window.print();
+    setTimeout(function () {
+      document.body.classList.remove('print-bw');
+    }, 500);
+  });
+  document.getElementById('fillDay').addEventListener('click', fillDay);
   document.getElementById('suggestNear').addEventListener('click', suggestNearby);
   document.getElementById('importPlan').addEventListener('click', function () {
     const link = window.prompt('الصق لينك الخطة اللي وصلك:');
@@ -1039,6 +1079,57 @@ function planCsv() {
       return '"' + String(cell).replace(/"/g, '""') + '"';
     }).join(',');
   }).join('\r\n');
+}
+
+/* نسخ الخطة كنص (٣٤٨): نفس اللي بيتطبع بس على شكل نص عادي. */
+function planText() {
+  const lines = ['خطة رحلتي في مصر — ' + planState.name, 'البداية: ' + planState.start, ''];
+  planState.groups.forEach(function (group, day) {
+    lines.push('اليوم ' + DAY_NAMES[day] + ' (' + (planState.times[day] || '09:00') + ')');
+    group.forEach(function (id, slot) {
+      lines.push('  ' + (slot + 1) + '. ' + nameOf(id));
+    });
+    if (planState.notes[day]) {
+      lines.push('  ملاحظة: ' + planState.notes[day]);
+    }
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function copyPlanText() {
+  navigator.clipboard.writeText(planText()).then(function () {
+    toast('الخطة اتنسخت كنص.');
+  }).catch(function () {
+    window.prompt('انسخ الخطة:', planText());
+  });
+}
+
+/* ملء اليوم (٣٥٩): بيضيف أقرب مكان مش في الخطة لليوم الأول. */
+function fillDay() {
+  const unplanned = Object.keys(PLACE_INFO).filter(function (id) {
+    return planState.places.indexOf(id) === -1;
+  });
+  if (unplanned.length === 0) {
+    toast('كل الأماكن في الخطة خلاص.');
+    return;
+  }
+  const target = planState.groups[0] || [];
+  const anchor = target.length ? coordsOf(target[target.length - 1]) : [30.04, 31.23];
+  let best = null;
+  let bestDistance = Infinity;
+  unplanned.forEach(function (id) {
+    const km = distanceKm(anchor, coordsOf(id));
+    if (km < bestDistance) {
+      bestDistance = km;
+      best = id;
+    }
+  });
+  if (best) {
+    planState.places.push(best);
+    renderAll();
+    toast('اتضاف ' + nameOf(best) + ' لليوم الأول (' + arabicNumber(Math.round(bestDistance)) + ' كم).');
+  }
 }
 
 function downloadCsv() {

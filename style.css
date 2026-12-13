@@ -2444,3 +2444,16 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
   flex-wrap: wrap;
   margin: 10px 0 0;
 }
+
+/* نسخة طباعة بالأبيض والأسود (٣٤٩): body.print-bw بتشيل الألوان
+   عشان تطبع على أي طابعة من غير ما تتوه التفاصيل. */
+@media print {
+  body.print-bw,
+  body.print-bw * {
+    color: #000 !important;
+    background: #fff !important;
+    border-color: #777 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
