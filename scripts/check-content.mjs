@@ -30,10 +30,14 @@ govFiles.forEach(function (file) {
 
   // ٢) صيغة العدد: نقارن السطر بالصيغة الصح لعدد معالم المحافظة الحقيقي
   const line = (html.match(/class="check-count">([^<]+)</) || [])[1] || '';
-  const GOV_NAMES = Array.from(new Set(places.map(function (p) { return p.gov; }))).filter(Boolean)
-    .sort(function (a, b) { return b.length - a.length; });
+  /* أسماء المحافظات في البيانات + الأسماء المجمّعة (زي «سيناء») اللي ليها صفحة واحدة. */
+  const GOV_NAMES = Array.from(new Set(places.map(function (p) { return p.gov; })
+    .concat(['سيناء']))).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
   const govName = GOV_NAMES.find(function (n) { return line.indexOf('في ' + n + ' ') === 0; }) || '';
-  const real = places.filter(function (p) { return p.gov === govName; }).length;
+  /* صفحة سيناء بتغطي محافظتين في البيانات (شمال وجنوب)، فبنعدّ الاتنين مع بعض. */
+  const ALIAS = { 'سيناء': ['جنوب سيناء', 'شمال سيناء'] };
+  const govNames = ALIAS[govName] || [govName];
+  const real = places.filter(function (p) { return govNames.indexOf(p.gov) !== -1; }).length;
   let want = '';
   if (real === 1) { want = 'في ' + govName + ' معلم واحد موثق على الموقع.'; }
   else if (real === 2) { want = 'في ' + govName + ' معلمان موثقان على الموقع بالكامل.'; }
