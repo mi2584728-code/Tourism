@@ -141,5 +141,17 @@ guardPages.forEach(function (file) {
   }
 });
 
+/* ٨) نسبة نص ويكيبيديا (٨٦٠): أي صفحة فيها وصف من ويكيبيديا لازم يبقى فيها سطر
+   الرخصة CC BY-SA 4.0 ولينك المقال. من غير كده يبقى نص منسوخ من غير نسبة. */
+const placeFiles = fs.readdirSync('place').filter(function (f) { return /\.html$/.test(f); });
+placeFiles.forEach(function (file) {
+  const html = fs.readFileSync('place/' + file, 'utf8');
+  if (html.indexOf('class="place-about"') === -1) { return; }
+  if (html.indexOf('CC BY-SA 4.0') === -1 || html.indexOf('ar.wikipedia.org/wiki/Special:EntityPage/') === -1) {
+    console.log('✗ وصف من غير نسبة: place/' + file);
+    bad++;
+  }
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);

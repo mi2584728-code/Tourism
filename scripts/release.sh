@@ -16,6 +16,7 @@ node scripts/build-photos.mjs
 node scripts/build-content-log.mjs
 node scripts/build-tickets.mjs
 node scripts/build-status.mjs
+node scripts/build-rejected.mjs
 node scripts/build-map.mjs
 
 echo "٢) البناء المضغوط"
