@@ -45,3 +45,35 @@ if missing:
     sys.exit(1)
 
 print('✓ كل الحروف العربية المستخدمة موجودة في الخطوط المصغّرة (%d محرف في الخطوط · %d محرف أجنبي بيرجع لخط النظام)' % (len(covered), other_scripts))
+
+# الحارس التاني: أي خط في <link rel="preload"> لازم يكون نفس الملف اللي
+# الـCSS بيطلبه فعلًا — وإلا الصفحة بتنزّل نسختين (حصل فعلًا مع النسخ المصغّرة).
+import re as _re
+
+css_urls = set()
+for css_path in ['style.css', 'css/fonts.css']:
+    css_text = open(css_path, encoding='utf-8').read()
+    for match in _re.finditer(r"url\('([^']+\.woff2)'\)", css_text):
+        css_urls.add(match.group(1).replace('../', ''))
+
+mismatch = []
+for path in glob.glob('*.html') + glob.glob('place/*.html') + glob.glob('gov/*.html'):
+    text = open(path, encoding='utf-8').read()
+    for match in _re.finditer(r'<link[^>]+rel="preload"[^>]+>', text):
+        tag = match.group(0)
+        if 'woff2' not in tag:
+            continue
+        href = _re.search(r'href="([^"]+)"', tag)
+        if not href:
+            continue
+        target = href.group(1).replace('../', '')
+        if target not in css_urls:
+            mismatch.append((path, target))
+
+if mismatch:
+    for path, target in mismatch[:5]:
+        print('✗ preload لخط مش اللي الـCSS بيطلبه: %s في %s' % (target, path))
+    print('✗ %d preload مش مطابق' % len(mismatch))
+    sys.exit(1)
+
+print('✓ كل preload للخطوط مطابق للي الـCSS بيطلبه')

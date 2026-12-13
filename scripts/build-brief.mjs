@@ -239,8 +239,8 @@ const html = `<!DOCTYPE html>
   <title>مصر بإيجاز: الأرقام والمسارات · مصر ٣٦٠</title>
   <meta name="description" content="مصر في صفحة واحدة: ${ar(PLACES.length)} معلم موثق و٢٧ محافظة و${ar(scenes)} مشهد ثلاثي الأبعاد، وأنهي مكان بياخد يوم كامل وأنهي بيخلص في نص يوم، وأقرب ترتيب للزيارة في كل محافظة.">
   <link rel="icon" href="assets/icons/icon-192.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Amiri-700-arabic.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/subset/Amiri-700-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/subset/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/trips.css">

@@ -45,8 +45,8 @@ const html = `<!DOCTYPE html>
   <title>مصر عبر الزمن: ${ar(items.length)} محطة من هرم زوسر إلى ${newest.name} · مصر ٣٦٠</title>
   <meta name="description" content="خط زمني لمصر من هرم زوسر لحد القرن العشرين: ${ar(items.length)} محطة، كل تاريخ متأكد منه من ويكيداتا ومكتوب جنبه مصدره.">
   <link rel="icon" href="assets/icons/icon-192.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Amiri-700-arabic.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/subset/Amiri-700-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/subset/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/trips.css">
