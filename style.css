@@ -3,6 +3,40 @@
    الشاشة الكبيرة بتضيف تعديلات بس في آخر الملف جوه @media.
    ========================================================================== */
 
+/* الخطوط: Amiri للعناوين وIBM Plex Sans Arabic للنص، مستضافة محليًا
+   (نفس ملفات css/fonts.css) عشان صفحات المعالم تستخدم خطوط الموقع. */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/Amiri-400-arabic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/Amiri-700-arabic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/IBMPlexSansArabic-400-arabic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/IBMPlexSansArabic-600-arabic.woff2') format('woff2');
+}
+
 :root {
   --ink: #0d0b08;
   --ink-soft: #14110c;
@@ -30,7 +64,7 @@ body {
   overflow: hidden;
   background: var(--ink);
   color: var(--cream);
-  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -719,7 +753,7 @@ button {
 
   .print-sheet {
     display: block;
-    font-family: "Cairo", Tahoma, sans-serif;
+    font-family: "IBM Plex Sans Arabic", "Cairo", Tahoma, sans-serif;
   }
 
   .print-head {
@@ -1272,10 +1306,10 @@ button {
 .place-fs-label { font-size: calc(11px * var(--fs-scale)); color: #9a8f7a; }
 .place-fs .btn-ghost.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 
-.place-page { margin: 0; background: #0d0b08; color: var(--cream); font-family: "Cairo", system-ui, sans-serif; }
+.place-page { margin: 0; background: #0d0b08; color: var(--cream); font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif; }
 .place-wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
 .place-back { color: var(--gold); text-decoration: none; font-size: calc(13px * var(--fs-scale)); }
-.place-wrap h1 { margin: 14px 0 2px; font-size: clamp(24px, 5vw, 32px); }
+.place-wrap h1 { margin: 14px 0 2px; font-size: clamp(24px, 5vw, 32px); font-family: "Amiri", Georgia, serif; font-weight: 700; }
 .place-en { margin: 0; color: rgba(246, 241, 232, 0.55); font-size: calc(13px * var(--fs-scale)); direction: ltr; text-align: right; }
 .place-meta { margin: 6px 0 18px; color: var(--gold); font-size: calc(13px * var(--fs-scale)); }
 .place-photo { margin: 0 0 18px; }
@@ -2422,7 +2456,7 @@ body.high-contrast .places-sub {
 .route-day-3 { stroke: #7fa9d6; }
 
 /* النسخة الإنجليزية (٣١): الخط والإتجاه */
-body.lang-en { font-family: "Cairo", system-ui, sans-serif; }
+body.lang-en { font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif; }
 body.lang-en .info-head,
 body.lang-en .place-about,
 body.lang-en .info-text { letter-spacing: 0; }
