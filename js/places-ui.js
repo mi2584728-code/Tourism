@@ -47,6 +47,7 @@ fillSelect(occSelect, occasions, 'كل المناسبات');
 /* «قريب مني» (٢٤٦) والترتيب بالمسافة (٢٤٩).
    بنحسب المسافة بمعادلة haversine زي باقي الموقع، وبنعرضها على الكارت. */
 let userSpot = null;
+let hotelMode = false;
 
 function distanceTo(place) {
   if (!userSpot) {
@@ -60,6 +61,11 @@ function distanceTo(place) {
   const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
   return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/* الكارت بيقول «منك» لو الموقع من الـGPS، و«من فندقك» لو الزائر كتب إحداثيات الفندق (٥٩٤). */
+function spotLabel() {
+  return hotelMode ? 'من فندقك' : 'منك';
 }
 
 function nearestFirst(list) {
@@ -115,7 +121,7 @@ function renderCards(list) {
       '<span class="card-photo">' + image + '</span>' +
       '<span class="card-body"><strong>' + placeName(place) + '</strong>' +
       '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small>' +
-      (km === null ? '' : '<span class="card-km">' + km.toFixed(1) + ' كم منك</span>') +
+      (km === null ? '' : '<span class="card-km">' + km.toFixed(1) + ' كم ' + spotLabel() + '</span>') +
       (place.desc ? '<span class="card-desc">' + place.desc.slice(0, 90) + '…</span>' : '') + '</span>' +
       '</a>';
   }).join('');
@@ -214,6 +220,58 @@ moreButton.addEventListener('click', function () {
   update();
 });
 
+/* إحداثيات فندق الزائر (٥٩٤): بتتحفظ على الجهاز، وبنرتّب المعالم بالأقرب منها. */
+const HOTEL_KEY = 'misr360.hotelSpot';
+
+function arabicDigitsToLatin(text) {
+  return String(text).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+}
+
+function parseSpot(text) {
+  const parts = arabicDigitsToLatin(text).split(/[,،;\s]+/).filter(Boolean);
+  if (parts.length < 2) {
+    return null;
+  }
+  const lat = Number(parts[0]);
+  const lng = Number(parts[1]);
+  if (isNaN(lat) || isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    return null;
+  }
+  return { lat: lat, lng: lng };
+}
+
+const hotelInput = document.getElementById('hotelSpot');
+const hotelButton = document.getElementById('hotelBtn');
+
+function useHotelSpot(spot) {
+  userSpot = spot;
+  hotelMode = true;
+  view.shown = PAGE_SIZE;
+  localStorage.setItem(HOTEL_KEY, spot.lat + ',' + spot.lng);
+  update();
+}
+
+if (hotelButton) {
+  hotelButton.addEventListener('click', function () {
+    const spot = parseSpot(hotelInput.value);
+    if (!spot) {
+      countText.textContent = 'اكتب إحداثيات الفندق بالشكل ده: 30.05, 31.23 (خط العرض الأول).';
+      return;
+    }
+    useHotelSpot(spot);
+    hotelButton.textContent = 'الأقرب لفندقك';
+  });
+}
+
+if (hotelInput) {
+  hotelInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      hotelButton.click();
+    }
+  });
+}
+
 const params = new URLSearchParams(location.search);
 if (params.get('q')) { view.query = params.get('q'); searchInput.value = view.query; }
 if (params.get('gov')) { view.gov = params.get('gov'); govSelect.value = view.gov; }
@@ -226,6 +284,14 @@ if (params.get('near')) {
   }
 }
 if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = false; }
+if (!userSpot && localStorage.getItem(HOTEL_KEY)) {
+  const saved = parseSpot(localStorage.getItem(HOTEL_KEY));
+  if (saved) {
+    userSpot = saved;
+    hotelMode = true;
+    if (hotelInput) { hotelInput.value = saved.lat + ', ' + saved.lng; }
+  }
+}
 
 document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);
 update();

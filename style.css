@@ -1109,6 +1109,21 @@ button {
 .filters input[type="search"] { flex: 1 1 220px; }
 .check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(246, 241, 232, 0.8); }
 
+/* إحداثيات فندق الزائر (٥٩٤): بنلصقها من جوجل مابس ونرتّب المعالم بالأقرب. */
+.hotel-spot { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(246, 241, 232, 0.8); }
+
+.hotel-spot input {
+  width: 168px;
+  min-height: 44px;
+  background: #17140f;
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
 .map-box {
   background: #100e0a;
   border: 1px solid rgba(200, 162, 74, 0.25);
