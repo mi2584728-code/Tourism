@@ -436,6 +436,20 @@ function testPickCard() {
   check('البطاقة فيها لينك لصفحة المكان', hasLink, hasLink ? 'موجود' : 'ناقص');
 }
 
+// ٣٥) الجولة الموجّهة بشرح مكتوب (٢٦١)
+function testTourCaption() {
+  state.tourMode = 'tour';
+  state.tourClock = 0.2;
+  updateTour(0.2);
+  const first = tourCaption.textContent;
+  check('الجولة بتعرض شرح مكتوب', !tourCaption.hidden && first.length > 10, first.slice(0, 30));
+  state.tourClock = 5;
+  updateTour(0.2);
+  check('الشرح بيتغير مع حركة الكاميرا', tourCaption.textContent !== first, tourCaption.textContent.slice(0, 30));
+  stopTour();
+  check('الشرح بيختفي لما الجولة تقف', tourCaption.hidden, '');
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -448,7 +462,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

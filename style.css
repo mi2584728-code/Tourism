@@ -815,6 +815,23 @@ button {
   text-decoration: underline;
 }
 
+.tour-caption {
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 150px;
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(13, 11, 8, 0.82);
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+}
+
 .here-pill {
   position: absolute;
   inset-inline-start: 50%;
@@ -934,6 +951,23 @@ button {
   color: #c8a24a;
   font-size: 12px;
   text-decoration: underline;
+}
+
+.tour-caption {
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 150px;
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(13, 11, 8, 0.82);
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
 }
 
 .here-pill {

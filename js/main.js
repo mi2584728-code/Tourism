@@ -36,6 +36,7 @@ const compareButton = document.getElementById('compareBtn');
 const compareBar = document.getElementById('compareBar');
 const compareSelect = document.getElementById('compareSelect');
 const pickLabel = document.getElementById('pickLabel');
+const tourCaption = document.getElementById('tourCaption');
 
 /* ------------------------------ الشيدرز ------------------------------ */
 
@@ -750,6 +751,13 @@ function updateTour(delta) {
   camera.orbit.yaw += delta * (state.tourMode === 'quick' ? 0.42 : 0.16);
   updateCamera(camera);
 
+  /* جولة موجّهة بشرح مكتوب (٢٦١): الكاميرا بتلف، وكل ~٤٫٥ ثانية
+     بتظهر جملة من وصف المكان، فالزائر بيقرا وهو بيتفرج. */
+  const lines = [landmarkTagline(state.landmark), landmarkDescription(state.landmark)];
+  const index = Math.floor(state.tourClock / 4.5) % lines.length;
+  tourCaption.textContent = lines[index] || '';
+  tourCaption.hidden = false;
+
   if (state.tourMode === 'quick' && state.tourClock > 30) {
     stopTour();
     showToast('خلصت الزيارة السريعة. جرّب باقي الأماكن من التبويبات فوق.');
@@ -780,6 +788,7 @@ function stopTour() {
   state.tourMode = null;
   state.tourClock = 0;
   tourButton.setAttribute('aria-pressed', 'false');
+  tourCaption.hidden = true;
 }
 
 // البوصلة: بيلف عكس الكاميرا، فسهم الشمال بيفضل في اتجاه الشمال الحقيقي
