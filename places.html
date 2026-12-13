@@ -41,7 +41,7 @@
   </section>
 
   <section class="map-box" aria-label="خريطة المعالم">
-    <svg id="egyptMap" viewBox="0 0 600 560" role="img" aria-label="خريطة مصر وفيها مواقع المعالم">
+    <svg id="egyptMap" viewBox="0 0 600 560" width="600" height="560" role="img" aria-label="خريطة مصر وفيها مواقع المعالم">
       <path id="egyptPath" fill="rgba(200,162,74,0.14)" stroke="rgba(200,162,74,0.55)" stroke-width="1.2"></path>
       <g id="mapDots"></g>
       <g id="mapLabels"></g>
@@ -54,7 +54,7 @@
     <p class="map-legend">كل نقطة = معلم · دوس على النقطة تفتح صفحته · أسماء أكبر التجمعات مكتوبة على الخريطة</p>
   </section>
 
-  <section class="cards" id="cards" aria-live="polite"></section>
+  <section class="cards is-loading" id="cards" aria-live="polite"></section>
   <button class="btn-more" id="moreBtn" type="button" hidden>عرض المزيد</button>
 </main>
 

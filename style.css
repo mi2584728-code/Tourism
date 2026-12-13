@@ -1293,6 +1293,9 @@ button {
 .photo-card figcaption span { color: #9a8f7a; }
 @media (min-width: 760px) { .photo-grid { grid-template-columns: 1fr 1fr; } }
 
+/* حجز مساحة لكروت المعالم لحد ما البيانات توصل (٨٧٧ CLS). */
+.cards.is-loading { min-height: 70vh; }
+
 .card-text .card-photo { display: none; }
 
 /* كود طويل في صفحة الشرح بيسحب أفقي جوه نفسه بدل ما يكبّر الصفحة على الموبايل. */

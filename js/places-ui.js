@@ -138,6 +138,9 @@ function renderCards(list) {
       (place.desc ? '<span class="card-desc">' + place.desc.slice(0, 90) + '…</span>' : '') + '</span>' +
       '</a>';
   }).join('');
+  /* أول ما الكروت تترسم بنشيل حجز المساحة، عشان مفيش قفزة في التصميم
+     وقت وصول البيانات (CLS). */
+  cardsBox.classList.remove('is-loading');
   moreButton.hidden = list.length <= view.shown;
   moreButton.textContent = 'عرض المزيد (' + (list.length - view.shown) + ' فاضل)';
 }
