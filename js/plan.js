@@ -796,6 +796,12 @@ function calendarLink() {
     lines.push('ACTION:DISPLAY');
     lines.push('DESCRIPTION:رحلتك بعد أسبوع — راجع الحجز والخطة');
     lines.push('END:VALARM');
+    /* تذكير قبل الرحلة بيوم (٦١٠): إشعار تاني فيه مواعيد اليوم نفسه. */
+    lines.push('BEGIN:VALARM');
+    lines.push('TRIGGER:-P1D');
+    lines.push('ACTION:DISPLAY');
+    lines.push('DESCRIPTION:بكرة: ' + names);
+    lines.push('END:VALARM');
     lines.push('END:VEVENT');
   });
 
@@ -1015,6 +1021,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="textPlan" type="button">نسخ الخطة كنص</button>' +
       '<button class="btn-ghost" id="textPlanEn" type="button">English text</button>' +
       '<button class="btn-ghost" id="imagePlan" type="button">حمّل الخطة صورة</button>' +
+      '<button class="btn-ghost" id="txtFilePlan" type="button">حمّل الخطة نص</button>' +
       '<button class="btn-ghost" id="bwPlan" type="button">طباعة أبيض وأسود</button>' +
       '<button class="btn-ghost" id="fillDay" type="button">املأ اليوم الأول</button>' +
       '<button class="btn-ghost" id="farFirst" type="button" aria-pressed="false">ابدأ بالأبعد</button>' +
@@ -1085,6 +1092,7 @@ function bindSheetEvents() {
   document.getElementById('restDay').addEventListener('click', toggleRestDay);
   document.getElementById('textPlanEn').addEventListener('click', copyPlanTextEn);
   document.getElementById('imagePlan').addEventListener('click', downloadPlanImage);
+  document.getElementById('txtFilePlan').addEventListener('click', downloadPlanTxt);
   document.getElementById('bwPlan').addEventListener('click', function () {
     document.body.classList.add('print-bw');
     window.print();
@@ -1429,6 +1437,23 @@ function downloadCsv() {
   toast(localStorage.getItem('misr360.lang') === 'en'
     ? 'Plan downloaded as a CSV file that opens in Excel.'
     : 'الخطة نزلت كملف CSV يفتح في إكسل.');
+}
+
+/* نسخة قابلة للتعديل من الخطة (٦٠٥): ملف نصي عادي، الزائر يعدّله في أي
+   برنامج ويرجّعه ورق أو يبعته للمنظّم. */
+function downloadPlanTxt() {
+  const blob = new Blob([planText()], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'misr360-plan.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 1000);
+  toast('الخطة نزلت ملف نصي تقدر تعدّله.');
 }
 
 function printPlan(compact, silent) {
