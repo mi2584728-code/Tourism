@@ -13,6 +13,7 @@ node scripts/build-timeline.mjs
 node scripts/build-credits.mjs
 node scripts/build-missing-data.mjs
 node scripts/build-photos.mjs
+node scripts/build-content-log.mjs
 
 echo "٢) البناء المضغوط"
 node scripts/build-min.mjs
