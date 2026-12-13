@@ -142,6 +142,95 @@ function addPalm(world, x, z, height, trunkColor, leafColor) {
   addSphere(world, [0.32, 0.21, 0.12], x, height - 0.1, z, 0.5, 0.5, 0.5);
 }
 
+
+// ---------------------------------------------------------------------------
+// 10) أبو سمبل (٢٥١)
+// ---------------------------------------------------------------------------
+/* المعبد المنحوت في الصخر: واجهة كبيرة، وأربع تماثيل جالسة على الجنبين،
+   والمدخل في النص. كل تمثال = جسم + رجلين + راس + غطاء الراس. */
+function buildAbuSimbel(world) {
+  const sand = [0.90, 0.79, 0.60];
+  const rock = [0.78, 0.66, 0.47];
+  const rockDark = [0.66, 0.55, 0.39];
+  const statue = [0.85, 0.74, 0.55];
+
+  add(world, MESHES.ground, sand, 0, 0, 0, 900, 1, 900);
+  noShadow(world);
+
+  // الكتلة الصخرية اللي المعبد محفور فيها
+  addBox(world, rock, 0, -34, 92, 34, 26);
+  addBox(world, rockDark, 0, -40, 78, 26, 30);
+
+  // المدخل في النص
+  addBox(world, [0.20, 0.16, 0.12], 0, -6, 9, 15, 3);
+
+  // أربع تماثيل: اتنين على كل جنب
+  const spots = [-30, -12, 12, 30];
+  spots.forEach(function (x) {
+    addBox(world, statue, x, -4, 9, 12, 6);          // الجسم
+    addBox(world, statue, x, -1, 13, 4, 6);          // الرجلين
+    addSphere(world, statue, x, 15, -4, 6, 6, 6);    // الراس
+    addBox(world, rockDark, x, 15, -4, 8, 2, 8);     // غطاء الراس
+  });
+
+  // كسور صخرية على الجنبين عشان المكان يبان وادي مش ساحة
+  addSphere(world, rockDark, -70, 4, -20, 40, 16, 30);
+  addSphere(world, rockDark, 74, 3, -30, 46, 14, 34);
+
+  for (let i = 0; i < 4; i += 1) {
+    addPalm(world, -52 + i * 34, 44, 6.2, [0.45, 0.34, 0.22], [0.24, 0.44, 0.26]);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 11) وادي الحيتان (٢٥٢)
+// ---------------------------------------------------------------------------
+/* وادي الحيتان: صحرا وكثبان رملية وهياكل حيتان متحجرة.
+   الهيكل = عمود فقري (صناديق صغيرة ورا بعض) + ضلوع على الجنبين. */
+function buildWadiHitan(world) {
+  const sand = [0.93, 0.83, 0.63];
+  const sandDark = [0.84, 0.72, 0.52];
+  const bone = [0.93, 0.90, 0.82];
+  const rock = [0.80, 0.68, 0.48];
+
+  add(world, MESHES.ground, sand, 0, 0, 0, 900, 1, 900);
+  noShadow(world);
+
+  // كثبان رملية على الأطراف
+  addSphere(world, sandDark, -80, -6, -40, 120, 30, 90);
+  noShadow(world);
+  addSphere(world, sandDark, 90, -8, -70, 140, 34, 100);
+  noShadow(world);
+
+  // حيتان متحجرة: تلاتة بأحجام مختلفة
+  const whales = [
+    { x: 0, z: -10, scale: 1.0 },
+    { x: -34, z: 16, scale: 0.7 },
+    { x: 38, z: 6, scale: 0.55 }
+  ];
+  whales.forEach(function (whale) {
+    const s = whale.scale;
+    for (let i = 0; i < 9; i += 1) {
+      addBoxAt(world, bone, whale.x, 0.5, whale.z + i * 3.4 * s, 1.4 * s, 0.8 * s, 1.6 * s);
+    }
+    for (let i = 1; i < 8; i += 1) {
+      const z = whale.z + i * 3.4 * s;
+      addBoxAt(world, bone, whale.x - 2.4 * s, 0.6, z, 3.6 * s, 0.5 * s, 0.7 * s, { y: 0.4 });
+      addBoxAt(world, bone, whale.x + 2.4 * s, 0.6, z, 3.6 * s, 0.5 * s, 0.7 * s, { y: -0.4 });
+    }
+    addSphere(world, bone, whale.x, 0.9, whale.z - 3.2 * s, 4.2 * s, 2.4 * s, 5.4 * s);
+  });
+
+  // صخور متبقية من البحر القديم
+  addSphere(world, rock, -18, 2, -46, 26, 10, 20);
+  addSphere(world, rock, 52, 1.5, -34, 30, 8, 24);
+  addSphere(world, rock, -64, 2, 34, 22, 9, 18);
+
+  for (let i = 0; i < 3; i += 1) {
+    addPalm(world, -66 + i * 16, 52, 4.8, [0.42, 0.32, 0.20], [0.26, 0.42, 0.24]);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 1) أهرامات الجيزة
 // ---------------------------------------------------------------------------
@@ -737,7 +826,54 @@ const LANDMARKS = [
     light: { dir: [-0.40, -0.55, -0.45], color: [1.0, 0.86, 0.62], ambient: 0.30 },
     camera: { target: [0, 6, 0], yaw: 0.55, pitch: 0.16, distance: 62, walk: [0, 40], walkYaw: Math.PI },
     build: buildLuxorNight
+  }  ,
+  {
+    id: 'abu-simbel', birds: true,
+    name: 'أبو سمبل',
+    nameEn: 'Abu Simbel',
+    taglineEn: 'Two temples carved into the rock by Ramesses II',
+    descriptionEn: 'Abu Simbel sits near the Sudan border, carved into the rock around 1264 BC with four colossal statues of Ramesses II at the entrance.',
+    short: 'أبو سمبل',
+    region: 'أسوان',
+    tagline: 'معبد رمسيس الثاني المنحوت في الصخر',
+    description: 'أبو سمبل معبدين نحتهم رمسيس الثاني في الصخر حوالي ١٢٦٤ قبل الميلاد، على بعد ٢٨٠ كم جنوب أسوان وقريب من حدود السودان. الواجهة فيها أربع تماثيل جالسة ارتفاعها حوالي ٢٠ متر، والمعبد الكبير متوجّه عشان أول شعاع شمس يدخل جوّه مرتين في السنة.',
+    facts: [
+      { title: 'الموقع', value: 'أسوان · ٢٨٠ كم جنوب المدينة' },
+      { title: 'مدة الزيارة', value: '٢–٣ ساعات' }
+    ],
+    tip: 'الزيارة بتبدأ بدري جدًا بسبب المسافة، وفيه رحلات طيران من أسوان.',
+    photos: [],
+    sky: { top: [0.30, 0.52, 0.86], bottom: [0.98, 0.86, 0.68] },
+    fog: { color: [0.98, 0.86, 0.68], near: 120, far: 460 },
+    shadow: [0.66, 0.56, 0.40],
+    light: { dir: [-0.62, -0.60, -0.38], color: [1.0, 0.94, 0.82], ambient: 0.36 },
+    camera: { target: [0, 11, -8], yaw: 0.34, pitch: 0.24, distance: 124, walk: [0, 56], walkYaw: Math.PI },
+    build: buildAbuSimbel
   },
+  {
+    id: 'wadi-hitan',
+    name: 'وادي الحيتان',
+    nameEn: 'Wadi al-Hitan',
+    taglineEn: 'A desert valley full of fossil whales',
+    descriptionEn: 'Wadi al-Hitan in Fayoum holds fossils of whales that lived around 40 million years ago, when the desert was a sea.',
+    short: 'وادي الحيتان',
+    region: 'الفيوم',
+    tagline: 'حيتان متحجرة وسط الصحرا',
+    description: 'وادي الحيتان في الفيوم موقع تراث عالمي لليونسكو: صحرا فيها هياكل حيتان متحجرة عمرها حوالي ٤٠ مليون سنة، من وقت ما كان المكان ده بحر. الهياكل سايبها في مكانها زي ما اتكشفت.',
+    facts: [
+      { title: 'الموقع', value: 'الفيوم · محمية وادي الحيتان' },
+      { title: 'مدة الزيارة', value: 'ساعتين' }
+    ],
+    tip: 'مفيش ظل في الوادي، خد مياه وقبعة وروح بدري.',
+    photos: [],
+    sky: { top: [0.34, 0.58, 0.88], bottom: [0.99, 0.90, 0.74] },
+    fog: { color: [0.99, 0.90, 0.74], near: 140, far: 520 },
+    shadow: [0.72, 0.62, 0.46],
+    light: { dir: [-0.48, -0.70, -0.36], color: [1.0, 0.96, 0.88], ambient: 0.40 },
+    camera: { target: [0, 4, -12], yaw: 0.50, pitch: 0.18, distance: 70, walk: [0, 44], walkYaw: Math.PI },
+    build: buildWadiHitan
+  }
+,
   {
     id: 'aswan', birds: true,
     name: 'أسوان وجزيرة فيلة',
