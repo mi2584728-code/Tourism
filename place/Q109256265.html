@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد الحلبي. مسجد وقبة ومئذنة وضريح الحلبي ويرجع تسميتها إلى(الشيخ عبد الرحمن الحلبي) والذي ولد بحلب وتفقه بحلب ثم القاهرة وتولى القضاء بمنطقة البحيرة وقد استقر به المقام في إدفينا التي عاش ومات ودفن في ترابها فبنى له أهلها هذا المسجد عام 1858 وقد عثرت هيئة الأثار المصرية بمسجد الحلبي على ربعة من القرآن الكريم تم نسخها عام 919 هجرية. يرجع تاريخ هذا المسجد إلى العصر العثماني الذي امتازت عمائره وخاصة الدينية منها ببناء سقوفها على شكل قباب صغيرة وكان سقف مسجد الحلبي عبارة عن أنصاف قباب ثم استبدلت بالقباب عقود. بجانب المسجد ضريح يعلوه قبة وزخرف بابه بالطوب المنحور بالأسلوب الذي وجد بكثرة في مدينة رشيد كما زخرفت حجرات الضريح ببلاط من القيشانى صناعة كوتاهية ومكتوب عليه أنه صنع عام 1275 هـ 1858م وي">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.2921665,30.5161786" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%20%E2%80%94%20%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%20%E2%80%94%20%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q109256265.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q100261693.html">مسجد أبو مندور</a> <span class="near-km">13.6 كم</span></li><li><a href="Q109255932.html">مسجد العباسي</a> <span class="near-km">14.5 كم</span></li><li><a href="Q12242807.html">مسجد زغلول</a> <span class="near-km">14.9 كم</span></li><li><a href="Q42332082.html">متحف رشيد الوطني</a> <span class="near-km">15.3 كم</span></li><li><a href="Q100261691.html">مسجد المحلي</a> <span class="near-km">15.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

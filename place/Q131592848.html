@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قصر فورتنيه. قصر فورتنيه هو قصر يقع في عزبة صغيرة على بعد 3 كيلومترات من مدينة ملوى بالمحافظة المنيا في مصر. بنى الخواجة أنطونيو فورتنيه القصر في عام 1916 على يد مهندسين فرنسيين، حيث عاش هناك حتى ثورة 23 يوليو عام 1952. يستخدم هذا القصر كمخزن للخردة تابعة لوزارة الصحة في الوقت الحالي (معزل سابقًا).">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.7161013,30.8617621" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D9%81%D9%88%D8%B1%D8%AA%D9%86%D9%8A%D9%87%20%E2%80%94%20%D9%82%D8%B5%D8%B1%20%D9%81%D9%88%D8%B1%D8%AA%D9%86%D9%8A%D9%87%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D9%81%D9%88%D8%B1%D8%AA%D9%86%D9%8A%D9%87%20%E2%80%94%20%D9%82%D8%B5%D8%B1%20%D9%81%D9%88%D8%B1%D8%AA%D9%86%D9%8A%D9%87%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q131592848.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q131592849.html">قصر عبد المجيد باشا</a> <span class="near-km">2.7 كم</span></li><li><a href="Q16740836.html">متحف ملوي</a> <span class="near-km">2.8 كم</span></li><li><a href="Q1471223.html">القصر الشمالي</a> <span class="near-km">6.6 كم</span></li><li><a href="Q1157646.html">دير البرشا</a> <span class="near-km">6.6 كم</span></li><li><a href="Q20311291.html">المقابر المجهولة في تل العمارنة</a> <span class="near-km">7.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قلعة الكبش. قلعة الكبش هي منطقة عالية عن أي منطقة أخرى فهى مبنية فوق جبل يشكر بالقاهرة. لها عدد من المداخل عن طريق السيدة نفيسة أو عن طريق ابن طولون أو عن طريق السيدة زينب، وسوف ترى بها عدد إثنين من السلالم منها السلم الكبير والسلم الصغير، وعند صعودك إليها والذهاب إلى أي منزل عال سوف ترى القاهرة كلها منها، يمكن رؤية المقطم وبرج القاهرة والأهرامات وغيرها من المناطق الجميلة، تتميز بهوائها الجميل. تعتبر قلعة الكبش مبنية على آثار مدينة القطائع وهي التي بناها السلطان أحمد بن طولون مؤسس الدولة الطولونية، يوجد في قلعة الكبش العديد من المساجد الأثرية منها مسجد قايتباى والذي تم ترميمه عام 2006 ومسجد احمد بن طولون الشهير بمأذنته ومسجد الأمير صرغتمش الناصري ومسجد محمد الجولى.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.02963,31.24516" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D9%84%D8%B9%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B4%20%E2%80%94%20al-Kabsh%20citadel%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D9%84%D8%B9%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B4%20%E2%80%94%20al-Kabsh%20citadel%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12233405.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12242843.html">مسجد لاجين السيفي</a> <span class="near-km">0.1 كم</span></li><li><a href="Q107299303.html">مسجد ومدرسة قايتباي (قلعة الكبش)</a> <span class="near-km">0.1 كم</span></li><li><a href="Q7818638.html">مسجد ومدرسة سنجر الجاولي</a> <span class="near-km">0.2 كم</span></li><li><a href="Q12204318.html">مسجد الأمير تمراز الأحمدي</a> <span class="near-km">0.4 كم</span></li><li><a href="Q12243214.html">مسجد السيدة زينب في القاهرة</a> <span class="near-km">0.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 48. المقبرة رقم 48 و المعروفة علمياً بالرمز KV48 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر. احتوت على مدفن النبيل أمون إم اوبت المدعو بيري. القبر قريب من مقبرة 35، قبر أمنحتب الثاني، ودُخِل اليه عن طريق ممر رأسي موصل لغرفة صغيرة تحتوي على مدفن مُحطم للأسرة الثامنة عشرة. الأرضية مغطاة بشظايا من الحجر الجيري وأشياء مكسورة من بينها ختم طيني من ورق البردى وشظايا نعش ممزقة. عُثِرَ على مومياء صاحب المقبرة مكسورة وأربطتها مفكوكة مع ثلاثة أحجار طينية منقوشة وعدد من الأوشابتيات عليها اسم صاحب المقبرة أمون إم اوبت.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.74,32.600561111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2048%20%E2%80%94%20KV48%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2048%20%E2%80%94%20KV48%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1716474.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1719163.html">مقبرة 53</a> <span class="near-km">0.0 كم</span></li><li><a href="Q576793.html">مقبرة 10</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1520987.html">مقبرة 9</a> <span class="near-km">0.1 كم</span></li><li><a href="Q835309.html">مقبرة 62</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1109560.html">مقبرة 63</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

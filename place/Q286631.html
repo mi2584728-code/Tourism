@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="العساسيف. العساسيف هي جبانة على الضفة الغربية لنهر النيل في طيبة بصعيد مصر. وهي تقع في الخليج الجاف الذي يؤدي إلى الدير البحري إلى الجنوب من جبانة ذراع أبو النجا. جبانة العساسيف تحتوي على مقابر من الأسرات 18 و25 و26 ، والتي تغطي الفترة تقريباُ من 1550إلى 525 قبل الميلاد عبر الأسرات الثلاث.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.735688633,32.611947348" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D8%B9%D8%B3%D8%A7%D8%B3%D9%8A%D9%81%20%E2%80%94%20El-Assasif%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D8%B9%D8%B3%D8%A7%D8%B3%D9%8A%D9%81%20%E2%80%94%20El-Assasif%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q286631.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q2385404.html">مقبرة هاروا</a> <span class="near-km">0.1 كم</span></li><li><a href="Q2385399.html">مقبرة الكاهن بديامينو بيت</a> <span class="near-km">0.1 كم</span></li><li><a href="Q3512426.html">مقبرة منتومحات</a> <span class="near-km">0.1 كم</span></li><li><a href="Q55634565.html">مقبرة طيبة TT387</a> <span class="near-km">0.2 كم</span></li><li><a href="Q2385366.html">مقبرة كار نيف</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

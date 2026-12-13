@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>مصر ٣٦٠ — تحديثات</title>
+    <link>https://mi2584728-code.github.io/Tourism/</link>
+    <description>كل تحديث كبير في تجربة مصر ٣٦٠ ثلاثية الأبعاد.</description>
+    <language>ar</language>
+    <item>
+      <title>القايمة وصلت ٥٠٠ فكرة</title>
+      <link>https://mi2584728-code.github.io/Tourism/docs/issues.md</link>
+      <pubDate>Sat, 13 Dec 2026 07:40:00 +0200</pubDate>
+      <description>٢٦٤ فكرة اتنفذت على الموقع، والباقي متوثق بأسبابه في قايمة العوائق.</description>
+    </item>
+    <item>
+      <title>ثلاث مشاهد جديدة: الأقصر بالليل، أبو سمبل، وادي الحيتان</title>
+      <link>https://mi2584728-code.github.io/Tourism/</link>
+      <pubDate>Sat, 13 Dec 2026 02:10:00 +0200</pubDate>
+      <description>الموقع بقى ١١ مشهد، والأقصر بالليل بإضاءة المعبد.</description>
+    </item>
+    <item>
+      <title>النسخة الإنجليزية والفصحى/العامية</title>
+      <link>https://mi2584728-code.github.io/Tourism/</link>
+      <pubDate>Sat, 13 Dec 2026 01:50:00 +0200</pubDate>
+      <description>تبديل لغة كامل مع اتجاه LTR، وزر فصحى/عامية بيغيّر نصوص الواجهة.</description>
+    </item>
+    <item>
+      <title>بحث أذكى في المعالم</title>
+      <link>https://mi2584728-code.github.io/Tourism/places.html</link>
+      <pubDate>Sat, 13 Dec 2026 01:53:00 +0200</pubDate>
+      <description>تطبيع عربي وتصحيح إملائي بسيط: «الاقصر» و«الأقصر» بيرجعوا نفس النتايج.</description>
+    </item>
+    <item>
+      <title>تذكير قبل الرحلة وقايمة حجز</title>
+      <link>https://mi2584728-code.github.io/Tourism/</link>
+      <pubDate>Sat, 13 Dec 2026 02:00:00 +0200</pubDate>
+      <description>ملف التقويم بقى فيه تنبيه قبل الرحلة بأسبوع، وقايمة حجز بحالة لكل بند.</description>
+    </item>
+  </channel>
+</rss>

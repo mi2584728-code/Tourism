@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كنيسة سانت تريز بشبرا. كنيسة سانت تريز بشبرا هي كنيسة صغيرة كاثوليكية رومانية في القاهرة، مصر، مكرسة لتيريز دو ليزيو. تم وضع حجر الأساس للكنيسة عام 1931 وتم الانتهاء من بنائها عام 1932. الكنيسة تنتمي للنيابة الرسولية للإسكندرية بمصر. أعترف بها كبازيليك في 8 يوليو 1972. تشتهر القديسة تريز بين المصريين الأقباط الكاثوليك والأقباط الأرثوذكس. تشهد مئات الألواح النذرية التي تغطي جدران القبو بشفاعة القديسة. سميت محطة المترو القريبة من الكنيسة باسم القديسة تريز.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.085,31.2464" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D9%86%D9%8A%D8%B3%D8%A9%20%D8%B3%D8%A7%D9%86%D8%AA%20%D8%AA%D8%B1%D9%8A%D8%B2%20%D8%A8%D8%B4%D8%A8%D8%B1%D8%A7%20%E2%80%94%20Basilica%20of%20St%20Therese%20of%20the%20Child%20Jesus%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D9%86%D9%8A%D8%B3%D8%A9%20%D8%B3%D8%A7%D9%86%D8%AA%20%D8%AA%D8%B1%D9%8A%D8%B2%20%D8%A8%D8%B4%D8%A8%D8%B1%D8%A7%20%E2%80%94%20Basilica%20of%20St%20Therese%20of%20the%20Child%20Jesus%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q4255555.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q7590259.html">كنيسة القديسة مريم مسرة</a> <span class="near-km">1.4 كم</span></li><li><a href="Q140235282.html">متحف دار الكتب المصرية</a> <span class="near-km">2.8 كم</span></li><li><a href="Q12242770.html">مسجد الفتح</a> <span class="near-km">2.8 كم</span></li><li><a href="Q10981930.html">قصر السكاكيني</a> <span class="near-km">2.9 كم</span></li><li><a href="Q20425173.html">مسجد الشيخ كشك</a> <span class="near-km">3.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

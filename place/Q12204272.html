@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد العطارين. جامع العطارين أحد أقدم مساجد الإسكندرية، ويُعتبر واحداً من المعالم الإسلامية بالمدينة. يقع في الشارع الذي يحمل اسمه بحي العطارين العريق. وقد عُرف بهذا الاسم لوقوعه بالقرب من سوق العطارين أحد أشهر أسواق الإسكندرية قديماً. وقد عرف هذا المسجد أيضا باسم الجامع الجيوشي نسبة إلى أمير الجيوشي بدر الدين الجمالي الذي قام بتجديده وتطويره وتوسعته في عام 477 هـ/ 1084 م، بينما بني الجامع لأول مرة عام 370 م ككنيسة باسم القديس أثنانيوس، وهو أحد رموز الكنيسة القبطية الأرثوذكسية.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.191902,29.900004" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%B1%D9%8A%D9%86%20%E2%80%94%20Attarine%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%B1%D9%8A%D9%86%20%E2%80%94%20Attarine%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12204272.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12204300.html">جامع النبي دانيال</a> <span class="near-km">0.4 كم</span></li><li><a href="Q12236559.html">كوم الدكة</a> <span class="near-km">0.5 كم</span></li><li><a href="Q16327758.html">متحف قسطنطين كفافيس</a> <span class="near-km">0.6 كم</span></li><li><a href="Q2671839.html">مقابر كوم الشقافة</a> <span class="near-km">0.7 كم</span></li><li><a href="Q1546313.html">كنيسة القديس سابا</a> <span class="near-km">0.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

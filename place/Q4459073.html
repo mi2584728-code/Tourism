@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="تل التيماي. تل التيماي (تاريخياً كانت تسمى ثمويس، باليونانية: Θμοῦις) كانت مدينة في مصر السفلى، تقع على القناة الواقعة شرق النيل، بين فرعيه التانيتي والمنديسي. وتقع آثارها بالقرب من مدينة تمي الأمديد الحديثة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.9386,31.5164" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AA%D9%84%20%D8%A7%D9%84%D8%AA%D9%8A%D9%85%D8%A7%D9%8A%20%E2%80%94%20Thmuis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AA%D9%84%20%D8%A7%D9%84%D8%AA%D9%8A%D9%85%D8%A7%D9%8A%20%E2%80%94%20Thmuis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q4459073.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1427162.html">تل الربع</a> <span class="near-km">2.0 كم</span></li><li><a href="Q135678492.html">تل الفرخة</a> <span class="near-km">10.8 كم</span></li><li><a href="Q104845485.html">تل تبلة</a> <span class="near-km">14.6 كم</span></li><li><a href="Q12211213.html">دار ابن لقمان</a> <span class="near-km">17.6 كم</span></li><li><a href="Q814450.html">بهبيت الحجارة</a> <span class="near-km">24.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

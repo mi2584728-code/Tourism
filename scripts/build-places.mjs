@@ -435,6 +435,7 @@ list.forEach(function (place) {
     .replaceAll('{{OGIMAGE}}', place.photo ? 'https://mi2584728-code.github.io/Tourism/' + place.photo : 'https://mi2584728-code.github.io/Tourism/assets/icons/icon-512.png')
     .replaceAll('{{OGURL}}', 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
     .replaceAll('{{JSONLD}}', jsonLd)
+    .replaceAll('{{SHARE_TEXT}}', encodeURIComponent(place.ar + ' — ' + (place.en || '') + ' · مصر ٣٦٠'))
     .replaceAll('{{FAQLD}}', faqLd)
     .replaceAll('{{BREADCRUMB}}', breadcrumbs);
   fs.writeFileSync('place/' + place.id + '.html', html);

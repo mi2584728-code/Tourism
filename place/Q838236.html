@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="هرم ليبسيوس الأول. هرم ليبسيوس الأول هو أنقاض أثر كبير من الطوب اللبن في أبو رواش بالقرب من القاهرة. لم يُنسب حتى الآن لأي فرعون. مكانه للشرق من هرم دجيدف رع. قام كارل ريتشارد ليبسيوس بتسميته، ووضعه في المرتبة الأولى في قائمته لأهرامات مصر. لا يزال شكل الأثر محل نقاش حيث يرى بعض علماء المصريات أنه مصطبة. فحص جون س. بيرينج &quot;John S. Perring&quot; الأثر لأول مرة في عام 1837. وكان يعتقد أنه هرم قديم جداً ونسبه للفرعون جر.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.04083333,31.09444444" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%87%D8%B1%D9%85%20%D9%84%D9%8A%D8%A8%D8%B3%D9%8A%D9%88%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%E2%80%94%20Lepsius-I%20Pyramid%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%87%D8%B1%D9%85%20%D9%84%D9%8A%D8%A8%D8%B3%D9%8A%D9%88%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%E2%80%94%20Lepsius-I%20Pyramid%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q838236.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q335278.html">أبو رواش</a> <span class="near-km">2.1 كم</span></li><li><a href="Q1569654.html">هرم دجيدف رع</a> <span class="near-km">2.1 كم</span></li><li><a href="Q1907815.html">مصطبة كاني نيسوت</a> <span class="near-km">7.6 كم</span></li><li><a href="Q37200.html">الهرم الأكبر</a> <span class="near-km">7.9 كم</span></li><li><a href="Q6631530.html">متحف مركب الجيزة الشمسي</a> <span class="near-km">8.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

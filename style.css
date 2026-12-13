@@ -2322,3 +2322,15 @@ body.lang-en .place-about,
 body.lang-en .info-text { letter-spacing: 0; }
 html[dir="ltr"] .hud { left: auto; right: 12px; }
 html[dir="ltr"] .info { left: 12px; right: auto; }
+
+.place-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.place-share .btn-ghost {
+  font-size: 14px;
+  padding: 8px 14px;
+}

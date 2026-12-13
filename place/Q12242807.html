@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد زغلول. مسجد زغلول هو أحد أكبر مساجد مدينة رشيد وأقدمها، ويرجع تاريخ بنائه إلى عصر الدولة المملوكية، وكان مركزًا للحركة العلمية والدينية والوطنية، ومنه انطلقت شرارة المقاومة الشعبية ضد الحملة الفرنسية 1801، وحملة فريزر 1807، وتقوم وزارة الآثار في الوقت الحالى بأعمال الترميم بمسجد زغلول.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.3989,30.4215" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%B2%D8%BA%D9%84%D9%88%D9%84%20%E2%80%94%20Zaghloul%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%B2%D8%BA%D9%84%D9%88%D9%84%20%E2%80%94%20Zaghloul%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12242807.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q109255932.html">مسجد العباسي</a> <span class="near-km">0.4 كم</span></li><li><a href="Q100261691.html">مسجد المحلي</a> <span class="near-km">0.6 كم</span></li><li><a href="Q45108397.html">منزل عرب كلى</a> <span class="near-km">0.7 كم</span></li><li><a href="Q42332082.html">متحف رشيد الوطني</a> <span class="near-km">0.7 كم</span></li><li><a href="Q100261693.html">مسجد أبو مندور</a> <span class="near-km">1.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

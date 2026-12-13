@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 29. مقبرة 29 هي مقبرة مصرية قديمة في وادي الملوك، في جبانة طيبة بـمصر. تقع بالقرب من مقابر الأسرة الثامنة عشرة المتوسطة، مثل مقبرة تي عا (مقبرة 32)، تحتمس الثاني أو ميريت رع حتشبسوت (مقبرة 42)، وتحتمس الثالث (مقبرة 34). كانت المقبرة معروفة منذ ثلاثينيات القرن التاسع عشر وأعطيت الرقم KV29 في عام 1899 ولكن لا توجد سجلات لعملية تنقيب سابقة على تل تلك الفترة. تم رسم مخطط بئر المدخل من قبل مشروع خريطة طيبة في تسعينيات القرن الماضي. تم التنقيب عن المقبرة لأول مرة من قبل مشروع وادي الملوك بجامعة بازل في عام 2011. استمر التنقيب في عام 2016 ولكن باقي المقبرة مليء بالأنقاض وتصميمها غير معروف.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.740833333,32.602222222" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2029%20%E2%80%94%20KV29%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2029%20%E2%80%94%20KV29%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2128037.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1719130.html">مقبرة 26</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1976462.html">مقبرة 27</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1719135.html">مقبرة 28</a> <span class="near-km">0.0 كم</span></li><li><a href="Q690563.html">مقبرة 49</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1109547.html">مقبرة 60</a> <span class="near-km">0.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="الوادي الملكي ومقابره. يُعد الوادي الملكي (المعروف محلياً باسم «وادي أبو حشيش البحري») مدينة جنائزية في تل العمارنة، مصر. وهو مكان دفن العائلة المالكة لمصر القديمة في العمارنة، والتي حكمت خلال الأسرة الثامنة عشرة. وتعتبر هذه المقبرة نظيراً محلياً لوادي الملوك. بُذلت جهود كبيرة لتسهيل الوصول إلى المقبرة الملكية لإخناتون، ولحماية المقابر من التلف الناتج عن السيول المفاجئة. بات بالإمكان الآن التنقل على طول الوادي عبر طريق ممهد، والمقبرة محمية بغطاء وقنوات لصرف المياه بعيداً عن مدخلها. تتيح زاوية المدخل والمنحدر وصول ضوء الشمس (آتون) طوال الطريق إلى غرفة الدفن، إلا أن المقبرة غير مكتملة، ولو كانت مكتملة آنذاك لما تمكن ضوء الشمس من الوصول إلى الغرفة. توجد في الوادي نفسه خمس مقابر، وهي المقبرة الم">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.623948,30.983859" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%20%D9%88%D9%85%D9%82%D8%A7%D8%A8%D8%B1%D9%87%20%E2%80%94%20Royal%20Wadi%20and%20tombs%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%20%D9%88%D9%85%D9%82%D8%A7%D8%A8%D8%B1%D9%87%20%E2%80%94%20Royal%20Wadi%20and%20tombs%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q3531185.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q668973.html">المقبرة الملكية لإخناتون</a> <span class="near-km">0.3 كم</span></li><li><a href="Q7570553.html">مقبرة آي</a> <span class="near-km">7.0 كم</span></li><li><a href="Q1107751.html">مقبرة مري رع</a> <span class="near-km">7.1 كم</span></li><li><a href="Q3992612.html">مقبرة العمارنة رقم 1</a> <span class="near-km">7.2 كم</span></li><li><a href="Q922009.html">حتنوب</a> <span class="near-km">8.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

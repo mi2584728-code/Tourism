@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 26. المقبرة رقم 26 هو مقبرة مصرية قديمة من الأسرة المصرية الثامنة عشر، تقع في وادي الملوك في مصر. تقع المقبرة في وادٍ جانبي يؤدي إلى قبر تحتمس الثالث (مقبرة 34). زارها عالم المصريات المبكر جيمس بورتون في عشرينيات أو ثلاثينيات القرن التاسع عشر، وفيكتور لوريت في عام 1898. تم رسم خريطة لها في الثمانينيات بواسطة مشروع خرائط طيبة. تم أول توثيق للحفريات في المقبرة في عام 2009 بواسطة مشروع ملوك وادي الملوك التابع لجامعة بازل. احتوت المقبرة على أدلة على وجود دفن واحد على الأقل وشظايا فخار وأوعية حجرية من منتصف الأسرة الثامنة عشر، ولكن لا يُعرف شيء عن شاغلها (شاغليها).">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.740833333,32.602222222" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2026%20%E2%80%94%20KV26%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2026%20%E2%80%94%20KV26%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1719130.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1976462.html">مقبرة 27</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1719135.html">مقبرة 28</a> <span class="near-km">0.0 كم</span></li><li><a href="Q690563.html">مقبرة 49</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1109547.html">مقبرة 60</a> <span class="near-km">0.0 كم</span></li><li><a href="Q2128037.html">مقبرة 29</a> <span class="near-km">0.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

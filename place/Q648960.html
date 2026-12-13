@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة خعمواس. المقبرة رقم QV44 هي واحدة من عدة مقابر تقع في وادي الملكات، وقد خُصصت لاستخدام أبناء رمسيس الثالث. وتُصور النقوش البارزة الملونة التي تزين مقبرة خعمواس (E) رحلته الطقسية والرمزية في العالم الآخر، حيث يلتقي بالآلهة الرئيسية في ذلك العالم، فضلًا عن الكائنات الروحانية الحارسة التي تحرس بوابات مملكة أوزيريس. تُعد المقبرة QV44 واحدة من عدة مقابر شُيدت لأبناء رمسيس الثالث. ومن بين المقابر الأخرى: QV55، الخاصة بآمون حور خبشف، وQV53، الخاصة برمسيس، وQV43، الخاصة بست حور خبشف، وQV42، الخاصة بارع حر ونمف. ويرى أبيتز أن الأمراء صُوروا باعتبارهم أبناء حورس الأربعة، وأنهم جميعًا أبناء حقيقيون للملك. وتركز الزخارف الموجودة في هذه المقابر على الملك أكثر من تركيزها على أبنائه.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7269237,32.592394" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%20%D8%AE%D8%B9%D9%85%D9%88%D8%A7%D8%B3%20%E2%80%94%20QV44%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%20%D8%AE%D8%B9%D9%85%D9%88%D8%A7%D8%B3%20%E2%80%94%20QV44%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q648960.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q50073060.html">QV42</a> <span class="near-km">0.0 كم</span></li><li><a href="Q846281.html">مقبرة آمون-حور-خبشف (الأسرة 20)</a> <span class="near-km">0.0 كم</span></li><li><a href="Q124713580.html">مقبرة الوزير إمحوتب</a> <span class="near-km">0.0 كم</span></li><li><a href="Q48592439.html">QV51</a> <span class="near-km">0.1 كم</span></li><li><a href="Q9065069.html">مقبرة تيتي</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

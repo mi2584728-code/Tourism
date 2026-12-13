@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة خعمواست. المقبرة رقم 261 في منطقة ذراع أبو النجا (تحمل الرمز العلمي TT261)، في جبانة طيبة غربي الأقصر الحالية جنوب مصر ، ربما تعود إلى الكاهن المطهر للملك أمنحتب الأول و الذي يحمل اسم خعمواست. ولكن لا توجد كتابات في المقبرة كلها و اسم خعمواست معروف فقط من المخاريط الجنازية التي تم العثور عليها مدفونة هناك. و يمكن تصنيف اللوحات المنقوشة على حوائط المحراب الداخلي للمقبرة بأنها تتبع الأسلوب الشائع في عهد الملك تحتمس الرابع. أما المحراب الداخلي ، الذي نحت في الصخر، فينفتح إلى الشرق على فناء تتقاسمه المقبرة مع المقبرة رقم 260 (مقبرة وسر الكاتب و وازن آمون و المشرف على حقول آمون من عهد الملك تحتمس الثالث) ، و المقبرة الصغيرة نفسها تتكون من قاعة عرضية، بأبعاد 6 أكتار و متران و 2.3 مترا. و ورا">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.73636111,32.62175" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%20%D8%AE%D8%B9%D9%85%D9%88%D8%A7%D8%B3%D8%AA%20%E2%80%94%20TT261%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%20%D8%AE%D8%B9%D9%85%D9%88%D8%A7%D8%B3%D8%AA%20%E2%80%94%20TT261%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2385361.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q141244668.html">هرم نب خبر رع أنتف</a> <span class="near-km">0.2 كم</span></li><li><a href="Q1753660.html">مقبرة حوي</a> <span class="near-km">0.3 كم</span></li><li><a href="Q3512385.html">مقبرة شوروي</a> <span class="near-km">0.3 كم</span></li><li><a href="Q7671879.html">مقبرة روي</a> <span class="near-km">0.3 كم</span></li><li><a href="Q3512400.html">مقبرة أمنحتب</a> <span class="near-km">0.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

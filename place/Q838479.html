@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="هرم خنتكاوس الأولى. هرم خنت كاوس الأولى أو مقبرة خنت كاوس الأولى هي مقبرة من الأسرة الرابعة ذات درجتين بنيت للملكة الأم خنت كاوس الأولى في الجيزة. بني القبر على مرحلتين متزامنتين مع درجتيه، يُعرف في الأصل باسم الهرم الرابع في الجيزة. المرحلة الأولى، استخدام كتلة شبه مربعة من الصخور، استخرجت الأحجار من حولها لبناء أهرامات الجيزة ، لبناء مقبرتها وزينة بأحجار جاءت من جبال طرة، وهو أبيض ناعم. المرحلة الثانية في عهد الأسرة الخامسة، وسعت المقبرة وبني هيكل كبير من الحجر الجيري فوق كتلة الصخور الأساسية. ويشير عالم المصريات ميروسلاف فيرنر إلى أن هذا ربما كان يهدف إلى تحويل مقبرتها إلى هرم، ولكن تم التخلي عنه نتيجة لمخاوف تتعلق باستقرار الهرم. كان هناك حفرة طويلة للقوارب تقع جنوب غرب المقبرة، والتي كا">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.97347,31.13549" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%87%D8%B1%D9%85%20%D8%AE%D9%86%D8%AA%D9%83%D8%A7%D9%88%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%E2%80%94%20Pyramid%20of%20Khentkaus%20I%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%87%D8%B1%D9%85%20%D8%AE%D9%86%D8%AA%D9%83%D8%A7%D9%88%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%E2%80%94%20Pyramid%20of%20Khentkaus%20I%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q838479.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q45687.html">لوحة أبي الهول</a> <span class="near-km">0.3 كم</span></li><li><a href="Q130958.html">أبو الهول</a> <span class="near-km">0.3 كم</span></li><li><a href="Q3613336.html">هضبة الجيزة</a> <span class="near-km">0.4 كم</span></li><li><a href="Q21036922.html">مصطبة سشم نفر</a> <span class="near-km">0.4 كم</span></li><li><a href="Q208358.html">هرم خفرع</a> <span class="near-km">0.5 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

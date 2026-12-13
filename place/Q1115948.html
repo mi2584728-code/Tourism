@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كوم النعناع. كوم النعناع هو موقع أثري بالقرب من مدينة أخيت آتون المصرية القديمة. يقع جنوب المدينة وشرق قرية الحاج قنديل الحديثة. لفترة طويلة كان يُعتقد أن أطلاله هي لمعسكر عسكري روماني، ولكن بين عامي 1988 و2000 اكتشف باري كيمب بقايا معبد حجري من فترة تل العمارنة مع حديقة ومباني فرعية بما في ذلك مخبز ومصنع جعة. لم يتم تحديد الاسم الأصلي ولا مالك المجمع. من المرجح أنه كان معبدًا للشمس وهو مشابه جدًا لمارو آتون. يتكون من حاوية من الطوب تبلغ مساحتها 228 × 213 مترًا مربعًا؛ وهي مقسمة إلى قسمين غير متساويين بواسطة جدار شرقي غربي. ومن المرجح أن بوابات الصرح فتحت على جميع الجدران الخارجية الأربعة. نظرًا لأنه كان يقع في مكان بارز للغاية - في الطرف الجنوبي لما يسمى بالطريق الملكي، الشارع الرئيسي لآخت ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.619346,30.888635" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D9%88%D9%85%20%D8%A7%D9%84%D9%86%D8%B9%D9%86%D8%A7%D8%B9%20%E2%80%94%20Kom%20el-Nana%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D9%88%D9%85%20%D8%A7%D9%84%D9%86%D8%B9%D9%86%D8%A7%D8%B9%20%E2%80%94%20Kom%20el-Nana%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1115948.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q7570553.html">مقبرة آي</a> <span class="near-km">2.8 كم</span></li><li><a href="Q586630.html">معبد آتون الصغير</a> <span class="near-km">3.0 كم</span></li><li><a href="Q1214008.html">معبد آتون الكبير</a> <span class="near-km">3.6 كم</span></li><li><a href="Q5736.html">تل العمارنة</a> <span class="near-km">5.0 كم</span></li><li><a href="Q12179186.html">أخت أتون</a> <span class="near-km">5.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

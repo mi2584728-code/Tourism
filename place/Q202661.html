@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="الدير الأبيض. دير الأنبا شنودة رئيس المتوحدين (القبطية: ⲡⲙⲟⲛⲁⲥⲧⲏⲣⲓⲟⲛ ⲛ̀ⲧⲉ ⲁⲡⲁ ϣⲉⲛⲟⲩϯ) أو كما يعرف بالدير الأبيض، وكذلك دير الأنبا شنودة، سمي على اسم القديس شنودة. يقع في سوهاج بصعيد مصر ويضم عدة كنائس ومباني ملحقة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.534561111,31.645669444" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6%20%E2%80%94%20White%20Monastery%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6%20%E2%80%94%20White%20Monastery%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q202661.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q7304611.html">الدير الأحمر</a> <span class="near-km">3.4 كم</span></li><li><a href="Q12182019.html">إدفا</a> <span class="near-km">4.2 كم</span></li><li><a href="Q12069050.html">مسجد العارف بالله</a> <span class="near-km">5.8 كم</span></li><li><a href="Q340572.html">أخميم</a> <span class="near-km">10.5 كم</span></li><li><a href="Q12204190.html">جامع الأمير حسن</a> <span class="near-km">10.9 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

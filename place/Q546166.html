@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="عنيبة (النوبة). كانت عنيبة قرية في النوبة على بعد 230 كم جنوب أسوان تحيط بها بحيرة ناصر. قديماً كانت بلدة مهمة ويطلق عليها اسم ميام . كانت المنطقة المحيطة بالعنيبة من أكثر المناطق خصوبة في النوبة السفلى. يعود تاريخ أقدم البقايا في عنيبة إلى حوالي 3000 سنة قبل الميلاد وتنتمي إلى حضارة المجموعة ( أ) حيث تم العثور على عدد قليل من مقابرهم. في المملكة المصرية الوسطى (حوالي 2000 إلى 1700 سنة قبل الميلاد) كانت تحكم من قبل المصريين وفي عهد الأسرة المصرية الثانية عشر تم بناء حصن يضم بلدة صغيرة. بداية المملكة المصرية الحديثة (حوالي 1550 سنة قبل الميلاد) حيث توسعت المدينة وكان حجمها حوالي 200 × 400 م، مع وجود سور وبوابات. خلال عهد الدولة الحديثة نمت المدينة وكان لها عدة ضواحي. داخل المدينة كان يوجد «مع">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=22.73055556,32.00305556" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%B9%D9%86%D9%8A%D8%A8%D8%A9%20(%D8%A7%D9%84%D9%86%D9%88%D8%A8%D8%A9)%20%E2%80%94%20Aniba%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%B9%D9%86%D9%8A%D8%A8%D8%A9%20(%D8%A7%D9%84%D9%86%D9%88%D8%A8%D8%A9)%20%E2%80%94%20Aniba%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q546166.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q2121453.html">قصر إبريم</a> <span class="near-km">9.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

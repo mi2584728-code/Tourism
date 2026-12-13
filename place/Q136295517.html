@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="متحف الصداقة المصرية الصينية. متحف الصداقة المصرية الصينية هو متحف يقع داخل حرم المتحف الزراعي المصري، في الدقي، الجيزة. وأُنشئ بغرض توثيق العلاقات الصينية المصرية وإبراز الجانب الثقافي والتاريخ المشترك بين البلدين، وهو يضم عدداً من التحف والهدايا التذكارية التي تبادلتها مصر والصين في إطار التعاون المشترك.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.045966666,31.209838888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A7%D9%84%D8%B5%D8%AF%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9%20%E2%80%94%20Museum%20of%20the%20Chinese%20Egyptian%20Friendship%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A7%D9%84%D8%B5%D8%AF%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9%20%E2%80%94%20Museum%20of%20the%20Chinese%20Egyptian%20Friendship%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q136295517.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q136333389.html">متحف المجموعات العلمية</a> <span class="near-km">0.0 كم</span></li><li><a href="Q136304780.html">متحف القطن</a> <span class="near-km">0.1 كم</span></li><li><a href="Q136054979.html">متحف المقتنيات التراثية</a> <span class="near-km">0.1 كم</span></li><li><a href="Q2420309.html">المتحف الزراعي المصري</a> <span class="near-km">0.1 كم</span></li><li><a href="Q136335162.html">متحف الثروة النباتية</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

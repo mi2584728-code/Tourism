@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقابر مصطفى كامل. مقابر مصطفى كامل الأثرية تقع هذه المقابر التي تنتمي إلى العصر البطلمي بجوار منطقة مساكن الضباط بمصطفى كامل الإسكندرية. تتكون من أربعة مقابر نحتت جميعها في الصخر. نحتت المقبرتين الأولى والثانية تحت سطح الأرض، أما المقبرة الثانية والثالثة فيرتفع جزء منها فوق سطح الأرض. اكشفت هذه المجموعة من المقابر بالصدفة مابين عامي 1933م و1934م. يرجع تاريخ المقابر إلى أواخر القرن الثالث وأوائل القرن الثاني قبل الميلاد، خصصت كل مقبرة من هذه المقابر لعدة أفراد.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.231024,29.947231" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A7%D8%A8%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D9%83%D8%A7%D9%85%D9%84%20%E2%80%94%20Mostafa%20Kamel%20Necropolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A7%D8%A8%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D9%83%D8%A7%D9%85%D9%84%20%E2%80%94%20Mostafa%20Kamel%20Necropolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q6862876.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1323293.html">متحف المجوهرات الملكية</a> <span class="near-km">1.8 كم</span></li><li><a href="Q120786220.html">مسجد أحمد يحيى (الإسكندرية)</a> <span class="near-km">2.1 كم</span></li><li><a href="Q25455473.html">قصر الصفا (الإسكندرية)</a> <span class="near-km">2.2 كم</span></li><li><a href="Q12239098.html">مجمع متاحف محمود سعيد</a> <span class="near-km">2.5 كم</span></li><li><a href="Q7591811.html">كنيسة الأنبا تكلاهيمانوت</a> <span class="near-km">3.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

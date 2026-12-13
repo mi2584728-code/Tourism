@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مغارة القنطرة. كهف القنطرة هو كهف يقع في محافظة الوادي الجديد، بمصر. تذكر المصادر: «تم اكتشاف هذا الكهف عند إرسال البعثة الاستكشافية عام 1935 بقيادة «كندي تشاو» الذى اكتشف معظم الجزء الجنوبي من سهل الجلف الكبير، وتم العثور بداخل هذا الكهف على إبداعات العصور الحجرية والتي تمثلت في رسم العنصر الحيواني، وتضمنت الرسوم قطيعًا من الأبقار والماعز تسير من يسار الكهف ليمينه في شكل أفقي.».">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=22.982219444,25.986388888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%BA%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%86%D8%B7%D8%B1%D8%A9%20%E2%80%94%20Magharet%20el-Qantara%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%BA%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%86%D8%B7%D8%B1%D8%A9%20%E2%80%94%20Magharet%20el-Qantara%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q14214712.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

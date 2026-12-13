@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="بوسيريس (أفروديتوبوليس). بوسيريس (باليونانية: Βούσιρις) أو أفروديتوبوليس كانت مدينة قديمة في مصر الوسطى، في إقليم أفروديتوبوليس، على الضفة الغربية لالنيل، جنوب غرب أفروديتوبوليس (مدينة أطفيح الحديثة).">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.4,31.25" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3%20(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)%20%E2%80%94%20Aphroditopolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3%20(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)%20%E2%80%94%20Aphroditopolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q5001976.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1066424.html">ميدوم</a> <span class="near-km">8.2 كم</span></li><li><a href="Q115314.html">طرخان</a> <span class="near-km">11.6 كم</span></li><li><a href="Q206610.html">هرم سنوسرت الأول</a> <span class="near-km">18.0 كم</span></li><li><a href="Q287779.html">اللشت</a> <span class="near-km">19.0 كم</span></li><li><a href="Q389285.html">إثت تاوي</a> <span class="near-km">19.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

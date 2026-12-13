@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="الكاب. الكاب توجد على مسافة 83 كم جنوب الأقصر وتتبع مركز إدفو بمحافظة أسوان ، وتقع على الشاطئ الأيمن للنيل. ولا يذهب عادة السائحون إلى مدينة الكاب نفسها غير أن رؤيتها لا تفوتهم فيرون من القطار أسوارها الضخمة الدالة على بقايا مدينة كبيرة، كانت مركزا دينيا هاما وعاصمة الإقليم الثالث في مصر العليا، وبذا شهدت أيام مجد وعظمة منذ عصور ما قبل التاريخ إلى العصور البيزنطية وكاد انقضاء الزمن والبشر يدمر تلك المدينة تماما. ولم يعرف تاريخها جيدا إلا بعد حفائر البعثة البلجيكية منذ سنة 1937، ومما يدل على عظمة تلك المدينة القديمة : المخازن الضخمة من العصر الثني (الطيني) والنقوش التي على صخرة النسور ويرجع أهمها إلى عصر الدولة القديمة، ومقابر الدولة الوسطى وبقايا المباني، ومعابد الدولة الحديثة المكرسة لنخبت ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.116666666,32.8" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%83%D8%A7%D8%A8%20%E2%80%94%20El%20Kab%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%83%D8%A7%D8%A8%20%E2%80%94%20El%20Kab%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q287705.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q278988.html">نخن</a> <span class="near-km">3.0 كم</span></li><li><a href="Q2119744.html">هرم الكولا</a> <span class="near-km">7.0 كم</span></li><li><a href="Q12212319.html">دير القديس الأنبا باخوميوس بحاجر إدفو</a> <span class="near-km">16.5 كم</span></li><li><a href="Q613037.html">معبد إدفو</a> <span class="near-km">17.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

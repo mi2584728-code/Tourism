@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="دير العذراء - السريان. دير السيدة العذراء مريم - السريان، ويُعرف اختصاراً باسم دير السريان، هو أصغر الأديرة الأربعة العامرة في وادي النطرون بـ محافظة البحيرة ويقع غرب دلتا النيل شمال مصر.. يقع الدير بين دير الأنبا مقار ودير البراموس، ويلاصق دير الأنبا بيشوي. يحمل الدير أهمية تاريخية وثقافية عالمية، خاصة بفضل مكتبته التي احتوت على آلاف المخطوطات السريانية والقبطية والعربية النادرة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.318888888,30.352777777" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1%20-%20%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%A7%D9%86%20%E2%80%94%20Syrian%20Monastery%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1%20-%20%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%A7%D9%86%20%E2%80%94%20Syrian%20Monastery%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1885762.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q3320206.html">دير الأنبا بيشوي</a> <span class="near-km">1.0 كم</span></li><li><a href="Q4120046.html">دير البراموس</a> <span class="near-km">8.9 كم</span></li><li><a href="Q3320218.html">دير الأنبا مقار</a> <span class="near-km">12.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

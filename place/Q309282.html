@@ -34,10 +34,31 @@ derivative work: MinisterForBadTimes (talk) · CC BY-SA 3.0 · Wikimedia Commons
   <p><button class="btn speak" type="button" data-speak="أواريس. أواريس ( ؛ المصرية: حت وعرت، يتم نسخها أحيانًا حوت وعرت في الأعمال لجمهور مشهور؛ الإغريقية: Αὔαρις، رومنة: Auaris؛ اليونانية: Άβαρις، رومنة: Avaris) كانت عاصمة مصر تحت حكم الهكسوس. كانت تقع في تل الضبعة الحديثة في المنطقة الشمالية الشرقية من دلتا النيل، عند مفترق المقاطعات الثامنة والرابعة عشر والتاسعة عشرة والعشرون. مع هجرة المجرى الرئيسي لنهر النيل شرقا، جعلها موقعها في محور دلتا مصر من العاصمة الإدارية الرئيسية للهكسوس والتجار الآخرين. تم احتلالها من حوالي 1783 إلى 1550 قبل الميلاد، أو من الأسرة الثالثة عشر خلال الفترة الانتقالية الثانية لمصر حتى استولى عليها أحمس الأول، أول ملك من الأسرة الثامنة عشر. ربما تم نطق الاسم باللغة المصرية في الألفية الثانية قبل الميلاد حت وعرت «بيت الم">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.786228,31.82253" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A3%D9%88%D8%A7%D8%B1%D9%8A%D8%B3%20%E2%80%94%20Avaris%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A3%D9%88%D8%A7%D8%B1%D9%8A%D8%B3%20%E2%80%94%20Avaris%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q309282.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q3517370.html">تل الضبعة</a> <span class="near-km">1.1 كم</span></li><li><a href="Q937930.html">بر-رمسيس</a> <span class="near-km">1.8 كم</span></li><li><a href="Q2097405.html">قنتير</a> <span class="near-km">2.4 كم</span></li><li><a href="Q11951132.html">تل نبيشة</a> <span class="near-km">11.7 كم</span></li><li><a href="Q1937532.html">منشأة أبو عمر</a> <span class="near-km">20.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

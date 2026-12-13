@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد سيدي إبراهيم الدسوقي. مسجد سيدي إبراهيم الدسوقي أو المسجد الإبراهيمي أو الجامع الدسوقي بمدينة دسوق في مصر، هو مسجد بناه شيخ الإسلام إبراهيم الدسوقي في القرن السابع الهجري في العصر المملوكي، الذي يعده الصوفيين من أحد الأقطاب الصوفية الأربعة، وهو أحد المزارات الصوفية الكبيرة في العالم الإسلامي حيث يقصده الآلاف من الزوار من جميع أنحاء مصر والدول العربية والإسلامية والأوروبية. يضم المسجد ضريح إبراهيم الدسوقي وأخاه شرف الدين موسى في غرفة منفصلة بالمسجد، كما يضم أثراً لحجر يُعتقد أنه يعود إلى زمن النبي محمد. يتميز المسجد بتصميمه المعماري الذي يجمع بين الطرازين الإسلامي الحديث والتقليدي، وقد شهد على مر العصور عدة توسعات وترميمات ليصبح من المعالم البارزة في مصر والعالم الإسلامي.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.12849,30.6463" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%B3%D9%8A%D8%AF%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D8%AF%D8%B3%D9%88%D9%82%D9%8A%20%E2%80%94%20Ibrahim%20El-Desouki%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%B3%D9%8A%D8%AF%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D8%AF%D8%B3%D9%88%D9%82%D9%8A%20%E2%80%94%20Ibrahim%20El-Desouki%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12242819.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12236327.html">كنيسة الشهيد العظيم مارجرجس</a> <span class="near-km">0.6 كم</span></li><li><a href="Q739278.html">مدينة بوتو</a> <span class="near-km">12.0 كم</span></li><li><a href="Q131921122.html">Metelis (Kom el-Ahmer)</a> <span class="near-km">19.2 كم</span></li><li><a href="Q12242720.html">مسجد الحبشي</a> <span class="near-km">19.3 كم</span></li><li><a href="Q133606445.html">مسجد التوبة</a> <span class="near-km">19.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="الهرم المدور. الهرم المدور هو هرم مدمر يرجع تاريخه إلى الأسرة المصرية الثالثة (2686 قبل الميلاد إلى 2613 قبل الميلاد)، ويقع في مدينة زاوية العريان. ملكيته غير مؤكدة، وقد يُعزى إلى الملك خع با. ومع ذلك، فإن الهندسة المعمارية للهرم تشبه إلى حد بعيد تلك الموجودة في الهرم المدفون للملك سخم خت، ولهذا السبب يمكن تأريخها خلال فترة الأسرة الثالثة. تم التنقيب عن الهرم في بداية القرن العشرين من قبل فريقين مختلفين أبلغا عن تقديرات متضاربة فيما يتعلق بحجمه وعدد الغرف الموجودة تحت الأرض. لم يتم العثور على أي قطع أثرية خلال عمليات التنقيب، ولم يتم العثور على أي أثر لمقبرة. لهذا السبب، من غير الواضح ما إذا كان الهرم قد تم استخدامه لدفن فرعون أو تم التخلي عنه بعد وفاة الملك المبكرة. في وقت بنائه كان الهرم م">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.932778,31.161111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%87%D8%B1%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D9%88%D8%B1%20%E2%80%94%20Layer%20Pyramid%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%87%D8%B1%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D9%88%D8%B1%20%E2%80%94%20Layer%20Pyramid%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q740691.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q2038886.html">أبو غراب</a> <span class="near-km">4.5 كم</span></li><li><a href="Q141911100.html">متحف آدم حنين</a> <span class="near-km">4.6 كم</span></li><li><a href="Q838479.html">هرم خنتكاوس الأولى</a> <span class="near-km">5.2 كم</span></li><li><a href="Q130958.html">أبو الهول</a> <span class="near-km">5.2 كم</span></li><li><a href="Q45687.html">لوحة أبي الهول</a> <span class="near-km">5.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد الإمام الليث بن سعد. مسجد الإمام الليث ، هو أحد المساجد التي انشئت في عصر الدولة الايوبية في مصر.يتكون الجامع من مستطيل تتقدمه عدة مداخل، تهبط إلى المدخل الأول عدة درجات ، ويلى المدخل الخارجي باب آخر يؤدى إلى طرقة كبيرة بها عمودان رخاميان، ثم يتأتى الباب الثالث الذي جدده السلطان الغورى سنة 911 هـ، وقد ركب على هذا الباب مصراعان من الخشب ذى الزخارف المحفورة حفراً عميقا، نقلا إليه من مسجد الإمام الشافعي ومؤرخ سنة 608 هـ، ويؤدى الباب إلى المسجد المستطيل وينتهى بحائط القبلة حيث يوجد المحراب والمنبر">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.008398901,31.257462864" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D9%84%D9%8A%D8%AB%20%D8%A8%D9%86%20%D8%B3%D8%B9%D8%AF%20%E2%80%94%20Mosque%20and%20Mausoleum%20of%20Imam%20al-Layth%20bin%20Sa'ad%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D9%84%D9%8A%D8%AB%20%D8%A8%D9%86%20%D8%B3%D8%B9%D8%AF%20%E2%80%94%20Mosque%20and%20Mausoleum%20of%20Imam%20al-Layth%20bin%20Sa'ad%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12242700.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12242699.html">قبة الإمام الشافعي</a> <span class="near-km">0.2 كم</span></li><li><a href="Q12243223.html">مشهد آل طباطبا</a> <span class="near-km">0.8 كم</span></li><li><a href="Q29017001.html">المتحف القومي للحضارة المصرية</a> <span class="near-km">0.9 كم</span></li><li><a href="Q12220568.html">مسجد الشيخ الشاطبي</a> <span class="near-km">1.2 كم</span></li><li><a href="Q16125647.html">مسجد خضرة الشريفة</a> <span class="near-km">1.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="وادي الهودي. وادي الهدي هو وادي يقع في في الصحراء الشرقية جنوب مصر . هنا كانت توجد مقالع الجمشت القديمة. يُعد وادي الهدى موقع هام من المواقع الآثرية نظراً للعدد الكبير من النقوش الصخرية واللوحات الموجودة فيها، والتي يرجع تاريخها بشكل رئيسي إلى الدولة الوسطى، حيث كان الجمشت شائعًا بشكل خاص في هذه الفترة. تنتهي حدود وادي الهودي شمالاً في وادي النيل على بعد بضعة كيلومترات شمال أسوان وصولاً إلى هناك من الجنوب الشرقي. و تقع محاجر الجمشت القديمة على بعد حوالي 20 كيلومترًا جنوب شرق أسوان. تعود أقدم النقوش المؤرخة في وادي الهدي إلى الملك منتو-حتب الرابع أحد ملوك الأسرة الحادية عشر الذي حكم حوالي عام 2000 قبل الميلاد. فتوجد هناك خمسة نصوص مؤرخة في السنة الأولى للملك وتشير بوضوح إلى أن هدف الحملة هو إ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.1,32.9" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%87%D9%88%D8%AF%D9%8A%20%E2%80%94%20Wadi%20el-Hudi%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%87%D9%88%D8%AF%D9%8A%20%E2%80%94%20Wadi%20el-Hudi%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q989697.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q132125445.html">مقبرة سارنبوت الثاني</a> <span class="near-km">1.0 كم</span></li><li><a href="Q1518125.html">قبة الهوا</a> <span class="near-km">1.2 كم</span></li><li><a href="Q3906382.html">مسجد الطابية</a> <span class="near-km">1.2 كم</span></li><li><a href="Q2226095.html">معبد ساتت</a> <span class="near-km">2.2 كم</span></li><li><a href="Q535586.html">متحف أسوان</a> <span class="near-km">2.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

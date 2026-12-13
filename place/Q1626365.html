@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="دير الأنبا سمعان بأسوان. دير الأنبا سمعان بأسوان من أديرة الأقباط الأرثوذكس العريقة. يُعد من أكبر الأديار القبطية في العالم، ويرجع تاريخه إلى القرن السادس. اسمه الأصلي «دير الأنبا هدرا»، وبسبب نقص المياه بعد قرن من بنائه، هُجر الدير وتُرك لعدة سنوات دون المساس به.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.09472222,32.87577778" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%20%D8%B3%D9%85%D8%B9%D8%A7%D9%86%20%D8%A8%D8%A3%D8%B3%D9%88%D8%A7%D9%86%20%E2%80%94%20Monastery%20of%20Saint%20Simeon%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%20%D8%B3%D9%85%D8%B9%D8%A7%D9%86%20%D8%A8%D8%A3%D8%B3%D9%88%D8%A7%D9%86%20%E2%80%94%20Monastery%20of%20Saint%20Simeon%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1626365.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q959631.html">ضريح أغا خان</a> <span class="near-km">0.8 كم</span></li><li><a href="Q535586.html">متحف أسوان</a> <span class="near-km">1.6 كم</span></li><li><a href="Q1518125.html">قبة الهوا</a> <span class="near-km">1.6 كم</span></li><li><a href="Q2226095.html">معبد ساتت</a> <span class="near-km">1.6 كم</span></li><li><a href="Q132125445.html">مقبرة سارنبوت الثاني</a> <span class="near-km">1.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

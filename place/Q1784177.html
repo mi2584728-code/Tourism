@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="المتحف القبطي. المتحف القبطي، هو متحف في مصر، يعد أكبر متحف للآثار القبطية في العالم، يضم مجموعات منوعة ونادرة من الفن القبطي. بدأت فكرة إنشائه عام 1898، حين أوصت لجنة حفظ الآثار العربية بإنشائه بعد جهود بذلها مرقس باشا سميكة، وتم افتتاحه عام 1910.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.005916666,31.230666666" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81%20%D8%A7%D9%84%D9%82%D8%A8%D8%B7%D9%8A%20%E2%80%94%20Coptic%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81%20%D8%A7%D9%84%D9%82%D8%A8%D8%B7%D9%8A%20%E2%80%94%20Coptic%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1784177.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q2965718.html">كنيسة القديس أبو سرجة</a> <span class="near-km">0.0 كم</span></li><li><a href="Q4255568.html">كنيسة القديس جورج</a> <span class="near-km">0.0 كم</span></li><li><a href="Q7401018.html">كنيسة بربارة</a> <span class="near-km">0.0 كم</span></li><li><a href="Q2422298.html">الكنيسة المعلقة</a> <span class="near-km">0.1 كم</span></li><li><a href="Q2421968.html">حصن بابليون</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

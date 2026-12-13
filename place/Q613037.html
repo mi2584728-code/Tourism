@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="معبد إدفو. معبد إدفو أو معبد حورس، هو ثاني معابد مصر القديمة حجماً، بعد معبد الكرنك، يقع بمدينة إدفو في صعيد مصر على الضفة الغربية لنهر النيل والتي عُرفّت خلال الفترة الهلينستية في اليونانية العامية باسم (Ἀπόλλωνος πόλις) وفي اللاتينية (Apollonopolis Magna)، يمثل المعبد إحدى آخر محاولات البطالمة لبناء معابد على نسق أسلافهم هيئة وفخامة. استغرق بناء معبد حورس نحو 180 سنة. كُرس المعبد للإله الرئيسي حورس، الذي حُددّ بوصفه أبولو بموجب التفسير الإغريقي. وهو أحد أفضل المزارات المحفوظة في مصر. شُيدّ المعبد إبان حكم المملكة البطلمية بين 237 و57 ق. م. وتقدم النقوش على جدرانه معلومات مهمة عن اللغة والأساطير والدين خلال الفترة الهلنستية في مصر. وخاصة، أن نصوص بناء المعبد المنقوشة «تقدم تفاصيل [على حد سو">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.977777777,32.873333333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B9%D8%A8%D8%AF%20%D8%A5%D8%AF%D9%81%D9%88%20%E2%80%94%20Temple%20of%20Edfu%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B9%D8%A8%D8%AF%20%D8%A5%D8%AF%D9%81%D9%88%20%E2%80%94%20Temple%20of%20Edfu%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q613037.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12212319.html">دير القديس الأنبا باخوميوس بحاجر إدفو</a> <span class="near-km">3.2 كم</span></li><li><a href="Q278988.html">نخن</a> <span class="near-km">16.3 كم</span></li><li><a href="Q287705.html">الكاب</a> <span class="near-km">17.1 كم</span></li><li><a href="Q2119744.html">هرم الكولا</a> <span class="near-km">22.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

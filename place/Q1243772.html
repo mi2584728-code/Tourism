@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="سمنود. سَمَنُّود مدينة مصرية تتبع محافظة الغربية إداريا وهي عاصمة مركز سمنود. يُعتقد أن سمنود كانت تحتل مكانة هامة في العصور الفرعونية فقد كانت مركز اقتصادي وديني كبير. وكانت عاصمة لمصر كلها عندما تولى نخت إنبو الأول عرش مصر عام 380 قبل الميلاد من الأسرة المصرية الثلاثون. تشتهر سمنود بآثارها الفريدة من مثل كنيسة الشهيد أبانوب وحمام سمنود. تقع المدينة على فرع دمياط وتبعد المدينة 10 كم عن المحلة الكبرى و130 كم شمال القاهرة.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.96222222,31.2425" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%B3%D9%85%D9%86%D9%88%D8%AF%20%E2%80%94%20Samannud%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%B3%D9%85%D9%86%D9%88%D8%AF%20%E2%80%94%20Samannud%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1243772.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q781775.html">أبو صير بنا</a> <span class="near-km">5.5 كم</span></li><li><a href="Q12242716.html">مسجد الحاج عبد الله عاصي</a> <span class="near-km">7.7 كم</span></li><li><a href="Q12204284.html">مسجد المتولي</a> <span class="near-km">7.7 كم</span></li><li><a href="Q814450.html">بهبيت الحجارة</a> <span class="near-km">8.7 كم</span></li><li><a href="Q12211213.html">دار ابن لقمان</a> <span class="near-km">16.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

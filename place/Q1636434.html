@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 55. مقبرة 55 وتعرف عالميا باسم KV55 ، وتقع بالوادي الشرقي في وادي الملوك بصعيد مصر. اكتشفت على يد إدوارد راسل آيرتون عام 1907 أثناء قيامه بالتنقيب في الوادي لصالح المحامي الأمريكي ثيودور ديفيز. ومنذ اكتشاف المقبرة ساد الاعتقاد بأن المومياء التي تم العثور عليها هي للفرعون إخناتون ؛ وهو ما وطدته الاختبارات الجينية والأبحاث المعملية التي أجريت على المومياء..وتم الإعلان عن تلك الاختبارات في فبراير 2010 وجاءت بأن صاحب المقبرة هو ابن أمنحتب الثالث وفي نفس الوقت والد توت عنخ أمون . علاوة على أن عمر صاحب المومياء يتماشى مع عمر إخناتون عند وفاته. وهو ما لا يدع مجالا للشك بأن المومياء التي تم العثور عليها هي فعلا مومياء إخناتون.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.733333333,32.6" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2055%20%E2%80%94%20KV55%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2055%20%E2%80%94%20KV55%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1636434.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1477526.html">مقبرة 20</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1719150.html">مقبرة 40</a> <span class="near-km">0.0 كم</span></li><li><a href="Q2300538.html">مقبرة 25</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1061643.html">مقبرة 64</a> <span class="near-km">0.0 كم</span></li><li><a href="Q940028.html">مقبرة با رن نفر</a> <span class="near-km">0.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

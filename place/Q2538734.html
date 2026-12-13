@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="وادي طميلات. وادي طميلات (مصر القديمة)، يبلغ طوله 50 كيلو متر (31 ميلاً) من وادي النهر الجاف (الوادي) إلى الشرق من دلتا النيل. في عصورماقبل التاريخ كان موزعاً لنهر النيل. يبدأ من منطقة الإسماعيلية الحديثة وتستمر من هناك إلى الغرب. في العصور القديمة كان هذا شريان اتصال رئيسي لتجارة القوافل بين مصر ويشير إلى الشرق وتم بناء قناة الفراعنة هناك. لايزال هناك القليل من الماء يتدفق على طول الوادي. ويعتقد أن الاسم العربي «وادي طميلات» يعكس الوجود في المنطقة لمعبد مهم للإله اتوم في العصور القديمة (تم تغيير الاسم المصري القديم«بيت أتوم» بمرور الوقت إلى «طميلات» وكذلك في بيثوم.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.54944444,31.96361111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%88%D8%A7%D8%AF%D9%8A%20%D8%B7%D9%85%D9%8A%D9%84%D8%A7%D8%AA%20%E2%80%94%20Wadi%20Tumilat%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%88%D8%A7%D8%AF%D9%8A%20%D8%B7%D9%85%D9%8A%D9%84%D8%A7%D8%AA%20%E2%80%94%20Wadi%20Tumilat%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2538734.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q19717027.html">تل الرطابة</a> <span class="near-km">0.2 كم</span></li><li><a href="Q12203053.html">تل الكوع</a> <span class="near-km">6.8 كم</span></li><li><a href="Q12203076.html">تل حسن داوود</a> <span class="near-km">11.5 كم</span></li><li><a href="Q1630019.html">بيتوم</a> <span class="near-km">12.9 كم</span></li><li><a href="Q121773.html">تل المسخوطة</a> <span class="near-km">13.0 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كونتيلة عجرود. كونتيلة عجرود أو خربة تيمان موقع أثري يعود إلى أواخر القرن التاسع أو أوائل القرن الثامن قبل الميلاد، ويقع في الجزء الشمالي الشرقي من شبه جزيرة سيناء. كثيرًا ما يوصف الموقع بأنه مزار، وإن لم يكن ذلك مؤكدًا. وتكتسب نقوش قنطلة عجرود المكتشفة خلال أعمال التنقيب أهمية في علم الآثار الكتابي. تقع كونتيلة عجرود في شمال سيناء؛ وتشير تواريخ التأريخ بالكربون المشع إلى أن الموقع كان مأهولًا خلال الفترة 801–770 قبل الميلاد، وربما كُتبت النصوص التي تحمل اسمه نحو عام 800 قبل الميلاد. وبوصفه مصدرًا دائمًا للمياه في هذه المنطقة القاحلة، شكّل الموقع محطة مهمة على طريق تجاري قديم يربط خليج العقبة، وهو ذراع من البحر الأحمر، بالبحر الأبيض المتوسط. ولم يبعد الموقع سوى 50 كيلومترًا عن الواحة الكبرى ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.1864,34.42814" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%84%D8%A9%20%D8%B9%D8%AC%D8%B1%D9%88%D8%AF%20%E2%80%94%20Kuntillet%20Ajrud%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%84%D8%A9%20%D8%B9%D8%AC%D8%B1%D9%88%D8%AF%20%E2%80%94%20Kuntillet%20Ajrud%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1399030.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="هرم خوي. هرم خوي هو هيكل جنائزي يعود تاريخه إلى أوائل الفترة الانتقالية الأولى (2181 قبل الميلاد - 2055 قبل الميلاد) ويقع مقبرة دارا الملكية بالقرب من منفلوط في مصر الوسطى وعلى مقربة من مدخل واحة الداخلة. يُنسب عمومًا إلى خوي، وهو ملك ينتمي إما إلى الأسرة الثامنة أو أحد رؤساء المقاطعات الذي أعلن نفسه ملكًا في وقت كانت فيه السلطة المركزية قد انهارت، حوالي 2150 قبل الميلاد. تضمن مجمع أهرامات خوي معبدًا جنائزيًا وجدارًا من الطوب اللبن، والذي تم تدميره تمامًا مثل الهرم الرئيسي.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.30777778,30.87166667" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%87%D8%B1%D9%85%20%D8%AE%D9%88%D9%8A%20%E2%80%94%20Pyramid%20of%20Khui%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%87%D8%B1%D9%85%20%D8%AE%D9%88%D9%8A%20%E2%80%94%20Pyramid%20of%20Khui%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q166248.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12242831.html">مسجد على الكاشف جمال الدين</a> <span class="near-km">9.9 كم</span></li><li><a href="Q2177194.html">دير المحرق</a> <span class="near-km">12.6 كم</span></li><li><a href="Q14207595.html">دير مارمينا المعلق</a> <span class="near-km">14.9 كم</span></li><li><a href="Q310844.html">القوصية</a> <span class="near-km">15.6 كم</span></li><li><a href="Q29514040.html">آثار مير</a> <span class="near-km">19.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

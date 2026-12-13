@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد المصطفى. مسجد المصطفى هو أحد أشهر مساجد مدينة شرم الشيخ. افتتح في 26 أكتوبر 2007 ليصبح أحد معالم المدينة السياحية بتكلفة بلغت 17 مليون جنيه جمعت عن طريق التبرعات المقدمة إلى جمعية أحباب المصطفى بشرم الشيخ بالإضافة إلى تمويل حكومي. تبلغ مساحة المسجد 27 ألف متر وارتفاعه 12 متر ويبلغ ارتفاع مآذنه 71 متر وارتفاع قبته 31 متر وتضم حديقته 143 نخلة و85 شجرة مثمرة و10 نخلات زينة، وبالمسجد 30 عمود إضاءة خرساني و49 عمود إضاءة حديدي، ويحتوي على 31 دورة مياه، ويستوعب بالداخل نحو 3000 مصلٍ و1000 مصلٍ بمنطقة القباء الملحقة به.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.8925,34.299577" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%E2%80%94%20Al-Mostafa%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%E2%80%94%20Al-Mostafa%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q29513944.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q64744343.html">كنيسة السمائيين</a> <span class="near-km">0.6 كم</span></li><li><a href="Q29513942.html">مسجد الصحابة</a> <span class="near-km">2.9 كم</span></li><li><a href="Q20392383.html">أيقونة السلام</a> <span class="near-km">10.0 كم</span></li><li><a href="Q1028367.html">محمية رأس محمد</a> <span class="near-km">16.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

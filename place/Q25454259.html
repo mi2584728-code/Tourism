@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مسجد فاطمة شقرا. مسجد فاطمة شقرا، بشارع تحت الربع، (873هـ-1468-69)، الذي يرجح أن تكون جددته السيدة فاطمة شقرا، حيث كتب على جانبي بابه العمومي (في الوجهة الغربية)، ما نصه: «بسم الله الرحمن الرحيم... الست المصونة فاطمة شقرا... بتاريخ شهر جمادى الآخر من سنة ثلاث وسبعين وثمانمائة». ومنارته أسطوانية الشكل. قامت بإصلاحه إدارة حفظ الآثار العربية عام 1907. له محراب قديم يعد من أجمل المحاريب الحجرية، فقد اشتملت طاقيته على مقرنصات وتلبيس بالرخام الأسود، ويحيط بصنج عقود أشرطة منقوشة، ويعلوه مستطيلان كتب فيهما: «وما النصر إلا من عند الله. إن ينصركم الله فلا غالب لكم».">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.043229522,31.254844697" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%B4%D9%82%D8%B1%D8%A7%20%E2%80%94%20Lady%20Fatima%20Shaqra%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B3%D8%AC%D8%AF%20%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%B4%D9%82%D8%B1%D8%A7%20%E2%80%94%20Lady%20Fatima%20Shaqra%20Mosque%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q25454259.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q25454857.html">مسجد وخانقاه سعيد السعداء</a> <span class="near-km">0.1 كم</span></li><li><a href="Q12242718.html">مسجد آق سنقر الفرقاني</a> <span class="near-km">0.2 كم</span></li><li><a href="Q12242864.html">مسجد يوسف أغا الحين</a> <span class="near-km">0.2 كم</span></li><li><a href="Q838360.html">مسجد السلطان المؤيد شيخ</a> <span class="near-km">0.3 كم</span></li><li><a href="Q3330629.html">متحف الفن الإسلامي بالقاهرة</a> <span class="near-km">0.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

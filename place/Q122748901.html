@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مدرسة الشهيد صابر أبو ناب الثانوية. فندق الحمامات الكبير أو جراند أوتيل حلوان ما يعرف حالياً (مدرسة الشهيد صابر أبو ناب الثانوية بنات أو ما تعرف باسم مدرسة حلوان الثانوية بنات) هو فندق تاريخي قديم، وأول وأقدم فندق أنشيء في مصر حاليا بغرض فندقي حيث يرجع إلى عام 1871م وانتهي من بنائه عام 1873م. وأول المبانى التى شيدت بحلوان شيده الخديوى إسماعيل عندما قام بتشيد حمامات حلوان وكان مخصصًا لنزول من يقصد الحمامات من الأمراء والباشوات والأجانب للانتفاع بالمياه الكبريتية وقد تم بناؤه وافتتح رسميًا في أول نوفمبر سنة 1874 ويقع هذا الفندق حاليًا بالجهة الشمالية الشرقية للحمامات (كابريتاج حلوان) عند التقاء شارع منصور مع شارع لطيف ويتشابه تخطيط هذا الفندق إلى حد كبير مع تخطيط معهد جون في مدينة كامبريدج بإن">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.84296,31.33448" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF%20%D8%B5%D8%A7%D8%A8%D8%B1%20%D8%A3%D8%A8%D9%88%20%D9%86%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9%20%E2%80%94%20Grand%20Hotel%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF%20%D8%B5%D8%A7%D8%A8%D8%B1%20%D8%A3%D8%A8%D9%88%20%D9%86%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9%20%E2%80%94%20Grand%20Hotel%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q122748901.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q6820258.html">كابريتاج حلوان (حمامات حلوان الكبريتية)</a> <span class="near-km">0.2 كم</span></li><li><a href="Q122681378.html">مسجد التوفيقي</a> <span class="near-km">0.2 كم</span></li><li><a href="Q122794229.html">مسرح حلوان</a> <span class="near-km">0.6 كم</span></li><li><a href="Q137862939.html">حديقة الفيروز</a> <span class="near-km">0.6 كم</span></li><li><a href="Q122730216.html">قصر الأميرة خديجة</a> <span class="near-km">0.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

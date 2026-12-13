@@ -36,6 +36,7 @@ const planState = {
   children: 0,
   category: 'egyptian',
   notes: {},
+  times: {},          // وقت بداية كل يوم (٣٤١)
   locked: [],
   groups: [],
   start: new Date().toISOString().slice(0, 10)
@@ -718,6 +719,52 @@ function movePlace(id, day) {
   renderSheet();
 }
 
+/* كام محافظة الخطة بتغطي (٣٤٧) */
+function governorateCount() {
+  const set = {};
+  planState.places.forEach(function (id) {
+    const info = PLACE_INFO[id] || {};
+    const region = findLandmark(id) ? findLandmark(id).region : info.region;
+    if (region) {
+      set[region] = true;
+    }
+  });
+  return Object.keys(set).length;
+}
+
+/* كام يوم فاضل على بداية الرحلة (٣٤٤) */
+function daysLeft() {
+  if (!planState.start) {
+    return null;
+  }
+  const diff = new Date(planState.start + 'T00:00:00') - new Date();
+  if (diff < -86400000) {
+    return null;          // الرحلة بدأت خلاص
+  }
+  /* Math.max بيمنع ظهور «-٠» لو بداية الرحلة النهارده */
+  return Math.max(0, Math.round(diff / 86400000));
+}
+
+/* خريطة اليوم (٣٣٦): جوجل مابز بياخد نقطة بداية ونهاية ومحطات في النص،
+   فبنبني اللينك من إحداثيات أماكن اليوم بالترتيب. */
+function dayMapUrl(group) {
+  const points = group.map(function (id) {
+    const coords = coordsOf(id);
+    return coords[0] + ',' + coords[1];
+  });
+  if (points.length === 0) {
+    return 'https://www.google.com/maps';
+  }
+  const origin = points[0];
+  const destination = points[points.length - 1];
+  const middle = points.slice(1, -1).join('|');
+  let url = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + origin + '&destination=' + destination;
+  if (middle) {
+    url += '&waypoints=' + encodeURIComponent(middle);
+  }
+  return url;
+}
+
 function renderDay(group, day) {
   const locked = planState.locked.indexOf(day) !== -1;
   const rows = group.map(function (id, slot) {
@@ -738,9 +785,11 @@ function renderDay(group, day) {
 
   return '<article class="day' + (locked ? ' is-locked' : '') + '">' +
     '<header><h3>اليوم ' + DAY_NAMES[day] + '</h3>' +
+    '<label class="day-time">يبدأ <input type="time" data-time="' + day + '" value="' + (planState.times[day] || '09:00') + '"></label>' +
     '<label class="lock"><input type="checkbox" data-lock="' + day + '"' + (locked ? ' checked' : '') + '> قفل اليوم</label></header>' +
     '<ul>' + (rows || '<li class="empty">يوم راحة أو رحلة نيلية.</li>') + '</ul>' +
-    (group.length ? '<p class="day-line">المسافة داخل اليوم ' + arabicNumber(Math.round(dayDistance(group))) + ' كم</p>' : '') +
+    (group.length ? '<p class="day-line">المسافة داخل اليوم ' + arabicNumber(Math.round(dayDistance(group))) + ' كم · ' +
+      '<a class="mini" href="' + dayMapUrl(group) + '" target="_blank" rel="noopener">افتح اليوم على الخريطة</a></p>' : '') +
     '<textarea class="day-note" data-note="' + day + '" rows="2" placeholder="ملاحظات اليوم (حجز، ميعاد، تليفون)">' + escapeHtml(note) + '</textarea>' +
     '</article>';
 }
@@ -759,17 +808,19 @@ function renderSheet() {
   const alerts = warnings();
   /* لو بداية الرحلة خلال أسبوع، بنفكّر الزائر في الصفحة نفسها كمان (٢٧٦). */
   const startDate = new Date(planState.start + 'T00:00:00');
-  const daysLeft = Math.ceil((startDate - new Date()) / 86400000);
-  if (daysLeft === 0) {
+  const daysToStart = Math.ceil((startDate - new Date()) / 86400000);
+  if (daysToStart === 0) {
     alerts.push('رحلتك النهارده — راجع الحجز والخطة.');
-  } else if (daysLeft > 0 && daysLeft <= 7) {
-    alerts.push('رحلتك بعد ' + arabicNumber(daysLeft) + ' يوم — راجع الحجز والخطة.');
+  } else if (daysToStart > 0 && daysToStart <= 7) {
+    alerts.push('رحلتك بعد ' + arabicNumber(daysToStart) + ' يوم — راجع الحجز والخطة.');
   }
 
   result.innerHTML =
     '<p class="plan-summary">' + arabicNumber(planState.days) + ' أيام · ' +
       arabicNumber(planState.places.length) + ' أماكن · ' +
-      arabicNumber(Math.round(totalDistance())) + ' كم</p>' +
+      arabicNumber(Math.round(totalDistance())) + ' كم · ' +
+      arabicNumber(governorateCount()) + ' محافظة' +
+      (daysLeft() === null ? '' : ' · فاضل ' + arabicNumber(daysLeft()) + ' يوم على الرحلة') + '</p>' +
     planState.groups.map(renderDay).join('') +
     '<div class="plan-budget">' +
       '<h3>الميزانية التقديرية</h3>' +
@@ -845,6 +896,13 @@ function checklistHtml() {
 }
 
 function bindSheetEvents() {
+  document.querySelectorAll('[data-time]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      planState.times[this.dataset.time] = this.value;
+      renderSheet();
+    });
+  });
+
   document.querySelectorAll('[data-check]').forEach(function (box) {
     box.addEventListener('change', function () {
       const state = checklistState();

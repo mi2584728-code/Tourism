@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="معبد مونتو. معبد مونتو (أيضا معبد مونتهو، مونتجو، أو منتو) هو معبد مصري مخصص لعبادة منتو. يقع الموقع على بعد 5 كم (3.1 ميل) شمال شرق الكرنك، والذي يقع داخل الأقصر. تم حفر مدامود من قبل عالم الآثار الفرنسي فرناند بيسون دي لا روك من عام 1925 إلى ما بعد الحرب، وكشف العديد من المباني بما في ذلك معبد مخصص لمونتو. هذا المعبد محل ملاذ قديم ويتكون من منتدى مفتوح مع برج وضم اثنين من التلال التي تضم مصليات العبادة. ويعتقد أن الملاذ الأصلي يعود إلى المملكة المصرية القديمة. وتعود أطلال الهيكل الأخير إلى فترة بطليموس الثامن من القرن الثاني قبل الميلاد، على الرغم من أن الزينة والإضافات استمرت في الإضافة قرون عديدة في وقت لاحق من قبل الرومان. بسبب ارتباط مونتو القوي مع الثيران المستعرة، كان المعبد مركزا رئ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.7342,32.7102" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%B9%D8%A8%D8%AF%20%D9%85%D9%88%D9%86%D8%AA%D9%88%20%E2%80%94%20Temple%20of%20Monthu%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%B9%D8%A8%D8%AF%20%D9%85%D9%88%D9%86%D8%AA%D9%88%20%E2%80%94%20Temple%20of%20Monthu%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q3517593.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q287716.html">المدامود</a> <span class="near-km">0.2 كم</span></li><li><a href="Q522862.html">معبد الكرنك</a> <span class="near-km">5.5 كم</span></li><li><a href="Q3775633.html">قاعة الأعمدة الكبرى</a> <span class="near-km">5.5 كم</span></li><li><a href="Q13218762.html">المتحف المفتوح بالكرنك</a> <span class="near-km">5.5 كم</span></li><li><a href="Q1306397.html">فناء آمون-رع</a> <span class="near-km">5.5 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

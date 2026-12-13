@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قصر الصاغة. قصر الصاغة هو قصر أثري ومعبد مصري يقع على بعد 8 كم شمال بحيرة قارون بمحافظة الفيوم على نتوء منخفض عند سفح جبل قطراني في منطقة مهجورة وغير مضيافة. بُنى من الحجر الجيرى والرملي ويحتوى القصر على سبعة مقصورات، وتبلغ مساحته حوالي 180 متراً، ويقع في الجنوب منه جبانة من عصر الدولة الوسطى. ويُعتقد أنه مخصص لـ سوبيك معبود التمساح عند قدماء المصريين. يقع المعبد الآن على ارتفاع يزيد عن 180 قدمًا عن شاطئ البحيرة الذي وصل إلى قدميها ولكنه الآن على بعد أكثر من 5 أميال. نُشر قصر الصاغة لأول مرة من قبل يورغ أوغست شفاينفورت عام 1892 وزاره فلندرز بيتري لاحقًا. يعتبر تاريخ المعبد مصدر نقاش بين العلماء، لكن خطته تشير إلى أن الهيكل قد تم بناؤه في موعد لا يتجاوز عصر المملكة المصرية الوسطى. ومع ذلك، فس">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.595,30.677777777" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D8%BA%D8%A9%20%E2%80%94%20Qasr%20el-Sagha%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D8%BA%D8%A9%20%E2%80%94%20Qasr%20el-Sagha%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q11944150.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1399125.html">منخفض الفيوم</a> <span class="near-km">18.3 كم</span></li><li><a href="Q6368472.html">متحف كرانيس اوشيم</a> <span class="near-km">22.9 كم</span></li><li><a href="Q657455.html">كوم أوشيم</a> <span class="near-km">23.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

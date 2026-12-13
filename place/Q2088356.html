@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="دير الأنبا أنطونيوس. دير الأنبا أنطونيوس، دير قبطي أرثوذكسي، يقع جنوبي محافظة السويس في الصحراء الشرقية في مصر. يقع الدير في أعماق جبال البحر الأحمر، على بعد 334 كم جنوب شرقي القاهرة ويمكن الوصول إليه من القاهرة خلال 5 إلى 6 ساعات فقط. تأسس دير القديس أنطونيوس على يد أتباع أنطونيوس الكبير، وهو راهب مسيحي مبكر. ويعد الدير من أبرز الأديرة في مصر، وكان له تأثير قوي في تكوين العديد من المؤسسات القبطية، كما عزز الرهبنة بشكل عام. وقد جاء من الدير عدد من البطاركة، ويزوره يومياً عدة مئات من الحجاج. في عام 2002، بدأت الحكومة المصرية مشروعًا مدته 8 سنوات بقيمة 14.5 مليون دولار لترميم الدير. الدير الحديث عبارة عن قرية قائمة بذاتها تضم حدائق وطاحونة ومخبزًا وخمس كنائس. وأصبح اليوم وجهة شهيرة للمصريين، ح">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.92388889,32.35027778" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%20%D8%A3%D9%86%D8%B7%D9%88%D9%86%D9%8A%D9%88%D8%B3%20%E2%80%94%20Monastery%20of%20Saint%20Anthony%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7%20%D8%A3%D9%86%D8%B7%D9%88%D9%86%D9%8A%D9%88%D8%B3%20%E2%80%94%20Monastery%20of%20Saint%20Anthony%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2088356.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q488773.html">دير الأنبا بولا</a> <span class="near-km">21.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

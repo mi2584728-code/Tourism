@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="النصب التذكاري بجبل مريم. النصب التذكاري بجبل مريم أو النصب التذكاري للدفاع عن قناة السويس (المعروف أيضاً باسم النصب التذكاري للحرب العالمية الأولى بقناة السويس) هو نصب تذكاري يقع على بعد 7 كم جنوب الإسماعيلية على الضفة الغربية لقناة السويس. كُشف النقاب عنه في 1930 تخليداً لذكرى الجنود البريطانيين والمصريين والفرنسيين والإيطاليين الذين لقوا حتفهم خلال الحرب العالمية الأولى دفاعاً عن قناة السويس. وهو من أعمال النحات الفرنسي ريموند ديلامار وميشيل رو سبيتز، بمشاركة إيمانويل غيران وإيتالو سانتيلي. يتكون النصب المصنوع من الجرانيت من صرحين ضخمين يبلغ ارتفاعهما 40 م (يرمزان إلى ضفتي القناة) ويفصل بينهما مسافة (ترمز إلى القناة ذاتها). فيما يوجد تمثالان أدنى قاعدة النصب التذكاي.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.545928651,32.306255736" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%86%D8%B5%D8%A8%20%D8%A7%D9%84%D8%AA%D8%B0%D9%83%D8%A7%D8%B1%D9%8A%20%D8%A8%D8%AC%D8%A8%D9%84%20%D9%85%D8%B1%D9%8A%D9%85%20%E2%80%94%20Suez%20Canal%20World%20War%20I%20Memorial%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%86%D8%B5%D8%A8%20%D8%A7%D9%84%D8%AA%D8%B0%D9%83%D8%A7%D8%B1%D9%8A%20%D8%A8%D8%AC%D8%A8%D9%84%20%D9%85%D8%B1%D9%8A%D9%85%20%E2%80%94%20Suez%20Canal%20World%20War%20I%20Memorial%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q121316177.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12238576.html">متحف آثار الإسماعيلية</a> <span class="near-km">5.7 كم</span></li><li><a href="Q121773.html">تل المسخوطة</a> <span class="near-km">19.9 كم</span></li><li><a href="Q1630019.html">بيتوم</a> <span class="near-km">19.9 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

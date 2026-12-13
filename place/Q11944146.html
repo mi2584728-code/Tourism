@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قصر قارون. قصر قارون موقع أثري عبارة عن معبد في مدينة اثرية يقع بالقرب من بحيرة قارون بمحافظة الفيوم من المعروف أن «معبد قصر قارون» هو معبد من العصر اليونانى، ولا علاقة له بقارون الذي جاء ذكره في القرآن الكريم؛ والذي قال عنه بسم الله الرحمن الرحيم «فخسفنا به وبداره الأرض» صدق الله العظيم. معبد قصر قارون كما يذكر في المصادر الاثرية هو معبد من العصر اليونانى الرومانى وخصص لعبادة الإله سوبك و«ديونيسيوس» إله الخمر والحب «عند الرومان» ولكن سكان المنطقة في العصور الإسلامية أطلقوا عليه تسمية قصر قارون لوجوده بالقرب من بحيرة قارون المجاورة له؛ والتي تم تسميتها بهذا الاسم لكثرة القرون والخلجان بها فأطلق عليها في البداية بحيرة (القرون)، وحرفت إلى بحيرة قارون؛ مع العلم أن هذه البحيرة في الأصل البقية ال">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.405630555,30.418288888" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D9%82%D8%A7%D8%B1%D9%88%D9%86%20%E2%80%94%20Qasr%20Qarun%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D9%82%D8%A7%D8%B1%D9%88%D9%86%20%E2%80%94%20Qasr%20Qarun%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q11944146.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q14218424.html">قصر البنات</a> <span class="near-km">12.6 كم</span></li><li><a href="Q1399125.html">منخفض الفيوم</a> <span class="near-km">16.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="راس كسرون. رأس كسرون أو الكاس، والمعروف أيضًا باسم كاسيوس مونس في اللاتينية، أو كاسيون أوروس، بالنسبة للجغرافيين اليونانيين مثل هيرودوت (الذين اعتبروها علامة على الحدود بين مصر وسوريا) فهي قمة جبل صغير ومدينة سابقة بالقرب من بحيرة بردويل المستنقعية &quot;المستنقع الصربي&quot; لهيرودوت، حيث قيل إن خصم زيوس القديم تيفون &quot;كان مختبئًا&quot;. هنا، عرف اليونانيون أن بعل سيفون كان يُعبد. تبرز الجبال الرملية في المناظر الطبيعية المسطحة، على الرغم من أنها تقع على ارتفاع 100 متر فقط فوق سطح البحر. يُطلق اسمها على الكرسي الكاثوليكي كاسيوس. مثل جبل كاسيوس الآخر في سوريا، ارتبط تاريخيًا بمزار زيوس، الذي كان أحد ألقابه كاسيوس. والمثل القائل &quot;عقدة كاسيوتيك&quot;، والذي يعني في اللغة اليونانية في ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.2116,33.0779" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%B1%D8%A7%D8%B3%20%D9%83%D8%B3%D8%B1%D9%88%D9%86%20%E2%80%94%20Ras%20Kouroun%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%B1%D8%A7%D8%B3%20%D9%83%D8%B3%D8%B1%D9%88%D9%86%20%E2%80%94%20Ras%20Kouroun%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1734973.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="متحف بني سويف. متحف بني سويف يقع في مدينة بني سويف عاصمة المحافظة التي شهدت بعض الفترات الهامة من تاريخ مصر ولا تزال تحتفظ بالعديد من المواقع الأثرية الهامة مثل إهناسيا، ميدوم، الرقة، دشاشة، أبو صير الملق . افتتح المتحف عام 1997 يتكون من طابقين، يضم الأول منهما الآثار المصرية التي عثر عليها في المواقع الأثرية بالمحافظة ابتداء من عصور ما قبل التاريخ وعلى امتداد العصر الفرعوني وطوال العصرين اليوناني والروماني . أما الطابق الثاني فيشمل الآثار القبطية والإسلامية وبعض مقتنيات أسرة محمد علي . ومن أهم مقتنيات العصر الفرعوني مجموعة تماثيل لملوك وآلهة وأفراد ولوحات جنائزية وتوابيت آدمية وأواني للأحشاء أي أواني كانوبيه وتمائم . ومن العصرين اليوناني والروماني مجموعة تماثيل لأفراد وآلهة ولوحات جنائزية .">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.08418,31.101029" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A8%D9%86%D9%8A%20%D8%B3%D9%88%D9%8A%D9%81%20%E2%80%94%20Museum%20of%20Beni%20Suef%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A8%D9%86%D9%8A%20%D8%B3%D9%88%D9%8A%D9%81%20%E2%80%94%20Museum%20of%20Beni%20Suef%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q12238625.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12188703.html">مسجد السيدة حورية</a> <span class="near-km">1.4 كم</span></li><li><a href="Q249480.html">إهناسيا</a> <span class="near-km">16.3 كم</span></li><li><a href="Q12204786.html">جبل النور، بني سويف</a> <span class="near-km">16.8 كم</span></li><li><a href="Q335383.html">أبو صير الملق</a> <span class="near-km">18.6 كم</span></li><li><a href="Q12212334.html">دير الميمون</a> <span class="near-km">19.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

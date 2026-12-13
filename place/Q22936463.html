@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="Iushenshen. يوشنشن بلدةٌ في مصر القديمة، تقع في إقليم نتروي في صعيد مصر. ورد ذكرها بضع مرات في المصادر المصرية القديمة. ووفقًا لكتاب «قوائم أسماء الأماكن في العصر الرعامسي»، كانت البلدة تقع جنوب كوبتوس. وعلى بُعد 25 كـم (16 ميل) جنوب كوبتوس، تقع البلدة الحديثة المعروفة باسم خزام، حيث عُثر على آثار قديمة، ويبدو من المحتمل أن خزام هي إيوشنشن القديمة. نُقّبت بالقرب من خزام عدة جبّانات، يعود تاريخ بعضها إلى العصر البداري، نحو عام 4000 ق.م. كما عُثر بالقرب من خزام على باب زائف خاص بالحاكم المحلي أوسر، وباب زائف آخر خاص بـالمشرف على مصر العليا تياوتي. ويعود تاريخ هذين الأثرين إلى أواخر المملكة المصرية القديمة تمامًا. ومن الواضح أن هذين المسؤولين رفيعي المقام دُفنا في هذا المكان، ويبدو أن عاصمة إقل">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.784167,32.766667" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=Iushenshen%20%E2%80%94%20Iushenshen%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=Iushenshen%20%E2%80%94%20Iushenshen%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q22936463.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q287716.html">المدامود</a> <span class="near-km">7.8 كم</span></li><li><a href="Q3517593.html">معبد مونتو</a> <span class="near-km">7.9 كم</span></li><li><a href="Q522862.html">معبد الكرنك</a> <span class="near-km">13.1 كم</span></li><li><a href="Q13218762.html">المتحف المفتوح بالكرنك</a> <span class="near-km">13.1 كم</span></li><li><a href="Q3775633.html">قاعة الأعمدة الكبرى</a> <span class="near-km">13.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

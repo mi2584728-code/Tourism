@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="منخفض الفيوم. منخفض الفيوم منخفض عميق يقع جنوب غرب دلتا نهر النيل في مصر، وهو منخفض مأهول بالسكان، ويختلف عن بقية منخفضات الصحراء الغربية المصرية (الصحراء الليبية) في إنه يتصل بوادي النيل مباشرةً عن طريق بحر يوسف من خلال فتحة طبيعية تسمى فتحة اللاهون (الهوارة)، وتربته مكونه من طمي النيل مثل وادي النيل والدلتا، تبلغ مساحته 1700 كم²، في الجزء الشمالي تقع بحيرة قارون دون مستوى سطح البحر بنحو 45 متراً.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.453611111,30.580833333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%86%D8%AE%D9%81%D8%B6%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20Faiyum%20Oasis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%86%D8%AE%D9%81%D8%B6%20%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85%20%E2%80%94%20Faiyum%20Oasis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1399125.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q14218424.html">قصر البنات</a> <span class="near-km">9.6 كم</span></li><li><a href="Q11944146.html">قصر قارون</a> <span class="near-km">16.6 كم</span></li><li><a href="Q11944150.html">قصر الصاغة</a> <span class="near-km">18.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

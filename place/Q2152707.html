@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="جزيرة أجيليكا. أجيليكا (الإنجليزية: Agilkia)؛ هي جزيرة في خزان سد أسوان القديم على طول نهر النيل في جنوب مصر؛ وهي الموقع الحالي لمعبد فيلة بعد نقله من فيلة، بعد أن غمرته مياه الفيضان في عام 1902، تم تفكيك معبد فيلة ونقله إلى جزيرة أجيلكيا، كجزء من مشروع أوسع لليونسكو. اسم أجيليكا هو الاسم الذي تم اختياره لموقع الهبوط المخطط للمسبار الفضائي فيلة على مذنب 67P/تشوريوموف-جيراسيمنكو بواسطة مركبة روزيتا.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=24.0252109,32.8842688" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A3%D8%AC%D9%8A%D9%84%D9%8A%D9%83%D8%A7%20%E2%80%94%20Agilkia%20island%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A3%D8%AC%D9%8A%D9%84%D9%8A%D9%83%D8%A7%20%E2%80%94%20Agilkia%20island%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2152707.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q7833054.html">جوسق طريانوس</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1503673.html">معبد فيلة</a> <span class="near-km">0.1 كم</span></li><li><a href="Q97750772.html">متحف النيل الوثائقي</a> <span class="near-km">1.8 كم</span></li><li><a href="Q1419777.html">لوحة المجاعة</a> <span class="near-km">3.7 كم</span></li><li><a href="Q1476222.html">جزيرة سهيل</a> <span class="near-km">4.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="تمثال نهضة مصر. تمثال نهضة مصر تمثال كبير من حجر الجرانيت ، يعد رمزاً لمصر الحديثة وأهم أعمال الفنان المصري النحات محمود مختار على الإطلاق ، كما أن له دلالة خاصة في الإشارة للأحداث السياسية التي مرت بها مصر في تلك الفترة الهامة حيث كانت مصر تطالب بالاستقلال. و يعتبر من أعظم تماثيل العصر الحديث.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.0283,31.2159" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AA%D9%85%D8%AB%D8%A7%D9%84%20%D9%86%D9%87%D8%B6%D8%A9%20%D9%85%D8%B5%D8%B1%20%E2%80%94%20Renascence%20of%20Egypt%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AA%D9%85%D8%AB%D8%A7%D9%84%20%D9%86%D9%87%D8%B6%D8%A9%20%D9%85%D8%B5%D8%B1%20%E2%80%94%20Renascence%20of%20Egypt%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q6753132.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q124589403.html">النصب التذكاري لشهداء جامعة القاهرة</a> <span class="near-km">0.5 كم</span></li><li><a href="Q372088.html">متحف أحمد شوقي</a> <span class="near-km">0.8 كم</span></li><li><a href="Q4115728.html">متحف محمد محمود خليل وحرمه</a> <span class="near-km">0.9 كم</span></li><li><a href="Q7267034.html">متحف كلية طب قصر العيني</a> <span class="near-km">1.2 كم</span></li><li><a href="Q34509139.html">مسجد السلطان قايتباي</a> <span class="near-km">1.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

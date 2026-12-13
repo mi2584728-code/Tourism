@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كانوب. كانوب (باللغة القبطية: Ⲕⲁⲛⲱⲡⲟⲥ؛ وباليونانية: Κάνωπος)، وتُعرف أيضًا باسم كانوبوس (باليونانية: Κάνωβος)، مدينة ساحلية مصرية قديمة، تقع في دلتا النيل. يقع موقعها في الضواحي الشرقية لمدينة الإسكندرية الحديثة، على مسافة تقارب 25 كيلومتر (16 mi) من مركز المدينة. كانت كانوب تقع على الضفة الغربية عند مصب الفرع الغربي الأقصى للدلتا، المعروف باسم الفرع الكانوبي أو الهيراكليوني. وكانت تتبع الإقليم المصري السابع، المعروف باسم «مينلايتس»، ثم عُرف باسم «كانوبيتس» نسبة إليها. وكانت الميناء الرئيسي في مصر للتجارة اليونانية قبل تأسيس الإسكندرية، إلى جانب نقراطس ومدينة هرقليون. وتقع أطلالها بالقرب من مدينة أبو قير المصرية الحالية. تعرضت الأراضي المحيطة بكانوب لارتفاع مستويات سطح البحر والزلازل وأمواج ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.3,30.08333333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D8%A7%D9%86%D9%88%D8%A8%20%E2%80%94%20Canopus%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D8%A7%D9%86%D9%88%D8%A8%20%E2%80%94%20Canopus%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1145180.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1607758.html">مدينة هرقليون</a> <span class="near-km">1.7 كم</span></li><li><a href="Q12232992.html">قصر السلاملك</a> <span class="near-km">6.1 كم</span></li><li><a href="Q1350295.html">قصر المنتزه</a> <span class="near-km">6.5 كم</span></li><li><a href="Q12232986.html">قصر الحرملك</a> <span class="near-km">6.5 كم</span></li><li><a href="Q17130584.html">كنيسة القديسين</a> <span class="near-km">9.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

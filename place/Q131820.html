@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="هرم ساحورع. هرم ساحورع هو أول هرم يُبنى في مجمع مقابر أبو صير في مصر. شُيد الهرم لساحورع، الفرعون الثاني من الأسرة الخامسة حوالي 2480 ق.م. هرم ساحورع هو جزء من مُجمع جنائزي كبير يضُمّ معبد على ضِفّة بحيرة أبو صير، وممر من هذا المعبد إلى معبد آخر مرتفع يقع في مقابل الهرم الرئيسي وهرم مصلى روحي لروح الكا الخاصة بالملك. عُرفَ المجمع في المصرية القديمة بـ «شروق روح البا لساحورع» Ḫˁj-b3 S3ḥ.w Rˁ. نُقِبَ عن المُجمع الهرمي لساحورع بشكل مُوسع في بدايات القرن العشرين على يد لودفيج بورشاردت ويُدرَج الآن على أنه علامة بارزة في العمارة المصرية القديمة، تُصطلح طبقات الهرم بالدرجات والتي بقست أساسية ولم تُغير في تصاميم الأهرامات حتى نهاية عهد الأسرة السادسة (بعد 300 عام). زُرْكَشٌ الوادي والمعابد المرتفعة">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.897777777,31.203333333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%87%D8%B1%D9%85%20%D8%B3%D8%A7%D8%AD%D9%88%D8%B1%D8%B9%20%E2%80%94%20Pyramid%20of%20Sahure%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%87%D8%B1%D9%85%20%D8%B3%D8%A7%D8%AD%D9%88%D8%B1%D8%B9%20%E2%80%94%20Pyramid%20of%20Sahure%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q131820.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q336098.html">أبو صير، الجيزة</a> <span class="near-km">0.2 كم</span></li><li><a href="Q1070133.html">هرم خنت كاوس الثانية</a> <span class="near-km">0.4 كم</span></li><li><a href="Q2038886.html">أبو غراب</a> <span class="near-km">1.1 كم</span></li><li><a href="Q1555589.html">مصطبة حيسي رع</a> <span class="near-km">2.2 كم</span></li><li><a href="Q1907814.html">مصطبة تي</a> <span class="near-km">2.4 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

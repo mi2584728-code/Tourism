@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="السميرة. قصر السميرة أو السميرة هو حصن روماني قديم، يبعد حوالي 43 كم شمال مدينة الخارجة و2.5 كم جنوب حصن قصر الجب. يُعتقد أن قصر السميرة وقصر الجب كانا يتبعان المستوطنة المحيطة بهما والتي لم يتبق منها سوى بقايا قطع فخارية متناثرة. تقع السميرة على أرض منبسطة على الطريق الصحراوي القديم بين أسيوط وواحة الداخلة، أو ما يُعرف باسم درب الأربعين، عند النقطة التي يليها منخفض الخارجة عبر ممر راميا. يحتوي الحصن المبني من الطوب اللبن، والذي تبلغ مساحته 14 م² وارتفاعها 7 م، على عدة غرف، انهارت جميعها في وقت لاحق. تميزت زوايا المبنى بأبراج دائرية مدعمة، وكانت مداخل الحصن في وسط الجدران الجنوبية والشمالية. تقع المستوطنة، التي اكتُشف مؤخراً أنها كبيرة ومعقدة، على الجانب الجنوبي من الحصن وربما كانت ذات يوم م">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.796030555,30.623830555" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%85%D9%8A%D8%B1%D8%A9%20%E2%80%94%20el-Sumeira%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D8%B3%D9%85%D9%8A%D8%B1%D8%A9%20%E2%80%94%20el-Sumeira%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q14221094.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q14218433.html">قصر الجب</a> <span class="near-km">3.4 كم</span></li><li><a href="Q14218435.html">قصر اللبخة</a> <span class="near-km">11.3 كم</span></li><li><a href="Q14223983.html">أم الدبادب</a> <span class="near-km">21.5 كم</span></li><li><a href="Q14218441.html">قصر الضباشية</a> <span class="near-km">23.0 كم</span></li><li><a href="Q14207594.html">دير المنيرة</a> <span class="near-km">24.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

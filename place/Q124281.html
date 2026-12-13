@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="أنتينوبوليس. أنطينوبوليس ((الإغريقية: Ἀντινόου πόλις)؛ (القبطية: ⲁⲛⲧⲓⲛⲱⲟⲩ)) هي مدينة شُيِّدت بواسطة الإمبراطور الروماني هادريان لأنه كان مغرم بالحضارة اليونانية القديمة وأراد تأسيس مركز جديد في صعيد مصر لنشر الحضارة الهيلينية بها، وكانت المدينة توجد على الضفة الشرقية لنهر النيل جنوب ملوي بالمنيا وتعرف حاليًا بموقع الشيخ عبادة، وقد تأسست عام 130 ميلاديًا نسبة إلى أنطينوس أحد أفراد حاشية الإمبراطور هادريان وكان مصاحبًا له أثناء رحلته إلى مصر وغرق هناك وتخليدًا لذكراه أسس هادريان هذه المدينة اليونانية على اسمه وأصبح فيما بعد معبودًا للمدينة باسم أوزير أنتينوس &quot;osir antinous&quot;، واختار هادريان السكان الإغريق الموجودين في مصر وكان أغلبهم من مدينة بطلمية والفيوم والمحاربين القدامى. وقسمت ا">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=27.8075,30.872777777" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A3%D9%86%D8%AA%D9%8A%D9%86%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3%20%E2%80%94%20Antino%C3%B6polis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A3%D9%86%D8%AA%D9%8A%D9%86%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3%20%E2%80%94%20Antino%C3%B6polis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q124281.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1157646.html">دير البرشا</a> <span class="near-km">6.7 كم</span></li><li><a href="Q732908.html">الأشمونين</a> <span class="near-km">8.0 كم</span></li><li><a href="Q16740836.html">متحف ملوي</a> <span class="near-km">8.5 كم</span></li><li><a href="Q131592849.html">قصر عبد المجيد باشا</a> <span class="near-km">8.8 كم</span></li><li><a href="Q131592848.html">قصر فورتنيه</a> <span class="near-km">10.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

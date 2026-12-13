@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كاينبوليس ، مصر. كاينبوليس (الإغريقية: Καινὴ πόλις)، تسمى أيضًا كايني أو كين (Καινή)، كانت مدينة في مصر القديمة جنوب مدينة أخميم في طيبة. كانت تقع على الضفة الشرقية لنهر النيل، علي بعد مسافة 2 ميل (3.2 كيلومتر) شمال غرب مدينة قفط. ذكر هيرودوت مدينة نيابوليس (Νέη πόλις)، بالقرب من أخميم في صعيد مصر، والتي من الممكن أن تكون هي نفسها مدينة كينيبوليس. سميت المدينة لاحقًا باسم ماكسيميانوبوليس Maximianopolis (Μαξιμιανοῦ Πόλις). يقع موقعها الحالي بالقرب من قنا الحديثة. طبقا لـ قائمة الرتب و الوظائف كانت هذه المدينة هي محطة الجناح الثالث للجمال ( Ala III Dromedariorum ) (وحدة رومانية تتكون من دروميداري.)">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.16006,32.71873" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D8%A7%D9%8A%D9%86%D8%A8%D9%88%D9%84%D9%8A%D8%B3%20%D8%8C%20%D9%85%D8%B5%D8%B1%20%E2%80%94%20Kainepolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D8%A7%D9%8A%D9%86%D8%A8%D9%88%D9%84%D9%8A%D8%B3%20%D8%8C%20%D9%85%D8%B5%D8%B1%20%E2%80%94%20Kainepolis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q60792091.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q735254.html">مجمع معابد دندرة</a> <span class="near-km">5.3 كم</span></li><li><a href="Q29019.html">دندرة</a> <span class="near-km">5.3 كم</span></li><li><a href="Q805157.html">دير البلص</a> <span class="near-km">16.6 كم</span></li><li><a href="Q935454.html">قفط</a> <span class="near-km">20.3 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

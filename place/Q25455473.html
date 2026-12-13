@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قصر الصفا (الإسكندرية). قصر الصفا أو قصر الأمير محمد علي بالإسكندرية أو قصر الأمير محمد علي بزيزينيا هو فصر يقع على ربوة عالية مُطلة على البحر المتوسط بالإسكندرية. يطل القصر على حديقة خلابة ويبدو في هيئته كأنه منارة البحر أو حارسه الأمين. بُني القصر عام ١٨٨٧، بمنطقة رمل الإسكندرية بمنطقة زيزينيا، فالحي الراقي كان مركزًا ومقصدًا للصفوة - ومن هنا الاسم- حيث تنافسوا في تأسيس قصورهم وسراياهم فيه، خاصة في زمن الأسرة العلوية، ويعد قصر الصفا أبرزها وهو أحد القصور الرئيسية بمدينة الإسكندرية، وهو مُعد لاستقبال ضيوف الرئاسة أو كبار الوزراء ورجال الدولة أثناء وجودهم في الإسكندرية. بناه الكونت اليوناني &quot;إستيفان زيزينيا&quot; والذي كان يعمل بتجارة القطن بجانب كونه قنصل بلجيكا بمصر. سُميت المنطقة لاح">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.243894,29.964408" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B5%D9%81%D8%A7%20(%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9)%20%E2%80%94%20As-Safa%20palace%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B5%D9%81%D8%A7%20(%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9)%20%E2%80%94%20As-Safa%20palace%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q25455473.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1323293.html">متحف المجوهرات الملكية</a> <span class="near-km">0.4 كم</span></li><li><a href="Q120786220.html">مسجد أحمد يحيى (الإسكندرية)</a> <span class="near-km">0.4 كم</span></li><li><a href="Q12239098.html">مجمع متاحف محمود سعيد</a> <span class="near-km">0.4 كم</span></li><li><a href="Q6862876.html">مقابر مصطفى كامل</a> <span class="near-km">2.2 كم</span></li><li><a href="Q6856901.html">مسجد سيدي بشر</a> <span class="near-km">2.8 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

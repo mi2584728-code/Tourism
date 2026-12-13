@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="النهر الأخضر. حديقة النهر الأخضر (الإنجليزية: Green River Park)، ويُشار إليها أيضًا باسم كابيتال بارك (الإنجليزية: Capital Park)، هي سلسلة شبيهة بالنهر من المتنزهات الحضرية الواقعة في قلب العاصمة الجديدة في مصر. عند الانتهاء بالكامل، من المخطط أن تمتد لأكثر من 35 كيلومترًا وتغطي مساحة إجمالية قدرها 6200 فدان (نحو 2509 هكتارًا)، ما يجعلها من أكبر الحدائق الحضرية في العالم ويقارنها البعض بستة أضعاف مساحة سنترال بارك في مدينة نيويورك.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.013889,31.656389" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%86%D9%87%D8%B1%20%D8%A7%D9%84%D8%A3%D8%AE%D8%B6%D8%B1%20%E2%80%94%20Green%20River%20Park%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%86%D9%87%D8%B1%20%D8%A7%D9%84%D8%A3%D8%AE%D8%B6%D8%B1%20%E2%80%94%20Green%20River%20Park%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q104521695.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q47491047.html">مسجد الفتاح العليم</a> <span class="near-km">5.2 كم</span></li><li><a href="Q107120932.html">مركز مصر الثقافي الإسلامي</a> <span class="near-km">9.5 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 45. المقبرة رقم 45 والمعروفة علمياً بالرمز KV45 تقع في وادي الملوك في مصر، وهي مقبرة وسرحات الحامل للقب المشرف على حقول آمون وهو يعود لعهد الأسرة الثامنة عشرة. أعيد استخدام المقبرة في عهد الأسرة الثانية والعشرين من قبل حارس بيت آمون المسمى ميريسخونس. وهذه المقبرة هي واحدة من أربع مقابر على الأقل دفن فيها موظفون كبار في الدولة و ليس ملوكاً، والمقابر الأخرى هي: المقبرة 36: مايحربري - ابن الحضانة الملكية و حامل المروحة على يمين الملك - من عهد تحتمس الرابع.) المقبرة 46: يويا و تويا - والدا الملكة تيي زوجة الملك أمنحتب الثالث. المقبرة 48: الوزير أمنمؤبت المسمى بايري وله مقبرة أخرى في منطقة شيخ عبد القرنة تحت رمز (TT29) - من عهد أمنحتب الثاني و تحتمس الرابع).">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.740280555,32.603061111" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2045%20%E2%80%94%20KV45%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2045%20%E2%80%94%20KV45%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q662744.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q591894.html">مقبرة 4</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1719159.html">مقبرة 46</a> <span class="near-km">0.1 كم</span></li><li><a href="Q133423.html">وادي الملوك</a> <span class="near-km">0.1 كم</span></li><li><a href="Q589651.html">مقبرة 3</a> <span class="near-km">0.1 كم</span></li><li><a href="Q646967.html">مقبرة 65</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

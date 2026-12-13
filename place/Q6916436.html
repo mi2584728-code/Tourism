@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مجموعة محمد بك أبو الذهب. مسجد ومدرسة وتكية محمد بك أبو الذهب أو مجمع أبو الذهب يقع هذا المسجد تجاه الجامع الأزهر، شرع في إنشائه الأمير محمد أبو الدهب منذ عام 1187هـ/1773م وحتى عام 1188هـ/1774م، وكان أبو الذهب تابعا لعلى بك الكبير أحد أمراء مصر، اشتراه سنة 1175هـ/1761م وقلده الإمارة وعرف بأبى الذهب لأنه لما ارتدى الخلعة بالقلعة صار ينثر الذهب على الفقراء في طريقه إلى منزله، وعظم شأنه في وقت قصير إلى أن انفرد بإمارة مصر.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.045933,31.261841" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%83%20%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%20%E2%80%94%20Muhammad%20Bek%20Abu%20El%20Dahab%20Complex%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%83%20%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%20%E2%80%94%20Muhammad%20Bek%20Abu%20El%20Dahab%20Complex%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q6916436.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q312342.html">الجامع الأزهر</a> <span class="near-km">0.1 كم</span></li><li><a href="Q12204278.html">مدرسة العيني</a> <span class="near-km">0.2 كم</span></li><li><a href="Q6743467.html">مجموعة السلطان الأشرف الغوري</a> <span class="near-km">0.2 كم</span></li><li><a href="Q2279688.html">مسجد الإمام الحسين بالقاهرة</a> <span class="near-km">0.2 كم</span></li><li><a href="Q12241647.html">مدرسة السلطان الأشرف برسباى</a> <span class="near-km">0.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

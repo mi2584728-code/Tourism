@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقبرة 63. مقبرة 63 وتعرف عالميا باسم KV63، هي أحدث المقابر المكتشفة بوادي الملوك بمصر، وساد الاعتقاد عند اكتشافها عام 2005 بأنها مقبرة ملكية بيد أن الدراسات التالية ترجح أنها مجرد حجرة لتخزين الأدوات اللازمة لعملية التحنيط.واحتوت المقبرة على سبعة توابيت فتحت جميعها ولم يوجد بها سوى مواد للتحنيط، كما وجدت جرار للتخزين عثر بداخلها على أملاح وكتان وقطع من الفخار المهشم وكلها مواد تستخدم في التحنيط والمراسم الجنائزية. كما عثر على آثار لأختام فوق قطع من الطوب الطفلي داخل المقبرة تحمل المقطع با أتن وهو جزء من اسم الميلاد للملكة عنخ إسن أمون زوجة توت عنخ أمون، ومن ثم فإن الجزء المقروء من الختم والتصميم المعماري الداخلي للمقبرة (إن جاز إطلاق هذا الوصف) وأسلوب النقش على التوابيت التي تم العثور عليها ">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=25.740153,32.6015246" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2063%20%E2%80%94%20KV63%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2063%20%E2%80%94%20KV63%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1109560.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q576793.html">مقبرة 10</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1520987.html">مقبرة 9</a> <span class="near-km">0.0 كم</span></li><li><a href="Q835309.html">مقبرة 62</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1499244.html">مقبرة 6</a> <span class="near-km">0.1 كم</span></li><li><a href="Q1051476.html">مقبرة 7</a> <span class="near-km">0.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="كيليا. كانت كيليا (&quot;الخلايا&quot;)، التي يشار إليها باسم &quot;الصحراء الداخلية&quot;، جماعة رهبانية مسيحية مصرية من القرن الرابع منتشرة على مساحة عدة كيلومترات مربعة في صحراء نيتريا على بعد 40 ميلاً جنوب الإسكندرية. كانت واحدة من ثلاثة مراكز للنشاط الرهباني في المنطقة، إلى جانب نيتريا وسيتيس (وادي النطرون). يُطلق عليها اسم المنى باللغة العربية وكانت مأهولة بالسكان حتى القرن التاسع. المواقع الأثرية فقط تبقى هناك اليوم.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.776003,30.368868" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%83%D9%8A%D9%84%D9%8A%D8%A7%20%E2%80%94%20Kellia%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%83%D9%8A%D9%84%D9%8A%D8%A7%20%E2%80%94%20Kellia%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1738281.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q48813242.html">كوم فيرين</a> <span class="near-km">15.1 كم</span></li><li><a href="Q5625155.html">جينيكوبوليس</a> <span class="near-km">22.2 كم</span></li><li><a href="Q8048107.html">كوم الحصن</a> <span class="near-km">22.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

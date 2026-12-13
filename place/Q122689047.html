@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="متحف ركن فاروق. متحف ركن فاروق أو استراحة فاروق الملكية يقع بحلوان على بعد 30 كم من القاهرة، وتبلغ المساحة الكلية للمبنى والحديقة حوالي 11600 متر مربع، وقد تم بناء المتحف بين عامي (1941م-1942م)، وافتتحه الملك فاروق في الخامس من سبتمبر عام 1942م. عرف ركن فاروق في السابق بأنه استراحة شتوية للملك فاروق، والذي تحول بدوره إلى متحف تاريخي يضم جانبا من مقتنيات الأسرة العلوية في مصر.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.84705,31.29483" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%B1%D9%83%D9%86%20%D9%81%D8%A7%D8%B1%D9%88%D9%82%20%E2%80%94%20Farouk%20Corner%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%B1%D9%83%D9%86%20%D9%81%D8%A7%D8%B1%D9%88%D9%82%20%E2%80%94%20Farouk%20Corner%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q122689047.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q10520646.html">مقبرة حلوان</a> <span class="near-km">2.5 كم</span></li><li><a href="Q122734394.html">قصر الوالدة باشا</a> <span class="near-km">2.5 كم</span></li><li><a href="Q123121498.html">المدرسة الثانوية الفنية التجارية بنات بحلوان</a> <span class="near-km">2.9 كم</span></li><li><a href="Q13635773.html">متحف الشمع في حلوان</a> <span class="near-km">3.3 كم</span></li><li><a href="Q122794229.html">مسرح حلوان</a> <span class="near-km">3.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

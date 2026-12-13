@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="مقابر كوم الشقافة. مقابر كوم الشقافة موقع أثري تاريخي يقع في الإسكندرية، في منطقة كوم الشقافة جنوب حي مينا البصل، وتعدّ من أهم مقابر المدينة، وتعتبر واحدة من عجائب الدنيا السبع في العصور الوسطى. تتكون المقبرة من سلسلة من المقابر والتماثيل والبقايا الأثرية الإسكندرانية لعبادة الجنائز الفرعونية، وبسبب الفترة الزمنية حينها، فإن العديد من سمات سراديب الموتى في كوم الشقافة تجمع النقاط الثقافية الرومانية واليونانية والمصرية. بعض التماثيل كانت تُصنع بالأساليب المصرية، ولكن تحمل الأساليب الرومانية بالملابس وأسلوب الشعر، في حين أن ميزات أخرى كانت تشترك في أسلوب مماثل. وهناك درج دائري في منتصفها، يؤدي إلى المقابر التي تم حفرها داخل الصخرة خلال عصر الأباطرة الأنطونيين (القرن الثاني الميلادي)، و كان يُس">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=31.186944,29.904722" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A7%D8%A8%D8%B1%20%D9%83%D9%88%D9%85%20%D8%A7%D9%84%D8%B4%D9%82%D8%A7%D9%81%D8%A9%20%E2%80%94%20Catacombs%20of%20Kom%20el%20Shoqafa%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A7%D8%A8%D8%B1%20%D9%83%D9%88%D9%85%20%D8%A7%D9%84%D8%B4%D9%82%D8%A7%D9%81%D8%A9%20%E2%80%94%20Catacombs%20of%20Kom%20el%20Shoqafa%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q2671839.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12204272.html">مسجد العطارين</a> <span class="near-km">0.7 كم</span></li><li><a href="Q12236559.html">كوم الدكة</a> <span class="near-km">0.9 كم</span></li><li><a href="Q12204300.html">جامع النبي دانيال</a> <span class="near-km">0.9 كم</span></li><li><a href="Q16119095.html">قصر البارون منشا</a> <span class="near-km">1.0 كم</span></li><li><a href="Q16327758.html">متحف قسطنطين كفافيس</a> <span class="near-km">1.2 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

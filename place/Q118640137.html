@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="قصر الأمير يوسف كمال. قصر الأمير يوسف كمال هو قصر يقع على ضفاف نهر النيل بمدينة نجع حمادي، محافظة قنا، مصر تم انشائه في عام 1908 من قبل الأمير يوسف كمال، أشرف على بنائه أنطونيو لاشياك الملقب بمهندس السرايات الخديوية. وتم بناؤه علي مساحة 10 أفدنة، اقتطعت منها الإدارات الحكومية بعد سنوات عدة أقسام. تم تسجيل القصر كأثر إسلامى عام 1988.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.051043,32.244245" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%83%D9%85%D8%A7%D9%84%20%E2%80%94%20Palace%20of%20prince%20Yusuf%20Kamal%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%83%D9%85%D8%A7%D9%84%20%E2%80%94%20Palace%20of%20prince%20Yusuf%20Kamal%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q118640137.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1227091.html">هو</a> <span class="near-km">5.5 كم</span></li><li><a href="Q12204370.html">مسجد شيخ العرب همام</a> <span class="near-km">8.4 كم</span></li><li><a href="Q6109927.html">جبل الطارف</a> <span class="near-km">9.1 كم</span></li><li><a href="Q304670.html">العبادية , مصر</a> <span class="near-km">14.7 كم</span></li><li><a href="Q139895168.html">متحف قناطر نجع حمادي</a> <span class="near-km">15.1 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

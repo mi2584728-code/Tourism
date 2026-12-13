@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="ثينيس. ثينيس أو طين (باليونانية: Θίνις Thinis، Θίς This؛ وبالمصرية: تجِنو؛ القبطية: Ⲧⲓⲛ) كانت عاصمة مصر العليا قبل توحيد مصر. ولا يزال موقع ثينيس غير مكتشف، إلا أنها موثقة جيدًا في كتابات المؤلفين القدماء، ومنهم المؤرخ الكلاسيكي مانيتون، الذي يذكرها مركزًا لكونفدرالية ثينيس، وهو اتحاد قبلي كان زعيمه مينا (أو نعرمر)، الذي وحّد مصر وأصبح أول فرعون. وبدأت أهمية ثينيس تتراجع بشدة عندما نُقلت العاصمة إلى ممفيس، التي اعتُقد أنها أول عاصمة حقيقية ومستقرة بعد توحيد مصر على يد مينا. وقد ضمن موقع ثينيس على الحدود بين سلالتي هيراكلوبوليس وطيبة المتنافستين خلال الفترة الانتقالية الأولى، وقربها من بعض الواحات ذات الأهمية العسكرية المحتملة، استمرار قدر من أهميتها خلال الدولة القديمة والدولة الحديثة. ولم ي">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=26.333333333,31.9" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D8%AB%D9%8A%D9%86%D9%8A%D8%B3%20%E2%80%94%20Thinis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%AB%D9%8A%D9%86%D9%8A%D8%B3%20%E2%80%94%20Thinis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1153959.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q749187.html">جرجا</a> <span class="near-km">1.0 كم</span></li><li><a href="Q803982.html">بيت خلاف</a> <span class="near-km">11.1 كم</span></li><li><a href="Q7505051.html">شونه الزبيب</a> <span class="near-km">16.0 كم</span></li><li><a href="Q192268.html">أبيدوس</a> <span class="near-km">16.6 كم</span></li><li><a href="Q2033435.html">أوزيريون</a> <span class="near-km">16.7 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

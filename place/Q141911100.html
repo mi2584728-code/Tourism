@@ -33,10 +33,31 @@
   <p><button class="btn speak" type="button" data-speak="متحف آدم حنين. يُعد متحف آدم حنين مبادرة أنشأها الفنان المصري آدم حنين بتمويل ذاتي، وأقام من خلالها متحفًا خاصًا يضم جانبًا من أعماله الفنية التي أنجزها خلال مسيرته الفنية. ويضم المتحف مجموعة من الأعمال الفنية المتنوعة في أشكالها وخاماتها ورؤيتها البصرية.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=29.971713269,31.175849097" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A2%D8%AF%D9%85%20%D8%AD%D9%86%D9%8A%D9%86%20%E2%80%94%20Adam%20Haneen%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%A2%D8%AF%D9%85%20%D8%AD%D9%86%D9%8A%D9%86%20%E2%80%94%20Adam%20Haneen%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q141911100.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q130958.html">أبو الهول</a> <span class="near-km">3.7 كم</span></li><li><a href="Q45687.html">لوحة أبي الهول</a> <span class="near-km">3.7 كم</span></li><li><a href="Q22689513.html">متحف طه حسين</a> <span class="near-km">3.8 كم</span></li><li><a href="Q587347.html">هرم G1-b</a> <span class="near-km">3.9 كم</span></li><li><a href="Q838479.html">هرم خنتكاوس الأولى</a> <span class="near-km">3.9 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {

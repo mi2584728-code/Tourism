@@ -34,10 +34,31 @@ derivative work: JMCC1 · CC BY 2.0 · Wikimedia Commons</p></figure>
   <p><button class="btn speak" type="button" data-speak="لوحة الملكة تتي شري. لوحة الملكة تتي شري هي لوحة تبرع من الحجر الجيري أقامها الفرعون أحمس الأول، مؤسس الأسرة الثامنة عشرة في مصر. وتقع اللوحة ضمن بناء مجمعه الجنائزي الذي ضم نصبًا تذكاريًا لجدته الملكة تتي شيري، الزوجة الملكية العظيمة لسناختن رع، وجدة كل من أحمس وزوجته الرئيسية أحمس نفرتاري.">اقرا الوصف بصوت عالي</button></p>
   
   <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=30.047778,31.233333" target="_blank" rel="noopener noreferrer">افتح المكان على خرائط جوجل</a></p>
+  <p class="place-share">
+    <a class="btn-ghost" href="https://wa.me/?text=%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D8%A9%20%D8%AA%D8%AA%D9%8A%20%D8%B4%D8%B1%D9%8A%20%E2%80%94%20Stela%20of%20Queen%20Tetisheri%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
+    <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D8%A9%20%D8%AA%D8%AA%D9%8A%20%D8%B4%D8%B1%D9%8A%20%E2%80%94%20Stela%20of%20Queen%20Tetisheri%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q7606969.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
+    <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+  </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q201219.html">المتحف المصري</a> <span class="near-km">0.0 كم</span></li><li><a href="Q25454722.html">قصر شامبليون</a> <span class="near-km">0.4 كم</span></li><li><a href="Q85.html">القاهرة</a> <span class="near-km">0.4 كم</span></li><li><a href="Q25452804.html">مسجد عمر مكرم</a> <span class="near-km">0.5 كم</span></li><li><a href="Q5310643.html">قصر الدوبارة</a> <span class="near-km">0.6 كم</span></li></ul></section>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
+/* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+const copyButton = document.getElementById('copyPlace');
+if (copyButton) {
+  copyButton.addEventListener('click', function () {
+    const text = document.title + ' — ' + location.href;
+    navigator.clipboard.writeText(text).then(function () {
+      copyButton.textContent = 'اتنسخ';
+      setTimeout(function () {
+        copyButton.textContent = 'انسخ اللينك';
+      }, 2000);
+    }).catch(function () {
+      window.prompt('انسخ اللينك:', location.href);
+    });
+  });
+}
+
 /* الوصف الصوتي (٨٤): بنستخدم صوت المتصفح العربي لو موجود، من غير أي ملف صوتي خارجي. */
 document.querySelectorAll('[data-speak]').forEach(function (button) {
   button.addEventListener('click', function () {
