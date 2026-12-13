@@ -55,11 +55,17 @@
       <a href="#d5">٥ أيام</a>
       <a href="#d7">٧ أيام</a>
     </nav>
+
+    <div class="budget-filter">
+      <label for="budgetInput">ميزانيتك للرحلة (بالجنيه)</label>
+      <input id="budgetInput" type="number" inputmode="numeric" min="0" step="500" placeholder="مثال: ٦٠٠٠">
+      <p class="budget-hint">اكتب رقم، ونقولك أي رحلة تدخل في ميزانيتك. الأرقام تقديرية وبتتغيّر مع الموسم.</p>
+    </div>
   </div>
 </section>
 
 <main class="wrap trip-wrap" id="main">
-  <article class="trip-doc" id="d3">
+  <article class="trip-doc" id="d3" data-total="3200">
   <div class="trip-doc-head">
     <p class="kicker">رحلة ٣ أيام</p>
     <h2>القاهرة والجيزة: أول مرة تشوف مصر</h2>
@@ -99,7 +105,7 @@
   </div>
   <p class="trip-place-links">صفحات المعالم اللي في الرحلة: <a href="place/Q37200.html">الهرم الأكبر</a> · <a href="place/Q130958.html">أبو الهول</a> · <a href="place/Q192418.html">هرم زوسر</a> · <a href="place/Q192134.html">سقارة</a> · <a href="place/Q201219.html">المتحف المصري</a> · <a href="place/Q312342.html">الجامع الأزهر</a></p>
 </article>
-  <article class="trip-doc" id="d5">
+  <article class="trip-doc" id="d5" data-total="5400">
   <div class="trip-doc-head">
     <p class="kicker">رحلة ٥ أيام</p>
     <h2>القاهرة والأقصر: الآثار الكبيرة</h2>
@@ -147,7 +153,7 @@
   </div>
   <p class="trip-place-links">صفحات المعالم اللي في الرحلة: <a href="place/Q201219.html">المتحف المصري</a> · <a href="place/Q319841.html">معبد الأقصر</a> · <a href="place/Q522862.html">معبد الكرنك</a> · <a href="place/Q932622.html">مدينة هابو</a></p>
 </article>
-  <article class="trip-doc" id="d7">
+  <article class="trip-doc" id="d7" data-total="8200">
   <div class="trip-doc-head">
     <p class="kicker">رحلة ٧ أيام</p>
     <h2>من القاهرة لأبو سمبل: الرحلة الكاملة</h2>
@@ -310,6 +316,50 @@
 <script>
 /* نسخة نصية بلينك (٨٣٦): ?plain=1 بتفتح الصفحة نص بس — تنفع تتبعت لحد على نت بطيء. */
 if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }
+</script>
+<script>
+/* ميزانية محدودة (٨١١): بنقارن رقم الزائر بإجمالي كل رحلة (data-total على كل مقال)
+   وبنكتب تحت عنوان الرحلة إما «يدخل في ميزانيتك» أو الفرق بالجنيه. */
+(function () {
+  var input = document.getElementById('budgetInput');
+  if (!input) return;
+  var trips = document.querySelectorAll('.trip-doc[data-total]');
+
+  /* الأرقام الهندية (٦٠٠٠) بنحوّلها لأرقام عادية عشان نقدر نقارن. */
+  function toLatin(text) {
+    return String(text).replace(/[\u0660-\u0669]/g, function (d) {
+      return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    });
+  }
+
+  /* رقم بالفاصلة العربية للآلاف: ١٢٠٠ → ١٬٢٠٠. */
+  function arabicNumber(n) {
+    var digits = String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+  }
+
+  trips.forEach(function (trip) {
+    var badge = document.createElement('p');
+    badge.className = 'budget-badge';
+    badge.hidden = true;
+    trip.querySelector('.trip-doc-head').appendChild(badge);
+  });
+
+  input.addEventListener('input', function () {
+    var budget = Number(toLatin(input.value).replace(/[^0-9]/g, ''));
+    trips.forEach(function (trip) {
+      var badge = trip.querySelector('.budget-badge');
+      if (!budget) { badge.hidden = true; trip.classList.remove('over-budget'); return; }
+      var total = Number(trip.getAttribute('data-total'));
+      var fits = budget >= total;
+      badge.hidden = false;
+      badge.textContent = fits
+        ? 'يدخل في ميزانيتك · فاضل ' + arabicNumber(budget - total) + ' ج'
+        : 'أعلى من ميزانيتك بـ ' + arabicNumber(total - budget) + ' ج';
+      trip.classList.toggle('over-budget', !fits);
+    });
+  });
+})();
 </script>
 </body>
 </html>
