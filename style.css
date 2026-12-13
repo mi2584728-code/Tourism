@@ -1108,10 +1108,54 @@ button {
 }
 
 .filters input[type="search"] { flex: 1 1 220px; }
-.check { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); min-height: 44px; }
+
+/* مربع الاختيار بشكل الموقع (ذهبي على أسود) بدل شكل المتصفح الافتراضي. */
+.check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid rgba(200, 162, 74, 0.55);
+  border-radius: 6px;
+  background: #17140f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.check input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.check input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #0d0b08;
+  font-size: calc(13px * var(--fs-scale));
+  line-height: 1;
+}
+
+.check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
 
 /* إحداثيات فندق الزائر (٥٩٤): بنلصقها من جوجل مابس ونرتّب المعالم بالأقرب. */
 .hotel-spot { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); }
+
+.hotel-spot select {
+  min-width: 190px;
+  min-height: 44px;
+  background: #17140f;
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: calc(13.5px * var(--fs-scale));
+}
 
 .hotel-spot input {
   width: 168px;
@@ -1123,6 +1167,32 @@ button {
   padding: 10px 12px;
   font-family: inherit;
   font-size: calc(13.5px * var(--fs-scale));
+}
+
+/* أدوات الخريطة: تكبير وتصغير ورجوع، ومفتاح بسيط تحتها. */
+.map-tools { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+
+.map-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  background: #17140f;
+  color: var(--cream);
+  font-size: calc(15px * var(--fs-scale));
+}
+
+.map-legend { margin: 8px 4px 0; font-size: calc(11.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.55); }
+
+/* أسماء أكبر التجمعات على الخريطة. */
+.map-label {
+  fill: rgba(246, 241, 232, 0.8);
+  font-family: inherit;
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: #100e0a;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .map-box {

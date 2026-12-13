@@ -46,7 +46,7 @@ const occasions = Array.from(new Set(allPlaces.reduce(function (all, place) {
 
 fillSelect(govSelect, governorates, 'كل المحافظات');
 fillSelect(typeSelect, types, 'كل الأنواع');
-fillSelect(occSelect, occasions, 'كل المناسبات');
+fillSelect(occSelect, occasions, 'كل الفئات');
 
 
 /* «قريب مني» (٢٤٦) والترتيب بالمسافة (٢٤٩).
@@ -152,6 +152,54 @@ function renderMap(list) {
       '<circle cx="' + x + '" cy="' + y + '" r="3.4"></circle></a>';
   }).join('');
   mapDots.innerHTML = dots;
+  renderMapLabels(list);
+}
+
+/* أسماء أكبر التجمعات (حسب المحافظة) على الخريطة، عشان الزائر يعرف
+   الدلتا من القاهرة من غير ما يدوس على كل نقطة. */
+function renderMapLabels(list) {
+  const box = document.getElementById('mapLabels');
+  if (!box) {
+    return;
+  }
+  const map = EGYPT_MAP;
+  const sx = map.width / (map.maxLng - map.minLng);
+  const sy = map.height / (map.maxLat - map.minLat);
+  const byGov = {};
+  list.forEach(function (place) {
+    if (!place.gov) {
+      return;
+    }
+    const row = byGov[place.gov] || (byGov[place.gov] = { count: 0, lat: 0, lng: 0 });
+    row.count += 1;
+    row.lat += place.lat;
+    row.lng += place.lng;
+  });
+  const top = Object.keys(byGov).map(function (gov) {
+    return { gov: gov, count: byGov[gov].count, lat: byGov[gov].lat / byGov[gov].count, lng: byGov[gov].lng / byGov[gov].count };
+  }).sort(function (a, b) {
+    return b.count - a.count;
+  }).slice(0, 6);
+
+  /* الأسماء بتتباعد فوق وتحت بالتبادل عشان التجمعات المتلزقة متغطيش بعضها. */
+  box.innerHTML = top.map(function (row, index) {
+    const x = ((row.lng - map.minLng) * sx).toFixed(1);
+    const y = ((map.maxLat - row.lat) * sy + (index % 2 === 0 ? -10 : 16)).toFixed(1);
+    return '<text class="map-label" x="' + x + '" y="' + y + '" text-anchor="middle">' + row.gov + '</text>';
+  }).join('');
+}
+
+/* تكبير وتصغير الخريطة بتغيير viewBox حوالين النص. */
+const MAP_BOX = { width: 600, height: 560, zoom: 1 };
+
+function applyMapZoom() {
+  const svg = document.getElementById('egyptMap');
+  if (!svg) {
+    return;
+  }
+  const w = MAP_BOX.width / MAP_BOX.zoom;
+  const h = MAP_BOX.height / MAP_BOX.zoom;
+  svg.setAttribute('viewBox', ((MAP_BOX.width - w) / 2) + ' ' + ((MAP_BOX.height - h) / 2) + ' ' + w + ' ' + h);
 }
 
 function update() {
@@ -231,6 +279,28 @@ saveData.addEventListener('change', function () {
   view.shown = PAGE_SIZE;
   update();
 });
+const zoomIn = document.getElementById('mapZoomIn');
+const zoomOut = document.getElementById('mapZoomOut');
+const zoomReset = document.getElementById('mapReset');
+if (zoomIn) {
+  zoomIn.addEventListener('click', function () {
+    MAP_BOX.zoom = Math.min(6, MAP_BOX.zoom * 1.5);
+    applyMapZoom();
+  });
+}
+if (zoomOut) {
+  zoomOut.addEventListener('click', function () {
+    MAP_BOX.zoom = Math.max(1, MAP_BOX.zoom / 1.5);
+    applyMapZoom();
+  });
+}
+if (zoomReset) {
+  zoomReset.addEventListener('click', function () {
+    MAP_BOX.zoom = 1;
+    applyMapZoom();
+  });
+}
+
 photoOnly.addEventListener('change', function () {
   view.photoOnly = photoOnly.checked;
   view.shown = PAGE_SIZE;
@@ -264,6 +334,9 @@ function parseSpot(text) {
 const hotelInput = document.getElementById('hotelSpot');
 const hotelButton = document.getElementById('hotelBtn');
 
+/* قايمة المحافظات بتتعبى بعد ما نعرف العناصر. */
+fillHotelAreas();
+
 function useHotelSpot(spot) {
   userSpot = spot;
   hotelMode = true;
@@ -272,8 +345,44 @@ function useHotelSpot(spot) {
   update();
 }
 
+/* الزائر مش عارف إحداثيات فندقه، فبنسأله المحافظة، وبنحسب مركز معالمها
+   من بياناتنا ونرتّب بالأقرب منه. الإحداثيات بتفضل جوه الكود. */
+function fillHotelAreas() {
+  if (!hotelInput || hotelInput.tagName !== 'SELECT') {
+    return;
+  }
+  const byGov = {};
+  allPlaces.forEach(function (place) {
+    if (!place.gov || !place.photo) {
+      return;
+    }
+    const row = byGov[place.gov] || (byGov[place.gov] = { count: 0, lat: 0, lng: 0 });
+    row.count += 1;
+    row.lat += place.lat;
+    row.lng += place.lng;
+  });
+  Object.keys(byGov).sort(function (a, b) {
+    return byGov[b].count - byGov[a].count;
+  }).forEach(function (gov) {
+    const row = byGov[gov];
+    const option = document.createElement('option');
+    option.value = (row.lat / row.count).toFixed(5) + ',' + (row.lng / row.count).toFixed(5);
+    option.textContent = gov;
+    hotelInput.appendChild(option);
+  });
+}
+
 if (hotelButton) {
   hotelButton.addEventListener('click', function () {
+    if (hotelInput && hotelInput.tagName === 'SELECT') {
+      if (!hotelInput.value) {
+        countText.textContent = 'اختار المحافظة اللي فيها فندقك من القايمة.';
+        return;
+      }
+      useHotelSpot(parseSpot(hotelInput.value));
+      hotelButton.textContent = 'الأقرب لفندقك';
+      return;
+    }
     const spot = parseSpot(hotelInput.value);
     if (!spot) {
       countText.textContent = 'اكتب إحداثيات الفندق بالشكل ده: 30.05, 31.23 (خط العرض الأول).';
