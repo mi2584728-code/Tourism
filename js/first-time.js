@@ -44,4 +44,9 @@
       updateCount(state);
     });
   });
+  // ٤) طباعة القايمة (٧٧٨): بنطبع الصفحة، وأنماط الطباعة بتشيل الزراير والتنقل.
+  var printButton = document.getElementById('printPack');
+  if (printButton) {
+    printButton.addEventListener('click', function () { window.print(); });
+  }
 })();
