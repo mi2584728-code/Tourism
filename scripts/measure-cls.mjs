@@ -8,9 +8,10 @@ const DEBUG_PORT = 9421;
 /* --3g بيمشي على شبكة 3G بطيئة (٤٠٠ ك.ب/ث و٤٠٠ms تأخير) عشان نشوف
    سرعة التحميل الحقيقية (٨٨٣). */
 const SLOW = process.argv.includes('--3g');
-/* --live بيقيس الموقع المنشور (Pages بيضغط gzip) بدل السيرفر المحلي اللي
-   مش بيضغط، فالأرقام المحلية بتطلع أسوأ من الحقيقة. */
-const LIVE = process.argv.includes('--live');
+/* الافتراضي: قياس الموقع المنشور (Pages بيضغط gzip) — ده الرقم اللي بيفرق.
+   --local-nogzip بيقيس سيرفر محلي مش بيضغط، وأرقامه أسوأ ٤-٥ مرات، فمش
+   بيمثل النشر. */
+const LIVE = !process.argv.includes('--local-nogzip');
 const BASE = LIVE ? 'https://mi2584728-code.github.io/Tourism/' : 'http://127.0.0.1:' + PORT + '/';
 const PAGES = ['index.html', 'places.html', 'trips.html', 'brief.html', 'place/Q1004589.html', 'gov/cairo.html'];
 
@@ -68,7 +69,14 @@ async function run() {
         }).observe({ type: 'layout-shift', buffered: true });
         new PerformanceObserver(function (list) {
           const entries = list.getEntries();
-          window.__lcp = entries[entries.length - 1].startTime;
+          const last = entries[entries.length - 1];
+      window.__lcp = last.startTime;
+      window.__lcpEl = last.element
+        ? last.element.tagName.toLowerCase() +
+          (typeof last.element.className === 'string' && last.element.className
+            ? '.' + last.element.className.split(' ')[0] : '') +
+          (last.element.currentSrc ? ' (' + last.element.currentSrc.split('/').slice(-1)[0] + ')' : '')
+        : 'نص';
         }).observe({ type: 'largest-contentful-paint', buffered: true });
       } catch (error) { /* متصفح قديم */ }`
   });
@@ -78,7 +86,7 @@ async function run() {
     /* على 3G بنستنى أطول عشان أكبر عنصر يترسم ويتقاس. */
     await sleep(SLOW ? 7000 : 3100);
     const result = await send('Runtime.evaluate', {
-      expression: 'JSON.stringify({ cls: Math.round(window.__cls * 1000) / 1000, lcp: Math.round(window.__lcp) })',
+      expression: 'JSON.stringify({ cls: Math.round(window.__cls * 1000) / 1000, lcp: Math.round(window.__lcp), el: window.__lcpEl || "نص" })',
       returnByValue: true
     });
     const values = JSON.parse(result.result.value);
@@ -86,9 +94,13 @@ async function run() {
     /* على 3G المهم إن الصفحة تبقى قابلة للقراءة في أقل من ٣ ثواني. */
     const slowVerdict = values.lcp <= 3000 ? '✓' : values.lcp <= 5000 ? '!' : '✗';
     console.log((SLOW ? slowVerdict : verdict) + ' ' + page + ' · CLS ' + values.cls +
-      ' · LCP ' + values.lcp + 'ms' + (SLOW ? ' (3G)' : ''));
+      ' · LCP ' + values.lcp + 'ms' + (SLOW ? ' (3G)' : '') + ' · أكبر عنصر: ' + values.el);
   }
   ws.close();
+}
+
+if (!LIVE) {
+  console.warn('تحذير: بتقيس سيرفر محلي مش بيضغط gzip — الأرقام دي أسوأ من الموقع الحقيقي.');
 }
 
 run().catch(function (error) {
