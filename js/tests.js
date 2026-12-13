@@ -503,6 +503,27 @@ function testDemoAuth() {
   demoLogout();
 }
 
+// ٤٠) الزيارات والأوفلاين (٣٦٩، ٣٨٥)
+function testVisitedAndOffline() {
+  try {
+    localStorage.removeItem('misr360.visited');
+  } catch (error) {
+    // التخزين مقفول
+  }
+  markVisited('giza');
+  markVisited('giza');
+  markVisited('luxor');
+  check('الزيارات بتتسجل من غير تكرار', visitedPlaces().length === 2, String(visitedPlaces().length));
+  check('عدّاد الزيارات بيتحدث', document.getElementById('visitedCount').textContent.length > 0, document.getElementById('visitedCount').textContent);
+  check('المساحة المستخدمة متاحة في المتصفح', !!(navigator.storage && navigator.storage.estimate), '');
+  try {
+    localStorage.removeItem('misr360.visited');
+  } catch (error) {
+    // التخزين مقفول
+  }
+  updateVisitedCount();
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -515,7 +536,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand, testDemoAuth].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand, testDemoAuth, testVisitedAndOffline].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

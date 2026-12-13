@@ -456,6 +456,13 @@ function buildScene(landmark) {
 /* فتح مكان. لو fade موجود، بنغطي الشاشة بستارة ونبدّل المشهد في النص،
    فالانتقال يبان ناعم بدل قطع مفاجئ. */
 function loadLandmark(id, options) {
+  /* تسجيل الزيارة (٣٦٩): كل مشهد بيفتح بيتحفظ في قايمة الزيارات. */
+  if (typeof markVisited === 'function') {
+    markVisited(id);
+    if (typeof updateVisitedCount === 'function') {
+      updateVisitedCount();
+    }
+  }
   const landmark = findLandmark(id) || LANDMARKS[0];
   if (!(options && options.fade)) {
     buildScene(landmark);
@@ -1019,6 +1026,10 @@ function setupMenu() {
       showOfflineStatus();
     }
 
+    if (action === 'visited') {
+      showVisited();
+    }
+
     if (action === 'clear') {
       if (window.confirm('هتمسح خطة الرحلة وآخر مكان زرته من الجهاز. تكمل؟')) {
         try {
@@ -1286,6 +1297,68 @@ function renderInfo() {
   document.getElementById('shareCardBtn').addEventListener('click', function () {
     sharePlaceCard(landmark);
   });
+}
+
+/* شارة «زرت X مكان» (٣٦٩) وتصدير القايمة (٣٧٢) */
+function visitedPlaces() {
+  try {
+    return JSON.parse(localStorage.getItem('misr360.visited') || '[]');
+  } catch (error) {
+    return [];
+  }
+}
+
+function markVisited(id) {
+  const list = visitedPlaces();
+  if (list.indexOf(id) === -1) {
+    list.push(id);
+    try {
+      localStorage.setItem('misr360.visited', JSON.stringify(list));
+    } catch (error) {
+      // التخزين مقفول
+    }
+  }
+  return list.length;
+}
+
+/* عرض الأماكن اللي اتزارت + تصديرها */
+function showVisited() {
+  const list = visitedPlaces();
+  if (list.length === 0) {
+    showToast('لسه مفيش أماكن اتزارت. افتح أي مشهد وهو هيتسجل.');
+    return;
+  }
+  exportVisited();
+}
+
+function updateVisitedCount() {
+  const box = document.getElementById('visitedCount');
+  if (box) {
+    box.textContent = arabicNumber(visitedPlaces().length);
+  }
+}
+
+function exportVisited() {
+  const list = visitedPlaces();
+  if (list.length === 0) {
+    showToast('لسه مفيش أماكن اتزارت.');
+    return;
+  }
+  const lines = list.map(function (id) {
+    const landmark = findLandmark(id);
+    return (landmark ? landmark.name : id) + ' — ' + location.origin + location.pathname + '#' + id;
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'misr360-visited.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
 /* النسخة المخصصة للعميل (١٧٦) */
@@ -1920,9 +1993,19 @@ function downloadForOffline(button) {
     return;
   }
   button.disabled = true;
-  button.textContent = 'بنحمّل…';
+  const files = OFFLINE_SHELL.concat(offlinePhotos());
+  /* تقدير الحجم قبل التحميل (٣٨٤): بنحسب عدد الصور × متوسط ١٢٠ كيلو،
+     وده تقدير مش رقم مؤكد، وبنقول للزائر كده. */
+  const estimate = Math.round((files.length * 120) / 1024);
+  button.textContent = 'بنحمّل… (تقديري ~' + arabicNumber(estimate) + ' ميجا)';
+  /* شريط تقدم (٣٨٣) */
+  const bar = document.getElementById('offlineBar');
+  if (bar) {
+    bar.hidden = false;
+    bar.value = 0;
+    bar.max = files.length;
+  }
   caches.open('misr360-v2').then(function (cache) {
-    const files = OFFLINE_SHELL.concat(offlinePhotos());
     let done = 0;
     let bytes = 0;
     return Promise.all(files.map(function (file) {
@@ -1937,6 +2020,9 @@ function downloadForOffline(button) {
       }).then(function (blob) {
         done++;
         bytes += blob ? blob.size : 0;
+        if (bar) {
+          bar.value = done;
+        }
       }).catch(function () {
         done++;
       });
@@ -1946,6 +2032,9 @@ function downloadForOffline(button) {
         : Math.round(bytes / 1024) + ' كيلو';
       button.textContent = 'حمّل للأوفلاين (' + size + ')';
       button.disabled = false;
+      if (bar) {
+        bar.hidden = true;
+      }
       showToast('اتحفظ ' + arabicNumber(done) + ' ملف (' + size + ') وتقدر تفتح الموقع من غير نت.');
     });
   }).catch(function () {
@@ -1957,6 +2046,32 @@ function downloadForOffline(button) {
 
 /* حالة الأوفلاين: بنقرا الكاش الفعلي بتاع الـService Worker
    ونقول للزائر إيه المحفوظ على جهازه. */
+/* المساحة المستخدمة (٣٨٥) وحذف الكاش (٣٨٦) */
+function offlineSpace() {
+  const text = document.getElementById('offlineText');
+  if (!navigator.storage || !navigator.storage.estimate) {
+    text.textContent = 'المتصفح ده مش بيدّينا تقدير للمساحة.';
+    return;
+  }
+  navigator.storage.estimate().then(function (info) {
+    const used = (info.usage / (1024 * 1024)).toFixed(1);
+    const quota = Math.round(info.quota / (1024 * 1024));
+    text.textContent = 'المستخدم: ' + arabicNumber(used) + ' ميجا من أصل ' + arabicNumber(quota) + ' ميجا متاحة.';
+  }).catch(function () {
+    text.textContent = 'مش قادر أجيب المساحة المستخدمة.';
+  });
+}
+
+function clearOfflineCache() {
+  if (!('caches' in window)) {
+    return;
+  }
+  caches.delete('misr360-v2').then(function () {
+    showToast('اتمسح الكاش المحفوظ للأوفلاين.');
+    showOfflineStatus();
+  });
+}
+
 function showOfflineStatus() {
   const box = document.getElementById('offlineBox');
   const text = document.getElementById('offlineText');
@@ -2213,7 +2328,9 @@ function start() {
     // التخزين مقفول
   }
       document.getElementById('videoClose').addEventListener('click', closeVideo);
-      document.getElementById('offlineClose').addEventListener('click', function () {
+      document.getElementById('offlineSpace').addEventListener('click', offlineSpace);
+  document.getElementById('offlineClear').addEventListener('click', clearOfflineCache);
+  document.getElementById('offlineClose').addEventListener('click', function () {
         document.getElementById('offlineBox').hidden = true;
       });
       document.getElementById('videoModal').addEventListener('click', function (event) {
@@ -2251,6 +2368,7 @@ function startScene() {
   }
   loadLandmark(startId || 'giza');
   updateModeButton();
+  updateVisitedCount();
 
   // لينكات بتشغّل الجولة على طول: ?tour=1 جولة، ?quick=1 زيارة سريعة
   if (params.get('compare')) {
@@ -2288,6 +2406,14 @@ function startScene() {
   } else if (params.get('quick') === '1') {
     startTour('quick');
   }
+
+  /* إشعار «بقيت أوفلاين» (٣٩١) */
+  window.addEventListener('offline', function () {
+    showToast('بقيت أوفلاين. الصفحات المحفوظة هتفضل شغالة.');
+  });
+  window.addEventListener('online', function () {
+    showToast('النت رجع.');
+  });
 
   window.addEventListener('hashchange', function () {
     const id = location.hash.slice(1);

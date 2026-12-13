@@ -63,6 +63,7 @@
       <button type="button" data-act="download">حمّل للأوفلاين</button>
       <button type="button" data-act="shot">صورة من المشهد (PNG)</button>
       <button type="button" data-act="offline">حالة الأوفلاين (إيه المحفوظ)</button>
+      <button type="button" data-act="visited">الأماكن اللي زرتها (<span id="visitedCount">٠</span>)</button>
       <button type="button" data-act="clear">امسح البيانات المحفوظة</button>
     </div>
 
@@ -276,7 +277,12 @@ if ('serviceWorker' in navigator) {
 
   <div class="offline-box" id="offlineBox" hidden>
     <p class="offline-line" id="offlineText">بنجهّز الحالة…</p>
-    <button type="button" id="offlineClose">تمام</button>
+    <progress class="offline-bar" id="offlineBar" value="0" max="100" hidden></progress>
+    <p class="offline-actions">
+      <button type="button" id="offlineSpace">المساحة المستخدمة</button>
+      <button type="button" id="offlineClear">امسح كاش الأوفلاين</button>
+      <button type="button" id="offlineClose">تمام</button>
+    </p>
   </div>
 
 </body>
