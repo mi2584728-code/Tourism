@@ -246,6 +246,7 @@
       <h2>من أكتوبر لأبريل: أحسن جو للآثار.</h2>
       <p>الصعيد (الأقصر وأسوان) حر في الصيف. البحر الأحمر بيشتغل طول السنة. شهور الربيع والخريف أحسن حاجة لو عايز تمشي كتير.</p>
     </div>
+    <p class="season-now" id="seasonNow"></p>
     <div class="seasons reveal" aria-hidden="true">
       <div class="month best">يناير</div>
       <div class="month best">فبراير</div>
@@ -489,6 +490,21 @@
     links += ' <a class="btn btn-line" href="experience.html?plan=' + pick.key + '&amp;days=3">اعمل خطة ٣ أيام</a>';
   }
   actions.innerHTML = links;
+})();
+
+/* تذكير موسمي (٧٧١): بنقرا الشهر الحالي من نفس تصنيف الشهور اللي فوق
+   (best/hot) وبنكتب سطر واحد — مفيش أرقام جديدة، بس إشارة للشهر اللي إحنا فيه. */
+(function () {
+  var note = document.getElementById('seasonNow');
+  var months = document.querySelectorAll('.seasons .month');
+  if (!note || !months.length) { return; }
+  var now = new Date().getMonth();
+  var cell = months[now];
+  if (!cell) { return; }
+  var name = cell.textContent.trim();
+  note.textContent = cell.classList.contains('best')
+    ? 'إنت دلوقتي في ' + name + ' — من أحسن شهور الزيارة حسب الجدول اللي تحت.'
+    : 'إنت دلوقتي في ' + name + ' — من الشهور الحرّة. خلي المشي على الصبح بدري أو بعد العصر.';
 })();
 
 /* نسخة نصية بلينك (٨٣٦): ?plain=1 بتفتح الصفحة نص بس — تنفع تتبعت لحد على نت بطيء. */

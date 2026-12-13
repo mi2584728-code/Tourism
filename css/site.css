@@ -915,3 +915,11 @@ body.plain-mode .section { background: #fff !important; }
 
 /* اقتراح الأسبوع (٦٣٥): زرارين تحت العنوان. */
 .week-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+
+/* ٥ أشياء قبل السفر (٧٨٩): قايمة مرقّمة بمسافات مريحة. */
+.five-list { margin: 0; padding-inline-start: 22px; display: grid; gap: 10px; font-size: 15.5px; list-style-type: arabic-indic; }
+.five-list li::marker { color: var(--gold); }
+.five-list a { color: inherit; }
+
+/* تذكير الشهر الحالي (٧٧١). */
+.season-now { margin: 6px 0 14px; font-size: 15px; color: var(--gold); }
