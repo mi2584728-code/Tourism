@@ -478,7 +478,10 @@ function loadLandmark(id, options) {
 /* ------------------------------ الرسم ------------------------------ */
 
 function resizeCanvas() {
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  /* سقف كثافة البكسل (٤٠٣، ٤١١): على الموبايل بنقفل السقف عند ١٫٥
+     عشان الشاشات عالية الكثافة ما تستهلكش المعالج في بكسل مش باين. */
+  const maxRatio = window.innerWidth < 700 ? 1.5 : 2;
+  const ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
   const width = Math.floor(canvas.clientWidth * ratio);
   const height = Math.floor(canvas.clientHeight * ratio);
   if (canvas.width !== width || canvas.height !== height) {
@@ -645,6 +648,21 @@ function driftObjects(world, delta) {
   });
 }
 
+let slowFrames = 0;
+
+function watchFrameRate(delta) {
+  if (!state.quality.shadows || delta <= 0) {
+    return;
+  }
+  const fps = 1 / delta;
+  slowFrames = fps < 25 ? slowFrames + delta : 0;
+  if (slowFrames > 2) {
+    state.quality.shadows = false;
+    slowFrames = 0;
+    showToast('الأداء بقى تقيل، فطفّينا الظل عشان الحركة تفضل سلسة.');
+  }
+}
+
 function draw(seconds) {
   resizeCanvas();
   const landmark = state.landmark;
@@ -664,6 +682,11 @@ function draw(seconds) {
      بدل ساعة الزائر عشان الإضاءة تفضل زي ما المفروض. */
   const sceneHour = landmark.alwaysNight ? 21.5 : state.hour;
   const lighting = lightingFor(landmark, sceneHour);
+  /* تباين المشهد (٤٦٠): في وضع التباين العالي بنرفع الإضاءة المحيطة
+     عشان تفاصيل المشهد تبان أوضح. */
+  if (document.body.classList.contains('high-contrast')) {
+    lighting.ambient = Math.min(1, lighting.ambient + 0.22);
+  }
   const basis = cameraBasis();
 
   state.drawCalls = 0;
@@ -751,6 +774,10 @@ function frame(now) {
   updateCompass();
   updateScale();
   updateProof(delta);
+
+  /* إيقاف الظل تلقائيًا (٤٠٦): لو المعدل نزل تحت ٢٥ إطار لمدة ٢ ثانية
+     بنطفي الظل ونقول للزائر، بدل ما الموقع يبقى تقيل عليه. */
+  watchFrameRate(delta);
 
   requestAnimationFrame(frame);
 }
@@ -950,6 +977,22 @@ function setupMenu() {
       applyLanguage(i18nState.lang === 'en' ? 'ar' : 'en');
     }
 
+    if (action === 'top') {
+      /* «من فوق» (٤٥٤): بنرفع الكاميرا فوق الهدف وتبص لتحت. */
+      camera.orbit.pitch = 1.35;
+      updateCamera(camera);
+      showToast('الكاميرا بقت من فوق.');
+    }
+
+    if (action === 'night') {
+      /* تبديل ليل/نهار (٤٤١): بنثبت الساعة على ٢١:٣٠ أو نرجّعها تلقائي. */
+      const isNight = state.hourMode !== 'auto' && state.manualHour >= 19;
+      state.hourMode = isNight ? 'auto' : 'manual';
+      state.manualHour = 21.5;
+      button.setAttribute('aria-pressed', isNight ? 'false' : 'true');
+      showToast(isNight ? 'رجعت لساعة الجهاز.' : 'ثبّتنا المشهد على الليل.');
+    }
+
     if (action === 'motion') {
       /* إيقاف الحركة (٤٧١): بيوقف الانتقالات والحركات في الواجهة،
          وبيتحفظ عشان يفضل شغال في الزيارة اللي بعدها. */
@@ -1073,7 +1116,13 @@ function updateMovement(delta) {
   strafe += stick.x;
 
   if (forward !== 0 || strafe !== 0) {
-    walkCamera(camera, forward, strafe, delta);
+    /* جري (٤٤٦): Shift بيضاعف السرعة. */
+    const run = keys['shift'] ? 2.2 : 1;
+    walkCamera(camera, forward * run, strafe * run, delta);
+    /* حدود المشهد (٤٤٩): بنقفل الحركة في مربع ٤٤٠ متر حوالين المركز
+       عشان الزائر ما يخرجش بره المشهد ويضيع. */
+    camera.walk.pos[0] = Math.max(-220, Math.min(220, camera.walk.pos[0]));
+    camera.walk.pos[1] = Math.max(-220, Math.min(220, camera.walk.pos[1]));
     /* اهتزاز المشي (٢٥٨): ارتفاع العين بيطلع وينزل شوية مع كل خطوة،
        زي ما بتحصل في أي فيلم مصوّر بكاميرا محمولة. */
     walkBobPhase += delta * 9;
@@ -1809,6 +1858,15 @@ function setupInput() {
   window.addEventListener('keyup', function (event) {
     keys[event.key.toLowerCase()] = false;
   });
+
+  /* شريط الساعة (٤٤٢): بيثبت ساعة المشهد على أي ساعة يختارها الزائر. */
+  const hourSlider = document.getElementById('hourSlider');
+  if (hourSlider) {
+    hourSlider.addEventListener('input', function () {
+      state.hourMode = 'manual';
+      state.manualHour = Number(this.value);
+    });
+  }
 
   modeButton.addEventListener('click', function () {
     setCameraMode(camera, camera.mode === 'walk' ? 'orbit' : 'walk');
