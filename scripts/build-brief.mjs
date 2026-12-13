@@ -122,6 +122,35 @@ const rankRows = allGovs.map(function (gov, i) {
   return '<tr><th scope="row">' + ar(i + 1) + '</th><td>' + link + '</td><td>' + ar(gov.count) + '</td></tr>';
 }).join('\n          ');
 
+/* المسافة من القاهرة لكل محافظة (٧٤١): بنحسب مركز المحافظة من متوسط إحداثيات
+   معالمها في الدليل، والمسافة خط مستقيم. */
+const centroids = {};
+PLACES.forEach(function (place) {
+  if (!place.gov || !place.lat) {
+    return;
+  }
+  const c = centroids[place.gov] || (centroids[place.gov] = { lat: 0, lng: 0, n: 0 });
+  c.lat += place.lat;
+  c.lng += place.lng;
+  c.n += 1;
+});
+const cairoCenter = centroids['القاهرة']
+  ? [centroids['القاهرة'].lat / centroids['القاهرة'].n, centroids['القاهرة'].lng / centroids['القاهرة'].n]
+  : [30.0444, 31.2357];
+const distanceRows = Object.keys(centroids)
+  .filter(function (name) { return name !== 'القاهرة'; })
+  .map(function (name) {
+    const c = centroids[name];
+    return { name: name, km: km(cairoCenter, [c.lat / c.n, c.lng / c.n]) };
+  })
+  .sort(function (a, b) { return a.km - b.km; })
+  .map(function (row) {
+    const page = govs.filter(function (g) { return g.name === row.name; })[0];
+    const label = page ? '<a href="gov/' + page.file + '">' + row.name + '</a>' : row.name;
+    return '<tr><th scope="row">' + label + '</th><td>' + ar(row.km) + ' كم</td></tr>';
+  })
+  .join('\n          ');
+
 const govLines = topGovs.map(function (gov) {
   return '<li><strong>' + gov.name + '</strong> ' + ar(gov.count) + ' معلم</li>';
 }).join('');
@@ -286,6 +315,17 @@ ${numbers.map(function (row) {
         </thead>
         <tbody>
           ${rankRows}
+        </tbody>
+      </table>
+    </details>
+    <details class="rank-box">
+      <summary>المسافة من القاهرة لكل محافظة (خط مستقيم)</summary>
+      <table class="price-table wide">
+        <thead>
+          <tr><th scope="col">المحافظة</th><th scope="col">المسافة</th></tr>
+        </thead>
+        <tbody>
+          ${distanceRows}
         </tbody>
       </table>
     </details>

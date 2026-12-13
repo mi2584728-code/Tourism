@@ -368,6 +368,11 @@ function budget() {
   const food = Math.round(planState.days * (planState.visitors + planState.children) * 150);
   /* البصمة الكربونية (٣٥٢): ١٢٠ جرام CO₂ لكل كيلومتر بالعربية. */
   const carbon = Math.round(totalDistance() * 0.12);
+  /* تنقل داخل المدينة (٧٨٤): ١٥٠ ج للفرد في اليوم، تقديري للتخطيط. */
+  const local = Math.round(planState.days * (planState.visitors + planState.children) * 150);
+  /* البقشيش (٧٨٥): ١٠٪ من الأكل والمواصلات، تقديري. */
+  const tips = Math.round((food + transport) * 0.1);
+  const total = tickets + transport + stay + food + local + tips;
 
   return {
     tickets: tickets,
@@ -375,8 +380,11 @@ function budget() {
     stay: stay,
     nights: nights,
     food: food,
+    local: local,
+    tips: tips,
     carbon: carbon,
-    total: tickets + transport + stay + food
+    perDay: Math.round(total / planState.days),
+    total: total
   };
 }
 
@@ -975,7 +983,10 @@ function renderSheet() {
         '<li><span>المواصلات (' + arabicNumber(KM_PRICE[planState.travelMode]) + ' ج/كم · ' + TRAVEL_NAMES[planState.travelMode] + ')</span><strong>' + arabicNumber(cost.transport) + ' ج</strong></li>' +
         '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
         '<li><span>الأكل (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.food) + ' ج</strong></li>' +
+        '<li><span>تنقل داخل المدينة (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.local) + ' ج</strong></li>' +
+        '<li><span>بقشيش تقديري (١٠٪ من الأكل والمواصلات)</span><strong>' + arabicNumber(cost.tips) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
+        '<li><span>المتوسط في اليوم</span><strong>' + arabicNumber(cost.perDay) + ' ج</strong></li>' +
       '</ul>' +
       '<p class="sheet-note">البصمة الكربونية التقديرية للتنقل: ' + arabicNumber(cost.carbon) + ' كجم CO₂.</p>' +
       '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع. للـPDF اختار «حفظ كـ PDF» في نافذة الطباعة.</p>' +
