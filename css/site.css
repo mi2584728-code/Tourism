@@ -891,3 +891,13 @@ body.plain-mode h2,
 body.plain-mode h3,
 body.plain-mode p,
 body.plain-mode li { color: #111; }
+
+/* الهيرو صورة خلفية مش <img>، فبتفضل ظاهرة لو مقلبناهاش (٨٣٦): بنشيلها وبنرجّع النص غامق. */
+body.plain-mode .hero { background-image: none !important; background: #fff !important; }
+body.plain-mode .hero-media,
+body.plain-mode .hero-credit { display: none !important; }
+body.plain-mode .hero h1,
+body.plain-mode .hero p,
+body.plain-mode .hero .eyebrow { color: #111 !important; text-shadow: none !important; }
+body.plain-mode .stats,
+body.plain-mode .section { background: #fff !important; }
