@@ -368,6 +368,7 @@ ${numbers.map(function (row) {
     <div class="trip-actions">
       <a class="btn btn-primary" href="experience.html">ابنِ خطتك على الخريطة</a>
       <a class="btn btn-line dark" href="places.html">شوف كل المعالم</a>
+      <a class="btn btn-line dark" href="timeline.html">مصر عبر الزمن</a>
     </div>
   </article>
 
