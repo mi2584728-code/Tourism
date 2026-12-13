@@ -358,7 +358,9 @@ places.forEach(function (place) {
     occ: occasionsFor(types.length ? types : ['معلم']),
     /* الأقواس الأول وبعدها الأرقام، عشان دالة الأرقام بتحط وسم bdi فيه
        علامات تنصيص ما تتقلبش لـ«». */
-    desc: clampWords(arabicDigits(arabicQuotes(oneEllipsis(stripForeign(extracts[place.id] || '')))), 240),
+    /* الكارت بيوري ٩٠ حرف، فـ١٢٠ في الملف كفاية وبتوفّر نحو ٤٥ ك.ب من
+       ملف القايمة اللي بيتحمّل على الموبايل. */
+    desc: clampWords(arabicDigits(arabicQuotes(oneEllipsis(stripForeign(extracts[place.id] || '')))), 120),
     full: arabicDigits(arabicQuotes(oneEllipsis(isolateForeign(extracts[place.id] || ''))))
   });
 });

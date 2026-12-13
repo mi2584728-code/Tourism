@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# pre-push — بيمنع أي push برة scripts/release.sh (يعني من غير بناء وفحوصات).
+# التركيب: cp scripts/hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+if [ "${MISR360_RELEASE:-}" != "1" ]; then
+  echo "✗ النشر من هنا ممنوع: استخدم bash scripts/release.sh \"رسالة الكوميت\"."
+  echo "  السكريبت بيبني وبيفحص قبل الـpush. لو محتاج تتخطاه: MISR360_RELEASE=1 git push"
+  exit 1
+fi
