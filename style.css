@@ -1142,6 +1142,9 @@ button {
 }
 
 .filters input[type="search"] { flex: 1 1 220px; }
+/* عرض ثابت لكل قوايم الفلترة: القوايم بتتملى بعد التحميل، ولو عرضها اتغيّر
+   معاها الصفحة بتنط لتحت (قفزة ٠٫١٩٧ على 3G). */
+.filters select { width: 170px; max-width: 100%; }
 /* صف الفندق وصف العرض، كل واحد لوحده عشان الزرار يبقى جنب الحقل بتاعه. */
 .hotel-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 100%; }
 .check-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; flex: 1 1 100%; }
