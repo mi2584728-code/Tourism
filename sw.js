@@ -4,14 +4,18 @@
    - أي طلب تاني (صور وصفحات معالم) بيتحفظ أول ما يفتح، وبعدها بييجي من الكاش.
    ========================================================================== */
 
-const CACHE_NAME = 'misr360-v2';
+const CACHE_NAME = 'misr360-v3';
 const SHELL = [
   './',
   'index.html',
+  'experience.html',
   'places.html',
+  'login.html',
   'privacy.html',
   'credits.html',
   'offline.html',
+  'css/site.css',
+  'css/fonts.css',
   'style.css',
   'manifest.webmanifest',
   'js/math.js', 'js/gl.js', 'js/shapes.js', 'js/scenes.js', 'js/light.js',

@@ -1,0 +1,130 @@
+{
+ "pyramids": {
+  "file": "assets/heroes/pyramids.jpg",
+  "title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "kallerna",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
+  "width": 1920
+ },
+ "sphinx": {
+  "file": "assets/heroes/sphinx.jpg",
+  "title": "File:Great Sphinx of Giza May 2015.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "MusikAnimal",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGreat_Sphinx_of_Giza_May_2015.JPG",
+  "width": 1920
+ },
+ "luxor": {
+  "file": "assets/heroes/luxor.jpg",
+  "title": "File:Luxor Temple R15.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Marc Ryckaert",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALuxor_Temple_R15.jpg",
+  "width": 1920
+ },
+ "karnak": {
+  "file": "assets/heroes/karnak.jpg",
+  "title": "File:Templo de Karnak, Luxor, Egipto, 2022-04-03, DD 142.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Diego Delso",
+  "page": "https://commons.wikimedia.org/wiki/File%3ATemplo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_142.jpg",
+  "width": 1920
+ },
+ "nile": {
+  "file": "assets/heroes/nile.jpg",
+  "title": "File:Felucca at Kom Ombo on the River Nile - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "David Broad",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFelucca_at_Kom_Ombo_on_the_River_Nile_-_panoramio.jpg",
+  "width": 1920
+ },
+ "redsea": {
+  "file": "assets/heroes/redsea.jpg",
+  "title": "File:Nuweiba, Beach, Red Sea, Sinai, Egypt.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nuweiba%2C_Beach%2C_Red_Sea%2C_Sinai%2C_Egypt.jpg",
+  "width": 1920
+ },
+ "sinai": {
+  "file": "assets/heroes/sinai.jpg",
+  "title": "File:Mount Sinai look like south carolina map.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Thomasccnawiki",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Sinai_look_like_south_carolina_map.jpg",
+  "width": 1920
+ },
+ "siwa": {
+  "file": "assets/heroes/siwa.jpg",
+  "title": "File:Siwa Oasis, Aftans Lake.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Maaly Saeed",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASiwa_Oasis%2C_Aftans_Lake.jpg",
+  "width": 1920
+ },
+ "alexandria": {
+  "file": "assets/heroes/alexandria.jpg",
+  "title": "File:Egypt, Alexandria and the Mediterranean Sea.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg",
+  "page": "https://commons.wikimedia.org/wiki/File:Egypt%2C_Alexandria_and_the_Mediterranean_Sea.jpg",
+  "width": 1920
+ },
+ "abusimbel": {
+  "file": "assets/heroes/abusimbel.jpg",
+  "title": "File:Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 153.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Diego Delso",
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Nefertari%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_153.jpg",
+  "width": 1920
+ },
+ "cairo": {
+  "file": "assets/heroes/cairo.jpg",
+  "title": "File:Flickr - HuTect ShOts - City of The Dead ( Tombs of old Cairo ) أضرحة القاهرة القديمة - Cairo - Egypt - 28 05 2010.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Ahmed Al.Badawy from Cairo, Egypt",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFlickr_-_HuTect_ShOts_-_City_of_The_Dead_(_Tombs_of_old_Cairo_)_%D8%A3%D8%B6%D8%B1%D8%AD%D8%A9_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9_-_Cairo_-_Egypt_-_28_05_2010.jpg",
+  "width": 1920
+ },
+ "desert": {
+  "file": "assets/heroes/desert.jpg",
+  "title": "File:White Desert, Karst rock formations, Egypt.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Desert%2C_Karst_rock_formations%2C_Egypt.jpg",
+  "width": 1920
+ },
+ "hitan": {
+  "file": "assets/heroes/hitan.jpg",
+  "title": "File:Sunrise at the valley of whales at Egyptian eastern desert.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Amr.fouad",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunrise_at_the_valley_of_whales_at_Egyptian_eastern_desert.jpg",
+  "width": 1920
+ },
+ "hurghada": {
+  "file": "assets/heroes/hurghada.jpg",
+  "title": "File:Hurghada, Qesm Hurghada, Red Sea Governorate, Egypt - panoramio (9).jpg",
+  "license": "CC BY 3.0",
+  "artist": "Almondox",
+  "page": "https://commons.wikimedia.org/wiki/File:Hurghada%2C_Qesm_Hurghada%2C_Red_Sea_Governorate%2C_Egypt_-_panoramio_(9).jpg",
+  "width": 1920
+ },
+ "aswan": {
+  "file": "assets/heroes/aswan.jpg",
+  "title": "File:First cataract of the Nile - Lower Aswan dam in the background - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "David Broad",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFirst_cataract_of_the_Nile_-_Lower_Aswan_dam_in_the_background_-_panoramio.jpg",
+  "width": 1920
+ },
+ "islamic": {
+  "file": "assets/heroes/islamic.jpg",
+  "title": "File:مسجد السلطان حسن ومسجد الرفاعى ومسجد محمد على.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Melaad2009",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%AD%D8%B3%D9%86_%D9%88%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D9%81%D8%A7%D8%B9%D9%89_%D9%88%D9%85%D8%B3%D8%AC%D8%AF_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%89.jpg",
+  "width": 1920
+ }
+}

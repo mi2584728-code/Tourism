@@ -1,296 +1,408 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مصر ٣٦٠ · تجربة سياحية ثلاثية الأبعاد</title>
-<meta name="description" content="تجربة سياحية لمصر في المتصفح: أهرامات الجيزة، معبد الأقصر، البحر الأحمر، والقاهرة الإسلامية في مشاهد ثلاثية الأبعاد مكتوبة بـ WebGL، مع لوحة لتخطيط الرحلة وطباعة الخطة.">
-<meta name="theme-color" content="#0d0b08">
-<meta property="og:title" content="مصر ٣٦٠ · تجربة سياحية ثلاثية الأبعاد">
-<meta property="og:description" content="اتنقّل بين أربع أماكن مصرية في مشهد ثلاثي الأبعاد، واعمل خطة رحلتك في دقيقة.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0b08'/%3E%3Cpath d='M16 5 27 26H5z' fill='%23c8a24a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="تحديثات مصر ٣٦٠" href="feed.xml">
-<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مصر ٣٦٠ — اكتشف مصر قبل ما تسافر</title>
+  <meta name="description" content="مصر مش صورة في كتاب. رحلات جاهزة ٣ و٥ و٧ أيام بأسعار تقديرية، ٩١٥ معلم بصور حقيقية، خطة رحلة تتوزّع على الأيام، وتجربة ثلاثية الأبعاد تلف فيها قبل ما تسافر.">
+  <meta property="og:title" content="مصر ٣٦٠ — اكتشف مصر قبل ما تسافر">
+  <meta property="og:description" content="رحلات جاهزة، معالم موثقة بصور حقيقية، خطة رحلة ذكية، وتجربة ثلاثية الأبعاد لمشاهد مصر.">
+  <meta property="og:image" content="https://mi2584728-code.github.io/Tourism/assets/heroes/wide/sphinx.jpg">
+  <meta property="og:url" content="https://mi2584728-code.github.io/Tourism/">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Amiri-700-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/heroes/tall/sphinx.webp" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/heroes/wide/sphinx.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">تخطي للمحتوى</a>
 
-<div class="app">
+<header class="site-head" id="siteHead">
+  <div class="wrap">
+    <a class="brand" href="./">مصر ٣٦٠ <span>EGYPT 360</span></a>
+    <nav class="nav" aria-label="التنقل الأساسي">
+      <a href="#why">ليه مصر</a>
+      <a href="#places">ماذا تشوف</a>
+      <a href="#trips">رحلات جاهزة</a>
+      <a href="#when">أفضل وقت</a>
+      <a href="places.html">كل المعالم</a>
+      <a href="experience.html">التجربة 3D</a>
+    </nav>
+    <a class="head-cta" href="experience.html?plan=giza,cairo&amp;days=3">ابنِ خطتك</a>
+  </div>
+</header>
 
-  <h1 class="sr-only">مصر ٣٦٠ — تجربة سياحية ثلاثية الأبعاد لمعالم مصر</h1>
-
-  <header class="topbar">
-    <a class="brand" href="#giza">
-      <span class="brand-mark">٣٦٠</span>
-      <span class="brand-text">مصر<small>تجربة سياحية ثلاثية الأبعاد</small></span>
-    </a>
-    <div class="topbar-actions">
-      <a class="btn-ghost" href="places.html">كل المعالم</a>
-      <button class="btn-plan" id="planBtn" type="button">خطة رحلتك</button>
-      <button class="btn-ghost" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">خيارات</button>
+<section class="hero">
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/heroes/tall/sphinx.webp" type="image/webp">
+      <source srcset="assets/heroes/wide/sphinx.webp" type="image/webp">
+      <img src="assets/heroes/wide/sphinx.jpg" alt="أبو الهول وهرم خفرع في الجيزة" width="1600" height="1067" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">مصر · تجربة سياحية</p>
+    <h1>مصر مش صورة في كتاب. مصر اللي هتعيشها.</h1>
+    <p>من الأهرامات لأبو سمبل، ومن البحر الأحمر لواحة سيوة. رحلات جاهزة بأيام محددة، ٩١٥ معلم موثق بصور حقيقية، وخطة رحلة تتوزّع على أيامك قبل ما تسافر.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#trips">شوف الرحلات الجاهزة</a>
+      <a class="btn btn-line" href="experience.html">جرّب التجربة ثلاثية الأبعاد</a>
     </div>
+  </div>
+  <p class="hero-credit">صورة: kallerna · CC BY-SA 3.0 · ويكيميديا كومنز</p>
+</section>
 
-    <div class="menu" id="menu" hidden>
-      <button type="button" data-act="video">فيديو تعريفي (٣٠ ثانية)</button>
-      <button type="button" data-act="fullscreen">ملء الشاشة</button>
-      <button type="button" data-act="photo" aria-pressed="false">وضع التصوير (إخفاء الواجهة)</button>
-      <button type="button" data-act="contrast" aria-pressed="false">تباين عالي</button>
-      <button type="button" data-act="motion" aria-pressed="false">إيقاف الحركة</button>
-      <button type="button" data-act="cb" aria-pressed="false">ألوان آمنة لعمى الألوان</button>
-      <button type="button" data-act="night" aria-pressed="false">ليل</button>
-      <button type="button" data-act="top" aria-pressed="false">من فوق</button>
-      <label class="menu-slider">الساعة <input id="hourSlider" type="range" min="0" max="23" step="1" value="12" aria-label="ساعة المشهد"></label>
-      <a class="menu-link" href="login.html">دخول ديمو</a>
-      <a class="menu-link" href="about.html">عن المشروع</a>
-      <a class="menu-link" href="faq.html">أسئلة شائعة</a>
-      <a class="menu-link" href="status.html">حالة الموقع</a>
-      <a class="menu-link" href="a11y.html">الإتاحة</a>
-      <button type="button" data-act="lang" aria-pressed="false">English</button>
-      <button type="button" data-act="register" aria-pressed="false">فصحى</button>
-      <button type="button" data-act="text" aria-pressed="false">خط أكبر</button>
-      <button type="button" data-act="proof" aria-pressed="false">وضع الإثبات (أرقام الأداء)</button>
-      <button type="button" data-act="shadows" aria-pressed="true">الظل: مفتوح</button>
-      <button type="button" data-act="water" aria-pressed="true">ماء متحرك: مفتوح</button>
-      <button type="button" data-act="detail" aria-pressed="false">تفاصيل أعلى</button>
-      <a href="how-to.html">إزاي تستخدم الموقع</a>
-      <a href="contribute.html">ساهم</a>
-      <a href="privacy.html">الخصوصية والشروط</a>
-      <a href="credits.html">حقوق الصور</a>
-      <a href="changelog.html">إيه الجديد</a>
-      <button type="button" data-act="download">حمّل للأوفلاين</button>
-      <button type="button" data-act="shot">صورة من المشهد (PNG)</button>
-      <button type="button" data-act="offline">حالة الأوفلاين (إيه المحفوظ)</button>
-      <button type="button" data-act="visited">الأماكن اللي زرتها (<span id="visitedCount">٠</span>)</button>
-      <button type="button" data-act="tryoffline">جرّب الأوفلاين</button>
-      <a class="menu-link" href="offline.html">إيه اللي بيشتغل أوفلاين</a>
-      <button type="button" data-act="clear">امسح البيانات المحفوظة</button>
-    </div>
-
-    <aside class="proof" id="proof" hidden aria-live="off">
-      <p><b>FPS</b> <span id="proofFps">—</span></p>
-      <p><b>أجسام</b> <span id="proofObjects">—</span></p>
-      <p><b>مثلثات</b> <span id="proofTriangles">—</span></p>
-      <p><b>نداءات رسم</b> <span id="proofCalls">—</span></p>
-      <p class="proof-matrix" id="proofMatrix"></p>
-    </aside>
-  </header>
-
-  <nav class="tabs" id="tabs" role="tablist" aria-label="الأماكن"></nav>
-
-  <main class="stage" id="main">
-    <canvas id="scene" aria-label="مشهد ثلاثي الأبعاد للمكان المختار"></canvas>
-
-    <div class="loader" id="loader" role="status" aria-live="polite">
-      <span id="loaderText">بنجهّز المشهد…</span>
-      <span class="loader-bar"><i id="loaderFill"></i></span>
-    </div>
-    <p class="fallback" id="fallback" hidden>
-      المتصفح ده مش بيدعم WebGL. جرّب Chrome أو Safari أو Firefox حديث.
-    </p>
-
-    <div class="hud">
-      <button class="chip" id="modeBtn" type="button">وضع المشي</button>
-      <button class="chip" id="resetBtn" type="button">إعادة الضبط</button>
-      <button class="chip" id="tourBtn" type="button" aria-pressed="false">جولة تلقائية</button>
-      <button class="chip" id="quickBtn" type="button">زيارة سريعة</button>
-      <button class="chip" id="lowBtn" type="button" aria-pressed="false">زاوية منخفضة</button>
-      <button class="chip" id="timeBtn" type="button">الوقت: تلقائي</button>
-      <button class="chip" id="compareBtn" type="button" aria-pressed="false" hidden>مقارنة</button>
-    </div>
-
-    <div class="compare-bar" id="compareBar" hidden>
-      <label for="compareSelect">مقارنة مع</label>
-      <select id="compareSelect"></select>
-    </div>
-
-    <p class="pick-label" id="pickLabel" hidden></p>
-
-    <div class="compass" id="compass" aria-hidden="true">
-      <svg viewBox="0 0 40 40" width="40" height="40">
-        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-        <path d="M20 6 L25 21 L20 18 L15 21 Z" fill="#c8a24a"/>
-        <text x="20" y="35" text-anchor="middle" font-size="7" fill="currentColor">ش</text>
-      </svg>
-    </div>
-
-    <p class="here-pill" id="herePill" hidden>أنت هنا · <span id="hereDist"></span></p>
-
-    <div class="scale" id="scale">
-      <span class="scale-bar" id="scaleBar"></span>
-      <small id="scaleText">٥٠ م</small>
-    </div>
-
-    <p class="tour-caption" id="tourCaption" role="status" hidden></p>
-
-    <p class="toast" id="toast" role="status" hidden></p>
-    <div class="veil" id="veil"></div>
-
-    <div class="stick" id="stick" hidden aria-label="عصاية الحركة">
-      <span class="stick-knob" id="stickKnob"></span>
-    </div>
-
-    <p class="hint" id="hint">اسحب للدوران · بإصبعين للتكبير</p>
-
-    <section class="info" id="info" aria-live="polite"></section>
-  </main>
-
-  <div class="backdrop" id="backdrop" hidden></div>
-
-  <aside class="sheet" id="planSheet" aria-hidden="true" aria-labelledby="planTitle">
-    <header class="sheet-head">
-      <h2 id="planTitle">خطة رحلتك</h2>
-      <button class="sheet-close" id="closePlan" type="button" aria-label="إغلاق">×</button>
-    </header>
-
-    <div class="sheet-body">
-      <p class="sheet-lead">اختار الأماكن اللي تحب تزورها وعدد الأيام، وإحنا نوزّعهم على الأيام.</p>
-
-      <fieldset class="picks" id="picks">
-        <legend>الأماكن</legend>
-      </fieldset>
-
-      <div class="days">
-        <span>عدد الأيام</span>
-        <div class="stepper">
-          <button type="button" id="daysMinus" aria-label="يوم أقل">−</button>
-          <output id="daysOut">3</output>
-          <button type="button" id="daysPlus" aria-label="يوم أكتر">+</button>
-        </div>
-      </div>
-
-      <div class="days">
-        <span>بالغين</span>
-        <div class="stepper">
-          <button type="button" id="visitorsMinus" aria-label="زائر أقل">−</button>
-          <output id="visitorsOut">2</output>
-          <button type="button" id="visitorsPlus" aria-label="زائر أكتر">+</button>
-        </div>
-      </div>
-
-      <div class="days">
-        <span>أطفال</span>
-        <div class="stepper">
-          <button type="button" id="childrenMinus" aria-label="طفل أقل">−</button>
-          <output id="childrenOut">0</output>
-          <button type="button" id="childrenPlus" aria-label="طفل أكتر">+</button>
-        </div>
-      </div>
-
-      <label class="field">
-        <span>فئة التذاكر</span>
-        <select id="ticketCategory">
-          <option value="egyptian">مصري</option>
-          <option value="foreign">أجنبي</option>
-        </select>
-      </label>
-
-      <div class="templates">
-        <span>خطة جاهزة</span>
-        <button type="button" data-template="3">٣ أيام</button>
-        <button type="button" data-template="5">٥ أيام</button>
-        <button type="button" data-template="7">٧ أيام</button>
-      </div>
-
-      <button class="btn-primary" id="buildPlan" type="button">اعمل الخطة</button>
-
-      <div class="plan-result" id="planResult"></div>
-
-      <div class="saved">
-        <label class="field">
-          <span>اسم الخطة</span>
-          <input id="planName" type="text" value="خطتي" maxlength="30">
-        </label>
-        <div class="saved-list" id="savedPlans"></div>
-      </div>
-
-      <p class="toast" id="planToast" hidden></p>
-
-      <p class="sheet-note">الصور من ويكيميديا كومنز بتراخيص حرة، والمشاهد مرسومة بـ WebGL من غير أي مكتبة 3D.</p>
-    </div>
-  </aside>
-
-  <section class="print-sheet" id="printSheet"></section>
-
+<div class="stats">
+  <div class="stat"><strong>٩١٥</strong><span>معلم موثق في ٢٧ محافظة</span></div>
+  <div class="stat"><strong>١١</strong><span>مشهد ثلاثي الأبعاد</span></div>
+  <div class="stat"><strong>٧٢٥</strong><span>صورة حقيقية مرخّصة</span></div>
+  <div class="stat"><strong>٥٠٠٠</strong><span>سنة من الحضارة</span></div>
 </div>
 
-<script defer src="js/min/math.js"></script>
-<script defer src="js/min/gl.js"></script>
-<script defer src="js/min/shapes.js"></script>
-<script defer src="js/min/light.js"></script>
-<script defer src="js/min/data.js"></script>
-<script defer src="js/min/scenes.js"></script>
-<script defer src="js/min/camera.js"></script>
-<script defer src="js/min/qr.js"></script>
-<script src="js/min/i18n.js"></script>
-<script defer src="js/min/search.js"></script>
-<script defer src="js/min/egypt-map.js"></script>
-<script defer src="js/min/plan.js"></script>
-<script defer src="js/min/auth.js"></script>
-<script defer src="js/min/main.js"></script>
-<script>
-// تسجيل الـ service worker عشان الموقع يفتح من غير نت بعد أول زيارة
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').then(function (registration) {
-      /* إشعار الكاش القديم (٢٩٩): لو فيه نسخة جديدة مستنية، بنقول للزائر يحدّث. */
-      function offerUpdate() {
-        var box = document.createElement('div');
-        box.className = 'first-time update-box';
-        box.innerHTML = 'فيه نسخة أحدث من الموقع.<br>' +
-          '<button type="button" class="btn-ghost">حدّث دلوقتي</button>';
-        box.querySelector('button').addEventListener('click', function () {
-          if (registration.waiting) {
-            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-          location.reload();
-        });
-        document.body.appendChild(box);
-      }
-
-      if (registration.waiting) {
-        offerUpdate();
-      }
-      registration.addEventListener('updatefound', function () {
-        var worker = registration.installing;
-        if (!worker) {
-          return;
-        }
-        worker.addEventListener('statechange', function () {
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            offerUpdate();
-          }
-        });
-      });
-    }).catch(function () {});
-  });
-}
-</script>
-  <div class="video-modal" id="videoModal" hidden>
-    <div class="video-box">
-      <button class="sheet-close" id="videoClose" type="button" aria-label="إغلاق">×</button>
-      <video id="tourVideo" src="assets/video/tour-30s.mp4" poster="assets/video/tour-poster.jpg" controls preload="none" playsinline></video>
-      <a class="video-more" href="tour.html">الشرح الكامل (٦٠ ثانية) وصفحة الفيديو</a>
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="editorial">
+      <div class="editorial-media reveal">
+        <img src="assets/heroes/wide/nile.jpg" alt="مركب شراعي على النيل في أسوان" loading="lazy" width="1600" height="1200">
+      </div>
+      <div class="editorial-body reveal">
+        <p class="kicker">ليه مصر</p>
+        <h2>بلد واحد فيه كل اللي بتدور عليه في رحلة.</h2>
+        <p>تقدر تشوف آثار عمرها آلاف السنين، وتغوص في شعاب مرجانية، وتغرب الشمس على النيل من مركب شراعي. مفيش مكان تاني بيجمع ده كله في مسافة قصيرة.</p>
+        <div class="points">
+          <div class="point">
+            <span class="point-num">١</span>
+            <div>
+              <h3>آثار بتشوفها بعينك</h3>
+              <p>الهرم الأكبر فضل أعلى بناء في العالم ٣٨٠٠ سنة، والكرنك ووادي الملوك على ضفتين متقابلين في الأقصر.</p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="point-num">٢</span>
+            <div>
+              <h3>بحر وشعاب في نفس البلد</h3>
+              <p>البحر الأحمر من أشهر أماكن الغوص في العالم: شعاب قريبة من الشط ومياه صافية طول السنة.</p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="point-num">٣</span>
+            <div>
+              <h3>صحرا فيها حكايات</h3>
+              <p>سيوة بين النخيل وبحيرات الملح، والصحرا البيضاء، ووادي الحيتان اللي كان بحر قبل ٤٠ مليون سنة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <canvas id="cardCanvas" width="1080" height="1350" hidden></canvas>
-
-  <div class="offline-box" id="offlineBox" hidden>
-    <p class="offline-line" id="offlineText">بنجهّز الحالة…</p>
-    <progress class="offline-bar" id="offlineBar" value="0" max="100" hidden></progress>
-    <p class="offline-actions">
-      <button type="button" id="offlineSpace">المساحة المستخدمة</button>
-      <button type="button" id="offlineClear">امسح كاش الأوفلاين</button>
-      <button type="button" id="offlineClose">تمام</button>
-    </p>
+<section class="section" id="places" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">ماذا تشوف</p>
+      <h2>ست وجهات، وكل واحدة ليها مزاج مختلف.</h2>
+      <p>اختار اللي يناسبك: آثار، بحر، صحرا، أو مدينة. وكل وجهة ليها صفحة فيها المعالم والصور والمعلومات.</p>
+    </div>
+    <div class="places-featured">
+      <a class="place-card reveal" href="experience.html#giza">
+        <img src="assets/heroes/card/pyramids.webp" alt="أهرامات الجيزة" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>الجيزة والقاهرة</h3>
+          <p>الأهرامات وأبو الهول، المتحف المصري، خان الخليلي، والقلعة</p>
+        </span>
+      </a>
+      <a class="place-card reveal" href="experience.html#luxor">
+        <img src="assets/heroes/card/luxor.webp" alt="معبد الأقصر" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>الأقصر</h3>
+          <p>الكرنك، وادي الملوك، ومعبد الأقصر منوّر بالليل</p>
+        </span>
+      </a>
+    </div>
+    <div class="places-rest">
+      <a class="place-card reveal" href="experience.html#aswan">
+        <img src="assets/heroes/card/nile.webp" alt="النيل في أسوان" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>أسوان والنيل</h3>
+          <p>معبد فيلة وأبو سمبل</p>
+        </span>
+      </a>
+      <a class="place-card reveal" href="experience.html#sea">
+        <img src="assets/heroes/card/hurghada.webp" alt="شط البحر الأحمر" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>البحر الأحمر</h3>
+          <p>غوص وشعاب ومياه صافية</p>
+        </span>
+      </a>
+      <a class="place-card reveal" href="experience.html#siwa">
+        <img src="assets/heroes/card/siwa.webp" alt="واحة سيوة" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>سيوة والصحرا</h3>
+          <p>بحيرات ملح ونخيل</p>
+        </span>
+      </a>
+      <a class="place-card reveal" href="experience.html#sinai">
+        <img src="assets/heroes/card/sinai.webp" alt="جبال سيناء" loading="lazy" width="960" height="540">
+        <span class="place-card-body">
+          <h3>سيناء</h3>
+          <p>سانت كاترين وجبل موسى</p>
+        </span>
+      </a>
+    </div>
   </div>
+</section>
 
+<section class="quote-band">
+  <img src="assets/heroes/wide/desert.jpg" alt="الصحرا البيضاء في مصر" loading="lazy" width="1600" height="900">
+  <div>
+    <blockquote>«مصر مش مكان تزوره مرة واحدة. مصر بتفضل معاك.»</blockquote>
+    <cite>مصر ٣٦٠</cite>
+  </div>
+</section>
+
+<section class="section" id="trips">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">رحلات جاهزة</p>
+      <h2>اختار عدد الأيام، وإحنا نرتّب الباقي.</h2>
+      <p>كل رحلة بتفتح على الخطة وهي متعبّية، وتقدر تعدّل الأماكن والأيام. الأسعار تقديرية للفرد ومحسوبة على إقامة متوسطة وتنقل داخلي وتذاكر دخول.</p>
+    </div>
+    <div class="trips">
+      <article class="trip reveal">
+        <div class="trip-top"><p class="trip-days">٣</p><span>أيام</span></div>
+        <h3>القاهرة والجيزة</h3>
+        <ul>
+          <li>الأهرامات وأبو الهول</li>
+          <li>المتحف المصري</li>
+          <li>خان الخليلي والقلعة</li>
+        </ul>
+        <p class="trip-price">من <strong>٣٬٢٠٠ ج</strong> للفرد · تقديري</p>
+        <a href="experience.html?plan=giza,cairo&amp;days=3">افتح الخطة</a>
+      </article>
+      <article class="trip reveal">
+        <div class="trip-top"><p class="trip-days">٥</p><span>أيام</span></div>
+        <h3>القاهرة والأقصر</h3>
+        <ul>
+          <li>الأهرامات والمتحف</li>
+          <li>الكرنك ووادي الملوك</li>
+          <li>معبد الأقصر بالليل</li>
+        </ul>
+        <p class="trip-price">من <strong>٥٬٤٠٠ ج</strong> للفرد · تقديري</p>
+        <a href="experience.html?plan=giza,cairo,luxor&amp;days=5">افتح الخطة</a>
+      </article>
+      <article class="trip reveal">
+        <div class="trip-top"><p class="trip-days">٧</p><span>أيام</span></div>
+        <h3>من القاهرة لأبو سمبل</h3>
+        <ul>
+          <li>القاهرة والأهرامات</li>
+          <li>الأقصر وأسوان</li>
+          <li>أبو سمبل</li>
+        </ul>
+        <p class="trip-price">من <strong>٨٬٢٠٠ ج</strong> للفرد · تقديري</p>
+        <a href="experience.html?plan=giza,luxor,aswan,abu-simbel&amp;days=7">افتح الخطة</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="when" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">أفضل وقت للزيارة</p>
+      <h2>من أكتوبر لأبريل: أحسن جو للآثار.</h2>
+      <p>الصعيد (الأقصر وأسوان) حر في الصيف. البحر الأحمر بيشتغل طول السنة. شهور الربيع والخريف أحسن حاجة لو عايز تمشي كتير.</p>
+    </div>
+    <div class="seasons reveal" aria-hidden="true">
+      <div class="month best">يناير</div>
+      <div class="month best">فبراير</div>
+      <div class="month best">مارس</div>
+      <div class="month best">أبريل</div>
+      <div class="month hot">مايو</div>
+      <div class="month hot">يونيو</div>
+      <div class="month hot">يوليو</div>
+      <div class="month hot">أغسطس</div>
+      <div class="month hot">سبتمبر</div>
+      <div class="month best">أكتوبر</div>
+      <div class="month best">نوفمبر</div>
+      <div class="month best">ديسمبر</div>
+    </div>
+    <p class="legend"><span><span class="dot" style="background:var(--sand-2)"></span>أحسن وقت</span><span><span class="dot" style="background:#e6cbb2"></span>حر في الصعيد</span></p>
+  </div>
+</section>
+
+<section class="section" id="info">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">معلومات عملية</p>
+      <h2>الحاجات اللي بتتسأل قبل السفر.</h2>
+    </div>
+    <div class="info-grid">
+      <article class="info-card reveal">
+        <h3>التأشيرة</h3>
+        <p>في تأشيرة إلكترونية وفي تأشيرة عند الوصول لبعض الجنسيات. القواعد بتتغير، فاتأكد من بوابة التأشيرات الرسمية أو السفارة قبل الحجز.</p>
+      </article>
+      <article class="info-card reveal">
+        <h3>المواصلات</h3>
+        <p>طيران داخلي بين القاهرة والأقصر وأسوان، وقطر ليلي، وباصات. جوه المدينة: أوبر وكريم وتاكسي. المسافات بين المدن طويلة، فخطّط الانتقال في يوم لوحده.</p>
+      </article>
+      <article class="info-card reveal">
+        <h3>التكلفة</h3>
+        <p>أسعار التذاكر والإقامة تقديرية في الموقع وبتتغير كل موسم. كل رقم مكتوب جنبه تاريخ المراجعة والمصدر، واتأكد من الشباك أو الموقع الرسمي.</p>
+      </article>
+      <article class="info-card reveal">
+        <h3>الأمان والصحة</h3>
+        <p>المناطق السياحية فيها تأمين وتفتيش عند الدخول. خد مياه كفاية، وكريم شمس، وادّي بالك من الجفاف في الصعيد. أرقام الطوارئ الرسمية بتتغير، فخدها من فندقك.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">خدمات الموقع</p>
+      <h2>أدوات بتخلي التخطيط أسهل.</h2>
+    </div>
+    <div class="services reveal">
+      <a class="service" href="experience.html?plan=giza,cairo&amp;days=3">
+        <span class="service-num">٠١</span>
+        <div>
+          <h3>ابنِ خطتك في دقيقتين</h3>
+          <p>تختار الأماكن وعدد الأيام، والخطة بتتوزّع جغرافيًا بميزانية ومسافات، وتصدّر PDF وملف تقويم.</p>
+        </div>
+      </a>
+      <a class="service" href="places.html">
+        <span class="service-num">٠٢</span>
+        <div>
+          <h3>٩١٥ معلم بصور حقيقية</h3>
+          <p>بحث وفلترة بالمحافظة والنوع، وصفحة لكل مكان بمعلوماته ومصادره وصورته المرخّصة.</p>
+        </div>
+      </a>
+      <a class="service" href="experience.html">
+        <span class="service-num">٠٣</span>
+        <div>
+          <h3>شوف المكان قبل ما تسافر</h3>
+          <p>١١ مشهد ثلاثي الأبعاد تلف فيها حوالين المعلم أو تمشي جوّاه، وبتقدر تشوفه بالليل كمان.</p>
+        </div>
+      </a>
+      <a class="service" href="how-to.html">
+        <span class="service-num">٠٤</span>
+        <div>
+          <h3>دليل الاستخدام</h3>
+          <p>إزاي تستخدم الخطة والتجربة والأوفلاين، خطوة بخطوة بالصور.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stories" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">حكايات</p>
+      <h2>حاجات لو عرفتها، هتحب المكان أكتر.</h2>
+    </div>
+    <div class="stories">
+      <a class="story reveal" href="experience.html#luxor-night">
+        <img src="assets/heroes/card/karnak.webp" alt="أعمدة الكرنك" loading="lazy" width="960" height="720">
+        <h3>الكرنك: ١٣٤ عمود بيحكي قصة إمبراطورية</h3>
+        <p>قاعة الأعمدة في الكرنك أكبر قاعة أعمدة في العالم القديم. كل عمود كان بيتنقش باسم الملك اللي بناه.</p>
+      </a>
+      <a class="story reveal" href="experience.html#abu-simbel">
+        <img src="assets/heroes/card/abusimbel.webp" alt="معبد أبو سمبل" loading="lazy" width="960" height="720">
+        <h3>أبو سمبل: معبد اتنقل حجر حجر</h3>
+        <p>لما الميه غرقت المنطقة بعد السد العالي، المعبد اتقطع ونقل لمكان أعلى في عملية هندسية ضخمة.</p>
+      </a>
+      <a class="story reveal" href="experience.html#wadi-hitan">
+        <img src="assets/heroes/card/hitan.webp" alt="وادي الحيتان" loading="lazy" width="960" height="720">
+        <h3>وادي الحيتان: صحرا كانت بحر</h3>
+        <p>في الفيوم، هياكل حيتان عمرها ٤٠ مليون سنة سايبة في مكانها. المكان موقع تراث عالمي.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <img src="assets/heroes/wide/desert.jpg" alt="الصحرا البيضاء" loading="lazy" width="1600" height="900">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold-2)">ابدأ من هنا</p>
+    <h2>خطّط رحلتك لمصر في دقيقتين.</h2>
+    <p>اختار الأيام والأماكن، وخد خطة كاملة بالميزانية والمسافات، وتقدر تطبعها أو تحمّلها على موبايلك.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="experience.html?plan=giza,cairo&amp;days=3">ابنِ خطتك</a>
+      <a class="btn btn-line" href="places.html">تصفح المعالم</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./" style="color:var(--ivory)">مصر ٣٦٠ <span>EGYPT 360</span></a>
+        <p style="margin:12px 0 0;max-width:34ch">تجربة سياحية لمصر في المتصفح: معالم موثقة، صور حقيقية مرخّصة، خطة رحلة، ومشاهد ثلاثية الأبعاد.</p>
+      </div>
+      <div>
+        <h3>اكتشف</h3>
+        <div class="foot-links">
+          <a href="places.html">كل المعالم</a>
+          <a href="experience.html">التجربة 3D</a>
+          <a href="tour.html">الفيديو</a>
+          <a href="how-to.html">إزاي تستخدم الموقع</a>
+        </div>
+      </div>
+      <div>
+        <h3>عن الموقع</h3>
+        <div class="foot-links">
+          <a href="about.html">عن المشروع</a>
+          <a href="faq.html">أسئلة شائعة</a>
+          <a href="a11y.html">الإتاحة</a>
+          <a href="status.html">حالة الموقع</a>
+        </div>
+      </div>
+      <div>
+        <h3>قانوني</h3>
+        <div class="foot-links">
+          <a href="credits.html">حقوق الصور</a>
+          <a href="privacy.html">الخصوصية والشروط</a>
+          <a href="contribute.html">ساهم</a>
+          <a href="feed.xml">تحديثات RSS</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>الصور من ويكيميديا كومنز بتراخيص حرة، وكل صورة مذكور مصوّرها وترخيصها في صفحة الحقوق.</span>
+      <span>الأسعار تقديرية وبتتغير — راجع المصدر الرسمي قبل السفر.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* الهيدر بيتحول لخلفية صلبة بعد أول تمرير، والعناصر بتظهر تدريجيًا. */
+  const head = document.getElementById('siteHead');
+  const onScroll = function () {
+    head.classList.toggle('is-solid', window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (item) { observer.observe(item); });
+  } else {
+    reveals.forEach(function (item) { item.classList.add('is-in'); });
+  }
+</script>
 </body>
 </html>
