@@ -1069,6 +1069,32 @@ function setupMenu() {
       showOfflineStatus();
     }
 
+    if (action === 'cb') {
+      /* ألوان آمنة (٤٧٠) */
+      const on = document.body.classList.toggle('cb-safe');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try {
+        localStorage.setItem('misr360.cb', on ? '1' : '0');
+      } catch (error) {
+        // التخزين مقفول
+      }
+      showToast(on ? 'ألوان آمنة لعمى الألوان.' : 'رجعت الألوان الأساسية.');
+    }
+
+    if (action === 'tryoffline') {
+      /* تجربة الأوفلاين (٣٩٥): بنخلي كل الطلبات تفشل لمدة ٥ ثواني،
+         فتشوف بعينك إيه اللي بيفضل شغال من الكاش. */
+      const realFetch = window.fetch;
+      window.fetch = function () {
+        return Promise.reject(new Error('offline demo'));
+      };
+      showToast('قطعنا الشبكة ٥ ثواني. جرّب تتنقل وشوف إيه اللي بيفتح.');
+      setTimeout(function () {
+        window.fetch = realFetch;
+        showToast('رجّعنا الشبكة.');
+      }, 5000);
+    }
+
     if (action === 'visited') {
       showVisited();
     }
@@ -1358,9 +1384,13 @@ function visitedPlaces() {
 }
 
 function markVisited(id) {
-  const list = visitedPlaces();
+  let list = visitedPlaces();
   if (list.indexOf(id) === -1) {
     list.push(id);
+    /* آخر ١٠ زيارات بس (٣٨٩) عشان القايمة ما تكبرش بلا فايدة. */
+    if (list.length > 10) {
+      list = list.slice(list.length - 10);
+    }
     try {
       localStorage.setItem('misr360.visited', JSON.stringify(list));
     } catch (error) {
@@ -2050,8 +2080,12 @@ function downloadForOffline(button) {
     showToast('المتصفح ده مش بيدعم التخزين للأوفلاين.');
     return;
   }
+  /* حد أقصى للتحميل حسب الجهاز (٣٩٤): على الموبايل بنحمّل أول ٦٠ صورة بس
+     عشان ما ناكلش مساحة الجهاز. */
+  const mobile = window.innerWidth < 700;
+  const photoLimit = mobile ? 60 : 400;
   button.disabled = true;
-  const files = OFFLINE_SHELL.concat(offlinePhotos());
+  const files = OFFLINE_SHELL.concat(offlinePhotos().slice(0, photoLimit));
   /* تقدير الحجم قبل التحميل (٣٨٤): بنحسب عدد الصور × متوسط ١٢٠ كيلو،
      وده تقدير مش رقم مؤكد، وبنقول للزائر كده. */
   const estimate = Math.round((files.length * 120) / 1024);
@@ -2373,6 +2407,28 @@ function start() {
   loadContrast();
   loadLanguage();
   loadRegister();
+  /* استرجاع إعداد الألوان الآمنة (٤٧٠) */
+  try {
+    if (localStorage.getItem('misr360.cb') === '1') {
+      document.body.classList.add('cb-safe');
+      const cbButton = document.querySelector('[data-act="cb"]');
+      if (cbButton) {
+        cbButton.setAttribute('aria-pressed', 'true');
+      }
+    }
+  } catch (error) {
+    // التخزين مقفول
+  }
+
+  /* أول تفاعل (٤١٤): بنسجل وقت أول ضغطة/لمسة عشان نقيس زمن الاستجابة. */
+  const markFirstInput = function () {
+    if (window.performance && performance.mark) {
+      performance.mark('first-input');
+    }
+    window.removeEventListener('pointerdown', markFirstInput);
+  };
+  window.addEventListener('pointerdown', markFirstInput);
+
   /* استرجاع إعداد إيقاف الحركة (٤٧١) */
   try {
     if (localStorage.getItem('misr360.motion') === 'off') {

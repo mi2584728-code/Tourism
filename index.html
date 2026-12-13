@@ -43,6 +43,7 @@
       <button type="button" data-act="photo" aria-pressed="false">وضع التصوير (إخفاء الواجهة)</button>
       <button type="button" data-act="contrast" aria-pressed="false">تباين عالي</button>
       <button type="button" data-act="motion" aria-pressed="false">إيقاف الحركة</button>
+      <button type="button" data-act="cb" aria-pressed="false">ألوان آمنة لعمى الألوان</button>
       <button type="button" data-act="night" aria-pressed="false">ليل</button>
       <button type="button" data-act="top" aria-pressed="false">من فوق</button>
       <label class="menu-slider">الساعة <input id="hourSlider" type="range" min="0" max="23" step="1" value="12" aria-label="ساعة المشهد"></label>
@@ -67,6 +68,8 @@
       <button type="button" data-act="shot">صورة من المشهد (PNG)</button>
       <button type="button" data-act="offline">حالة الأوفلاين (إيه المحفوظ)</button>
       <button type="button" data-act="visited">الأماكن اللي زرتها (<span id="visitedCount">٠</span>)</button>
+      <button type="button" data-act="tryoffline">جرّب الأوفلاين</button>
+      <a class="menu-link" href="offline.html">إيه اللي بيشتغل أوفلاين</a>
       <button type="button" data-act="clear">امسح البيانات المحفوظة</button>
     </div>
 
@@ -217,20 +220,20 @@
 
 </div>
 
-<script src="js/min/math.js"></script>
-<script src="js/min/gl.js"></script>
-<script src="js/min/shapes.js"></script>
-<script src="js/min/light.js"></script>
-<script src="js/min/data.js"></script>
-<script src="js/min/scenes.js"></script>
-<script src="js/min/camera.js"></script>
-<script src="js/min/qr.js"></script>
+<script defer src="js/min/math.js"></script>
+<script defer src="js/min/gl.js"></script>
+<script defer src="js/min/shapes.js"></script>
+<script defer src="js/min/light.js"></script>
+<script defer src="js/min/data.js"></script>
+<script defer src="js/min/scenes.js"></script>
+<script defer src="js/min/camera.js"></script>
+<script defer src="js/min/qr.js"></script>
 <script src="js/min/i18n.js"></script>
-<script src="js/min/search.js"></script>
-<script src="js/min/egypt-map.js"></script>
-<script src="js/min/plan.js"></script>
-<script src="js/min/auth.js"></script>
-<script src="js/min/main.js"></script>
+<script defer src="js/min/search.js"></script>
+<script defer src="js/min/egypt-map.js"></script>
+<script defer src="js/min/plan.js"></script>
+<script defer src="js/min/auth.js"></script>
+<script defer src="js/min/main.js"></script>
 <script>
 // تسجيل الـ service worker عشان الموقع يفتح من غير نت بعد أول زيارة
 if ('serviceWorker' in navigator) {

@@ -2504,3 +2504,15 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* ألوان آمنة لعمى الألوان (٤٧٠): بنستبدل الذهبي/الأحمر بأزرق وبرتقالي
+   عشان التمييز يبقى واضح للي عنده deuteranopia. */
+body.cb-safe {
+  --gold: #4a90d9;
+  --cream: #f2f6fb;
+}
+
+body.cb-safe .plan-alerts li,
+body.cb-safe .auth-error {
+  color: #e08a2e;
+}
