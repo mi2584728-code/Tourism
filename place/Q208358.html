@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">هرم خفرع هو أحد أهرامات الجيزة في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q208358.jpg" alt="هرم خفرع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Daaaveee · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q208358.jpg" alt="هرم خفرع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Daaaveee · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q208358.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>هرم خفرع هو أحد أهرامات الجيزة في مصر. بناه الملك خفرع رابع ملوك الأسرة الرابعة ابن الملك خوفو.</p></section>
   <p class="place-about">هرم خفرع هو أحد أهرامات الجيزة في مصر. بناه الملك خفرع رابع ملوك الأسرة الرابعة ابن الملك خوفو. تزوج من الأميرة مراس عنخ. حكم ست وعشرين سنة. بني الهرم الثاني من أهرام الجيزة، وهو أقل ارتفاعا من هرم أبيه (خوفو). كان ارتفاعه 143 مترا والآن 136 مترا. شيد فوق مساحة 215 مترا مربعا.وله مدخلان في الجهة الشمالية. وما زال يحتفظ بجزء من كسوته الخارجية عند القمة.عثر ضمن مجموعته الهرمية على تماثيل من حجر الشست في معبد الوادي الخاص ز من بينها تمثال من أجمل ما أنتجه فن النحت المصري، وهو موجود بالمتحف المصري، وينسب له نحت صخرة تمثال أبي الهول. يقع هرم خفرع جنوب غرب هرم أبيه خوفو. ويبلغ ارتفاعه 143,5 متراً وطول كل ضلع 215,5 متراً، وزاوية ميله 53,10ْ. يقع في مستوى سطح الأرض، والمدخل يؤدي إلى ممر هابط، سقفه من الجرانيت وزاوية انحداره 22ْ. وينتهي عند متراس يفضي إلى ممر أفقي، ثم ممر منحدر يؤدي إلى حجيرة يطلق عليها خطأ حجرة الدفن وهي فارغة منحوتة في الصخر، ويؤدي الدهليز إلى متراس آخر يرتفع إلى أعلى بممر أفقي ينتهي بحجرة الدفن، وهذه الحجرة سقفها جمالوني مشيد بالحجر الجيري، وتكاد تكون منتصف الهرم، أطلق خفرع على هرمه اسم(العظيم).</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">215</span><span class="tl-text">شيد فوق مساحة 215 مترا مربعا.وله مدخلان في الجهة الشمالية.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q208358\",\"name\":\"هرم خفرع\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

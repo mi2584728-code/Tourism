@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">بيت الكريتلية أو بيت الكريدلية أو الجريدلية أو سبيل ومنزل محمد بن الحاج سالم الجزار أو حالياً متحف جاير أندرسون.</p>
-  <figure class="place-photo"><img src="../assets/places/Q2190649.jpg" alt="متحف جاير أندرسون" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2190649.jpg" alt="متحف جاير أندرسون" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q2190649.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>بيت الكريتلية أو بيت الكريدلية أو الجريدلية أو سبيل ومنزل محمد بن الحاج سالم الجزار أو حالياً متحف جاير أندرسون. هو متحف فني يقع بجوار مسجد أحمد بن طولون بحي الخليفة، القاهرة.</p></section>
   <p class="place-about">بيت الكريتلية أو بيت الكريدلية أو الجريدلية أو سبيل ومنزل محمد بن الحاج سالم الجزار أو حالياً متحف جاير أندرسون. هو متحف فني يقع بجوار مسجد أحمد بن طولون بحي الخليفة، القاهرة. كما أنه قريب إلى حي السيدة زينب. سُمّي المبنى نسبةً إلى الرائد روبرت غرينفيل جاير-أندرسون باشا، الذي أقام في المبنى بين عامي 1935 و1942 بإذن خاص من الحكومة المصرية. يتألف المتحف من بيتين هما بيت محمد بن الحاج سالم وبيت السيدة آمنة بنت سالم وتربط قنطرة (ممر) بينهما. ويشتهر المتحف بكونه أحد الأمثلة المتبقية على العمارة الإسلامية المنزلية من العصر العثماني خلال القرن السابع عشر في القاهرة، بالإضافة إلى مجموعته من الأثاث والسجاد والتحف وغيرها من القطع الأثرية. تبلغ المساحة الكلية لمتحف جاير أندرسون 4000م2، ومساحة مبنى المتحف 2000م2. ويضم 29 قاعة تتميز بأسقفها الخشبية المزينة بالزخارف النباتية والهندسية، كما يحتوي المتحف على سبيل به بئر. ومن أشهر قاعات المتحف مجموعة القاعات المتخصصة منها الهندية، والصينية، والدمشقية والفارسية والبيزنطية والتركية وكل منها تحتوي على أثاث من نفس طراز اسم القاعة، بالإضافة إلى قاعتي الولادة والعرائس.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1935</span><span class="tl-text">سُمّي المبنى نسبةً إلى الرائد روبرت غرينفيل جاير-أندرسون باشا، الذي أقام في المبنى بين عامي 1935 و1942 بإذن خاص من الحكومة المصرية.</span></li><li><span class="tl-year">2000</span><span class="tl-text">تبلغ المساحة الكلية لمتحف جاير أندرسون 4000م2، ومساحة مبنى المتحف 2000م2.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2190649\",\"name\":\"متحف جاير أندرسون\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

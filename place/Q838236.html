@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">هرم ليبسيوس الأول هو أنقاض أثر كبير من الطوب اللبن في أبو رواش بالقرب من القاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q838236.jpg" alt="هرم ليبسيوس الأول" width="520" height="340" loading="lazy"><p class="credit">الصورة: Karl Richard Lepsius · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q838236.jpg" alt="هرم ليبسيوس الأول" width="520" height="340" loading="lazy"><p class="credit">الصورة: Karl Richard Lepsius · Public domain · Wikimedia Commons · <a href="../assets/places/Q838236.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>هرم ليبسيوس الأول هو أنقاض أثر كبير من الطوب اللبن في أبو رواش بالقرب من القاهرة. لم يُنسب حتى الآن لأي فرعون.</p></section>
   <p class="place-about">هرم ليبسيوس الأول هو أنقاض أثر كبير من الطوب اللبن في أبو رواش بالقرب من القاهرة. لم يُنسب حتى الآن لأي فرعون. مكانه للشرق من هرم دجيدف رع. قام كارل ريتشارد ليبسيوس بتسميته، ووضعه في المرتبة الأولى في قائمته لأهرامات مصر. لا يزال شكل الأثر محل نقاش حيث يرى بعض علماء المصريات أنه مصطبة. فحص جون س. بيرينج "John S. Perring" الأثر لأول مرة في عام 1837. وكان يعتقد أنه هرم قديم جداً ونسبه للفرعون جر.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1837</span><span class="tl-text">Perring" الأثر لأول مرة في عام 1837.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q838236\",\"name\":\"هرم ليبسيوس الأول\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">تحصين · مصر</p>
   <p class="place-tags">📍 <span class="tag">تحصين</span></p>
   <p class="place-summary">تقع قلعة صلاح الدين في جزيرة فرعون في الطرف الشمالي الغربي لخليج العقبة بمصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q4025931.jpg" alt="قلعة صلاح الدين الأيوبي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tamerlan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q4025931.jpg" alt="قلعة صلاح الدين الأيوبي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tamerlan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q4025931.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تقع قلعة صلاح الدين في جزيرة فرعون في الطرف الشمالي الغربي لخليج العقبة بمصر. وتتكون القلعة من جزأين (شمالي وجنوبي).</p></section>
   <p class="place-about">تقع قلعة صلاح الدين في جزيرة فرعون في الطرف الشمالي الغربي لخليج العقبة بمصر. وتتكون القلعة من جزأين (شمالي وجنوبي).</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q4025931\",\"name\":\"قلعة صلاح الدين الأيوبي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">وادي السبوع أو وادي الأسود (يسمى بسبب طريق الكباش الموجود في صرح مدخل المعبد) هو موقع اثنين من المعابد المصرية الحديثة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1728322.jpg" alt="وادي السبوع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Edward Lear · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1728322.jpg" alt="وادي السبوع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Edward Lear · Public domain · Wikimedia Commons · <a href="../assets/places/Q1728322.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>وادي السبوع أو وادي الأسود (يسمى بسبب طريق الكباش الموجود في صرح مدخل المعبد) هو موقع اثنين من المعابد المصرية الحديثة. تم بناء المعبد الأول من قبل فرعون الأسرة الثامنة عشرة أمنحتب الثالث وتم ترميمه لاحقًا بواسطة رمسيس الثاني.</p></section>
   <p class="place-about">وادي السبوع أو وادي الأسود (يسمى بسبب طريق الكباش الموجود في صرح مدخل المعبد) هو موقع اثنين من المعابد المصرية الحديثة. تم بناء المعبد الأول من قبل فرعون الأسرة الثامنة عشرة أمنحتب الثالث وتم ترميمه لاحقًا بواسطة رمسيس الثاني. في مرحلته الأولى، كان المعبد يتألف من ملجأ صخري (حوالي 3 أمتار في مترين) أمام صرح من الطوب وصالة وقاعة مطلية جزئياً بلوحات جدارية. ربما كان المعبد مخصصًا لأحد الأشكال النوبية المحلية لحورس، لكن تم تغييره إلى آمون في وقت لاحق. خلال فترة العمارنة، تعرضت صور آمون للهجوم وتدهورت الزخارف. والمعبد الثاني بناه فرعون الأسرة التاسعة عشرة رمسيس الثاني في النوبة السفلى وأعاد بناء وتوسيع معبد أمنحتب الثالث ببناء الهياكل أمام الصرح.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1728322\",\"name\":\"وادي السبوع\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

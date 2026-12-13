@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد ومدرسة وتكية محمد بك أبو الذهب أو مجمع أبو الذهب يقع هذا المسجد تجاه الجامع الأزهر، شرع في إنشائه الأمير محمد أبو الدهب منذ عام 1187هـ/1773م وحتى عام 1188ه</p>
-  <figure class="place-photo"><img src="../assets/places/Q6916436.jpg" alt="مجموعة محمد بك أبو الذهب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Motazhesham2 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q6916436.jpg" alt="مجموعة محمد بك أبو الذهب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Motazhesham2 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q6916436.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد ومدرسة وتكية محمد بك أبو الذهب أو مجمع أبو الذهب يقع هذا المسجد تجاه الجامع الأزهر، شرع في إنشائه الأمير محمد أبو الدهب منذ عام 1187هـ/1773م وحتى عام 1188هـ/1774م، وكان أبو الذهب تابعا لعلى بك الكبير أحد أمراء مصر، اشتراه سنة 1175هـ/1761م وقلده الإمارة وعرف بأبى الذهب لأنه لما ارتدى الخلعة بالقلعة صار ينثر الذهب على الفقراء في طري…</p></section>
   <p class="place-about">مسجد ومدرسة وتكية محمد بك أبو الذهب أو مجمع أبو الذهب يقع هذا المسجد تجاه الجامع الأزهر، شرع في إنشائه الأمير محمد أبو الدهب منذ عام 1187هـ/1773م وحتى عام 1188هـ/1774م، وكان أبو الذهب تابعا لعلى بك الكبير أحد أمراء مصر، اشتراه سنة 1175هـ/1761م وقلده الإمارة وعرف بأبى الذهب لأنه لما ارتدى الخلعة بالقلعة صار ينثر الذهب على الفقراء في طريقه إلى منزله، وعظم شأنه في وقت قصير إلى أن انفرد بإمارة مصر.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1187</span><span class="tl-text">مسجد ومدرسة وتكية محمد بك أبو الذهب أو مجمع أبو الذهب يقع هذا المسجد تجاه الجامع الأزهر، شرع في إنشائه الأمير محمد أبو الدهب منذ عام 1187…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q6916436\",\"name\":\"مجموعة محمد بك أبو الذهب\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

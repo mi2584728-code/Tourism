@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · البحر الأحمر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">البحر الأحمر</span></p>
   <p class="place-summary">شعب أبو النحاس هو شعاب مرجانية على شكل مثلث، تقع شمال غرب جزيرة شدوان في شمال البحر الأحمر قبالة الغردقة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q335216.jpg" alt="شعب أبو النحاس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q335216.jpg" alt="شعب أبو النحاس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q335216.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>شعب أبو النحاس هو شعاب مرجانية على شكل مثلث، تقع شمال غرب جزيرة شدوان في شمال البحر الأحمر قبالة الغردقة. الشعاب المرجانية تشكل خطرا على سلامة الملاحة لأنها تتواجد على ممرات السفن، ويوجد في الموقع (على الأقل) سبعة من حطام السفن.</p></section>
   <p class="place-about">شعب أبو النحاس هو شعاب مرجانية على شكل مثلث، تقع شمال غرب جزيرة شدوان في شمال البحر الأحمر قبالة الغردقة. الشعاب المرجانية تشكل خطرا على سلامة الملاحة لأنها تتواجد على ممرات السفن، ويوجد في الموقع (على الأقل) سبعة من حطام السفن. ويشمل كل من السفن: «إس إس كارناتيك» (SS Carnatic) (غرقت عام 1896)، «كيمون إم» (Kimon M) (غرقت عام 1978)، «أولدن» (Olden) (غرقت عام 1987)، «تشريسولا كيه» (Chrisoula K) (غرقت عام 1981). و«غيانيس دي» (Giannis D) (غرقت عام 1983). الشعب وحطام السفن تحظى باهتمام وشعبية لمزوالي الغوص. حيث أن أربعة من حطام تلك السفن هي على عمق أكثر من 30 متر (98 قدم). اسم «أبو النحاس» أطلق على الشعب المرجانية بسبب أن حمولة إحدى السفن الغارقة كانت من مادة النحاس.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1896</span><span class="tl-text">ويشمل كل من السفن: «إس إس كارناتيك» (SS Carnatic) (غرقت عام 1896)، «كيمون إم» (Kimon M) (غرقت عام 1978)، «أولدن» (Olden) (غرقت عام 1987)،…</span></li><li><span class="tl-year">1983</span><span class="tl-text">و«غيانيس دي» (Giannis D) (غرقت عام 1983).</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q335216\",\"name\":\"شعب أبو النحاس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

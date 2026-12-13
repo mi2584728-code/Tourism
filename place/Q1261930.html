@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">جبل السلسلة، وباللغة المصرية القديمة: ẖny، ويُكتب أيضًا خنيت، أو خني أو خنو، بمعنى «مكان التجديف») يقع على بُعد 65 كـم (40 ميل) شمال أسوان في صعيد مصر، حيث تمتد</p>
-  <figure class="place-photo"><img src="../assets/places/Q1261930.jpg" alt="جبل السلسلة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Eliane Ceccon · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1261930.jpg" alt="جبل السلسلة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Eliane Ceccon · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1261930.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جبل السلسلة، وباللغة المصرية القديمة: ẖny، ويُكتب أيضًا خنيت، أو خني أو خنو، بمعنى «مكان التجديف») يقع على بُعد 65 كـم (40 ميل) شمال أسوان في صعيد مصر، حيث تمتد المنحدرات الصخرية على ضفتي النيل بالقرب من أضيق نقطة على امتداده. ويقع الموقع بين إدفو شمالًا باتجاه مصر السفلى، وكوم أمبو جنوبًا باتجاه صعيد مصر.</p></section>
   <p class="place-about">جبل السلسلة، وباللغة المصرية القديمة: ẖny، ويُكتب أيضًا خنيت، أو خني أو خنو، بمعنى «مكان التجديف») يقع على بُعد 65 كـم (40 ميل) شمال أسوان في صعيد مصر، حيث تمتد المنحدرات الصخرية على ضفتي النيل بالقرب من أضيق نقطة على امتداده. ويقع الموقع بين إدفو شمالًا باتجاه مصر السفلى، وكوم أمبو جنوبًا باتجاه صعيد مصر. وكان موقعًا رئيسيًا لاستخراج الحجر الرملي على ضفتي النيل، منذ عصر الأسرة الثامنة عشرة على الأقل وحتى العصرين اليوناني والروماني. ويشتهر جبل السلسلة بلوحات الدولة الحديثة والنصب التذكارية الجنائزية. كان جبل السلسلة أحد المصادر الرئيسية للحجر الرملي الذي استخدمه المصريون القدماء في بناء بعض المعابد والآثار الكبرى وزخرفتها.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1261930\",\"name\":\"جبل السلسلة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

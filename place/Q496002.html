@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">أورونارتي، كلمة نوبية تعني «جزيرة الملك»، هي جزيرة تقع في النيل جنوب الجندل الثاني في شمال السودان.</p>
-  <figure class="place-photo"><img src="../assets/places/Q496002.jpg" alt="أورونارتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: 9bryan · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q496002.jpg" alt="أورونارتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: 9bryan · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q496002.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أورونارتي، كلمة نوبية تعني «جزيرة الملك»، هي جزيرة تقع في النيل جنوب الجندل الثاني في شمال السودان. تكمن الأهمية الأساسية للجزيرة في القلعة القديمة الضخمة التي لا تزال قائمة على نهايتها الشمالية.</p></section>
   <p class="place-about">أورونارتي، كلمة نوبية تعني «جزيرة الملك»، هي جزيرة تقع في النيل جنوب الجندل الثاني في شمال السودان. تكمن الأهمية الأساسية للجزيرة في القلعة القديمة الضخمة التي لا تزال قائمة على نهايتها الشمالية. هذه القلعة هي واحدة من عدد تم تشييده على طول نهر النيل في النوبة السفلى خلال المملكة المصرية الوسطى (القرن التاسع عشر قبل الميلاد)، بشكل أساسي من قبل الحكام سنوسرت الأول وسنوسرت الثالث. تم إنشاء العديد من القلاع، والتي تشمل بوهين وميرجيسا وشلفاك وأسكوت ودابينارتي وسمنة وقمنة، على مسافة إشارات من بعضها البعض. معظم القلاع الآن تحت بحيرة ناصر. بقي أورونارتي وشلفاك فوق سطح الماء وشهد كلاهما مؤخرًا إنشاء مشاريع أثرية جديدة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q496002\",\"name\":\"أورونارتي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

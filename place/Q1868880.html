@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المقبرة رقم 32 و المعروفة علمياً بالرمز KV32 تقع في وادي الملوك في مصر، بها موقع دفن الملكة تيا، زوجة أمنحتب الثاني وأم تحتمس الرابع.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1868880.jpg" alt="مقبرة 32" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1868880.jpg" alt="مقبرة 32" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1868880.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 32 و المعروفة علمياً بالرمز KV32 تقع في وادي الملوك في مصر، بها موقع دفن الملكة تيا، زوجة أمنحتب الثاني وأم تحتمس الرابع. اكتشف فيكتور لوريت المقبرة في عام 1898.</p></section>
   <p class="place-about">المقبرة رقم 32 و المعروفة علمياً بالرمز KV32 تقع في وادي الملوك في مصر، بها موقع دفن الملكة تيا، زوجة أمنحتب الثاني وأم تحتمس الرابع. اكتشف فيكتور لوريت المقبرة في عام 1898. والمقبرة غير مكتملة البناء وغير مزخرفة، وتمتد لحوالي 40 مترًا داخل الجبل. تم اختراق جزء منها بواسطة العمال الذين كانوا يحفرون غرفة دفن الملك سبتاح الأصلية في مقبرة 47 "KV47". لم يتم عمل مسح أو حفر كامل للمقبرة بعد، ولكن حاليا جار العمل عليها من قبل فريق من مشروع مصر "MISR Project" بجامعة بازل.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1898</span><span class="tl-text">اكتشف فيكتور لوريت المقبرة في عام 1898.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1868880\",\"name\":\"مقبرة 32\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

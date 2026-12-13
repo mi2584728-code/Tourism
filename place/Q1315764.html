@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة جحوتي (تُعرف أثريًا بـ TT11) هي مقبرة المصري القديم جحوتي، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مد</p>
-  <figure class="place-photo"><img src="../assets/places/Q1315764.jpg" alt="مقبرة جحوتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1315764.jpg" alt="مقبرة جحوتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q1315764.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة جحوتي (تُعرف أثريًا بـ TT11) هي مقبرة المصري القديم جحوتي، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان جحوتي مشرفًا على الخزانة والأعمال خلال عهد الملكة حتشبسوت من الأسرة الثامنة عشرة.</p></section>
   <p class="place-about">مقبرة جحوتي (تُعرف أثريًا بـ TT11) هي مقبرة المصري القديم جحوتي، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان جحوتي مشرفًا على الخزانة والأعمال خلال عهد الملكة حتشبسوت من الأسرة الثامنة عشرة. تقع المقبرة بالقرب من مقبرة حري، وتتصل بها عن طريق مقبرة ثالثة وهي TT399. واكتشفت الحفريات الحديثة دفنة ترجع إلى عصر الدولة الوسطى لرجل يُدعى «إيكر»، تقع داخل فناء المقبرة. كما اكتشفت بعثة إسبانية تعمل في ذراع أبو النجا بالضفة الغربية في الأقصر حجرة دفن ثانية ملونة. الحجرة مزينة على جدارين من جدرانها بنصوص أغلبها من كتاب الموتى، بينما تُزين صورة الإلهة نوت السقف.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">399</span><span class="tl-text">تقع المقبرة بالقرب من مقبرة حري، وتتصل بها عن طريق مقبرة ثالثة وهي TT399.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1315764\",\"name\":\"مقبرة جحوتي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

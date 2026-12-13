@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">بر-رمسيس كان المسمى الفرعوني يعني «بيت رمسيس محبوب آمون المعظم بانتصاراته» كانت العاصمة الجديدة المبنية من قبل فرعون الأسرة المصرية التاسعة عشر رمسيس الثاني (يؤ</p>
-  <figure class="place-photo"><img src="../assets/places/Q937930.jpg" alt="بر-رمسيس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Iri-en-achti · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q937930.jpg" alt="بر-رمسيس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Iri-en-achti · Public domain · Wikimedia Commons · <a href="../assets/places/Q937930.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>بر-رمسيس كان المسمى الفرعوني يعني «بيت رمسيس محبوب آمون المعظم بانتصاراته» كانت العاصمة الجديدة المبنية من قبل فرعون الأسرة المصرية التاسعة عشر رمسيس الثاني (يؤرخ له 1279–1213 ق.م). اقيمت المدينة بالقرب من مدينة أفاريس القديمة، التي كان بها مقر ملكي لفرعون الأسرة التاسعة عشر سيتي الأول.</p></section>
   <p class="place-about">بر-رمسيس كان المسمى الفرعوني يعني «بيت رمسيس محبوب آمون المعظم بانتصاراته» كانت العاصمة الجديدة المبنية من قبل فرعون الأسرة المصرية التاسعة عشر رمسيس الثاني (يؤرخ له 1279–1213 ق.م). اقيمت المدينة بالقرب من مدينة أفاريس القديمة، التي كان بها مقر ملكي لفرعون الأسرة التاسعة عشر سيتي الأول. أخذت المدينة بعد استراتيجي كملجأ قومي أمام اضطرابات بدو المضيق واندفاع الحيثيين لموقعها المتميز الذي يسمح بمراقبة الحدود الشرقية. ظلت المدينة عاصمة للدولة كذلك في عهد رمسيس الثالث.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1279</span><span class="tl-text">بر-رمسيس كان المسمى الفرعوني يعني «بيت رمسيس محبوب آمون المعظم بانتصاراته» كانت العاصمة الجديدة المبنية من قبل فرعون الأسرة المصرية التاس…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q937930\",\"name\":\"بر-رمسيس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

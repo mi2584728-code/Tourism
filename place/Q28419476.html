@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · البحر الأحمر</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">البحر الأحمر</span></p>
   <p class="place-summary">جراند أكواريوم الغردقة هو أكواريوم يقع في مدينة الغردقة بمحافظة البحر الأحمر،مصر.تم افتتاحه في 2015.</p>
-  <figure class="place-photo"><img src="../assets/places/Q28419476.jpg" alt="جراند أكواريوم الغردقة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hatem Moushir · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q28419476.jpg" alt="جراند أكواريوم الغردقة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hatem Moushir · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q28419476.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جراند أكواريوم الغردقة هو أكواريوم يقع في مدينة الغردقة بمحافظة البحر الأحمر،مصر.تم افتتاحه في 2015. يحتوي الأكواريوم على 22 حوض أسماك ويحتوي على نفق بطول 24 مترا يعطى الزائر المحاكاة الطبيعية للحياة البحرية من خلال التجول تحت المياه.</p></section>
   <p class="place-about">جراند أكواريوم الغردقة هو أكواريوم يقع في مدينة الغردقة بمحافظة البحر الأحمر،مصر.تم افتتاحه في 2015. يحتوي الأكواريوم على 22 حوض أسماك ويحتوي على نفق بطول 24 مترا يعطى الزائر المحاكاة الطبيعية للحياة البحرية من خلال التجول تحت المياه. بالإضافة إلى الأسماك يضم المشروع حديقة تضم حيوانات وطيور نادرة بالإضافة إلى غابة ممطرة. يعد الأكواريوم الأكبر من نوعه في مصر وأفريقيا.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2015</span><span class="tl-text">جراند أكواريوم الغردقة هو أكواريوم يقع في مدينة الغردقة بمحافظة البحر الأحمر،مصر.تم افتتاحه في 2015.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q28419476\",\"name\":\"جراند أكواريوم الغردقة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">تأسست كنيسة بربارة الواقعة في مصر في أواخر القرن الرابع وأوائل الخامس الميلادي، (كنيسة القديسة بربارة في حارة الروم في منطقة بابليون وتحوي جسد تلك القديسة، وهي </p>
-  <figure class="place-photo"><img src="../assets/places/Q7401018.jpg" alt="كنيسة بربارة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Daniel Mayer · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q7401018.jpg" alt="كنيسة بربارة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Daniel Mayer · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q7401018.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تأسست كنيسة بربارة الواقعة في مصر في أواخر القرن الرابع وأوائل الخامس الميلادي، (كنيسة القديسة بربارة في حارة الروم في منطقة بابليون وتحوي جسد تلك القديسة، وهي كنيسة جميلة وعريقة وذات قدسية خاصة واحترام وتقدير. وجد المذبح خلف السدة وعلى يمين المذبح حائط ارتفاعه 4 أقدام وبه صندوق به جسد القديسة بربارة، حيث كان يسمح للزوار بلمس جسدها.</p></section>
   <p class="place-about">تأسست كنيسة بربارة الواقعة في مصر في أواخر القرن الرابع وأوائل الخامس الميلادي، (كنيسة القديسة بربارة في حارة الروم في منطقة بابليون وتحوي جسد تلك القديسة، وهي كنيسة جميلة وعريقة وذات قدسية خاصة واحترام وتقدير. وجد المذبح خلف السدة وعلى يمين المذبح حائط ارتفاعه 4 أقدام وبه صندوق به جسد القديسة بربارة، حيث كان يسمح للزوار بلمس جسدها. تولى إدارتها أيضاً مسيحي الحزام، ثم الرهبان اليونانيين، وفي العصر الوسيط) وكرست على اسم راهبة تسمى بربارة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q7401018\",\"name\":\"كنيسة بربارة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

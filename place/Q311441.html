@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · ديني · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد الرفاعي هو أحد المساجد الأثريّة الشهيرة بالقاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q311441.jpg" alt="مسجد الرفاعي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Batoul Khalifa · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q311441.jpg" alt="مسجد الرفاعي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Batoul Khalifa · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q311441.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد الرفاعي هو أحد المساجد الأثريّة الشهيرة بالقاهرة. أمرت ببنائه خوشيار هانم والدة الخديوي إسماعيل سنة 1286هـ/1869م، وعهدت إلى حسين باشا فهمي بتنفيذ المشروع.</p></section>
   <p class="place-about">مسجد الرفاعي هو أحد المساجد الأثريّة الشهيرة بالقاهرة. أمرت ببنائه خوشيار هانم والدة الخديوي إسماعيل سنة 1286هـ/1869م، وعهدت إلى حسين باشا فهمي بتنفيذ المشروع. في سنة 1298هـ/1880م أُوقفت عمارة المسجد، ثم توفيت خوشيار هانم سنة 1303هـ/1885م، وظلَّ مشروع البناء متوقفاً نحو 25 عاماً حتى عهد الخديوي عباس حلمي الثاني سنة 1905 إلى أحمد خيري باشا بإتمام المسجد فكلّف المهندس هرتس باشا بإكمال البناء، فأتمه في سنة 1329هـ/1911م، وافتتح المسجد للصلاة في غرة شهر المحرم سنة 1330هـ/1912م. يوجد بالمسجد مقبرتا الشيخين علي أبي شباك ويحيى الأنصاري، وكذلك مقابر الأسرة الملكية التي يرقد بها الخديوي إسماعيل وأمه خوشيار هانم منشئة المسجد وزوجاته وأولاده، والسلطان حسين كامل وزوجته، والملك فؤاد الأول، والملك فاروق الأول. كان موقع المسجد قديماً «زاوية الرفاعي» المدفون بها الشيخ علي أبو شباك الرفاعي والموجود قبره بالمسجد حتى الآن، ومنه اتخذ المسجد اسمه، إلا أنه بعد إنشاء المسجد نُسبت التسمية إلى الشيخ أحمد بن علي الرفاعي المدفون بالعراق، وجد أحمد الصياد والد الشيخ علي أبي شباك. يقع المسجد حالياً بميدان صلاح الدين بحي الخليفة التابع للمنطقة الجنوبية بالقاهرة، وبجواره عدة مساجد أثرية تتمثل في مسجد السلطان حسن، مسجد المحمودية، مسجد قاني باي الرماح، مسجد جوهر اللالا، بالإضافة إلى مسجد محمد علي، ومسجد الناصر قلاوون بقلعة صلاح الدين، ومتحف مصطفى كامل.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1286</span><span class="tl-text">أمرت ببنائه خوشيار هانم والدة الخديوي إسماعيل سنة 1286هـ/1869م، وعهدت إلى حسين باشا فهمي بتنفيذ المشروع.</span></li><li><span class="tl-year">1298</span><span class="tl-text">في سنة 1298هـ/1880م أُوقفت عمارة المسجد، ثم توفيت خوشيار هانم سنة 1303هـ/1885م، وظلَّ مشروع البناء متوقفاً نحو 25 عاماً حتى عهد الخديوي ع…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q311441\",\"name\":\"مسجد الرفاعي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

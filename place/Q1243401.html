@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">معبد كوم أمبو يقع بمدينة كوم أمبو بمحافظة أسوان جنوب مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1243401.jpg" alt="معبد كوم أمبو" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahmed Yousry Mahfouz · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1243401.jpg" alt="معبد كوم أمبو" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahmed Yousry Mahfouz · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q1243401.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>معبد كوم أمبو يقع بمدينة كوم أمبو بمحافظة أسوان جنوب مصر. أنشئ المعبد في عهد بطليموس السادس لعبادة الألهة سوبيك وحورس.</p></section>
   <p class="place-about">معبد كوم أمبو يقع بمدينة كوم أمبو بمحافظة أسوان جنوب مصر. أنشئ المعبد في عهد بطليموس السادس لعبادة الألهة سوبيك وحورس. وقد جرت مؤخرا عمليات ترميم وتجديد لمنطقة المعبد.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1243401\",\"name\":\"معبد كوم أمبو\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">ينتمي هرم الكولا، إلى جانب أهرامات إدفو جنوب، والفيلا، وأومبوس، وزاوية الميتين، وسيلا، وسنكي، إلى مجموعة تضم سبعة أهرامات مدرجة صغيرة متشابهة للغاية، بنيت جميعه</p>
-  <figure class="place-photo"><img src="../assets/places/Q2119744.jpg" alt="هرم الكولا" width="520" height="340" loading="lazy"><p class="credit">الصورة: John Shae Perring (1813-1869) · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2119744.jpg" alt="هرم الكولا" width="520" height="340" loading="lazy"><p class="credit">الصورة: John Shae Perring (1813-1869) · Public domain · Wikimedia Commons · <a href="../assets/places/Q2119744.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>ينتمي هرم الكولا، إلى جانب أهرامات إدفو جنوب، والفيلا، وأومبوس، وزاوية الميتين، وسيلا، وسنكي، إلى مجموعة تضم سبعة أهرامات مدرجة صغيرة متشابهة للغاية، بنيت جميعها بعيداً عن المراكز الرئيسية في مصر ولا يُعرف عنها سوى القليل جداً. يقع الهرم على بعد نحو ستة كيلومترات شمال موقع الكوم الأحمر الأثري بالقرب من قرية نجع المعمارية.</p></section>
   <p class="place-about">ينتمي هرم الكولا، إلى جانب أهرامات إدفو جنوب، والفيلا، وأومبوس، وزاوية الميتين، وسيلا، وسنكي، إلى مجموعة تضم سبعة أهرامات مدرجة صغيرة متشابهة للغاية، بنيت جميعها بعيداً عن المراكز الرئيسية في مصر ولا يُعرف عنها سوى القليل جداً. يقع الهرم على بعد نحو ستة كيلومترات شمال موقع الكوم الأحمر الأثري بالقرب من قرية نجع المعمارية. يتميز هذا الهرم بين جميع الأهرامات المذكورة أعلاه بأنه يمثل الأفضل حالة من حيث الحفظ. وصفه كل من جون شاي بيرينغ وريتشارد وليام هوارد فايس لأول مرة في عام 1837، وأطلقا عليه اسم «الكوفة». أجرى عالم المصريات البلجيكي جان كابار تنقيباً وفحصاً شاملاً للمبنى في عام 1949.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1837</span><span class="tl-text">وصفه كل من جون شاي بيرينغ وريتشارد وليام هوارد فايس لأول مرة في عام 1837، وأطلقا عليه اسم «الكوفة».</span></li><li><span class="tl-year">1949</span><span class="tl-text">أجرى عالم المصريات البلجيكي جان كابار تنقيباً وفحصاً شاملاً للمبنى في عام 1949.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2119744\",\"name\":\"هرم الكولا\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

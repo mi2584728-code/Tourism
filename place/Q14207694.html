@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الوادي الجديد</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">دير الحجر هو معبد مصري من الحجر الرملي يرجع إلى العصر الروماني، على الحافة الغربية لواحة الداخلة، على بعد حوالي 10 كم من قصر الداخلة و47 كم من مدينة موط عاصمة م</p>
-  <figure class="place-photo"><img src="../assets/places/Q14207694.jpg" alt="دير الحجر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q14207694.jpg" alt="دير الحجر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q14207694.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير الحجر هو معبد مصري من الحجر الرملي يرجع إلى العصر الروماني، على الحافة الغربية لواحة الداخلة، على بعد حوالي 10 كم من قصر الداخلة و47 كم من مدينة موط عاصمة مركز الداخلة. كُشف عن المعبد وأُعيد ترميمه وبنائه جزئياً خلال التسعينيات عبر مشروع واحة الداخلة بالتعاون مع المجلس الأعلى للآثار، وهو مفتوح للزوار حالياً، وذلك بعد أن ظل لعدة قرو…</p></section>
   <p class="place-about">دير الحجر هو معبد مصري من الحجر الرملي يرجع إلى العصر الروماني، على الحافة الغربية لواحة الداخلة، على بعد حوالي 10 كم من قصر الداخلة و47 كم من مدينة موط عاصمة مركز الداخلة. كُشف عن المعبد وأُعيد ترميمه وبنائه جزئياً خلال التسعينيات عبر مشروع واحة الداخلة بالتعاون مع المجلس الأعلى للآثار، وهو مفتوح للزوار حالياً، وذلك بعد أن ظل لعدة قرون مطموراً تحت الكثبان الرملية الضخمة التي لا يزال من الممكن رؤيتها في الجنوب. يعد المعبد من بين أصغر المعابد في مصر.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q14207694\",\"name\":\"دير الحجر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

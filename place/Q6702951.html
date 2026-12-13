@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد اللؤلؤة هو مسجد بني من قبل الحاكم بأمر الله الخليفة الفاطمي على الطراز الفاطمي.</p>
-  <figure class="place-photo"><img src="../assets/places/Q6702951.jpg" alt="مسجد اللؤلؤة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Md iet (talk) · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q6702951.jpg" alt="مسجد اللؤلؤة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Md iet (talk) · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q6702951.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد اللؤلؤة هو مسجد بني من قبل الحاكم بأمر الله الخليفة الفاطمي على الطراز الفاطمي. يقع في منطقة سيدي عمر أسفل جبل المقطم، القاهرة.</p></section>
   <p class="place-about">مسجد اللؤلؤة هو مسجد بني من قبل الحاكم بأمر الله الخليفة الفاطمي على الطراز الفاطمي. يقع في منطقة سيدي عمر أسفل جبل المقطم، القاهرة. ويعتبر المسجد مزار هام لطائفة البهرة وباللإضافة للمصريين، يتوافد إليه سياح من إيران، سوريا، لبنان، اليمن، البحرين والهند ومختلف الدول التى يتواجد بها البهرة حيث يتبركون بالمسجد، ويزيد وجودهم يوم الجمعة خاصة لأداء صلاة الجمعة فيه.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q6702951\",\"name\":\"مسجد اللؤلؤة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

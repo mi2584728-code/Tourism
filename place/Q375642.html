@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المعبد الجنائزي لسيتي الأول هو معبد جنائزي يقع في مدينة طيبة الجنائزية بصعيد مصر، تم بنائه من قبل الملك سيتي الأول.</p>
-  <figure class="place-photo"><img src="../assets/places/Q375642.jpg" alt="المعبد الجنائزي لسيتي الأول" width="520" height="340" loading="lazy"><p class="credit">الصورة: No machine-readable author provided. Zanaq assumed (based on copyright claims). · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q375642.jpg" alt="المعبد الجنائزي لسيتي الأول" width="520" height="340" loading="lazy"><p class="credit">الصورة: No machine-readable author provided. Zanaq assumed (based on copyright claims). · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q375642.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المعبد الجنائزي لسيتي الأول هو معبد جنائزي يقع في مدينة طيبة الجنائزية بصعيد مصر، تم بنائه من قبل الملك سيتي الأول.</p></section>
   <p class="place-about">المعبد الجنائزي لسيتي الأول هو معبد جنائزي يقع في مدينة طيبة الجنائزية بصعيد مصر، تم بنائه من قبل الملك سيتي الأول.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q375642\",\"name\":\"المعبد الجنائزي لسيتي الأول\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

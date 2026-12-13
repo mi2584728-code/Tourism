@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">تلّ تحوت هو موقع أثري يُؤرَّخ في بدايته إلى عصر ما قبل الأسرات، يقع على ضفة النيل الغربية في طيبة، على بُعد نحو 3 كيلومترات شمال وادي الملوك.</p>
-  <figure class="place-photo"><img src="../assets/places/Q134412921.jpg" alt="تل تحوت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q134412921.jpg" alt="تل تحوت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q134412921.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تلّ تحوت هو موقع أثري يُؤرَّخ في بدايته إلى عصر ما قبل الأسرات، يقع على ضفة النيل الغربية في طيبة، على بُعد نحو 3 كيلومترات شمال وادي الملوك. بُني فوق المعبد المبني في عصر ما قبل الأُسرات معبدٌ آخر من الطوب اللبن في عصر الأسرة الحادية عشرة ما زال ظاهرًا حتى اليوم.</p></section>
   <p class="place-about">تلّ تحوت هو موقع أثري يُؤرَّخ في بدايته إلى عصر ما قبل الأسرات، يقع على ضفة النيل الغربية في طيبة، على بُعد نحو 3 كيلومترات شمال وادي الملوك. بُني فوق المعبد المبني في عصر ما قبل الأُسرات معبدٌ آخر من الطوب اللبن في عصر الأسرة الحادية عشرة ما زال ظاهرًا حتى اليوم. كُرِّس المعبد الأخير للإله حورس. ويُعَدّ الموقع أقدم معبد معروف في طيبة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q134412921\",\"name\":\"تل تحوت\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

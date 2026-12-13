@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">مقبرة العمارنة 1 هي مدفن بالقرب من تل العمارنة، في صعيد مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q3992612.jpg" alt="مقبرة العمارنة رقم 1" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3992612.jpg" alt="مقبرة العمارنة رقم 1" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q3992612.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة العمارنة 1 هي مدفن بالقرب من تل العمارنة، في صعيد مصر. وهي مقبرة نبيل مصر القديمة حويا، والتي تقع في تجمع المقابر المعروف مجتمعة باسم المقابر الشمالية.</p></section>
   <p class="place-about">مقبرة العمارنة 1 هي مدفن بالقرب من تل العمارنة، في صعيد مصر. وهي مقبرة نبيل مصر القديمة حويا، والتي تقع في تجمع المقابر المعروف مجتمعة باسم المقابر الشمالية. وتكتسب مقبرة العمارنة 1 أهميتها لأن مشاهد المقبرة فيها «ذات أهمية تاريخية خاصة. فهناك موضوعان غير مألوفين؛ يتعلق أحدهما بوجود الملكة تيي، والدة أخناتون، في تل العمارنة»، بينما يسجل مشهد آخر «استقبالاً عاماً للجزية الأجنبية» (ما يسمى "ديوان الملك في العام الثاني عشر") لأخناتون، والذي تظهر نسخة أخرى منه في المقبرة المجاورة مقبرة العمارنة 2 (الخاصة بـمري رع الثاني). وتنجو النسخة الأخرى في مقبرة مري رع الثاني ومصجوبة بنص - (العام 12، الشهر 6، اليوم 8).</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3992612\",\"name\":\"مقبرة العمارنة رقم 1\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

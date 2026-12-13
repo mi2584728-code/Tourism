@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مقابر العائلة الملكية أو مقابر الخاصة الملكية أو مقابر أسرة محمد علي باشا أو مدافن أفندينا أو قبة أفندينا أو ضريح الخديوي توفيق بمقابر المجاورين بمنطقة منشية نا</p>
-  <figure class="place-photo"><img src="../assets/places/Q35584664.jpg" alt="مقابر العائلة الملكية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahmed Yousry Mahfouz · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q35584664.jpg" alt="مقابر العائلة الملكية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahmed Yousry Mahfouz · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q35584664.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقابر العائلة الملكية أو مقابر الخاصة الملكية أو مقابر أسرة محمد علي باشا أو مدافن أفندينا أو قبة أفندينا أو ضريح الخديوي توفيق بمقابر المجاورين بمنطقة منشية ناصر بالقاهرة، هي مجموعة مدافن تعود للأسرة الملكية العلوية لها باب من الجهة الشمالية من الحديد يؤدي إلى حديقة كبيرة وبعض الحجرات لإقامة الزوار والحرس ويتوسط الحديقة ممر يؤدي إلى ا…</p></section>
   <p class="place-about">مقابر العائلة الملكية أو مقابر الخاصة الملكية أو مقابر أسرة محمد علي باشا أو مدافن أفندينا أو قبة أفندينا أو ضريح الخديوي توفيق بمقابر المجاورين بمنطقة منشية ناصر بالقاهرة، هي مجموعة مدافن تعود للأسرة الملكية العلوية لها باب من الجهة الشمالية من الحديد يؤدي إلى حديقة كبيرة وبعض الحجرات لإقامة الزوار والحرس ويتوسط الحديقة ممر يؤدي إلى المدفن وهو عبارة عن قبة ضخمة محمولة علي أربعة أعمدة وتحيط بها أربع قباب صغيرة. أمرت ببناء المدافن «أمينة هانم إلهامي» المدفونة فيها وهى زوجة الخديوي توفيق ووالدة الخديوي عباس حلمي الثاني على الطراز المملوكي سنة 1311هـ/1870م. وعلي مقربة من المقابر يقع قبر شويكار هانم ابنة إبراهيم باشا.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1311</span><span class="tl-text">أمرت ببناء المدافن «أمينة هانم إلهامي» المدفونة فيها وهى زوجة الخديوي توفيق ووالدة الخديوي عباس حلمي الثاني على الطراز المملوكي سنة 1311ه…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q35584664\",\"name\":\"مقابر العائلة الملكية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

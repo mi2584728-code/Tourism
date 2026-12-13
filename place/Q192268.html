@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · سوهاج</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">سوهاج</span></p>
   <p class="place-summary">أبيدوس (بالهيروغليفية: «أب-ب-دجو») مدينة بغرب البلينا سوهاج وقد كانت أحد المدن القديمة بمصر العليا.</p>
-  <figure class="place-photo"><img src="../assets/places/Q192268.jpg" alt="أبيدوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Steve F-E-Cameron · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q192268.jpg" alt="أبيدوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Steve F-E-Cameron · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q192268.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أبيدوس (بالهيروغليفية: «أب-ب-دجو») مدينة بغرب البلينا سوهاج وقد كانت أحد المدن القديمة بمصر العليا. يجمع معظم علماء الآثار على أنها عاصمة مصر الأولى في نهاية عصر ما قبل الأسر والأسر الأربع الأولى، ويرجع تاريخها إلى 5 آلاف سنة.</p></section>
   <p class="place-about">أبيدوس (بالهيروغليفية: «أب-ب-دجو») مدينة بغرب البلينا سوهاج وقد كانت أحد المدن القديمة بمصر العليا. يجمع معظم علماء الآثار على أنها عاصمة مصر الأولى في نهاية عصر ما قبل الأسر والأسر الأربع الأولى، ويرجع تاريخها إلى 5 آلاف سنة. وتقع بين أسيوط والأقصر بالقرب من قنا. وحاليا يطلق عليها العرابة المدفونة بـ (البلينا) وتبعد عن النيل نحو 11 كيلومتر. ويوجد بها معبد سيتي الأول ومعبد رمسيس الثاني وهما يتميزان بالنقوش المصرية القديمة البارزة. وهذه المدينة كانت المركز الرئيسي لعبادة الإله أوزوريس. وكان يحج إليها قدماء المصريين ليبكوا الإله أوزوريس حارس الحياة الأبدية وإله الغرب. واكتشف فيها أقدم القوارب في التاريخ في المقابر القديمة إلى الغرب من معبد سيتي الأول والد رمسيس الثاني، مؤسس الأسرة المصرية التاسعة عشر والتي اشتهرت بتسمية الكثير من ملوكها حتى رمسيس 11 نسبة إلى اسم مؤسس الأسرة. تمتاز هذه القرية بكثرة الآثار حيث كان الاسم السابق لها العرابة المدفونة بسبب أن كانت جميع الآثار بها تحت الرمال. ومنذ عصر ليس ببعيد أُعيد اكتشاف جزء كبير منها، ولا يزال هناك الكثير تحت الأبحاث والدراسة. من المدهش عندما تكون داخل المعبد يأخذك إلى الماضي البعيد حيث الحياة القديمة وعظمة الأجداد لتقف تتأمل هذه العظمة وسرعان ما يأخذك الوقت سريعا".</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q192268\",\"name\":\"أبيدوس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

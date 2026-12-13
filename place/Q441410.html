@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد الطنبغا المارداني، تم انشاءه عام 739هـ/740هـ - 1338م/1339م.</p>
-  <figure class="place-photo"><img src="../assets/places/Q441410.jpg" alt="مسجد الطنبغا المارداني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Martyn Smith from Appleton, Wisconsin · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q441410.jpg" alt="مسجد الطنبغا المارداني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Martyn Smith from Appleton, Wisconsin · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q441410.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد الطنبغا المارداني، تم انشاءه عام 739هـ/740هـ - 1338م/1339م. يقع الدرب الأحمر، شارع باب الوزير - التبانة في القاهرة، بمصر.</p></section>
   <p class="place-about">مسجد الطنبغا المارداني، تم انشاءه عام 739هـ/740هـ - 1338م/1339م. يقع الدرب الأحمر، شارع باب الوزير - التبانة في القاهرة، بمصر. هو مسجد من عصر المماليك سلطنة القاهرة، مصر. يقع جنوب باب زويلة، في حي الدرب الأحمر، وقد بناه الأمير الطنبغا المارداني على مشارف القاهرة في العصور الوسطى، بمساعدة كبيرة من السلطان الناصر محمد. للمسجد مخطط أعمدة يشبه مسجد الناصر، وجدرانه الخارجية مزينة بأسلوب معماري مملوكي نموذجي. في وقت بنائه، كان من أفخم المساجد المزخرفة في القاهرة، ويتميز بأول مئذنة مثمنة بالكامل وقبة كبيرة، بالإضافة إلى ابتكارات معمارية أخرى. يرتبط تاريخها وفخامتها ارتباطًا مباشرًا بحياة المارداني وبروزها، حيث تم بناؤها برعاية والد زوجته، السلطان محمد، وتبرعات كبيرة من جيب المارداني نفسه.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">739</span><span class="tl-text">مسجد الطنبغا المارداني، تم انشاءه عام 739هـ/740هـ - 1338م/1339م.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q441410\",\"name\":\"مسجد الطنبغا المارداني\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

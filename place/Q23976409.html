@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · أثري · مصر</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">أثري</span></p>
   <p class="place-summary">قبة طراباي الشريفي هو ضريح من أواخر العصر المملوكي في القاهرة يضم قبر الأمير طرباي الشريفي بالإضافة إلى سبيل وكُتاب ُشُيد في عام 1503-1504م.</p>
-  <figure class="place-photo"><img src="../assets/places/Q23976409.jpg" alt="تربة طراباي الشريفي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Casual Builder · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q23976409.jpg" alt="تربة طراباي الشريفي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Casual Builder · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q23976409.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قبة طراباي الشريفي هو ضريح من أواخر العصر المملوكي في القاهرة يضم قبر الأمير طرباي الشريفي بالإضافة إلى سبيل وكُتاب ُشُيد في عام 1503-1504م. يقع الضريح في قرافة باب الوزير على حافة منطقة الدرب الأحمر في القاهرة التاريخية.</p></section>
   <p class="place-about">قبة طراباي الشريفي هو ضريح من أواخر العصر المملوكي في القاهرة يضم قبر الأمير طرباي الشريفي بالإضافة إلى سبيل وكُتاب ُشُيد في عام 1503-1504م. يقع الضريح في قرافة باب الوزير على حافة منطقة الدرب الأحمر في القاهرة التاريخية. توجد بوابة مجاورة تتيح الوصول من هذه المنطقة إلى باقي القرافة. تعتبر القبة مثالاً جيدًا للعمارة المملوكية المتأخرة، حيث تجمع بين الرقي الفني والزخرفي والوظيفة العملية في ترتيب عناصره المختلفة. كان الأمير طراباي عبدًا مملوكيًا اشتراه قايتباي الذي شغل منصب زعيم المماليك في مصر في عهد السلطان الغوري (1501-1516). يوجد بجانب القبة ضريح ورباط أزدومور، اللذين تم بناؤهما في نفس الفترة. أزدومور هو مملوك آخر اشتراه قايتباي ، رغم أنه لا يوجد ما يوضح حقيقة العلاقة القائمة، إن وُجدت، بينه وبين طرباي. رمّم صندوق الآغا خان للثقافة الموقع بين عامي 2006 و2009، والذي نفذ مبادرات أخرى للحفاظ على البيئة في منطقة الدرب الأحمر في القاهرة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1501</span><span class="tl-text">كان الأمير طراباي عبدًا مملوكيًا اشتراه قايتباي الذي شغل منصب زعيم المماليك في مصر في عهد السلطان الغوري (1501-1516).</span></li><li><span class="tl-year">1503</span><span class="tl-text">قبة طراباي الشريفي هو ضريح من أواخر العصر المملوكي في القاهرة يضم قبر الأمير طرباي الشريفي بالإضافة إلى سبيل وكُتاب ُشُيد في عام 1503-1504م.</span></li><li><span class="tl-year">2006</span><span class="tl-text">رمّم صندوق الآغا خان للثقافة الموقع بين عامي 2006 و2009، والذي نفذ مبادرات أخرى للحفاظ على البيئة في منطقة الدرب الأحمر في القاهرة.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q23976409\",\"name\":\"تربة طراباي الشريفي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

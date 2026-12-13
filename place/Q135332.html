@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">الهرم الأحمر ، المعروف أيضًا باسم الهرم الشمالي ، هو أكبر هرم يقع في دهشور في الجيزة في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q135332.jpg" alt="الهرم الأحمر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q135332.jpg" alt="الهرم الأحمر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q135332.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>الهرم الأحمر ، المعروف أيضًا باسم الهرم الشمالي ، هو أكبر هرم يقع في دهشور في الجيزة في مصر. سُمي هذا الهرم بسبب اللون الأحمر الصدئ لأحجاره الحمراء من الحجر الجيري، وهو أيضًا ثالث أكبر هرم مصري، بعد هرمي خوفو وخفرع في الجيزة.</p></section>
   <p class="place-about">الهرم الأحمر ، المعروف أيضًا باسم الهرم الشمالي ، هو أكبر هرم يقع في دهشور في الجيزة في مصر. سُمي هذا الهرم بسبب اللون الأحمر الصدئ لأحجاره الحمراء من الحجر الجيري، وهو أيضًا ثالث أكبر هرم مصري، بعد هرمي خوفو وخفرع في الجيزة. ويُعتقد أيضًا أنه أول محاولة مصرية ناجحة لبناء هرم «حقيقي» أملس الجوانب. يشير السكان المحليون إلى الهرم الأحمر باسم «الهرم الوطواط». لم يكن الهرم الأحمر دائمًا أحمر. كان مغلف بالحجر الجيري الأبيض من طرة، ولكن لم يبق الآن سوى عدد قليل من هذه الأحجار عند قاعدة الهرم، عند الزاوية. خلال العصور الوسطى، تم أخذ الكثير من الحجر الجيري الأبيض في طرة للمباني في القاهرة، وكشف عن الحجر الجيري الأحمر تحته.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q135332\",\"name\":\"الهرم الأحمر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

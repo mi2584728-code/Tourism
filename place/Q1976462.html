@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">مقبرة 27 تقع في وادي الملوك في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1976462.jpg" alt="مقبرة 27" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1976462.jpg" alt="مقبرة 27" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1976462.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 27 تقع في وادي الملوك في مصر. زار هذه المقبرة جون ويلكينسون، ولكن لم يتم استكشافها بالكامل حتى تسعينيات القرن العشرين من قبل دونالد بي.</p></section>
   <p class="place-about">مقبرة 27 تقع في وادي الملوك في مصر. زار هذه المقبرة جون ويلكينسون، ولكن لم يتم استكشافها بالكامل حتى تسعينيات القرن العشرين من قبل دونالد بي. ريان من جامعة المحيط الهادئ اللوثرية. تتكون المقبرة من أربع غرف وهي غير مزخرفة؛ لا يُعرف شيء عن صاحبها.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1976462\",\"name\":\"مقبرة 27\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

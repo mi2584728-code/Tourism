@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 6 وتعرف عالميا باسم KV6، وتقع في الوادي الشرقي بوادي الملوك بمصر، هي المثوى الأخير لفرعون مصر رمسيس التاسع ثامن ملوك الأسرة العشرون، ومن السمات المميزة له</p>
-  <figure class="place-photo"><img src="../assets/places/Q1499244.jpg" alt="مقبرة 6" width="520" height="340" loading="lazy"><p class="credit">الصورة: Rüdiger Stehn · CC BY-SA 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1499244.jpg" alt="مقبرة 6" width="520" height="340" loading="lazy"><p class="credit">الصورة: Rüdiger Stehn · CC BY-SA 2.0 · Wikimedia Commons · <a href="../assets/places/Q1499244.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 6 وتعرف عالميا باسم KV6، وتقع في الوادي الشرقي بوادي الملوك بمصر، هي المثوى الأخير لفرعون مصر رمسيس التاسع ثامن ملوك الأسرة العشرون، ومن السمات المميزة لهذه المقبرة أنها لم يكن العمل بها قد انتهى مع وفاة الملك، إذ تبدو معالم العجلة واضحة لإنهاء العمل، خاصة في طريقة الانتهاء من النقوش أو طريقة قطع أركان المقبرة، كما تتميز بعلو مدخ…</p></section>
   <p class="place-about">مقبرة 6 وتعرف عالميا باسم KV6، وتقع في الوادي الشرقي بوادي الملوك بمصر، هي المثوى الأخير لفرعون مصر رمسيس التاسع ثامن ملوك الأسرة العشرون، ومن السمات المميزة لهذه المقبرة أنها لم يكن العمل بها قد انتهى مع وفاة الملك، إذ تبدو معالم العجلة واضحة لإنهاء العمل، خاصة في طريقة الانتهاء من النقوش أو طريقة قطع أركان المقبرة، كما تتميز بعلو مدخلها عن سطح الأرض بعض الشئ (وهو أمر غير معتاد في تصميم المقابر) مقارنة بمدخلي المقبرتين المحيطين بها (مقبرة 5 ومقبرة 55)، علاوة على استخدام الألوان الأسود والأزرق الداكن والأصفر بصورة طاغية للنقش على الجدران وهو أمر غير معتاد في مقابر وادي الملوك أيضا. والمقبرة مفتوحة منذ العصور القديمة ويدلل على ذلك العديد من النقوش الموجودة على جدران المقبرة والتي خلفها الزوار سواء باللغتين اللاتينية أوالقبطية، كما تعرضت أغلب محتويات المقبرة للسرقة بما فيذلك التابوت الحجري للملك والذي لم يتم العثور عليه مطلقا.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1499244\",\"name\":\"مقبرة 6\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

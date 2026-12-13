@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">المتحف القبطي، هو متحف في مصر، يعد أكبر متحف للآثار القبطية في العالم، يضم مجموعات منوعة ونادرة من الفن القبطي.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1784177.jpg" alt="المتحف القبطي" width="520" height="340" loading="lazy"><p class="credit">الصورة: The original uploader was Néfermaât at French Wikipedia. · CC BY-SA 2.0 fr · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1784177.jpg" alt="المتحف القبطي" width="520" height="340" loading="lazy"><p class="credit">الصورة: The original uploader was Néfermaât at French Wikipedia. · CC BY-SA 2.0 fr · Wikimedia Commons · <a href="../assets/places/Q1784177.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المتحف القبطي، هو متحف في مصر، يعد أكبر متحف للآثار القبطية في العالم، يضم مجموعات منوعة ونادرة من الفن القبطي. بدأت فكرة إنشائه عام 1898، حين أوصت لجنة حفظ الآثار العربية بإنشائه بعد جهود بذلها مرقس باشا سميكة، وتم افتتاحه عام 1910.</p></section>
   <p class="place-about">المتحف القبطي، هو متحف في مصر، يعد أكبر متحف للآثار القبطية في العالم، يضم مجموعات منوعة ونادرة من الفن القبطي. بدأت فكرة إنشائه عام 1898، حين أوصت لجنة حفظ الآثار العربية بإنشائه بعد جهود بذلها مرقس باشا سميكة، وتم افتتاحه عام 1910.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1898</span><span class="tl-text">بدأت فكرة إنشائه عام 1898، حين أوصت لجنة حفظ الآثار العربية بإنشائه بعد جهود بذلها مرقس باشا سميكة، وتم افتتاحه عام 1910.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1784177\",\"name\":\"المتحف القبطي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

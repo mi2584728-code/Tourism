@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تقع مقبرة ساموت (المعروفة بالرمز «TT409») في منطقة العساسيف ضمن جبانة طيبة، على الضفة الغربية لنهر النيل قبالة مدينة الأقصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q3512437.jpg" alt="مقبرة ساموت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512437.jpg" alt="مقبرة ساموت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q3512437.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تقع مقبرة ساموت (المعروفة بالرمز «TT409») في منطقة العساسيف ضمن جبانة طيبة، على الضفة الغربية لنهر النيل قبالة مدينة الأقصر. تضم المقبرة مدفن النبيل المصري القديم ساموت المدعو كيكي، الذي شغل منصب كاتب الماشية في أملاك الإله أمون خلال عهد الملك رمسيس الثاني في عصر الأسرة التاسعة عشرة.</p></section>
   <p class="place-about">تقع مقبرة ساموت (المعروفة بالرمز «TT409») في منطقة العساسيف ضمن جبانة طيبة، على الضفة الغربية لنهر النيل قبالة مدينة الأقصر. تضم المقبرة مدفن النبيل المصري القديم ساموت المدعو كيكي، الذي شغل منصب كاتب الماشية في أملاك الإله أمون خلال عهد الملك رمسيس الثاني في عصر الأسرة التاسعة عشرة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">409</span><span class="tl-text">تقع مقبرة ساموت (المعروفة بالرمز «TT409») في منطقة العساسيف ضمن جبانة طيبة، على الضفة الغربية لنهر النيل قبالة مدينة الأقصر.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512437\",\"name\":\"مقبرة ساموت\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

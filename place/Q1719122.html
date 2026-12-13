@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المقبرة رقم 18 والمعروفة علمياً بالرمز KV18 تقع في وادي الملوك في مصر، كان مخصصة كمدفن للفرعون رمسيس العاشر من الأسرة العشرين، ولكن يبدو أنها هُجِرَتْ بينما كان</p>
-  <figure class="place-photo"><img src="../assets/places/Q1719122.jpg" alt="مقبرة 18" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1719122.jpg" alt="مقبرة 18" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1719122.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 18 والمعروفة علمياً بالرمز KV18 تقع في وادي الملوك في مصر، كان مخصصة كمدفن للفرعون رمسيس العاشر من الأسرة العشرين، ولكن يبدو أنها هُجِرَتْ بينما كانت لا تزال غير مكتملة ولأنه لم يعثر على معدات جنائزية إطلاقًا، لذا لانعرف بشكل مؤكد هل استخدمت كمدفن له أم لا. يتكون القبر من مدخل وقسمين من ممر تفصل بينهما بوابات.</p></section>
   <p class="place-about">المقبرة رقم 18 والمعروفة علمياً بالرمز KV18 تقع في وادي الملوك في مصر، كان مخصصة كمدفن للفرعون رمسيس العاشر من الأسرة العشرين، ولكن يبدو أنها هُجِرَتْ بينما كانت لا تزال غير مكتملة ولأنه لم يعثر على معدات جنائزية إطلاقًا، لذا لانعرف بشكل مؤكد هل استخدمت كمدفن له أم لا. يتكون القبر من مدخل وقسمين من ممر تفصل بينهما بوابات. استخدم هوارد كارتر المدخل في أوائل القرن العشرين كموقع لأول مولد كهرباء في الوادي. كما طُليَت بعض جدران الممر باللون الأبيض. يمتد الممر داخل منحدر التل لمسافة حوالي 43 مترًا، ثم ينتهي عند صخرة حيث نُحتت سلسلة من الدرجات الوعرة. لا يُعرف سوى القليل جدًا عن هذا القبر، وقد نظف الجزء الأخير من الممر من أنقاض كثيرة كانت قد ملأته.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1719122\",\"name\":\"مقبرة 18\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · أسوان</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">أسوان</span></p>
   <p class="place-summary">متحف أسوان أو متحف جزيرة إلفنتين هو أول متاحف أسوان وتم افتتاحه سنة 1917م بالجزء الشرقي لجزيرة إلفنتين بمدينة أسوان، مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q535586.jpg" alt="متحف أسوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q535586.jpg" alt="متحف أسوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q535586.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف أسوان أو متحف جزيرة إلفنتين هو أول متاحف أسوان وتم افتتاحه سنة 1917م بالجزء الشرقي لجزيرة إلفنتين بمدينة أسوان، مصر.</p></section>
   <p class="place-about">متحف أسوان أو متحف جزيرة إلفنتين هو أول متاحف أسوان وتم افتتاحه سنة 1917م بالجزء الشرقي لجزيرة إلفنتين بمدينة أسوان، مصر.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1917</span><span class="tl-text">متحف أسوان أو متحف جزيرة إلفنتين هو أول متاحف أسوان وتم افتتاحه سنة 1917م بالجزء الشرقي لجزيرة إلفنتين بمدينة أسوان، مصر.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q535586\",\"name\":\"متحف أسوان\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

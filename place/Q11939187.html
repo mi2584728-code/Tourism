@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · أثري · الفيوم</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">أثري</span><span class="tag">الفيوم</span></p>
   <p class="place-summary">تُعد مسلة أبجيج (المعروفة أيضاً باسم مسلة بيجيج ومسلة الفيوم) نصباً حجرستانياً أثرياً أُقيم بواسطة الملك المصري سنوسرت الأول في القرن 20 ق م بالقرب مما يُعرف ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q11939187.jpg" alt="مسلة أبجيج" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q11939187.jpg" alt="مسلة أبجيج" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q11939187.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تُعد مسلة أبجيج (المعروفة أيضاً باسم مسلة بيجيج ومسلة الفيوم) نصباً حجرستانياً أثرياً أُقيم بواسطة الملك المصري سنوسرت الأول في القرن 20 ق م بالقرب مما يُعرف اليوم بالفيوم. صُنعت المسلة من الجرانيت الأحمر، ومن المرجح أن ارتفاعها كان يبلغ 12.9 متر (42.3 قدم) عندما كانت قائمة، مع قاعدة مؤلفة من أربعة ألواح من الحجر الجيري.</p></section>
   <p class="place-about">تُعد مسلة أبجيج (المعروفة أيضاً باسم مسلة بيجيج ومسلة الفيوم) نصباً حجرستانياً أثرياً أُقيم بواسطة الملك المصري سنوسرت الأول في القرن 20 ق م بالقرب مما يُعرف اليوم بالفيوم. صُنعت المسلة من الجرانيت الأحمر، ومن المرجح أن ارتفاعها كان يبلغ 12.9 متر (42.3 قدم) عندما كانت قائمة، مع قاعدة مؤلفة من أربعة ألواح من الحجر الجيري. وفي حين كانت البنية لا تزال قائمة بشكل مستقيم في القرن السابع عشر، إلا أنه بحلول أوائل القرن التاسع عشر، سقطت على الأرض وانقسمت إلى جزئين. تتميز الجهة الأمامية للمسلة بخمسة سجلات مفصلية، يصور كل منها حالتين للملك سنوسرت الأول وهو يواجه آلهة مصرية مختلفة؛ كما تضمنت الجهة الأمامية في السابق نقشاً هيروغليفياً فُقد الآن. وبينما قامت الحكومة المصرية برميم المسلة في عام 1972 ووضعها بالقرب من مدخل الفيوم المعاصرة، إلا أن قروناً من الإهمال والتعرض للعوامل الطبيعية أدت إلى تآكل النصب بشدة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1972</span><span class="tl-text">وبينما قامت الحكومة المصرية برميم المسلة في عام 1972 ووضعها بالقرب من مدخل الفيوم المعاصرة، إلا أن قروناً من الإهمال والتعرض للعوامل الطب…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q11939187\",\"name\":\"مسلة أبجيج\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

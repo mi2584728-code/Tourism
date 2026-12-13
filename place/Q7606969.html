@@ -27,7 +27,7 @@
   <p class="place-tags">📍 <span class="tag">نصب</span></p>
   <p class="place-summary">لوحة الملكة تتي شري هي لوحة تبرع من الحجر الجيري أقامها الفرعون أحمس الأول، مؤسس الأسرة الثامنة عشرة في مصر.</p>
   <figure class="place-photo"><img src="../assets/places/Q7606969.jpg" alt="لوحة الملكة تتي شري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Stela_of_Ahmose_Honouring_Tetisheri_(Egyptian_Museum_CG_34002).jpg: Paul James Cowie (Pjamescowie)
-derivative work: JMCC1 · CC BY 2.0 · Wikimedia Commons</p></figure>
+derivative work: JMCC1 · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q7606969.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>لوحة الملكة تتي شري هي لوحة تبرع من الحجر الجيري أقامها الفرعون أحمس الأول، مؤسس الأسرة الثامنة عشرة في مصر. وتقع اللوحة ضمن بناء مجمعه الجنائزي الذي ضم نصبًا تذكاريًا لجدته الملكة تتي شيري، الزوجة الملكية العظيمة لسناختن رع، وجدة كل من أحمس وزوجته الرئيسية أحمس نفرتاري.</p></section>
   <p class="place-about">لوحة الملكة تتي شري هي لوحة تبرع من الحجر الجيري أقامها الفرعون أحمس الأول، مؤسس الأسرة الثامنة عشرة في مصر. وتقع اللوحة ضمن بناء مجمعه الجنائزي الذي ضم نصبًا تذكاريًا لجدته الملكة تتي شيري، الزوجة الملكية العظيمة لسناختن رع، وجدة كل من أحمس وزوجته الرئيسية أحمس نفرتاري.</p>
   
@@ -55,6 +55,25 @@ derivative work: JMCC1 · CC BY 2.0 · Wikimedia Commons</p></figure>
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q7606969\",\"name\":\"لوحة الملكة تتي شري\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

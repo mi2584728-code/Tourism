@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد الملكة صفية يقع هذا المسجد بالداودية، ويتوصل إليه من أحد الشوارع المتفرعة من شارع محمد علي قريبا من القلعة، أنشأه أحد مماليك الملكة صفية زوجة السلطان مراد </p>
-  <figure class="place-photo"><img src="../assets/places/Q12204292.jpg" alt="مسجد الملكة صفية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Myysafiye · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12204292.jpg" alt="مسجد الملكة صفية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Myysafiye · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q12204292.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد الملكة صفية يقع هذا المسجد بالداودية، ويتوصل إليه من أحد الشوارع المتفرعة من شارع محمد علي قريبا من القلعة، أنشأه أحد مماليك الملكة صفية زوجة السلطان مراد الثالث العثماني ووالدة السلطان محمد الثالث، وسمى باسمها وهو مبنى على مثال المساجد العثمانية .</p></section>
   <p class="place-about">مسجد الملكة صفية يقع هذا المسجد بالداودية، ويتوصل إليه من أحد الشوارع المتفرعة من شارع محمد علي قريبا من القلعة، أنشأه أحد مماليك الملكة صفية زوجة السلطان مراد الثالث العثماني ووالدة السلطان محمد الثالث، وسمى باسمها وهو مبنى على مثال المساجد العثمانية .</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12204292\",\"name\":\"مسجد الملكة صفية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

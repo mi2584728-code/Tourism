@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الإسكندرية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">شبه جزيرة فاروس هي شبه جزيرة تقع في مدينة الإسكندرية في جمهورية مصر العربية كانت تضم قديما فنار الإسكندرية الذى يعد من عجائب الدنيا السبع.</p>
-  <figure class="place-photo"><img src="../assets/places/Q2696558.jpg" alt="فاروس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Maarten van Heemskerck · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2696558.jpg" alt="فاروس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Maarten van Heemskerck · Public domain · Wikimedia Commons · <a href="../assets/places/Q2696558.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>شبه جزيرة فاروس هي شبه جزيرة تقع في مدينة الإسكندرية في جمهورية مصر العربية كانت تضم قديما فنار الإسكندرية الذى يعد من عجائب الدنيا السبع. تم بناء قلعة قايتباي مكانه، تقع قلعة قايتباي في نهاية جزيرة فاروس بأقصى غرب الإسكندرية، وشيدت في مكان منارة الإسكندرية القديمة التي تهدمت سنة 702 هـ إثر الزلزال المدمر الذي حدث في عهد السلطان الناصر…</p></section>
   <p class="place-about">شبه جزيرة فاروس هي شبه جزيرة تقع في مدينة الإسكندرية في جمهورية مصر العربية كانت تضم قديما فنار الإسكندرية الذى يعد من عجائب الدنيا السبع. تم بناء قلعة قايتباي مكانه، تقع قلعة قايتباي في نهاية جزيرة فاروس بأقصى غرب الإسكندرية، وشيدت في مكان منارة الإسكندرية القديمة التي تهدمت سنة 702 هـ إثر الزلزال المدمر الذي حدث في عهد السلطان الناصر محمد بن قلاوون، وقد بدأ السلطان الأشرف أبو النصر قايتباي بناء هذه القلعة في سنة 882 هـ وانتهى من بنائها سنة 884 هـ.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">702</span><span class="tl-text">تم بناء قلعة قايتباي مكانه، تقع قلعة قايتباي في نهاية جزيرة فاروس بأقصى غرب الإسكندرية، وشيدت في مكان منارة الإسكندرية القديمة التي تهدمت…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2696558\",\"name\":\"فاروس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

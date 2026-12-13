@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 38 وتعرف عالميا باسم KV38، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهي المقبرة التي أمر تحوتمس الثالث بتشييدها تكريما لذكرى جده تحوتمس الأول ثالث ملوك ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q2771864.jpg" alt="مقبرة 38" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2771864.jpg" alt="مقبرة 38" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q2771864.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 38 وتعرف عالميا باسم KV38، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهي المقبرة التي أمر تحوتمس الثالث بتشييدها تكريما لذكرى جده تحوتمس الأول ثالث ملوك الأسرة الثامنة عشر، وبعد الانتهاء منها قام بنقل النعش الملكي لجده من المقبرة 20 (والتي ضمت رفاته جنبا إلى جنب مع رفات إبنته الملكة حتشبسوت) ووضعه في تابوت جديد صممه خصيصا من أجله …</p></section>
   <p class="place-about">مقبرة 38 وتعرف عالميا باسم KV38، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهي المقبرة التي أمر تحوتمس الثالث بتشييدها تكريما لذكرى جده تحوتمس الأول ثالث ملوك الأسرة الثامنة عشر، وبعد الانتهاء منها قام بنقل النعش الملكي لجده من المقبرة 20 (والتي ضمت رفاته جنبا إلى جنب مع رفات إبنته الملكة حتشبسوت) ووضعه في تابوت جديد صممه خصيصا من أجله غير ذلك التابوت الذي ضم النعش في المقبرة السابقة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2771864\",\"name\":\"مقبرة 38\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

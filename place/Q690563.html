@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">المقبرة رقم 49 و المعروفة علمياً بالرمز KV49 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q690563.jpg" alt="مقبرة 49" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q690563.jpg" alt="مقبرة 49" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q690563.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 49 و المعروفة علمياً بالرمز KV49 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر. هي مقبرة نمطية من الأسرة الثامنة عشرة.</p></section>
   <p class="place-about">المقبرة رقم 49 و المعروفة علمياً بالرمز KV49 هي مقبرة مصرية قديمة تقع في وادي الملوك في مصر. هي مقبرة نمطية من الأسرة الثامنة عشرة. ربما اُستخدمت لترميم المومياوات لاحقا زمن المملكة الحديثة. لم يكتمل بناء المقبرة، وتوقف العمل بها حيث كان بئر السلم في الغرفة ج في مرحلة القطع.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q690563\",\"name\":\"مقبرة 49\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

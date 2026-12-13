@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">متحف المركبات الملكية بالقلعة، هو أحد المتاحف الموجودة داخل قلعة صلاح الدين الأيوبي بالقاهرة، ويعرض عدداً من «الركايب» أو العربات التي كانت تستخدمها الأسرة العل</p>
-  <figure class="place-photo"><img src="../assets/places/Q5046116.jpg" alt="متحف المركبات الملكية بالقلعة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr F.Nagy · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q5046116.jpg" alt="متحف المركبات الملكية بالقلعة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr F.Nagy · Public domain · Wikimedia Commons · <a href="../assets/places/Q5046116.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف المركبات الملكية بالقلعة، هو أحد المتاحف الموجودة داخل قلعة صلاح الدين الأيوبي بالقاهرة، ويعرض عدداً من «الركايب» أو العربات التي كانت تستخدمها الأسرة العلوية. وافتُتح في 1983.</p></section>
   <p class="place-about">متحف المركبات الملكية بالقلعة، هو أحد المتاحف الموجودة داخل قلعة صلاح الدين الأيوبي بالقاهرة، ويعرض عدداً من «الركايب» أو العربات التي كانت تستخدمها الأسرة العلوية. وافتُتح في 1983.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1983</span><span class="tl-text">وافتُتح في 1983.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q5046116\",\"name\":\"متحف المركبات الملكية بالقلعة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

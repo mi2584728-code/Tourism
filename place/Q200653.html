@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 24 وتعرف عالميا باسم مقبرة WV24، هي مقبرة مصرية قديمة تقع في وادي الملوك، مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q200653.jpg" alt="مقبرة 24" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q200653.jpg" alt="مقبرة 24" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q200653.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 24 وتعرف عالميا باسم مقبرة WV24، هي مقبرة مصرية قديمة تقع في وادي الملوك، مصر. لا يظهر القبر بأنه قد دفن فيه أفراد من الأسرة الثامنة عشرة.</p></section>
   <p class="place-about">مقبرة 24 وتعرف عالميا باسم مقبرة WV24، هي مقبرة مصرية قديمة تقع في وادي الملوك، مصر. لا يظهر القبر بأنه قد دفن فيه أفراد من الأسرة الثامنة عشرة. ومع ذلك، فقد أستخدم لاحقًا في الفترة الانتقالية الثالثة لدفن خمسة أفراد على الأقل، من بينهم طفل رضيع.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q200653\",\"name\":\"مقبرة 24\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

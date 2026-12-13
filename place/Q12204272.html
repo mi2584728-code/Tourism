@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · الإسكندرية</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">جامع العطارين أحد أقدم مساجد الإسكندرية، ويُعتبر واحداً من المعالم الإسلامية بالمدينة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12204272.jpg" alt="مسجد العطارين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12204272.jpg" alt="مسجد العطارين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12204272.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع العطارين أحد أقدم مساجد الإسكندرية، ويُعتبر واحداً من المعالم الإسلامية بالمدينة. يقع في الشارع الذي يحمل اسمه بحي العطارين العريق.</p></section>
   <p class="place-about">جامع العطارين أحد أقدم مساجد الإسكندرية، ويُعتبر واحداً من المعالم الإسلامية بالمدينة. يقع في الشارع الذي يحمل اسمه بحي العطارين العريق. وقد عُرف بهذا الاسم لوقوعه بالقرب من سوق العطارين أحد أشهر أسواق الإسكندرية قديماً. وقد عرف هذا المسجد أيضا باسم الجامع الجيوشي نسبة إلى أمير الجيوشي بدر الدين الجمالي الذي قام بتجديده وتطويره وتوسعته في عام 477 هـ/ 1084 م، بينما بني الجامع لأول مرة عام 370 م ككنيسة باسم القديس أثنانيوس، وهو أحد رموز الكنيسة القبطية الأرثوذكسية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">477</span><span class="tl-text">وقد عرف هذا المسجد أيضا باسم الجامع الجيوشي نسبة إلى أمير الجيوشي بدر الدين الجمالي الذي قام بتجديده وتطويره وتوسعته في عام 477 هـ/ 1084 …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12204272\",\"name\":\"مسجد العطارين\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">الكاب توجد على مسافة 83 كم جنوب الأقصر وتتبع مركز إدفو بمحافظة أسوان ، وتقع على الشاطئ الأيمن للنيل.</p>
-  <figure class="place-photo"><img src="../assets/places/Q287705.jpg" alt="الكاب" width="520" height="340" loading="lazy"><p class="credit">الصورة: No machine-readable author provided. Bubuka assumed (based on copyright claims). · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q287705.jpg" alt="الكاب" width="520" height="340" loading="lazy"><p class="credit">الصورة: No machine-readable author provided. Bubuka assumed (based on copyright claims). · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q287705.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>الكاب توجد على مسافة 83 كم جنوب الأقصر وتتبع مركز إدفو بمحافظة أسوان ، وتقع على الشاطئ الأيمن للنيل. ولا يذهب عادة السائحون إلى مدينة الكاب نفسها غير أن رؤيتها لا تفوتهم فيرون من القطار أسوارها الضخمة الدالة على بقايا مدينة كبيرة، كانت مركزا دينيا هاما وعاصمة الإقليم الثالث في مصر العليا، وبذا شهدت أيام مجد وعظمة منذ عصور ما قبل التاري…</p></section>
   <p class="place-about">الكاب توجد على مسافة 83 كم جنوب الأقصر وتتبع مركز إدفو بمحافظة أسوان ، وتقع على الشاطئ الأيمن للنيل. ولا يذهب عادة السائحون إلى مدينة الكاب نفسها غير أن رؤيتها لا تفوتهم فيرون من القطار أسوارها الضخمة الدالة على بقايا مدينة كبيرة، كانت مركزا دينيا هاما وعاصمة الإقليم الثالث في مصر العليا، وبذا شهدت أيام مجد وعظمة منذ عصور ما قبل التاريخ إلى العصور البيزنطية وكاد انقضاء الزمن والبشر يدمر تلك المدينة تماما. ولم يعرف تاريخها جيدا إلا بعد حفائر البعثة البلجيكية منذ سنة 1937، ومما يدل على عظمة تلك المدينة القديمة : المخازن الضخمة من العصر الثني (الطيني) والنقوش التي على صخرة النسور ويرجع أهمها إلى عصر الدولة القديمة، ومقابر الدولة الوسطى وبقايا المباني، ومعابد الدولة الحديثة المكرسة لنخبت ربة مصر العليا وإلى تحوت، ومعبد بناه أمنحوتب الثالث في الصحراء، ومقابر أحمس بن إبانا الصخرية، الذي حارب الهكسوس، وباحري دلك النبيل الشهير في عصر تحتمس الثالث، و الأسوار التي بناها نختنبو، ومعبد صخرى بناه بطليموس الرابع، وكثير من التلال الأثرية الأخرى التي تشهد بمجد تالد لتلك المدينة النائمة الآن بين النيل والصحراء في ظل أسوارها العالية.يحدها من الشمال قرية المحاميد الحجز قبلى وهي القرية الأم ويحدها من الجنوب نجع هلال.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1937</span><span class="tl-text">ولم يعرف تاريخها جيدا إلا بعد حفائر البعثة البلجيكية منذ سنة 1937، ومما يدل على عظمة تلك المدينة القديمة : المخازن الضخمة من العصر الثني …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q287705\",\"name\":\"الكاب\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

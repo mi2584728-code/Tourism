@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة سننموت أو TT353 (بالإنجليزية:TT353) هي المقبرة رقم 353 في طيبة (الأقصر اليوم)، وهي أحد أجزاء مقبرة رئيس البلاط الملكي سننموت في عهد الملكة حتشبسوت.</p>
-  <figure class="place-photo"><img src="../assets/places/Q666212.jpg" alt="مقبرة سننموت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Herbert Eustis Winlock · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q666212.jpg" alt="مقبرة سننموت" width="520" height="340" loading="lazy"><p class="credit">الصورة: Herbert Eustis Winlock · Public domain · Wikimedia Commons · <a href="../assets/places/Q666212.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة سننموت أو TT353 (بالإنجليزية:TT353) هي المقبرة رقم 353 في طيبة (الأقصر اليوم)، وهي أحد أجزاء مقبرة رئيس البلاط الملكي سننموت في عهد الملكة حتشبسوت. خدم سننموت فرعون تحتمس الأول والد حتشبسوت، فكان كاهنا ورئيسا حريبا في طيبة.</p></section>
   <p class="place-about">مقبرة سننموت أو TT353 (بالإنجليزية:TT353) هي المقبرة رقم 353 في طيبة (الأقصر اليوم)، وهي أحد أجزاء مقبرة رئيس البلاط الملكي سننموت في عهد الملكة حتشبسوت. خدم سننموت فرعون تحتمس الأول والد حتشبسوت، فكان كاهنا ورئيسا حريبا في طيبة. وعهدت له حتشبسوت برعاية إدارة القصر بعد وفاة زوجها الملك تحتمس الثاني، وكذلك عهدت له بتصميم وبناء معبدها الجنائزي في الدير البحري الذي استغرق بناؤه نحو 15 سنة. وفي عام 1472 قبل الميلاد في نهاية السنة السابعة من حكم حتشبسوت بدأ في بناء مقبرته وسمحت له حتشبسوت ببنائه بالقرب من معبدها. كذلك بدأ في نفس الوقت بناء محراب مقبرته TT71 في منطقة أخرى تسمى حاليا القرنة. تعود النصوص الدينية التي وجدت في مقبرته 353 إلى نصوص من عهد الدولة القديمة، وكانت أصلا خاصة بالفراعنة ملوك مصر. خلال الدولة المصرية الوسطى ظهرت نصوص مقبرة سننموت (من الدولة الحديثة) كمخطوطات في مقبرة بأسيوط في عهد سيزوستريس الأول. ويعتبر ملفتا للنظر أن النص الموجود بشأن الموتى في مقبرة سننموت هو النص المذكور خلال الدولة الوسطى، والتي كان أصلها من عهد الدولة القديمة وكانت تستخدم في الطقوس الدينية فقط، ولم تستخدم في طقوس الموتى.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1472</span><span class="tl-text">وفي عام 1472 قبل الميلاد في نهاية السنة السابعة من حكم حتشبسوت بدأ في بناء مقبرته وسمحت له حتشبسوت ببنائه بالقرب من معبدها.</span></li><li><span class="tl-year">353</span><span class="tl-text">مقبرة سننموت أو TT353 (بالإنجليزية:TT353) هي المقبرة رقم 353 في طيبة (الأقصر اليوم)، وهي أحد أجزاء مقبرة رئيس البلاط الملكي سننموت في عهد…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q666212\",\"name\":\"مقبرة سننموت\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

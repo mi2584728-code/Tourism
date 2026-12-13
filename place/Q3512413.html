@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة آمون إم حاب (تُعرف أثريًا بـ TT25) هي مقبرة المسؤول المصري القديم آمون إم حاب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، ق</p>
-  <figure class="place-photo"><img src="../assets/places/Q3512413.jpg" alt="مقبرة آمون إم حاب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tamás Zomborácz, Gábor Somodi, Sayed El Qurany, Ákos Török · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512413.jpg" alt="مقبرة آمون إم حاب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tamás Zomborácz, Gábor Somodi, Sayed El Qurany, Ákos Török · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q3512413.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة آمون إم حاب (تُعرف أثريًا بـ TT25) هي مقبرة المسؤول المصري القديم آمون إم حاب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. شغل آمون إم حاب منصب الكاهن الأكبر للإله خونسو خلال العصر الرعامسي.</p></section>
   <p class="place-about">مقبرة آمون إم حاب (تُعرف أثريًا بـ TT25) هي مقبرة المسؤول المصري القديم آمون إم حاب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. شغل آمون إم حاب منصب الكاهن الأكبر للإله خونسو خلال العصر الرعامسي. وكانت زوجته تاوسرت رئيسة حريم الإله خونسو.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512413\",\"name\":\"مقبرة آمون إم حاب\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

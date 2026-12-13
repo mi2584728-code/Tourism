@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · الإسماعيلية</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">الإسماعيلية</span></p>
   <p class="place-summary">كوبري الفردان هو جسر متحرك للسكك الحديدية يمر فوق قناة السويس بالقرب من الإسماعيلية في مصر، ويعتبر أطول جسر متحرك في العالم حيث يبلغ طوله 340 متراً.</p>
-  <figure class="place-photo"><img src="../assets/places/Q610013.jpg" alt="كوبري الفردان" width="520" height="340" loading="lazy"><p class="credit">الصورة: H Nawara · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q610013.jpg" alt="كوبري الفردان" width="520" height="340" loading="lazy"><p class="credit">الصورة: H Nawara · Public domain · Wikimedia Commons · <a href="../assets/places/Q610013.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كوبري الفردان هو جسر متحرك للسكك الحديدية يمر فوق قناة السويس بالقرب من الإسماعيلية في مصر، ويعتبر أطول جسر متحرك في العالم حيث يبلغ طوله 340 متراً.</p></section>
   <p class="place-about">كوبري الفردان هو جسر متحرك للسكك الحديدية يمر فوق قناة السويس بالقرب من الإسماعيلية في مصر، ويعتبر أطول جسر متحرك في العالم حيث يبلغ طوله 340 متراً.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">340</span><span class="tl-text">كوبري الفردان هو جسر متحرك للسكك الحديدية يمر فوق قناة السويس بالقرب من الإسماعيلية في مصر، ويعتبر أطول جسر متحرك في العالم حيث يبلغ طوله…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q610013\",\"name\":\"كوبري الفردان\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

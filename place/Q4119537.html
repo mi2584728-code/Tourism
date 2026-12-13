@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · كفر الشيخ</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">كفر الشيخ</span></p>
   <p class="place-summary">فوّه، مدينة مصرية تلقب باِسم مدينة المساجد، تقع في أقصى شمال مصر، وتتبع محافظة كفر الشيخ إدارياً، والمدينة عاصمة مركز فوه.</p>
-  <figure class="place-photo"><img src="../assets/places/Q4119537.jpg" alt="مدينة فوه" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ayman salahe · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q4119537.jpg" alt="مدينة فوه" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ayman salahe · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q4119537.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>فوّه، مدينة مصرية تلقب باِسم مدينة المساجد، تقع في أقصى شمال مصر، وتتبع محافظة كفر الشيخ إدارياً، والمدينة عاصمة مركز فوه. تقع فوه أقصى شمال وسط الدلتا وتطل على فرع رشيد أحد فرعي نهر النيل.</p></section>
   <p class="place-about">فوّه، مدينة مصرية تلقب باِسم مدينة المساجد، تقع في أقصى شمال مصر، وتتبع محافظة كفر الشيخ إدارياً، والمدينة عاصمة مركز فوه. تقع فوه أقصى شمال وسط الدلتا وتطل على فرع رشيد أحد فرعي نهر النيل. تبعد عن مدينة القاهرة مسافة 181 كيلومتراً جهة الشمال، وعن مدينة الإسكندرية 98 كيلومتراً جهة الشرق.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q4119537\",\"name\":\"مدينة فوه\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

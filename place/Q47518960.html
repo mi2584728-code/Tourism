@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تُعد مقبرة الأمير أحمس، المعروفة أيضاً باسم QV88، مقبرة مصرية قديمة تقع في وادٍ فرعي ينشعب من وادي الملكات يُعرف بوادي الأمير أحمس، ضمن مدينة طيبة الجنائزية على</p>
-  <figure class="place-photo"><img src="../assets/places/Q47518960.jpg" alt="مقبرة الأمير أحمس" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q47518960.jpg" alt="مقبرة الأمير أحمس" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons · <a href="../assets/places/Q47518960.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تُعد مقبرة الأمير أحمس، المعروفة أيضاً باسم QV88، مقبرة مصرية قديمة تقع في وادٍ فرعي ينشعب من وادي الملكات يُعرف بوادي الأمير أحمس، ضمن مدينة طيبة الجنائزية على الضفة الغربية لـالنيل قبالة مدينة الأقصر في مصر. ونُحِتَت المقبرة في مطلع عهد الأسرة المصرية الثامنة عشرة من أجل أحمس، وهو جنين بشري محنَّط وُصِف بأنه "ابن ملك".</p></section>
   <p class="place-about">تُعد مقبرة الأمير أحمس، المعروفة أيضاً باسم QV88، مقبرة مصرية قديمة تقع في وادٍ فرعي ينشعب من وادي الملكات يُعرف بوادي الأمير أحمس، ضمن مدينة طيبة الجنائزية على الضفة الغربية لـالنيل قبالة مدينة الأقصر في مصر. ونُحِتَت المقبرة في مطلع عهد الأسرة المصرية الثامنة عشرة من أجل أحمس، وهو جنين بشري محنَّط وُصِف بأنه "ابن ملك". وتكتسب هذه المدافن أهمية خاصة لكونها تُخلِّد ذكرى فرد صغير السن جداً من العائلة المالكة في أواسط مطلع الأسرة الثامنة عشرة، عُرِف من خلال النقوش المدونة على الأثاث الجنائزي. غير أن لقب "ابن ملك" لا يقطع بكون المتوفى ابناً للحاكم أم حفيده، لتظل طبيعة قرابته الدقيقة بالعائلة المالكة غير مؤكدة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q47518960\",\"name\":\"مقبرة الأمير أحمس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

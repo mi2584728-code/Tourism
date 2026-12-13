@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · بورسعيد</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">بورسعيد</span></p>
   <p class="place-summary">المقبرة العسكرية التذكارية ببورسعيد أو مقابر الكومنولث ببورسعيد هي مقبرة عسكرية في مدينة بورسعيد، لجنود الكومنولث الذين قُتلوا خلال الحرب العالمية الأولى والثان</p>
-  <figure class="place-photo"><img src="../assets/places/Q65383052.jpg" alt="مقابر الكومنولث ببورسعيد" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamed kamal 1984 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q65383052.jpg" alt="مقابر الكومنولث ببورسعيد" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamed kamal 1984 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q65383052.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة العسكرية التذكارية ببورسعيد أو مقابر الكومنولث ببورسعيد هي مقبرة عسكرية في مدينة بورسعيد، لجنود الكومنولث الذين قُتلوا خلال الحرب العالمية الأولى والثانية ودٌفنوا في مصر وتشرف عليها هيئة الكومنولث لمقابر الحرب.</p></section>
   <p class="place-about">المقبرة العسكرية التذكارية ببورسعيد أو مقابر الكومنولث ببورسعيد هي مقبرة عسكرية في مدينة بورسعيد، لجنود الكومنولث الذين قُتلوا خلال الحرب العالمية الأولى والثانية ودٌفنوا في مصر وتشرف عليها هيئة الكومنولث لمقابر الحرب.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q65383052\",\"name\":\"مقابر الكومنولث ببورسعيد\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

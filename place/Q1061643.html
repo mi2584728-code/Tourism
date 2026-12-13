@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 64 وتعرف عالميا باسم KV64، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهو اسم أُطلِق على مساحة معينة أظهر الماسح الراداري وجود عيوب وفجوات في طبقات الأرض ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q1061643.jpg" alt="مقبرة 64" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jcng1987 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1061643.jpg" alt="مقبرة 64" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jcng1987 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q1061643.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 64 وتعرف عالميا باسم KV64، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهو اسم أُطلِق على مساحة معينة أظهر الماسح الراداري وجود عيوب وفجوات في طبقات الأرض السفلى بها (يعتقد أنها لمقبرة) أثناء إجراء مسح شامل لمنطقة وادي الملوك في إطار مشروع مقابر العمارنة الملكية برئاسة عالم المصريات البريطاني نيكولاس ريفز، ولم تُجرَى أي أبحاث كشفية …</p></section>
   <p class="place-about">مقبرة 64 وتعرف عالميا باسم KV64، وتقع في الوادي الشرقي بوادي الملوك بمصر، وهو اسم أُطلِق على مساحة معينة أظهر الماسح الراداري وجود عيوب وفجوات في طبقات الأرض السفلى بها (يعتقد أنها لمقبرة) أثناء إجراء مسح شامل لمنطقة وادي الملوك في إطار مشروع مقابر العمارنة الملكية برئاسة عالم المصريات البريطاني نيكولاس ريفز، ولم تُجرَى أي أبحاث كشفية بالمنطقة حتى الآن.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1061643\",\"name\":\"مقبرة 64\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

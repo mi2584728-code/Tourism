@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 55 وتعرف عالميا باسم KV55 ، وتقع بالوادي الشرقي في وادي الملوك بصعيد مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1636434.jpg" alt="مقبرة 55" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hans Ollermann · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1636434.jpg" alt="مقبرة 55" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hans Ollermann · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q1636434.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 55 وتعرف عالميا باسم KV55 ، وتقع بالوادي الشرقي في وادي الملوك بصعيد مصر. اكتشفت على يد إدوارد راسل آيرتون عام 1907 أثناء قيامه بالتنقيب في الوادي لصالح المحامي الأمريكي ثيودور ديفيز.</p></section>
   <p class="place-about">مقبرة 55 وتعرف عالميا باسم KV55 ، وتقع بالوادي الشرقي في وادي الملوك بصعيد مصر. اكتشفت على يد إدوارد راسل آيرتون عام 1907 أثناء قيامه بالتنقيب في الوادي لصالح المحامي الأمريكي ثيودور ديفيز. ومنذ اكتشاف المقبرة ساد الاعتقاد بأن المومياء التي تم العثور عليها هي للفرعون إخناتون ؛ وهو ما وطدته الاختبارات الجينية والأبحاث المعملية التي أجريت على المومياء..وتم الإعلان عن تلك الاختبارات في فبراير 2010 وجاءت بأن صاحب المقبرة هو ابن أمنحتب الثالث وفي نفس الوقت والد توت عنخ أمون . علاوة على أن عمر صاحب المومياء يتماشى مع عمر إخناتون عند وفاته. وهو ما لا يدع مجالا للشك بأن المومياء التي تم العثور عليها هي فعلا مومياء إخناتون.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1907</span><span class="tl-text">اكتشفت على يد إدوارد راسل آيرتون عام 1907 أثناء قيامه بالتنقيب في الوادي لصالح المحامي الأمريكي ثيودور ديفيز.</span></li><li><span class="tl-year">2010</span><span class="tl-text">ومنذ اكتشاف المقبرة ساد الاعتقاد بأن المومياء التي تم العثور عليها هي للفرعون إخناتون ؛ وهو ما وطدته الاختبارات الجينية والأبحاث المعملية…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1636434\",\"name\":\"مقبرة 55\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · الجيزة</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">حديقة الأسماك أو حديقة الجبلاية، توجد في الزمالك في شارع الجبلاية بالقاهرة، أنشأها الخديوي إسماعيل في سنة 1867، وتعتبر من أفضل الحدائق التي أنشئت في عصر الخديوى</p>
-  <figure class="place-photo"><img src="../assets/places/Q6392353.jpg" alt="حديقة الأسماك" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hatem Moushir · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q6392353.jpg" alt="حديقة الأسماك" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hatem Moushir · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q6392353.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>حديقة الأسماك أو حديقة الجبلاية، توجد في الزمالك في شارع الجبلاية بالقاهرة، أنشأها الخديوي إسماعيل في سنة 1867، وتعتبر من أفضل الحدائق التي أنشئت في عصر الخديوى في القاهرة.الحديقة تديرها اداره حديقة الحيوان بالجيزة من سنة 1902 وقد قامت بإصلاح 24 حوض لعرض 33 نوع من الأسماك النيلية فيها قبل افتتاح الحديقة للجمهور رسميا في 21 نوفمبر 1902.…</p></section>
   <p class="place-about">حديقة الأسماك أو حديقة الجبلاية، توجد في الزمالك في شارع الجبلاية بالقاهرة، أنشأها الخديوي إسماعيل في سنة 1867، وتعتبر من أفضل الحدائق التي أنشئت في عصر الخديوى في القاهرة.الحديقة تديرها اداره حديقة الحيوان بالجيزة من سنة 1902 وقد قامت بإصلاح 24 حوض لعرض 33 نوع من الأسماك النيلية فيها قبل افتتاح الحديقة للجمهور رسميا في 21 نوفمبر 1902. أغلقت الحديقة في سنة 1965 لفترة طويلة، وذلك للتصليح وتم تجديدها واشرف على التصليح جهات علميه وهندسيه تابعه لوزارة الزراعة المصرية، وأفتتحت مرة أخرى في سنة 1983. تبلغ مساحتها مضافاً إليها مجموعة الحدائق النباتية المجاورة لها نحو تسعة أفدنة ونصف الفدان.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1867</span><span class="tl-text">حديقة الأسماك أو حديقة الجبلاية، توجد في الزمالك في شارع الجبلاية بالقاهرة، أنشأها الخديوي إسماعيل في سنة 1867، وتعتبر من أفضل الحدائق ال…</span></li><li><span class="tl-year">1965</span><span class="tl-text">أغلقت الحديقة في سنة 1965 لفترة طويلة، وذلك للتصليح وتم تجديدها واشرف على التصليح جهات علميه وهندسيه تابعه لوزارة الزراعة المصرية، وأفتتح…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q6392353\",\"name\":\"حديقة الأسماك\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

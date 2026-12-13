@@ -27,7 +27,7 @@
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">يقع وادي مغارة في المنطقة الجنوبية لشبه جزيرة سيناء كان فراعنة مصر القدماء يرسلون عمال المناجم إليها لاستخراج النحاس والحجر الكريم الفيروز.</p>
   <figure class="place-photo"><img src="../assets/places/Q1548813.jpg" alt="وادي مغارة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Lepsius-Projekt_tw_1-1-10.jpg: Karl Richard Lepsius (1810–1884) Jonathan Groß
-derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons</p></figure>
+derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons · <a href="../assets/places/Q1548813.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>يقع وادي مغارة في المنطقة الجنوبية لشبه جزيرة سيناء كان فراعنة مصر القدماء يرسلون عمال المناجم إليها لاستخراج النحاس والحجر الكريم الفيروز. توجد في وادي المغارة لوحة منقوشة للملك خوفو يضرب الأعداء، وتبينه كحامي لهذا الوادي.</p></section>
   <p class="place-about">يقع وادي مغارة في المنطقة الجنوبية لشبه جزيرة سيناء كان فراعنة مصر القدماء يرسلون عمال المناجم إليها لاستخراج النحاس والحجر الكريم الفيروز. توجد في وادي المغارة لوحة منقوشة للملك خوفو يضرب الأعداء، وتبينه كحامي لهذا الوادي. ولكن اهتمام فراعنة مصر بتلك المنطقة يعود إلى عصر الأسرتين المصريتين الأولى والثانية، وربما كانت علاقات مع تلك المنطقة في وقت ما قبل الأسرات؛ فقد عثر علماء الآثار من مصريين وأجانب على لوحات ونقوش هيروغليفية تعود إلى الفرعون زوسر تيتي من الأسرة الثالثة؛ بعض علماء الآثار يعتقد انها للفرعون سمر خت من الأسرة الأولى.</p>
   
@@ -55,6 +55,25 @@ derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons</p></figure>
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1548813\",\"name\":\"وادي مغارة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

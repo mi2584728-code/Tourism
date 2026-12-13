@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">الهرم المدور هو هرم مدمر يرجع تاريخه إلى الأسرة المصرية الثالثة (2686 قبل الميلاد إلى 2613 قبل الميلاد)، ويقع في مدينة زاوية العريان.</p>
-  <figure class="place-photo"><img src="../assets/places/Q740691.jpg" alt="الهرم المدور" width="520" height="340" loading="lazy"><p class="credit">الصورة: Pottery Fan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q740691.jpg" alt="الهرم المدور" width="520" height="340" loading="lazy"><p class="credit">الصورة: Pottery Fan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q740691.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>الهرم المدور هو هرم مدمر يرجع تاريخه إلى الأسرة المصرية الثالثة (2686 قبل الميلاد إلى 2613 قبل الميلاد)، ويقع في مدينة زاوية العريان. ملكيته غير مؤكدة، وقد يُعزى إلى الملك خع با.</p></section>
   <p class="place-about">الهرم المدور هو هرم مدمر يرجع تاريخه إلى الأسرة المصرية الثالثة (2686 قبل الميلاد إلى 2613 قبل الميلاد)، ويقع في مدينة زاوية العريان. ملكيته غير مؤكدة، وقد يُعزى إلى الملك خع با. ومع ذلك، فإن الهندسة المعمارية للهرم تشبه إلى حد بعيد تلك الموجودة في الهرم المدفون للملك سخم خت، ولهذا السبب يمكن تأريخها خلال فترة الأسرة الثالثة. تم التنقيب عن الهرم في بداية القرن العشرين من قبل فريقين مختلفين أبلغا عن تقديرات متضاربة فيما يتعلق بحجمه وعدد الغرف الموجودة تحت الأرض. لم يتم العثور على أي قطع أثرية خلال عمليات التنقيب، ولم يتم العثور على أي أثر لمقبرة. لهذا السبب، من غير الواضح ما إذا كان الهرم قد تم استخدامه لدفن فرعون أو تم التخلي عنه بعد وفاة الملك المبكرة. في وقت بنائه كان الهرم محاطًا بمصطبة كبيرة تعود لكبار المسؤولين في الأسرة الثالثة. تم بناء معبد جنائزي على الجانب الشرقي من الهرم، وربما كان معبد الوادي يقع على بعد عدة مئات من الأمتار منه. في الوقت الحاضر، يقع الهرم داخل حدود منطقة عسكرية محظورة، باستثناء الحفريات الحديثة في الموقع.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q740691\",\"name\":\"الهرم المدور\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

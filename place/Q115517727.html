@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">عمدا الجديدة هو لسان جبلي يقع بالقرب من أسوان في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q115517727.jpg" alt="عمدا الجديدة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q115517727.jpg" alt="عمدا الجديدة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q115517727.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>عمدا الجديدة هو لسان جبلي يقع بالقرب من أسوان في مصر. تأسس هذا الموقع خلال الحملة الدولية لإنقاذ آثار النوبة، ويضم ثلاثة معالم وهياكل مهمة وبقايا أخرى نُقلت إلى هذا المكان من مواقع أخرى في النوبة السفلى، تفادياً لارتفاع مياه بحيرة ناصر الناجم عن تشييد السد العالي.</p></section>
   <p class="place-about">عمدا الجديدة هو لسان جبلي يقع بالقرب من أسوان في مصر. تأسس هذا الموقع خلال الحملة الدولية لإنقاذ آثار النوبة، ويضم ثلاثة معالم وهياكل مهمة وبقايا أخرى نُقلت إلى هذا المكان من مواقع أخرى في النوبة السفلى، تفادياً لارتفاع مياه بحيرة ناصر الناجم عن تشييد السد العالي. تظهر أبرز تلك المعالم في السطور الآتية:</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q115517727\",\"name\":\"عمدا الجديدة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

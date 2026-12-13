@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الإسكندرية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">أبو صير قرية مصرية تتبع مركز برج العرب بمحافظة الإسكندرية، تقع قرابة «الكيلو 44» على طريق الإسكندرية - مطروح الساحلي، على أطراف منطقة « دلتا النيل»، والبلدة محص</p>
-  <figure class="place-photo"><img src="../assets/places/Q1568438.jpg" alt="أبو صير، الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Einsamer Schütze · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1568438.jpg" alt="أبو صير، الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Einsamer Schütze · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1568438.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أبو صير قرية مصرية تتبع مركز برج العرب بمحافظة الإسكندرية، تقع قرابة «الكيلو 44» على طريق الإسكندرية - مطروح الساحلي، على أطراف منطقة « دلتا النيل»، والبلدة محصورة بين البحر الأبيض المتوسط وبحيرة مريوط، وهي ذات أهمية تاريخية كبيرة، فبها آثار معبد قديم ومحاكاة قديمة لفنار الإسكندرية، ومنذ 2009 يُعتقد أنّ بها دُفنت كليوباترا السابعة ومرق…</p></section>
   <p class="place-about">أبو صير قرية مصرية تتبع مركز برج العرب بمحافظة الإسكندرية، تقع قرابة «الكيلو 44» على طريق الإسكندرية - مطروح الساحلي، على أطراف منطقة « دلتا النيل»، والبلدة محصورة بين البحر الأبيض المتوسط وبحيرة مريوط، وهي ذات أهمية تاريخية كبيرة، فبها آثار معبد قديم ومحاكاة قديمة لفنار الإسكندرية، ومنذ 2009 يُعتقد أنّ بها دُفنت كليوباترا السابعة ومرقس أنطونيوس، كما أنها تُعد من المصايف لموقعها الشاطئي. عُرفت للرومان باسم (اللاتينية: Taposiris Magna). تضم أبو صير 17 قرية ونجع هي الشرارة، مراقيا الجنوبية، الشروق، الفنار، وسط الساحل، أبو صير، فنوش، القناشات، غرب، القرية الأم، سمالوس، العزايم، حبوش شرق، القريضات، حمليص، الشتور، والبحوز، وبها مساكن وفيلات حديثة الإنشاء، وآثار دير قبطي اسمه «دير الزجاج»، وبها استراحة شاطئية كان يرتادها محمد حسني مبارك - وتعد جزءًا من منطقة الساحل الشمالي الشاطئية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2009</span><span class="tl-text">أبو صير قرية مصرية تتبع مركز برج العرب بمحافظة الإسكندرية، تقع قرابة «الكيلو 44» على طريق الإسكندرية - مطروح الساحلي، على أطراف منطقة « د…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1568438\",\"name\":\"أبو صير، الإسكندرية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

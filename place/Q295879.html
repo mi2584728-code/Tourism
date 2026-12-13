@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة أمنحتب الأول وأحمس-نفرتاري هي مقبرة تقع في الجهة الغربية من مقبرة دراع أبو النجا بالقرب من طيبة، مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q295879.jpg" alt="مقبرة أمنحتب الأول وأحمس-نفرتاري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Howard Carter · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q295879.jpg" alt="مقبرة أمنحتب الأول وأحمس-نفرتاري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Howard Carter · Public domain · Wikimedia Commons · <a href="../assets/places/Q295879.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة أمنحتب الأول وأحمس-نفرتاري هي مقبرة تقع في الجهة الغربية من مقبرة دراع أبو النجا بالقرب من طيبة، مصر. قد تكون المقبرة مخصصة لدفن فرعون الأسرة الثامنة عشرة أمنحتب الأول ووالدته أحمس نفرتاري.</p></section>
   <p class="place-about">مقبرة أمنحتب الأول وأحمس-نفرتاري هي مقبرة تقع في الجهة الغربية من مقبرة دراع أبو النجا بالقرب من طيبة، مصر. قد تكون المقبرة مخصصة لدفن فرعون الأسرة الثامنة عشرة أمنحتب الأول ووالدته أحمس نفرتاري. نسبت المقبرة في البداية إلى أمنحتب الأول بواسطة هوارد كارتر، ويشير كارتر إلى أنه في الحطام المتناثر داخل المقبرة توجد نقوش تحمل اسم أحمس نفرتاري بنفس عدد النقوش التي تحمل اسم أمنحتب الأول، مما يشير إلى احتمال دفن كلاهما في المقبرة. في دليل بورتر وموس، نُسبت المقبرة إلى أحمس نفرتاري استنادًا إلى حجة قدمها تشيرني.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q295879\",\"name\":\"مقبرة أمنحتب الأول وأحمس-نفرتاري\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

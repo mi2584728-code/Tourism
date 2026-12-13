@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · مصر</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span></p>
   <p class="place-summary">مسجدالنور بميدان العباسية، القاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12242788.jpg" alt="مسجد النور" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mo7amedsalim · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12242788.jpg" alt="مسجد النور" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mo7amedsalim · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12242788.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجدالنور بميدان العباسية، القاهرة. هو أحد أشهر مساجد القاهرة وتصلى فيه الشخصيات الهامة في المناسبات وبه حوالي أربع قاعات للمناسبات وهناك نشاطات مختلفة في المسجد مثل المكتبة.</p></section>
   <p class="place-about">مسجدالنور بميدان العباسية، القاهرة. هو أحد أشهر مساجد القاهرة وتصلى فيه الشخصيات الهامة في المناسبات وبه حوالي أربع قاعات للمناسبات وهناك نشاطات مختلفة في المسجد مثل المكتبة. كانت تقام بعض الأنشطة الرياضية بمناسبة العام الهجري الإسلامي ويقوم كبار العلماء بالقاء الخطب الدينية في هذا هذا الإطار. أنشأ المسجد جمعية «الهداية الإسلامية» القائم عليها الشيخ حافظ سلامة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12242788\",\"name\":\"مسجد النور\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

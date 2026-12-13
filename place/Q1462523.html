@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · جنوب سيناء</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">جنوب سيناء</span></p>
   <p class="place-summary">سرابيط الخادم تقع في جنوب غرب شبه جزيرة سيناء بجوار مدينة أبو زنيمة، وتبعد منطقة أبو زنيمة بنحو 80 كيلو متراً عن رأس سدر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1462523.jpg" alt="سرابيط الخادم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1462523.jpg" alt="سرابيط الخادم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1462523.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>سرابيط الخادم تقع في جنوب غرب شبه جزيرة سيناء بجوار مدينة أبو زنيمة، وتبعد منطقة أبو زنيمة بنحو 80 كيلو متراً عن رأس سدر. أظهرت عمليات التنقيب عن الآثار بواسطة سير فلينردز بيتري عن معسكرات التعدين المصرية القديمة بالإضافة إلى معبد حتحور، وهي معبودة مصرية قديمة استعان بها المصريون القدماء لحماية الصحراء .</p></section>
   <p class="place-about">سرابيط الخادم تقع في جنوب غرب شبه جزيرة سيناء بجوار مدينة أبو زنيمة، وتبعد منطقة أبو زنيمة بنحو 80 كيلو متراً عن رأس سدر. أظهرت عمليات التنقيب عن الآثار بواسطة سير فلينردز بيتري عن معسكرات التعدين المصرية القديمة بالإضافة إلى معبد حتحور، وهي معبودة مصرية قديمة استعان بها المصريون القدماء لحماية الصحراء . منطقة سرابيط الخادم حيث الطريق إليها بالغ الوعورة، فهي فوق هضبة ، والصعود إليها صعب من جميع الجهات. الآثار الموجودة بها وكذلك المناجم توجد فوق السطح المنبسط لتلك الهضبة العالية. وقد عثر في هذه المنطقة على تماثيل عديدة تحمل أسماء الملك سنفرو من الأسرة الرابعة. والملك منتوحتب الثالث والملك منتوحتب الرابع من ملوك الأسرة الحادية عشر ونقش لكل من سنوسرت الأول واسم أبيه أمنمحات الأول. أما أشهر الآثار في تلك المنطقة فهو معبد حتحور والنقوش السينائية الأخرى التي اكتشف فيها عام 1905 وعرفت فيما بعد باسم أبجدية سينائية أولية وهي أصل الأبجديات.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1905</span><span class="tl-text">أما أشهر الآثار في تلك المنطقة فهو معبد حتحور والنقوش السينائية الأخرى التي اكتشف فيها عام 1905 وعرفت فيما بعد باسم أبجدية سينائية أولية …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1462523\",\"name\":\"سرابيط الخادم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

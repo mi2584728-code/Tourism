@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الوادي الجديد</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">أبو بلاس (تل الفخار)، هو موقع أثري في الصحراء الليبية بمصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q14201163.jpg" alt="أبو بلاص" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q14201163.jpg" alt="أبو بلاص" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q14201163.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أبو بلاس (تل الفخار)، هو موقع أثري في الصحراء الليبية بمصر. تقع على بعد حوالي 200 كيلو متر جنوب غرب واحات الداخلة وتتكون من مخروطين معزولين من الحجر الرملي في الصحراء المسطحة.كلا التلال مغطاة بالفخار المصري.</p></section>
   <p class="place-about">أبو بلاس (تل الفخار)، هو موقع أثري في الصحراء الليبية بمصر. تقع على بعد حوالي 200 كيلو متر جنوب غرب واحات الداخلة وتتكون من مخروطين معزولين من الحجر الرملي في الصحراء المسطحة.كلا التلال مغطاة بالفخار المصري. وكانت هذه السفن في بداية القرن 20 في حالة جيدة في كثير من الأحيان ولكن اليوم بسبب السياحة الحديثة - مدمره للغاية. تم اكتشاف الموقع في عامي 1918 و 1923 تم إجراء المزيد من الأبحاث الحديثة في السنوات الماضية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">200</span><span class="tl-text">تقع على بعد حوالي 200 كيلو متر جنوب غرب واحات الداخلة وتتكون من مخروطين معزولين من الحجر الرملي في الصحراء المسطحة.كلا التلال مغطاة بالفخ…</span></li><li><span class="tl-year">1918</span><span class="tl-text">تم اكتشاف الموقع في عامي 1918 و 1923 تم إجراء المزيد من الأبحاث الحديثة في السنوات الماضية.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q14201163\",\"name\":\"أبو بلاص\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

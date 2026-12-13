@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تمثالا ممنون، (بالإنجليزية: Colossi of Memnon) أي عملاقا ممنون، يعرفان محلياً باسم (الكولسات أو السلامات)، عبارة عن تمثالين ضخمين، شُيدا حوالي سنة 1350 ق م، هما</p>
-  <figure class="place-photo"><img src="../assets/places/Q750209.jpg" alt="تمثالا ممنون" width="520" height="340" loading="lazy"><p class="credit">الصورة: Marc Ryckaert (MJJR) · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q750209.jpg" alt="تمثالا ممنون" width="520" height="340" loading="lazy"><p class="credit">الصورة: Marc Ryckaert (MJJR) · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q750209.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تمثالا ممنون، (بالإنجليزية: Colossi of Memnon) أي عملاقا ممنون، يعرفان محلياً باسم (الكولسات أو السلامات)، عبارة عن تمثالين ضخمين، شُيدا حوالي سنة 1350 ق م، هما كل ما تبقى من معبد بُنيّ تخليداً لذكرى الفرعون أمنحتب الثالث، الذي حكم مصر خلال الأسرة الثامنة عشر، يقعا في مدينة طيبة الجنائزية، الواقعة غرب نهر النيل من مدينة الأقصر الحالية.</p></section>
   <p class="place-about">تمثالا ممنون، (بالإنجليزية: Colossi of Memnon) أي عملاقا ممنون، يعرفان محلياً باسم (الكولسات أو السلامات)، عبارة عن تمثالين ضخمين، شُيدا حوالي سنة 1350 ق م، هما كل ما تبقى من معبد بُنيّ تخليداً لذكرى الفرعون أمنحتب الثالث، الذي حكم مصر خلال الأسرة الثامنة عشر، يقعا في مدينة طيبة الجنائزية، الواقعة غرب نهر النيل من مدينة الأقصر الحالية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1350</span><span class="tl-text">تمثالا ممنون، (بالإنجليزية: Colossi of Memnon) أي عملاقا ممنون، يعرفان محلياً باسم (الكولسات أو السلامات)، عبارة عن تمثالين ضخمين، شُيدا …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q750209\",\"name\":\"تمثالا ممنون\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · الإسكندرية</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">مسجد المواساة أحد أشهر مساجد الإسكندرية، أسسته جمعية المواساة الإسلامية عام 1937 بتكلفة بلغت وقتها 10,000 جنيه مصريًا.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12242784.jpg" alt="مسجد المواساة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdelrhman 1990 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12242784.jpg" alt="مسجد المواساة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdelrhman 1990 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q12242784.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد المواساة أحد أشهر مساجد الإسكندرية، أسسته جمعية المواساة الإسلامية عام 1937 بتكلفة بلغت وقتها 10,000 جنيه مصريًا. يقع المسجد بمنطقة الحضرة البحرية بجوار مستشفى المواساة الجامعي وأمام كلية الهندسة بجامعة الأسكندرية.</p></section>
   <p class="place-about">مسجد المواساة أحد أشهر مساجد الإسكندرية، أسسته جمعية المواساة الإسلامية عام 1937 بتكلفة بلغت وقتها 10,000 جنيه مصريًا. يقع المسجد بمنطقة الحضرة البحرية بجوار مستشفى المواساة الجامعي وأمام كلية الهندسة بجامعة الأسكندرية. تعاقب علي إمامته أئمّة عظام من بينهم الشيخ ياسين رشدي، واعتلي منبره الدكتور ربيع الغفير منذ العام 2001 حتى 2012 وهو مدرس بكلية الدراسات الإسلامية والعربية للبنين بجامعة الأزهر بالقاهرة، ويعتلي منبره الآن منذ 2012 الشيخ محمد يحيى الكتاني الأزهري.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1937</span><span class="tl-text">مسجد المواساة أحد أشهر مساجد الإسكندرية، أسسته جمعية المواساة الإسلامية عام 1937 بتكلفة بلغت وقتها 10,000 جنيه مصريًا.</span></li><li><span class="tl-year">2001</span><span class="tl-text">تعاقب علي إمامته أئمّة عظام من بينهم الشيخ ياسين رشدي، واعتلي منبره الدكتور ربيع الغفير منذ العام 2001 حتى 2012 وهو مدرس بكلية الدراسات ا…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12242784\",\"name\":\"مسجد المواساة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

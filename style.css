@@ -2554,3 +2554,30 @@ body.cb-safe .auth-error {
   border-color: #a33;
   color: #a33;
 }
+
+/* لينك آخر معلم زرته (٦٥٣) وبانر انقطاع النت (٦٦٤). */
+.last-place {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  color: #c8a24a;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.offline-banner {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 60;
+  padding: 10px 16px;
+  background: #2a2018;
+  color: #faf6ee;
+  text-align: center;
+  font-size: 13.5px;
+  border-top: 1px solid rgba(200, 162, 74, 0.5);
+}
+
+.offline-banner[hidden] { display: none; }

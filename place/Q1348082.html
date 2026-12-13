@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 5 وتعرف عالميا باسم KV5، وتقع بالوادي الشرقي بوادي الملوك بمصر، وهي أكبر مقابر وادي الملوك على الإطلاق حيث تمتد بطول 443.2 متر وتغطي مساحة 1266.47 متر مرب</p>
-  <figure class="place-photo"><img src="../assets/places/Q1348082.jpg" alt="مقبرة 5" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1348082.jpg" alt="مقبرة 5" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1348082.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 5 وتعرف عالميا باسم KV5، وتقع بالوادي الشرقي بوادي الملوك بمصر، وهي أكبر مقابر وادي الملوك على الإطلاق حيث تمتد بطول 443.2 متر وتغطي مساحة 1266.47 متر مربع، وتخص أبناء رمسيس الثاني ولا يزال العمل بها جاريا، ويرجع تاريخ اكتشافها إلى عام 1825 بيد أنه لم يتم الكشف عنها بصورة كاملة إلا عن طريق مشروع تخطيط طيبة بقيادة كينت ويكس عام 19…</p></section>
   <p class="place-about">مقبرة 5 وتعرف عالميا باسم KV5، وتقع بالوادي الشرقي بوادي الملوك بمصر، وهي أكبر مقابر وادي الملوك على الإطلاق حيث تمتد بطول 443.2 متر وتغطي مساحة 1266.47 متر مربع، وتخص أبناء رمسيس الثاني ولا يزال العمل بها جاريا، ويرجع تاريخ اكتشافها إلى عام 1825 بيد أنه لم يتم الكشف عنها بصورة كاملة إلا عن طريق مشروع تخطيط طيبة بقيادة كينت ويكس عام 1987. ووجدت المقبرة في حالة شديدة السوء وهي تخضع منذ عام 1994 لعمليات الحفظ والترميم وهي التي وصفها كينت ويكس بأكبر أعمال الحفظ والترميم الجارية بوادي الملوك منذ اكتشاف مقبرة الملك توت عنخ أمون (مقبرة 62) عام 1922.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">443</span><span class="tl-text">مقبرة 5 وتعرف عالميا باسم KV5، وتقع بالوادي الشرقي بوادي الملوك بمصر، وهي أكبر مقابر وادي الملوك على الإطلاق حيث تمتد بطول 443.2 متر وتغط…</span></li><li><span class="tl-year">1994</span><span class="tl-text">ووجدت المقبرة في حالة شديدة السوء وهي تخضع منذ عام 1994 لعمليات الحفظ والترميم وهي التي وصفها كينت ويكس بأكبر أعمال الحفظ والترميم الجاري…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1348082\",\"name\":\"مقبرة 5\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

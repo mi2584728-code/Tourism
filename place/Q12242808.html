@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · مصر</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span></p>
   <p class="place-summary">جامع سادات قريش هو مسجد تاريخي يقع بمدينة بلبيس بمصر، تأسس عام 18 هجري ويعد أحد أبرز المعالم الإسلامية، ويعتبر أقدم الجوامع بمصر، حيث يذهب بعض المؤرخين إلى الاع</p>
-  <figure class="place-photo"><img src="../assets/places/Q12242808.jpg" alt="مسجد سادات قريش" width="520" height="340" loading="lazy"><p class="credit">الصورة: Alfaris88 at Arabic Wikipedia · GFDL · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12242808.jpg" alt="مسجد سادات قريش" width="520" height="340" loading="lazy"><p class="credit">الصورة: Alfaris88 at Arabic Wikipedia · GFDL · Wikimedia Commons · <a href="../assets/places/Q12242808.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع سادات قريش هو مسجد تاريخي يقع بمدينة بلبيس بمصر، تأسس عام 18 هجري ويعد أحد أبرز المعالم الإسلامية، ويعتبر أقدم الجوامع بمصر، حيث يذهب بعض المؤرخين إلى الاعتقاد بأن هذا المسجد هو أول مسجد بني في مصر، وتأسس قبل مسجد عمرو بن العاص في مدينة الفسطاط، ويرجح أن يكون أول أو ثاني أقدم مسجد في أفريقيا. وقد أطلق عليه هذا الاسم تكريماً لشهداء…</p></section>
   <p class="place-about">جامع سادات قريش هو مسجد تاريخي يقع بمدينة بلبيس بمصر، تأسس عام 18 هجري ويعد أحد أبرز المعالم الإسلامية، ويعتبر أقدم الجوامع بمصر، حيث يذهب بعض المؤرخين إلى الاعتقاد بأن هذا المسجد هو أول مسجد بني في مصر، وتأسس قبل مسجد عمرو بن العاص في مدينة الفسطاط، ويرجح أن يكون أول أو ثاني أقدم مسجد في أفريقيا. وقد أطلق عليه هذا الاسم تكريماً لشهداء المسلمين من صحابة رسول الله في معركتهم ضد الرومان عند فتحهم لمصر، ويقع في شارع بورسعيد بمدينة بلبيس.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12242808\",\"name\":\"مسجد سادات قريش\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

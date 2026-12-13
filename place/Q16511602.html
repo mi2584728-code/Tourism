@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">تقع المقبرة الطيبية TT65 في شيخ عبد القرنة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q16511602.jpg" alt="TT65" width="520" height="340" loading="lazy"><p class="credit">الصورة: Kingtut at Hungarian Wikipedia · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q16511602.jpg" alt="TT65" width="520" height="340" loading="lazy"><p class="credit">الصورة: Kingtut at Hungarian Wikipedia · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q16511602.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تقع المقبرة الطيبية TT65 في شيخ عبد القرنة. وتُعد جزءاً من جبانة طيبة، الواقعة على الضفة الغربية لنهر النيل في مواجهة مدينة الأقصر.</p></section>
   <p class="place-about">تقع المقبرة الطيبية TT65 في شيخ عبد القرنة. وتُعد جزءاً من جبانة طيبة، الواقعة على الضفة الغربية لنهر النيل في مواجهة مدينة الأقصر. تعود المقبرة إلى مصري قديم من الأسرة الثامنة عشرة يُدعى نب آمون، والذي كان كاتباً للحسابات الملكية في الحضرة الملكية، على الأرجح في عهد الملكة حتشبسوت. وقد حددت الحفريات لاحقاً أنه عاصر العام السادس عشر من عهد حتشبسوت. ولا ينبغي الخلط بين هذا الشخص وبين الموظف نب آمون، المعروف من مقبرة نب آمون المكتشفة عام 1820. واغتصب المقبرة موظف يُدعى إيمسيبا، والذي كان رئيس المذبح، ورئيس كتاب معبد أملاك آمون خلال عهد رمسيس التاسع.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1820</span><span class="tl-text">ولا ينبغي الخلط بين هذا الشخص وبين الموظف نب آمون، المعروف من مقبرة نب آمون المكتشفة عام 1820.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q16511602\",\"name\":\"TT65\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

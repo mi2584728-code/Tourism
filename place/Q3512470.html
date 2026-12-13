@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة حقر نحح (تُعرف أثريًا بـ TT64) هي مقبرة المصري القديم حقر نحح، وتقع في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر ا</p>
-  <figure class="place-photo"><img src="../assets/places/Q3512470.jpg" alt="مقبرة حقر نحح" width="520" height="340" loading="lazy"><p class="credit">الصورة: Karl Richard Lepsius · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512470.jpg" alt="مقبرة حقر نحح" width="520" height="340" loading="lazy"><p class="credit">الصورة: Karl Richard Lepsius · Public domain · Wikimedia Commons · <a href="../assets/places/Q3512470.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة حقر نحح (تُعرف أثريًا بـ TT64) هي مقبرة المصري القديم حقر نحح، وتقع في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان حقر نحح شاعل منصب مربي الأمير الملكي «أمنحتب» خلال عهد الملك تحتمس الرابع، واستمر في حياته حتى عهد الملك أمنحتب الثالث خلال الأسرة الثامنة عشرة.</p></section>
   <p class="place-about">مقبرة حقر نحح (تُعرف أثريًا بـ TT64) هي مقبرة المصري القديم حقر نحح، وتقع في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان حقر نحح شاعل منصب مربي الأمير الملكي «أمنحتب» خلال عهد الملك تحتمس الرابع، واستمر في حياته حتى عهد الملك أمنحتب الثالث خلال الأسرة الثامنة عشرة. يُصوَّر حقر نحح برفقة الأمير الملكي أمنحتب، الذي أصبح لاحقًا الملك أمنحتب الثالث. وخلف حقر نحح، تظهر رسوم لستة من الأمراء الملكيين؛ ومن بينهم الأمير «أمنمحات»، وهو ابن الملك تحتمس الرابع، وقد عُثر على جرة كنوبية داخل مقبرة والده KV43.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512470\",\"name\":\"مقبرة حقر نحح\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

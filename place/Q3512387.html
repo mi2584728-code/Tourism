@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة حري (تُعرف أثريًا بـ TT12) هي مقبرة المصري القديم حري، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة </p>
-  <figure class="place-photo"><img src="../assets/places/Q3512387.jpg" alt="مقبرة حري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Regina899 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512387.jpg" alt="مقبرة حري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Regina899 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q3512387.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة حري (تُعرف أثريًا بـ TT12) هي مقبرة المصري القديم حري، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان حري مشرفًا على صومعة (شونة) أم الملك إعحتب خلال عهود الملوك الممتدة من سقنن رع تعا الثاني إلى أمنحتب الأول.</p></section>
   <p class="place-about">مقبرة حري (تُعرف أثريًا بـ TT12) هي مقبرة المصري القديم حري، وتقع في ذراع أبو النجا، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان حري مشرفًا على صومعة (شونة) أم الملك إعحتب خلال عهود الملوك الممتدة من سقنن رع تعا الثاني إلى أمنحتب الأول. تقع المقبرة بالقرب من مقبرة جحوتي، وتتصل بها عن طريق مقبرة ثالثة وهي TT399. كان حري ابنًا لسيدة تُدعى «أحمس»، ويظهر له ابنٌ يُدعى «أحمس» أيضًا وهو يقدم القرابين لوالده. كما تُصوَّر ذريته الأخرى ومنهم ابنتان هما «باك أمون» و«تجننت نوب»، وابن آخر يُدعى «أمنمس».</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">399</span><span class="tl-text">تقع المقبرة بالقرب من مقبرة جحوتي، وتتصل بها عن طريق مقبرة ثالثة وهي TT399.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512387\",\"name\":\"مقبرة حري\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

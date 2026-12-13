@@ -2573,3 +2573,15 @@ function startScene() {
 }
 
 start();
+
+/* بانر انقطاع النت (٦٦٤): بيظهر لما الزائر يبقى أوفلاين وهو بيتنقل في الخطة. */
+(function offlineBanner() {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — اللي محفوظ على جهازك شغال، والخطة اللي لسه ماحفظتهاش ممكن تضيع لو قفلت الصفحة.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();

@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · البحر الأحمر</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">البحر الأحمر</span></p>
   <p class="place-summary">دير الأنبا أنطونيوس، دير قبطي أرثوذكسي، يقع جنوبي محافظة السويس في الصحراء الشرقية في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q2088356.jpg" alt="دير الأنبا أنطونيوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tentoila (talk) · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2088356.jpg" alt="دير الأنبا أنطونيوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Tentoila (talk) · Public domain · Wikimedia Commons · <a href="../assets/places/Q2088356.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير الأنبا أنطونيوس، دير قبطي أرثوذكسي، يقع جنوبي محافظة السويس في الصحراء الشرقية في مصر. يقع الدير في أعماق جبال البحر الأحمر، على بعد 334 كم جنوب شرقي القاهرة ويمكن الوصول إليه من القاهرة خلال 5 إلى 6 ساعات فقط.</p></section>
   <p class="place-about">دير الأنبا أنطونيوس، دير قبطي أرثوذكسي، يقع جنوبي محافظة السويس في الصحراء الشرقية في مصر. يقع الدير في أعماق جبال البحر الأحمر، على بعد 334 كم جنوب شرقي القاهرة ويمكن الوصول إليه من القاهرة خلال 5 إلى 6 ساعات فقط. تأسس دير القديس أنطونيوس على يد أتباع أنطونيوس الكبير، وهو راهب مسيحي مبكر. ويعد الدير من أبرز الأديرة في مصر، وكان له تأثير قوي في تكوين العديد من المؤسسات القبطية، كما عزز الرهبنة بشكل عام. وقد جاء من الدير عدد من البطاركة، ويزوره يومياً عدة مئات من الحجاج. في عام 2002، بدأت الحكومة المصرية مشروعًا مدته 8 سنوات بقيمة 14.5 مليون دولار لترميم الدير. الدير الحديث عبارة عن قرية قائمة بذاتها تضم حدائق وطاحونة ومخبزًا وخمس كنائس. وأصبح اليوم وجهة شهيرة للمصريين، حيث تقدم للمسيحيين المصريين خلوات دينية بالإضافة إلى الرحلات العائلية. رئيس الدير الحالي هو الأنبا يسطس.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">334</span><span class="tl-text">يقع الدير في أعماق جبال البحر الأحمر، على بعد 334 كم جنوب شرقي القاهرة ويمكن الوصول إليه من القاهرة خلال 5 إلى 6 ساعات فقط.</span></li><li><span class="tl-year">2002</span><span class="tl-text">في عام 2002، بدأت الحكومة المصرية مشروعًا مدته 8 سنوات بقيمة 14.5 مليون دولار لترميم الدير.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2088356\",\"name\":\"دير الأنبا أنطونيوس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

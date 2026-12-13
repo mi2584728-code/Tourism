@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">ميدوم (بالعربية: ميدوم؛ وبالمصرية القديمة: "Mr(y)-Jtmw"، أي "محبوب أتوم"؛ وباليونانية القديمة: Μοι(ε)θυμις) هو موقع أثري في مصر السفلى.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1066424.jpg" alt="ميدوم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Gene_poole · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1066424.jpg" alt="ميدوم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Gene_poole · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1066424.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>ميدوم (بالعربية: ميدوم؛ وبالمصرية القديمة: "Mr(y)-Jtmw"، أي "محبوب أتوم"؛ وباليونانية القديمة: Μοι(ε)θυμις) هو موقع أثري في مصر السفلى. ويضم هرمًا كبيرًا وعددًا من المصاطب المبنية من الطوب اللبن.</p></section>
   <p class="place-about">ميدوم (بالعربية: ميدوم؛ وبالمصرية القديمة: "Mr(y)-Jtmw"، أي "محبوب أتوم"؛ وباليونانية القديمة: Μοι(ε)θυμις) هو موقع أثري في مصر السفلى. ويضم هرمًا كبيرًا وعددًا من المصاطب المبنية من الطوب اللبن. ويُعد هرمه أول هرم حقيقي ذي أوجه ملساء في مصر، لكنه تعرض لانهيار جزئي في العصور القديمة. وتقع المنطقة على بُعد نحو 72 كيلومترًا (45 ميلًا) جنوب القاهرة الحديثة. تعد ميدوم إحدى القرى التابعة لمركز الواسطى في محافظة بني سويف. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في ميدوم 15804 نسمة، منهم 7971 رجل و7833 امرأة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2006</span><span class="tl-text">حسب إحصاءات سنة 2006، بلغ إجمالي السكان في ميدوم 15804 نسمة، منهم 7971 رجل و7833 امرأة.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1066424\",\"name\":\"ميدوم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

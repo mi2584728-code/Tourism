@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · البحيرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">البحيرة</span></p>
   <p class="place-summary">دير القديس العظيم الأنبا بيشوي ويُعرف مختصراً باسم دير الأنبا بيشوي، هو دير قبطي أرثوذكسي، ويُعَد أكبر الأديرة العامرة بوادي النطرون الواقع غرب دلتا النيل شمال </p>
-  <figure class="place-photo"><img src="../assets/places/Q3320206.jpg" alt="دير الأنبا بيشوي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3320206.jpg" alt="دير الأنبا بيشوي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q3320206.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير القديس العظيم الأنبا بيشوي ويُعرف مختصراً باسم دير الأنبا بيشوي، هو دير قبطي أرثوذكسي، ويُعَد أكبر الأديرة العامرة بوادي النطرون الواقع غرب دلتا النيل شمال مصر. ورئيس وأسقف الدير الحالي هو الأنبا اغابيوس.</p></section>
   <p class="place-about">دير القديس العظيم الأنبا بيشوي ويُعرف مختصراً باسم دير الأنبا بيشوي، هو دير قبطي أرثوذكسي، ويُعَد أكبر الأديرة العامرة بوادي النطرون الواقع غرب دلتا النيل شمال مصر. ورئيس وأسقف الدير الحالي هو الأنبا اغابيوس. يُنسب هذا الدير إلى الأنبا بيشوي الذي كان تلميذاً للأنبا مقار، وقام بإنشائه بقيادته لمجموعة من الرهبان أواخر القرن الرابع الميلادي. وتبلغ مساحته نحو فدانين، ويضم خمسة كنائس، أكبرها «كنيسة الأنبا بيشوي»؛ وهو أكبر كنائس وادي النطرون، بجانب مبنى للضيافة وحديقة واسعة ومكتبة والمائدة الأثرية وبئر الشهداء، بجانب العديد من القلالي التي يقطن بها الرهبان. ومن المعروف أن البابا شنودة الثالث كان يلجأ إلى هذا الدير كل فترة للاعتكاف، وغالباً يكون للاحتجاج على أمر ما يرفضه.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3320206\",\"name\":\"دير الأنبا بيشوي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

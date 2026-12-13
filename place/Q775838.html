@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">جامع الحاكم بأمر الله مسجد بني عام 380 هـ في عهد العزيز بالله الفاطمي الذي بدأ في سنة 379هـ (989م) في بناء مسجد آخر خارج باب الفتوح ولكنه توفي قبل إتمامه فأتمّه</p>
-  <figure class="place-photo"><img src="../assets/places/Q775838.jpg" alt="مسجد الحاكم بأمر الله" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamed abdelzaher · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q775838.jpg" alt="مسجد الحاكم بأمر الله" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamed abdelzaher · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q775838.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع الحاكم بأمر الله مسجد بني عام 380 هـ في عهد العزيز بالله الفاطمي الذي بدأ في سنة 379هـ (989م) في بناء مسجد آخر خارج باب الفتوح ولكنه توفي قبل إتمامه فأتمّه ابنه الحاكم بأمر الله 403هـ (1012-1013م) لذا نسب إليه وصار يعرف بجامع الحاكم.</p></section>
   <p class="place-about">جامع الحاكم بأمر الله مسجد بني عام 380 هـ في عهد العزيز بالله الفاطمي الذي بدأ في سنة 379هـ (989م) في بناء مسجد آخر خارج باب الفتوح ولكنه توفي قبل إتمامه فأتمّه ابنه الحاكم بأمر الله 403هـ (1012-1013م) لذا نسب إليه وصار يعرف بجامع الحاكم.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">380</span><span class="tl-text">جامع الحاكم بأمر الله مسجد بني عام 380 هـ في عهد العزيز بالله الفاطمي الذي بدأ في سنة 379هـ (989م) في بناء مسجد آخر خارج باب الفتوح ولكنه…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q775838\",\"name\":\"مسجد الحاكم بأمر الله\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

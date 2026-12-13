@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · الجيزة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">متحف محمد محمود خليل وحرمه هو متحف مصري يقع في حي الجيزة بالقاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q4115728.jpg" alt="متحف محمد محمود خليل وحرمه" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q4115728.jpg" alt="متحف محمد محمود خليل وحرمه" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q4115728.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف محمد محمود خليل وحرمه هو متحف مصري يقع في حي الجيزة بالقاهرة. أسسه محمد محمود خليل وجمع فيه مقتنيات فنية عالية القيمة.</p></section>
   <p class="place-about">متحف محمد محمود خليل وحرمه هو متحف مصري يقع في حي الجيزة بالقاهرة. أسسه محمد محمود خليل وجمع فيه مقتنيات فنية عالية القيمة. وعندما توفى محمود خليل عام 1953 كان قد أوصى بهذه المقتنيات إلى زوجته على أن توصى بها وبالقصر كمتحف للحكومة المصرية بعد وفاتها. وكان افتتاح القصر كمتحف لأول مرة عام 1962، نقل بعدها إلى قصر الأمير عمرو إبراهيم بالزمالك عام 1971 ثم اعيد افتتاحه بالزمالك عام 1979.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1953</span><span class="tl-text">وعندما توفى محمود خليل عام 1953 كان قد أوصى بهذه المقتنيات إلى زوجته على أن توصى بها وبالقصر كمتحف للحكومة المصرية بعد وفاتها.</span></li><li><span class="tl-year">1962</span><span class="tl-text">وكان افتتاح القصر كمتحف لأول مرة عام 1962، نقل بعدها إلى قصر الأمير عمرو إبراهيم بالزمالك عام 1971 ثم اعيد افتتاحه بالزمالك عام 1979.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q4115728\",\"name\":\"متحف محمد محمود خليل وحرمه\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

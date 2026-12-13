@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · قنا</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">قنا</span></p>
   <p class="place-summary">دندره قرية تابعة لمركز قنا في محافظة قنا في جمهورية مصر العربية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q29019.jpg" alt="دندرة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Bernard Gagnon · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q29019.jpg" alt="دندرة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Bernard Gagnon · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q29019.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دندره قرية تابعة لمركز قنا في محافظة قنا في جمهورية مصر العربية. يوجد بها واحد من أهم معابد قدماء المصريين، وهو معبد هاتور أو معبد دندره.</p></section>
   <p class="place-about">دندره قرية تابعة لمركز قنا في محافظة قنا في جمهورية مصر العربية. يوجد بها واحد من أهم معابد قدماء المصريين، وهو معبد هاتور أو معبد دندره. تقع دندره نحو 55 كيلومتر شمال الأقصر على شاطيء النيل الشرقي والغربي ، مقابلة مدينة قنا تقريبا على الضفة الأخرى من النيل. وتوجد آثار المدينة المصرية القديمة قريبا من المدينة الجديدة في المنطقة الصحراوية الجبلية .</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q29019\",\"name\":\"دندرة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

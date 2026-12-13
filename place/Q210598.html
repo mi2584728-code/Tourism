@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">صان الحجر إحدى مدن مركز الحسينية محافظة الشرقية في جمهورية مصر العربية، قديمًا كانت تسمى تانيس ويعتقد أن اسمها في التوراة «صوعن»، كما ذكرت في الكتابات المصرية ا</p>
-  <figure class="place-photo"><img src="../assets/places/Q210598.jpg" alt="صان الحجر القبلية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Original uploader was Markh at en.wikipedia · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q210598.jpg" alt="صان الحجر القبلية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Original uploader was Markh at en.wikipedia · Public domain · Wikimedia Commons · <a href="../assets/places/Q210598.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>صان الحجر إحدى مدن مركز الحسينية محافظة الشرقية في جمهورية مصر العربية، قديمًا كانت تسمى تانيس ويعتقد أن اسمها في التوراة «صوعن»، كما ذكرت في الكتابات المصرية القديمة باسم «جعنت».</p></section>
   <p class="place-about">صان الحجر إحدى مدن مركز الحسينية محافظة الشرقية في جمهورية مصر العربية، قديمًا كانت تسمى تانيس ويعتقد أن اسمها في التوراة «صوعن»، كما ذكرت في الكتابات المصرية القديمة باسم «جعنت».</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q210598\",\"name\":\"صان الحجر القبلية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

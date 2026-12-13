@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · الجيزة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">تمثال نهضة مصر تمثال كبير من حجر الجرانيت ، يعد رمزاً لمصر الحديثة وأهم أعمال الفنان المصري النحات محمود مختار على الإطلاق ، كما أن له دلالة خاصة في الإشارة للأ</p>
-  <figure class="place-photo"><img src="../assets/places/Q6753132.jpg" alt="تمثال نهضة مصر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ramsis1978 · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q6753132.jpg" alt="تمثال نهضة مصر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ramsis1978 · Public domain · Wikimedia Commons · <a href="../assets/places/Q6753132.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تمثال نهضة مصر تمثال كبير من حجر الجرانيت ، يعد رمزاً لمصر الحديثة وأهم أعمال الفنان المصري النحات محمود مختار على الإطلاق ، كما أن له دلالة خاصة في الإشارة للأحداث السياسية التي مرت بها مصر في تلك الفترة الهامة حيث كانت مصر تطالب بالاستقلال. و يعتبر من أعظم تماثيل العصر الحديث.</p></section>
   <p class="place-about">تمثال نهضة مصر تمثال كبير من حجر الجرانيت ، يعد رمزاً لمصر الحديثة وأهم أعمال الفنان المصري النحات محمود مختار على الإطلاق ، كما أن له دلالة خاصة في الإشارة للأحداث السياسية التي مرت بها مصر في تلك الفترة الهامة حيث كانت مصر تطالب بالاستقلال. و يعتبر من أعظم تماثيل العصر الحديث.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q6753132\",\"name\":\"تمثال نهضة مصر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

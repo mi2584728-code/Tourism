@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">معبد مرنبتاح الجنائزي، هو من المعابد الجنائزية التي كانت تبنى للأموات في مصر القديمة، يقع هذا المعبد خلف معبد الملك امنحوتب الثالث مباشرة، وهو مدمر تماما.</p>
-  <figure class="place-photo"><img src="../assets/places/Q2065935.jpg" alt="معبد مرنبتاح الجنائزي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ovedc · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2065935.jpg" alt="معبد مرنبتاح الجنائزي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ovedc · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q2065935.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>معبد مرنبتاح الجنائزي، هو من المعابد الجنائزية التي كانت تبنى للأموات في مصر القديمة، يقع هذا المعبد خلف معبد الملك امنحوتب الثالث مباشرة، وهو مدمر تماما. ويعتبر هذا المعبد متحف مكشوف له سحره يستطيع فيه المرء ان يتبع التخطيط الاصلى للمعبد.</p></section>
   <p class="place-about">معبد مرنبتاح الجنائزي، هو من المعابد الجنائزية التي كانت تبنى للأموات في مصر القديمة، يقع هذا المعبد خلف معبد الملك امنحوتب الثالث مباشرة، وهو مدمر تماما. ويعتبر هذا المعبد متحف مكشوف له سحره يستطيع فيه المرء ان يتبع التخطيط الاصلى للمعبد. يختلف هذا المعبد عن المعابد الجنائزية الأخرى، ليس في عمارته وانما في نحته، ولكن الملك مرنبتاح قام دون استحياء بأخذ قطع كثيرة من من معبد الملك امنحوتب الثالث المجاور ونقش اسمه عليها.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2065935\",\"name\":\"معبد مرنبتاح الجنائزي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

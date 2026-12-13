@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد أصلم السلحدار أو مسجد أصلان أنشأه الأمير بهاء الدين أصلم السلحدار من مماليك السلطان المنصور قلاوون سنة 746هـ/1345م.</p>
-  <figure class="place-photo"><img src="../assets/places/Q23975608.jpg" alt="مسجد أصلم السلحدار" width="520" height="340" loading="lazy"><p class="credit">الصورة: Djehouty · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q23975608.jpg" alt="مسجد أصلم السلحدار" width="520" height="340" loading="lazy"><p class="credit">الصورة: Djehouty · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q23975608.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد أصلم السلحدار أو مسجد أصلان أنشأه الأمير بهاء الدين أصلم السلحدار من مماليك السلطان المنصور قلاوون سنة 746هـ/1345م. وكان من مماليك السلطان قلاوون، وبعد توزيع المماليك السلطانية بعد مقتل السلطان الأشرف خليل بن قلاوون سنة 1293م صار من مماليك الأمير سيف الدين أقوش، ثم من مماليك الأمير سيف الدين سلار.</p></section>
   <p class="place-about">مسجد أصلم السلحدار أو مسجد أصلان أنشأه الأمير بهاء الدين أصلم السلحدار من مماليك السلطان المنصور قلاوون سنة 746هـ/1345م. وكان من مماليك السلطان قلاوون، وبعد توزيع المماليك السلطانية بعد مقتل السلطان الأشرف خليل بن قلاوون سنة 1293م صار من مماليك الأمير سيف الدين أقوش، ثم من مماليك الأمير سيف الدين سلار. وفي سلطنة السلطان الناصر محمد بن قلاوون الثالثة، قربه السلطان ورقاه إلى أمير مائه ومقدم ألف ثم أسله في تجريده إلى اليمن، وبعد عودته غضب عليه السلطان وحبسه خمس سنين. وفي أيام السلطان الناصر أحمد بن الناصر محمد أطلق سراحه سنة 1342م ورقاه مرة أخرى إلى أمير مائة إلى أن توفي سنة 747هـ/1347م. والمسجد قائم حاليا في درب شعلان المتفرع من شارع فاطمة النبوية بقسم الدرب الأحمر، ويتبع منطقة آثار جنوب القاهرة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">746</span><span class="tl-text">مسجد أصلم السلحدار أو مسجد أصلان أنشأه الأمير بهاء الدين أصلم السلحدار من مماليك السلطان المنصور قلاوون سنة 746هـ/1345م.</span></li><li><span class="tl-year">1293</span><span class="tl-text">وكان من مماليك السلطان قلاوون، وبعد توزيع المماليك السلطانية بعد مقتل السلطان الأشرف خليل بن قلاوون سنة 1293م صار من مماليك الأمير سيف ال…</span></li><li><span class="tl-year">1342</span><span class="tl-text">وفي أيام السلطان الناصر أحمد بن الناصر محمد أطلق سراحه سنة 1342م ورقاه مرة أخرى إلى أمير مائة إلى أن توفي سنة 747هـ/1347م.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q23975608\",\"name\":\"مسجد أصلم السلحدار\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · ديني · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مشهد السيدة رقية، هو أحد المساجد التي بنيت في العصر العثماني في مصر على يد الأمير عبد الرحمن كتخدا، يقع مشهد السيدة رقية بجوار البوابة الموصلة إلى السيدة نفيسة </p>
-  <figure class="place-photo"><img src="../assets/places/Q12243219.jpg" alt="مشهد رقية بنت علي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Md iet (talk) · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12243219.jpg" alt="مشهد رقية بنت علي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Md iet (talk) · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12243219.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مشهد السيدة رقية، هو أحد المساجد التي بنيت في العصر العثماني في مصر على يد الأمير عبد الرحمن كتخدا، يقع مشهد السيدة رقية بجوار البوابة الموصلة إلى السيدة نفيسة بالقرب من جامع شجرة الدر. هو في الاصل مسجد فاطمي صغير يسمى مسجد الاندلس بني في عهد الخليفة الفاطمي الحافظ لدين الله وبعد ذلك أمرت السيده «علم الامريه» سنه 533هجريه وهي إحدى زوجا…</p></section>
   <p class="place-about">مشهد السيدة رقية، هو أحد المساجد التي بنيت في العصر العثماني في مصر على يد الأمير عبد الرحمن كتخدا، يقع مشهد السيدة رقية بجوار البوابة الموصلة إلى السيدة نفيسة بالقرب من جامع شجرة الدر. هو في الاصل مسجد فاطمي صغير يسمى مسجد الاندلس بني في عهد الخليفة الفاطمي الحافظ لدين الله وبعد ذلك أمرت السيده «علم الامريه» سنه 533هجريه وهي إحدى زوجات الخليفة الآمر بأحكام الله ببناء المشهد ولا توجد دلاله إذا كانت السيده رقيه مدفونه بداخله اما لا وبنى هذا الضريح على يد السنى «أبو تراب حيدره بن ابي الفتح». يوجد تابوت خشبي عليه كتابه بالخط الكوفى تقول «هذا الضريح السيده رقيه بنت علي بن ابي طالب وامر بعمل الضريح جهه الكريمه الآمريه على يد السنى أبو تراب حيدره بن ابي الفتح في سنه 533 هجريه»</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">533</span><span class="tl-text">هو في الاصل مسجد فاطمي صغير يسمى مسجد الاندلس بني في عهد الخليفة الفاطمي الحافظ لدين الله وبعد ذلك أمرت السيده «علم الامريه» سنه 533هجريه…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12243219\",\"name\":\"مشهد رقية بنت علي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

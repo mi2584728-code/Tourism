@@ -26,7 +26,7 @@
   <p class="place-meta">تحصين · الإسكندرية</p>
   <p class="place-tags">📍 <span class="tag">تحصين</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">قلعة قايتباي هي قلعةُ في نهاية جزيرة فاروس منطقة السيالة في حي الجمرك بأقصى غرب الإسكندرية، شيدت علي أنقاض واحدة من عجائب الدنيا السبع.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1938065.jpg" alt="قلعة قايتباي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahnaf Saber · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1938065.jpg" alt="قلعة قايتباي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ahnaf Saber · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q1938065.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قلعة قايتباي هي قلعةُ في نهاية جزيرة فاروس منطقة السيالة في حي الجمرك بأقصى غرب الإسكندرية، شيدت علي أنقاض واحدة من عجائب الدنيا السبع. وهي منارة الإسكندرية القديمة التي تهدمت سنة 702 هـ إثر الزلزال المدمر الذي حدث في عهد السلطان الناصر محمد بن قلاوون، وقد بدأ السلطان الأشرف أبو النصر قايتباي بناء هذه القلعة في سنة 882 هـ وانتهى من بنا…</p></section>
   <p class="place-about">قلعة قايتباي هي قلعةُ في نهاية جزيرة فاروس منطقة السيالة في حي الجمرك بأقصى غرب الإسكندرية، شيدت علي أنقاض واحدة من عجائب الدنيا السبع. وهي منارة الإسكندرية القديمة التي تهدمت سنة 702 هـ إثر الزلزال المدمر الذي حدث في عهد السلطان الناصر محمد بن قلاوون، وقد بدأ السلطان الأشرف أبو النصر قايتباي بناء هذه القلعة في سنة 882 هـ وانتهى من بنائها سنة 884 هـ.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">702</span><span class="tl-text">وهي منارة الإسكندرية القديمة التي تهدمت سنة 702 هـ إثر الزلزال المدمر الذي حدث في عهد السلطان الناصر محمد بن قلاوون، وقد بدأ السلطان الأش…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1938065\",\"name\":\"قلعة قايتباي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

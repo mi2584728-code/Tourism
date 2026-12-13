@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">مقبرة حتبت Tomb of Hetpet هي مقبرة يبلغ عمرها 4.400 سنة لأحد الكاهنات القديمة من النساء في مصر القديمة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q47876129.jpg" alt="مقبرة حتبت" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:FA2010 · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q47876129.jpg" alt="مقبرة حتبت" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:FA2010 · Public domain · Wikimedia Commons · <a href="../assets/places/Q47876129.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة حتبت Tomb of Hetpet هي مقبرة يبلغ عمرها 4.400 سنة لأحد الكاهنات القديمة من النساء في مصر القديمة. أكتشفت مقبرة الكاهنة «حتبت» في عام 1909 حيث عثر عليها الباحث «كارل ماريا كاوفمان» في الجيزة.</p></section>
   <p class="place-about">مقبرة حتبت Tomb of Hetpet هي مقبرة يبلغ عمرها 4.400 سنة لأحد الكاهنات القديمة من النساء في مصر القديمة. أكتشفت مقبرة الكاهنة «حتبت» في عام 1909 حيث عثر عليها الباحث «كارل ماريا كاوفمان» في الجيزة. ، في منطقة قريبة من أهرامات الجيزة. مبنية في هيئة مصطبة. كثير من أحجارها المنحوتة الملونة أخذت منها ووضعت في متحف برلين المصري وفي «متحف ليبيغ هاوس» في فرانكفورت بألمانيا. أعي اكتشاف المقبرة خلال عمليات تنقيب قامت بها السلطات المصرية في عام 2017. ووجد أن غرفة العبادة في المقبرة لا تزال تحتفظ بما فيها من نحوتات ورسومات ملونة، وتبدو حتبت فيها كإمرأة ذات مرتبة عالية. وقام فريق من مجلة «ناسيونال جيوغرافيك» بزيارة المقبرة مؤخرا في 5 فبراير 2018. وقد عُرفت الكاهنة «حتبت» من قبل حيث كان أول عثور على مقبرتها في عام 1909. كانت حتبت كاهنة كبيرة للإلهة هاتور , عاشت خلال الأسرة الخامسة في عصر الدولة القديمة، أي بعد بناء أهرامات الجيزة بوقت قصير؛ حيث بنيت الأهرامات خلال الأسرة الرابعة. وكانت في نفس الوقت تدير شؤون المراعي الملكية. لا تزال عائلة حتبت غير معروفة. وعثر على اسم أبيها إلا أنها غير واضح تماما ويبدو أن اسمه «نيف»؛ كما أنه لا يوجد في المقبرة أي دليل على أنها كانت متزوجة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">400</span><span class="tl-text">مقبرة حتبت Tomb of Hetpet هي مقبرة يبلغ عمرها 4.400 سنة لأحد الكاهنات القديمة من النساء في مصر القديمة.</span></li><li><span class="tl-year">1909</span><span class="tl-text">أكتشفت مقبرة الكاهنة «حتبت» في عام 1909 حيث عثر عليها الباحث «كارل ماريا كاوفمان» في الجيزة.</span></li><li><span class="tl-year">2017</span><span class="tl-text">أعي اكتشاف المقبرة خلال عمليات تنقيب قامت بها السلطات المصرية في عام 2017.</span></li><li><span class="tl-year">2018</span><span class="tl-text">وقام فريق من مجلة «ناسيونال جيوغرافيك» بزيارة المقبرة مؤخرا في 5 فبراير 2018.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q47876129\",\"name\":\"مقبرة حتبت\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

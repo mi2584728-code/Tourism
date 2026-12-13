@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">أبو سمبل هو موقع أثري يقع على الضفة الغربية لبحيرة ناصر نحو 290 كم جنوب غرب أسوان.</p>
-  <figure class="place-photo"><img src="../assets/places/Q134140.jpg" alt="أبو سمبل" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q134140.jpg" alt="أبو سمبل" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · Public domain · Wikimedia Commons · <a href="../assets/places/Q134140.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أبو سمبل هو موقع أثري يقع على الضفة الغربية لبحيرة ناصر نحو 290 كم جنوب غرب أسوان. وهو أحد مواقع «آثار النوبة» المدرجة ضمن قائمة اليونسكو لمواقع التراث العالمي.</p></section>
   <p class="place-about">أبو سمبل هو موقع أثري يقع على الضفة الغربية لبحيرة ناصر نحو 290 كم جنوب غرب أسوان. وهو أحد مواقع «آثار النوبة» المدرجة ضمن قائمة اليونسكو لمواقع التراث العالمي. والتي تبدأ من اتجاه جريان النهر من أبو سمبل إلى فيلة (بالقرب من أسوان). المعابد المزدوجة كانت أصلا منحوتة من الجبال في عهد الملك رمسيس الثاني في القرن الثالث عشر قبل الميلاد، كنصب دائم له وللملكة نفرتاري، للاحتفال بذكرى انتصاره في معركة قادش. ومع ذلك، ففي 1960 تم نقل مجمع المنشآت كليا لمكان آخر، على تلة اصطناعية مصنوعة من هيكل القبة، وفوق خزان السد العالي في أسوان. وكان من الضروري نقل المعابد لتجنب تعرضها للغرق خلال إنشاء بحيرة ناصر، وتشكّل خزان المياه الاصطناعي الضخم بعد بناء السد العالي في أسوان على نهر النيل. ولا زالت أبو سمبل واحدة من أفضل المناطق لجذب السياحة في مصر .</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">290</span><span class="tl-text">أبو سمبل هو موقع أثري يقع على الضفة الغربية لبحيرة ناصر نحو 290 كم جنوب غرب أسوان.</span></li><li><span class="tl-year">1960</span><span class="tl-text">ومع ذلك، ففي 1960 تم نقل مجمع المنشآت كليا لمكان آخر، على تلة اصطناعية مصنوعة من هيكل القبة، وفوق خزان السد العالي في أسوان.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q134140\",\"name\":\"أبو سمبل\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

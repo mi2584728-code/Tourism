@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة خونسو (المعروفة أيضاً بـ TT31) هي مقبرة المسؤول المصري القديم خونسو في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل مقا</p>
-  <figure class="place-photo"><img src="../assets/places/Q3512422.jpg" alt="TT31" width="520" height="340" loading="lazy"><p class="credit">الصورة: Norman de Garis Davies · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512422.jpg" alt="TT31" width="520" height="340" loading="lazy"><p class="credit">الصورة: Norman de Garis Davies · Public domain · Wikimedia Commons · <a href="../assets/places/Q3512422.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة خونسو (المعروفة أيضاً بـ TT31) هي مقبرة المسؤول المصري القديم خونسو في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل مقابل مدينة الأقصر. شغل خونسو منصب الكاهن الأكبر للملك منخبر رع (تحتمس الثالث)، خلال عهد الأسرة التاسعة عشرة أو الأسرة العشرين.</p></section>
   <p class="place-about">مقبرة خونسو (المعروفة أيضاً بـ TT31) هي مقبرة المسؤول المصري القديم خونسو في الشيخ عبد القرنة، وهي جزء من مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل مقابل مدينة الأقصر. شغل خونسو منصب الكاهن الأكبر للملك منخبر رع (تحتمس الثالث)، خلال عهد الأسرة التاسعة عشرة أو الأسرة العشرين.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512422\",\"name\":\"TT31\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

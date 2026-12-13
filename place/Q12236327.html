@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · مصر</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span></p>
   <p class="place-summary">كنيسة الشهيد العظيم مار جرجس، تقع بمدينة دسوق بمصر تتبع الكنيسة القبطية الأرثوذكسية، تأسست عام 1919 بمرسوم من السلطان فؤاد الأول، ثم أعيد ترميمها عام 1967 في عه</p>
-  <figure class="place-photo"><img src="../assets/places/Q12236327.jpg" alt="كنيسة الشهيد العظيم مارجرجس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Faris knight · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12236327.jpg" alt="كنيسة الشهيد العظيم مارجرجس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Faris knight · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12236327.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كنيسة الشهيد العظيم مار جرجس، تقع بمدينة دسوق بمصر تتبع الكنيسة القبطية الأرثوذكسية، تأسست عام 1919 بمرسوم من السلطان فؤاد الأول، ثم أعيد ترميمها عام 1967 في عهد الرئيس المصري الراحل جمال عبد الناصر. والكنيسة تقدم خدمات مختلفة لرعاية المحتاجين وكبار السن إلى جانب بعض الأنشطة الرياضية والثقافية.</p></section>
   <p class="place-about">كنيسة الشهيد العظيم مار جرجس، تقع بمدينة دسوق بمصر تتبع الكنيسة القبطية الأرثوذكسية، تأسست عام 1919 بمرسوم من السلطان فؤاد الأول، ثم أعيد ترميمها عام 1967 في عهد الرئيس المصري الراحل جمال عبد الناصر. والكنيسة تقدم خدمات مختلفة لرعاية المحتاجين وكبار السن إلى جانب بعض الأنشطة الرياضية والثقافية. راعي الكنيسة الحالي هو القمص بطرس بطرس بسطروس.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1919</span><span class="tl-text">كنيسة الشهيد العظيم مار جرجس، تقع بمدينة دسوق بمصر تتبع الكنيسة القبطية الأرثوذكسية، تأسست عام 1919 بمرسوم من السلطان فؤاد الأول، ثم أعيد…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12236327\",\"name\":\"كنيسة الشهيد العظيم مارجرجس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

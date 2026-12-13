@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">بوسيريس (باليونانية: Βούσιρις) أو أفروديتوبوليس كانت مدينة قديمة في مصر الوسطى، في إقليم أفروديتوبوليس، على الضفة الغربية لالنيل، جنوب غرب أفروديتوبوليس (مدينة </p>
-  <figure class="place-photo"><img src="../assets/places/Q5001976.jpg" alt="بوسيريس (أفروديتوبوليس)" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:Captmondo · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q5001976.jpg" alt="بوسيريس (أفروديتوبوليس)" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:Captmondo · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q5001976.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>بوسيريس (باليونانية: Βούσιρις) أو أفروديتوبوليس كانت مدينة قديمة في مصر الوسطى، في إقليم أفروديتوبوليس، على الضفة الغربية لالنيل، جنوب غرب أفروديتوبوليس (مدينة أطفيح الحديثة).</p></section>
   <p class="place-about">بوسيريس (باليونانية: Βούσιρις) أو أفروديتوبوليس كانت مدينة قديمة في مصر الوسطى، في إقليم أفروديتوبوليس، على الضفة الغربية لالنيل، جنوب غرب أفروديتوبوليس (مدينة أطفيح الحديثة).</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q5001976\",\"name\":\"بوسيريس (أفروديتوبوليس)\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

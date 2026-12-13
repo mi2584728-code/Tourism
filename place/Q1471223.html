@@ -26,7 +26,7 @@
   <p class="place-meta">قصر · مصر</p>
   <p class="place-tags">📍 <span class="tag">قصر</span></p>
   <p class="place-summary">كان القصر الشمالي عبارة عن مبنى في الجزء الشمالي من مدينة أخت آتون المصرية القديمة، وقد أسسه الملك المصري أخناتون.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1471223.jpg" alt="القصر الشمالي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Einsamer Schütze · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1471223.jpg" alt="القصر الشمالي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Einsamer Schütze · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1471223.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كان القصر الشمالي عبارة عن مبنى في الجزء الشمالي من مدينة أخت آتون المصرية القديمة، وقد أسسه الملك المصري أخناتون. بناءً على النقوش الموجودة هنا، يبدو أنه كان مسكنًا لإحدى الملكات (نفرتيتي أو كيا)، ثم تم تحويله لاحقًا إلى ابنة أخناتون ونفرتيتي الكبرى، ميريت آتون.</p></section>
   <p class="place-about">كان القصر الشمالي عبارة عن مبنى في الجزء الشمالي من مدينة أخت آتون المصرية القديمة، وقد أسسه الملك المصري أخناتون. بناءً على النقوش الموجودة هنا، يبدو أنه كان مسكنًا لإحدى الملكات (نفرتيتي أو كيا)، ثم تم تحويله لاحقًا إلى ابنة أخناتون ونفرتيتي الكبرى، ميريت آتون. تم التنقيب فيه خلال الفترة من 1923 إلى 1924، ومنذ ذلك الحين، خلال أعمال إعادة الإعمار، تم استبدال العديد من قواعد الأعمدة المفقودة وبُذلت الجهود للحفاظ على الخطوط العريضة الأصلية للمبنى. يسميه السكان المحليون قصر نفرتيتي.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1923</span><span class="tl-text">تم التنقيب فيه خلال الفترة من 1923 إلى 1924، ومنذ ذلك الحين، خلال أعمال إعادة الإعمار، تم استبدال العديد من قواعد الأعمدة المفقودة وبُذلت…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1471223\",\"name\":\"القصر الشمالي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

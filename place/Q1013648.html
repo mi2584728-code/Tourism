@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">ليتوبوليس موقعها الحالى كما فى الخريطة يقع شمال محافظة الجيزة تحتوى على اربع وحدات ادارية تضم عشر قري من بينها قرية شنباري من أقدم قري ليتوبوليس القديمة وكانت ب</p>
-  <figure class="place-photo"><img src="../assets/places/Q1013648.jpg" alt="ليتوبوليس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Khruner · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1013648.jpg" alt="ليتوبوليس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Khruner · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1013648.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>ليتوبوليس موقعها الحالى كما فى الخريطة يقع شمال محافظة الجيزة تحتوى على اربع وحدات ادارية تضم عشر قري من بينها قرية شنباري من أقدم قري ليتوبوليس القديمة وكانت بمثابة قلعة التخزين الخاصة بالمدينة ليتوبوليس حيث كان موجود بها مخازن الغلال الخاصة بالعاصمة ليتوبوليس (الإغريقية: Λητοῦς Πόλις) مدينة مصرية قديمة كانت عاصمة المقاطعة الثانية من …</p></section>
   <p class="place-about">ليتوبوليس موقعها الحالى كما فى الخريطة يقع شمال محافظة الجيزة تحتوى على اربع وحدات ادارية تضم عشر قري من بينها قرية شنباري من أقدم قري ليتوبوليس القديمة وكانت بمثابة قلعة التخزين الخاصة بالمدينة ليتوبوليس حيث كان موجود بها مخازن الغلال الخاصة بالعاصمة ليتوبوليس (الإغريقية: Λητοῦς Πόλις) مدينة مصرية قديمة كانت عاصمة المقاطعة الثانية من مصر السفلى. باللغة المصرية كان اسمها خيم (Ḫm)، وموقعها الحالي في أوسيم. كانت مركزًا لعبادة الإله خينتي-إيرتي أو خنتي-خيم، وهو من أشكال الإله حورس. ورد ذكر الموقع وإلهه في نصوص تعود إلى عصر الدولة القديمة (2686-2181 ق. م.)، ومن المحتمل أنه كان به معبد للإله في وقت مبكر جدًا من التاريخ المصري. الآثار المعروفة يعود تاريخها للعصر المتأخر (664-332 ق. م.) للملوك نخاو الثاني ، بسماتيك الثاني، هاكور، و نختنبو الأول.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">664</span><span class="tl-text">الآثار المعروفة يعود تاريخها للعصر المتأخر (664-332 ق.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1013648\",\"name\":\"ليتوبوليس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

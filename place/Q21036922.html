@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الجيزة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">مصطبة سشم نفر الرابع هي مقبرة مصطبة تقع في مقبرة جي آي إس ضمن مجمع أهرامات الجيزة في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q21036922.jpg" alt="مصطبة سشم نفر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Francesco Gasparetti · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q21036922.jpg" alt="مصطبة سشم نفر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Francesco Gasparetti · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q21036922.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مصطبة سشم نفر الرابع هي مقبرة مصطبة تقع في مقبرة جي آي إس ضمن مجمع أهرامات الجيزة في مصر. ويعود تاريخها إلى أوائل الأسرة السادسة (نحو 2340 ق.م.)، وقد شُيِّدت لتكون مثوىً للموظف سشم نفر الرابع (LG 53).</p></section>
   <p class="place-about">مصطبة سشم نفر الرابع هي مقبرة مصطبة تقع في مقبرة جي آي إس ضمن مجمع أهرامات الجيزة في مصر. ويعود تاريخها إلى أوائل الأسرة السادسة (نحو 2340 ق.م.)، وقد شُيِّدت لتكون مثوىً للموظف سشم نفر الرابع (LG 53). وتضمّ المجموعة المصرية في متحف رومر-بيليزيوس خمسة نقوش بارزة من مصطبة سشم نفر الرابع معروضةً للزائرين.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q21036922\",\"name\":\"مصطبة سشم نفر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

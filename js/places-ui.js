@@ -293,6 +293,23 @@ if (!userSpot && localStorage.getItem(HOTEL_KEY)) {
   }
 }
 
+/* آخر معلم زرته (٦٥٣): بنعرضه فوق القايمة عشان ترجعله بسرعة. */
+try {
+  const last = JSON.parse(localStorage.getItem('misr360.lastPlace') || 'null');
+  if (last && last.id) {
+    const countBox = document.getElementById('placesCount');
+    const lastLink = document.createElement('a');
+    lastLink.className = 'last-place';
+    lastLink.href = 'place/' + last.id + '.html';
+    lastLink.textContent = 'آخر معلم زرته: ' + last.name;
+    if (countBox && countBox.parentNode) {
+      countBox.parentNode.insertBefore(lastLink, countBox.nextSibling);
+    }
+  }
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 document.getElementById('egyptPath').setAttribute('d', EGYPT_MAP.path);
 update();
 

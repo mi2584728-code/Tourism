@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الوادي الجديد</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">تريميثيس (الإغريقية: Τριμιθις) كانت مدينةً مصريَّةً قديمةً في الواحات الداخلة ضمن الصحراء الغربية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q14202004.jpg" alt="أمحيدة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q14202004.jpg" alt="أمحيدة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q14202004.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تريميثيس (الإغريقية: Τριμιθις) كانت مدينةً مصريَّةً قديمةً في الواحات الداخلة ضمن الصحراء الغربية. يُعرف موقع المدينة اليوم باسم أمحيدة ويقع في محافظة الوادي الجديد بمصر.</p></section>
   <p class="place-about">تريميثيس (الإغريقية: Τριμιθις) كانت مدينةً مصريَّةً قديمةً في الواحات الداخلة ضمن الصحراء الغربية. يُعرف موقع المدينة اليوم باسم أمحيدة ويقع في محافظة الوادي الجديد بمصر. كانت تريميثيس مركزاً حضرياً بارزاً في العصر الروماني، مع وجود استيطان أبكر يعود إلى الدولتين القديمة والحديثة. وتحت الحكم الروماني، ضمّت معابد ومناطق سكنية ومبانٍ عامة. وقد كشفت الحفريات عن منزل يعود للقرن الرابع الميلادي يخص المستشار الثري سيرينوس، وحالة نادرة لمدرسة قديمة، ومجمع كنسي. تتميز تريميثيس بنقوشها ونصوصها الجدارية النادرة المحفوظة على الجص في المدرسة والغرف المجاورة، والتي تشمل أجزاءً أدبية مثل مقتطفات من مسرحية مفقودة ليوربيديس، إلى جانب قصائد يونانية وحكايات معاد صياغتها لهوميروس وبلوطرخس. كما أدّت تريميثيس دوراً عسكرياً، إذ عملت بمثابة مقر قيادة لكتيبة «آلا» (Ala) الأولى كوادوروم، مع وجود حصن في القصر القريب. تسجل الأدلة توفير المؤن وتشهد على وجود ضباط وأفراد دعم. وقد بدأت الأبحاث في الموقع خلال القرن التاسع عشر واستمرت بشكل منهجي في أوائل القرن الحادي عشر الميلادي.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q14202004\",\"name\":\"أمحيدة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

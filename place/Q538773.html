@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة باشدو (تُعرف أثريًا بـ TT3) هي مقبرة الحرفي المصري القديم باشدو وعائلته، تقع في جبانة دير المدينة، وهي جزء من مدينة طيبة الجنائزية الواقعة على الضفة الغرب</p>
-  <figure class="place-photo"><img src="../assets/places/Q538773.jpg" alt="مقبرة باشدو" width="520" height="340" loading="lazy"><p class="credit">الصورة: kairoinfo4u · CC BY-SA 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q538773.jpg" alt="مقبرة باشدو" width="520" height="340" loading="lazy"><p class="credit">الصورة: kairoinfo4u · CC BY-SA 2.0 · Wikimedia Commons · <a href="../assets/places/Q538773.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة باشدو (تُعرف أثريًا بـ TT3) هي مقبرة الحرفي المصري القديم باشدو وعائلته، تقع في جبانة دير المدينة، وهي جزء من مدينة طيبة الجنائزية الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. كان لقب باشدو الأساسي «خادم في مكان الحقيقة».</p></section>
   <p class="place-about">مقبرة باشدو (تُعرف أثريًا بـ TT3) هي مقبرة الحرفي المصري القديم باشدو وعائلته، تقع في جبانة دير المدينة، وهي جزء من مدينة طيبة الجنائزية الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. كان لقب باشدو الأساسي «خادم في مكان الحقيقة». كان باشدو ابنًا لـ «منا» و«هوي»، وكانت زوجته تُدعى «نجمت بهدت». كما كان باشدو أيضًا صاحب المقبرة TT326.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">326</span><span class="tl-text">كما كان باشدو أيضًا صاحب المقبرة TT326.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q538773\",\"name\":\"مقبرة باشدو\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

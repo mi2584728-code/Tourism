@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">المقبرة رقم 26 هو مقبرة مصرية قديمة من الأسرة المصرية الثامنة عشر، تقع في وادي الملوك في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1719130.jpg" alt="مقبرة 26" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1719130.jpg" alt="مقبرة 26" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1719130.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 26 هو مقبرة مصرية قديمة من الأسرة المصرية الثامنة عشر، تقع في وادي الملوك في مصر. تقع المقبرة في وادٍ جانبي يؤدي إلى قبر تحتمس الثالث (مقبرة 34).</p></section>
   <p class="place-about">المقبرة رقم 26 هو مقبرة مصرية قديمة من الأسرة المصرية الثامنة عشر، تقع في وادي الملوك في مصر. تقع المقبرة في وادٍ جانبي يؤدي إلى قبر تحتمس الثالث (مقبرة 34). زارها عالم المصريات المبكر جيمس بورتون في عشرينيات أو ثلاثينيات القرن التاسع عشر، وفيكتور لوريت في عام 1898. تم رسم خريطة لها في الثمانينيات بواسطة مشروع خرائط طيبة. تم أول توثيق للحفريات في المقبرة في عام 2009 بواسطة مشروع ملوك وادي الملوك التابع لجامعة بازل. احتوت المقبرة على أدلة على وجود دفن واحد على الأقل وشظايا فخار وأوعية حجرية من منتصف الأسرة الثامنة عشر، ولكن لا يُعرف شيء عن شاغلها (شاغليها).</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1898</span><span class="tl-text">زارها عالم المصريات المبكر جيمس بورتون في عشرينيات أو ثلاثينيات القرن التاسع عشر، وفيكتور لوريت في عام 1898.</span></li><li><span class="tl-year">2009</span><span class="tl-text">تم أول توثيق للحفريات في المقبرة في عام 2009 بواسطة مشروع ملوك وادي الملوك التابع لجامعة بازل.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1719130\",\"name\":\"مقبرة 26\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

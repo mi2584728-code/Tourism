@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · الإسكندرية</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">فنار الإسكندرية أو منارة الإسكندرية (اليونانية: Φάρος της Αλεξάνδρειας) - فاروس الإسكندرية - من عجائب الدنيا السبع التي ذكرها الإغريق، وكان موقعها على طرف شبه ج</p>
-  <figure class="place-photo"><img src="../assets/places/Q43244.jpg" alt="فنار الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Prof. Hermann Thiersch (1874–1939) · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q43244.jpg" alt="فنار الإسكندرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Prof. Hermann Thiersch (1874–1939) · Public domain · Wikimedia Commons · <a href="../assets/places/Q43244.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>فنار الإسكندرية أو منارة الإسكندرية (اليونانية: Φάρος της Αλεξάνδρειας) - فاروس الإسكندرية - من عجائب الدنيا السبع التي ذكرها الإغريق، وكان موقعها على طرف شبه جزيرة فاروس وهي المكان الحالي لقلعة قايتباي بمدينة الإسكندرية المصرية. تعتبر أول منارة في العالم.</p></section>
   <p class="place-about">فنار الإسكندرية أو منارة الإسكندرية (اليونانية: Φάρος της Αλεξάνδρειας) - فاروس الإسكندرية - من عجائب الدنيا السبع التي ذكرها الإغريق، وكان موقعها على طرف شبه جزيرة فاروس وهي المكان الحالي لقلعة قايتباي بمدينة الإسكندرية المصرية. تعتبر أول منارة في العالم. أقامها سوستراتوس في عهد بطليموس الثاني عام 270 ق.م وكانت ترتفع 120 مترًا ودمرت في زلزال عام 1323.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">270</span><span class="tl-text">أقامها سوستراتوس في عهد بطليموس الثاني عام 270 ق.م وكانت ترتفع 120 مترًا ودمرت في زلزال عام 1323.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q43244\",\"name\":\"فنار الإسكندرية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

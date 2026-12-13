@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تُعد مقبرة طيبة TT340 مقصورة مقبرة لمصري قديم يُدعى أمنمحات، عاش خلال الأسرة المصرية الثامنة عشرة بوصفه «خادماً».</p>
-  <figure class="place-photo"><img src="../assets/places/Q60839689.jpg" alt="TT340" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q60839689.jpg" alt="TT340" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q60839689.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تُعد مقبرة طيبة TT340 مقصورة مقبرة لمصري قديم يُدعى أمنمحات، عاش خلال الأسرة المصرية الثامنة عشرة بوصفه «خادماً». حُفرت المقصورة الصغيرة المرسومة ذات السقف المقبب بواسطة عالم الآثار المصريات الفرنسي برنارد بريويير.</p></section>
   <p class="place-about">تُعد مقبرة طيبة TT340 مقصورة مقبرة لمصري قديم يُدعى أمنمحات، عاش خلال الأسرة المصرية الثامنة عشرة بوصفه «خادماً». حُفرت المقصورة الصغيرة المرسومة ذات السقف المقبب بواسطة عالم الآثار المصريات الفرنسي برنارد بريويير. وهي تخص الخادم (sDm-aS) أمنمحات الذي عاش في مستهل الأسرة الثامنة عشرة نحو عام 1500 ق.م. تتزين جدران المقصورة بشكل أساسي بمشاهد تظهر أمنمحات وأفراد عائلته وهم يتلقون القرابين، وهي مرسومة على أرضية صفراء. وعلى الجدار الجنوبي، يجلِس أمنمحات وزوجته نوبنفرت على اليمين أمام مائدة قرابين، وأمامهما يجلس أفراد العائلة في صفين. وفي النصف العلوي من الجدار، يظهر أمنمحات مرتين؛ مرة أمام إله العالم السفلي أوزوريس، ومرة أمام أنوبيس. وعلى الجدار الشمالي المقابل، تُصور مشاهد جنائزية، حيث يُعرض التابوت الأبيض لأمنمحات مع نساء ناحبات. وفي سجل سفلي، يظهر أشخاص يجلبون سلع الدفن. وفي الأعلى، يُصور أمنمحات مرة أخرى أمام أنوبيس وأوزوريس، والمشهد غير مكتمل وخالٍ من النقوش. وعلى الجدار الغربي، يُصور أمنمحات مع نساء مرتين، في كل مرة أمام مائدة قرابين. أما زخارف الجدار الشرقي (جدار المدخل) فهي غير مكتملة، حيث رُسم على يسار المدخل زوجان أمام مائدة قرابين، ولم يُنفذ سوى الخطوط العريضة والجزئيات البيضاء حتى الآن.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1500</span><span class="tl-text">وهي تخص الخادم (sDm-aS) أمنمحات الذي عاش في مستهل الأسرة الثامنة عشرة نحو عام 1500 ق.م.</span></li><li><span class="tl-year">340</span><span class="tl-text">تُعد مقبرة طيبة TT340 مقصورة مقبرة لمصري قديم يُدعى أمنمحات، عاش خلال الأسرة المصرية الثامنة عشرة بوصفه «خادماً».</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q60839689\",\"name\":\"TT340\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

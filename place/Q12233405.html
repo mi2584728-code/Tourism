@@ -26,7 +26,7 @@
   <p class="place-meta">تحصين · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">تحصين</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">قلعة الكبش هي منطقة عالية عن أي منطقة أخرى فهى مبنية فوق جبل يشكر بالقاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12233405.jpg" alt="قلعة الكبش" width="520" height="340" loading="lazy"><p class="credit">الصورة: Owen Browne Carter · CC BY-SA 2.5 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12233405.jpg" alt="قلعة الكبش" width="520" height="340" loading="lazy"><p class="credit">الصورة: Owen Browne Carter · CC BY-SA 2.5 · Wikimedia Commons · <a href="../assets/places/Q12233405.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قلعة الكبش هي منطقة عالية عن أي منطقة أخرى فهى مبنية فوق جبل يشكر بالقاهرة. لها عدد من المداخل عن طريق السيدة نفيسة أو عن طريق ابن طولون أو عن طريق السيدة زينب، وسوف ترى بها عدد إثنين من السلالم منها السلم الكبير والسلم الصغير، وعند صعودك إليها والذهاب إلى أي منزل عال سوف ترى القاهرة كلها منها، يمكن رؤية المقطم وبرج القاهرة والأهرامات …</p></section>
   <p class="place-about">قلعة الكبش هي منطقة عالية عن أي منطقة أخرى فهى مبنية فوق جبل يشكر بالقاهرة. لها عدد من المداخل عن طريق السيدة نفيسة أو عن طريق ابن طولون أو عن طريق السيدة زينب، وسوف ترى بها عدد إثنين من السلالم منها السلم الكبير والسلم الصغير، وعند صعودك إليها والذهاب إلى أي منزل عال سوف ترى القاهرة كلها منها، يمكن رؤية المقطم وبرج القاهرة والأهرامات وغيرها من المناطق الجميلة، تتميز بهوائها الجميل. تعتبر قلعة الكبش مبنية على آثار مدينة القطائع وهي التي بناها السلطان أحمد بن طولون مؤسس الدولة الطولونية، يوجد في قلعة الكبش العديد من المساجد الأثرية منها مسجد قايتباى والذي تم ترميمه عام 2006 ومسجد احمد بن طولون الشهير بمأذنته ومسجد الأمير صرغتمش الناصري ومسجد محمد الجولى.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2006</span><span class="tl-text">تعتبر قلعة الكبش مبنية على آثار مدينة القطائع وهي التي بناها السلطان أحمد بن طولون مؤسس الدولة الطولونية، يوجد في قلعة الكبش العديد من ال…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12233405\",\"name\":\"قلعة الكبش\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · المنيا</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">المنيا</span></p>
   <p class="place-summary">مقبرة آي هي مقبرة صخرية تقع في تل العمارنة في مصر، وتُعرف باسم المقبرة الجنوبية رقم 25.</p>
-  <figure class="place-photo"><img src="../assets/places/Q7570553.jpg" alt="مقبرة آي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q7570553.jpg" alt="مقبرة آي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q7570553.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة آي هي مقبرة صخرية تقع في تل العمارنة في مصر، وتُعرف باسم المقبرة الجنوبية رقم 25. تُعد آخر المقابر الجنوبية في المنطقة.</p></section>
   <p class="place-about">مقبرة آي هي مقبرة صخرية تقع في تل العمارنة في مصر، وتُعرف باسم المقبرة الجنوبية رقم 25. تُعد آخر المقابر الجنوبية في المنطقة. كانت المقبرة مخصّصة لدفن آي، الذي أصبح لاحقًا فرعونًا بعد وفاة الملك توت عنخ آمون من الأسرة الثامنة عشر. لم تكتمل أعمال بناء المقبرة، إذ لم تُنهَ سوى الأجزاء الأولى من قاعة الأعمدة، ثم دُفن آي لاحقًا في طيبة داخل مقبرة رقم 23 في الوادي الغربي لوادي الملوك. تحتوي المقبرة على مناظر تُظهر آي وهو يتلقى مكافآت من إخناتون ونفرتيتي، وقد نُشرت دراسة المقبرة بعد حفريات قام بها نورمان دي غاريس ديفيز عام 1903، حيث فسّر ديفيز تصوير زوج من القفازات الحمراء على أنه “أول تصوير للقفازات” في التاريخ، وتضم المقبرة أيضًا أطول وأكمل نص معروف لنشيد ترنيمة آتون الكبرى.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1903</span><span class="tl-text">تحتوي المقبرة على مناظر تُظهر آي وهو يتلقى مكافآت من إخناتون ونفرتيتي، وقد نُشرت دراسة المقبرة بعد حفريات قام بها نورمان دي غاريس ديفيز ع…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q7570553\",\"name\":\"مقبرة آي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

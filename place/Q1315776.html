@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة آمون مس (تُعرف أثريًا بـ TT9) هي مقبرة الحرفي المصري القديم آمون مس، وتقع في دير المدينة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر </p>
-  <figure class="place-photo"><img src="../assets/places/Q1315776.jpg" alt="مقبرة آمون مسي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1315776.jpg" alt="مقبرة آمون مسي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q1315776.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة آمون مس (تُعرف أثريًا بـ TT9) هي مقبرة الحرفي المصري القديم آمون مس، وتقع في دير المدينة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان لقب آمون مس الرئيسي «خادم في مكان الحقيقة»، وقد عاش خلال الأسرة المصرية العشرين، في عهد الملك رمسيس الثالث.</p></section>
   <p class="place-about">مقبرة آمون مس (تُعرف أثريًا بـ TT9) هي مقبرة الحرفي المصري القديم آمون مس، وتقع في دير المدينة، وهي جزء من مدينة طيبة الجنائزية، الواقعة على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. وكان لقب آمون مس الرئيسي «خادم في مكان الحقيقة»، وقد عاش خلال الأسرة المصرية العشرين، في عهد الملك رمسيس الثالث. كان آمون مس خادمًا في مكان الحقيقة، كما كان ساحرًا للعقارب. وكانت زوجته تُدعى «تنت-حوم».</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1315776\",\"name\":\"مقبرة آمون مسي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

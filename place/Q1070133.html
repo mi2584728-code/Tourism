@@ -27,7 +27,7 @@
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">هرم خنت كاوس الثانية مقبرة ملكية اكتشفها علماء الآثار التشيك الذين ينقبون في الموقع منذ بداية سبعينيات القرن العشرين.</p>
   <figure class="place-photo"><img src="../assets/places/Q1070133.jpg" alt="هرم خنت كاوس الثانية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abousir_KhentkaousII_01.jpg: Neithsabes
-derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons</p></figure>
+derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons · <a href="../assets/places/Q1070133.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>هرم خنت كاوس الثانية مقبرة ملكية اكتشفها علماء الآثار التشيك الذين ينقبون في الموقع منذ بداية سبعينيات القرن العشرين. يقع الهرم بين هرمي نفر إر كارع ونفر ف رع جنوب الهضبة الصخرية التي تطل على الوادي وبحيرة أبو صير القديمة.</p></section>
   <p class="place-about">هرم خنت كاوس الثانية مقبرة ملكية اكتشفها علماء الآثار التشيك الذين ينقبون في الموقع منذ بداية سبعينيات القرن العشرين. يقع الهرم بين هرمي نفر إر كارع ونفر ف رع جنوب الهضبة الصخرية التي تطل على الوادي وبحيرة أبو صير القديمة. أتم ني أوسر رع ثم جد كا رع أعمال بناء المجمع الكامل.</p>
   
@@ -55,6 +55,25 @@ derivative work: JMCC1 (talk) · Public domain · Wikimedia Commons</p></figure>
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1070133\",\"name\":\"هرم خنت كاوس الثانية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

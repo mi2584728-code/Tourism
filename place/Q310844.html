@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسيوط</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسيوط</span></p>
   <p class="place-summary">القوصية (وكانت تسمّى قيس في الماضي) هي مدينة ومركز في محافظة أسيوط.</p>
-  <figure class="place-photo"><img src="../assets/places/Q310844.jpg" alt="القوصية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q310844.jpg" alt="القوصية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q310844.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>القوصية (وكانت تسمّى قيس في الماضي) هي مدينة ومركز في محافظة أسيوط. وهي مدينة ضاربة في التاريخ القديم، وكانت هي الحدود الشمالية للدولة المصرية القديمة، وتوجد آثار فرعونية في قرية مير الواقعة في غرب القوصية والدير المحرق.</p></section>
   <p class="place-about">القوصية (وكانت تسمّى قيس في الماضي) هي مدينة ومركز في محافظة أسيوط. وهي مدينة ضاربة في التاريخ القديم، وكانت هي الحدود الشمالية للدولة المصرية القديمة، وتوجد آثار فرعونية في قرية مير الواقعة في غرب القوصية والدير المحرق. ولم يتبقى منها سوى المدينة الأثرية وهي منطقة البربا حالياً والتي تعني المعبد وهي الكائنة بحي الزرابي بالقوصية. تقع مدينة القوصية في شمال محافظة أسيوط ويحدها من الشمال مركز ديروط، ومن الجنوب مركز منفلوط، ويقع نهر النيل في شرق المدينة. وتقع مدينة القوصية مباشرة على الترعة الإبراهيمية. توجد مقابر حكام القوصية بمنطقة الجبل الغربي بكاروت، واكتشف منها 14 مقبرة فرعونية معظمها من الدولة القديمة ذات قيمة أثرية كبيرة، ولكنها تحتاج إلى جهد كبير لاكتشاف باقي المقابر التي يمتلئ بها المكان، وعدد مماثل بالجبل الشرقي بقصير العمارنة. وتحتاج هذه الآثار لاهتمام حيث تعاني من إهمال شديد.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q310844\",\"name\":\"القوصية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

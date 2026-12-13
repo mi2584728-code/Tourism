@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">المتحف الحربي القومي هو المتحف الرسمي للجيش المصري والقوات المسلحة المصرية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q6631337.jpg" alt="المتحف الحربي المصري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Raf24 · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q6631337.jpg" alt="المتحف الحربي المصري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Raf24 · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q6631337.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المتحف الحربي القومي هو المتحف الرسمي للجيش المصري والقوات المسلحة المصرية. تأسس في 1937 بمبنى وزارة الدفاع القديم بشارع الفلكي في القاهرة.</p></section>
   <p class="place-about">المتحف الحربي القومي هو المتحف الرسمي للجيش المصري والقوات المسلحة المصرية. تأسس في 1937 بمبنى وزارة الدفاع القديم بشارع الفلكي في القاهرة. وانتقل إلى مبنى مؤقت بجاردن سيتي في 1938، ثم انتقل وافتتح رسمياً بقصر الحرم بالقلعة في نوفمبر 1949. خضع المتحف لعدة عمليات تطوير وتجديد، حيث أعيد تجديده وافتتاحه في 26 يوليو 1982. وطُوّر مجدداً بالاشتراك مع هيئة الآثار وافتُتح في 26 أبريل 1988. كما طُوّر بالاشتراك مع جمهورية كوريا الديمقراطية في 1990 وافتتحه الرئيس المصري محمد حسني مبارك في 29 نوفمبر 1993. وفي الآونة الأخيرة، جرت عمليتي تجديد لقاعات المتحف في 2011 و2020 وأُعيد افتتاحه في 21 أكتوبر 2021.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1937</span><span class="tl-text">تأسس في 1937 بمبنى وزارة الدفاع القديم بشارع الفلكي في القاهرة.</span></li><li><span class="tl-year">1938</span><span class="tl-text">وانتقل إلى مبنى مؤقت بجاردن سيتي في 1938، ثم انتقل وافتتح رسمياً بقصر الحرم بالقلعة في نوفمبر 1949.</span></li><li><span class="tl-year">1982</span><span class="tl-text">خضع المتحف لعدة عمليات تطوير وتجديد، حيث أعيد تجديده وافتتاحه في 26 يوليو 1982.</span></li><li><span class="tl-year">1988</span><span class="tl-text">وطُوّر مجدداً بالاشتراك مع هيئة الآثار وافتُتح في 26 أبريل 1988.</span></li><li><span class="tl-year">1990</span><span class="tl-text">كما طُوّر بالاشتراك مع جمهورية كوريا الديمقراطية في 1990 وافتتحه الرئيس المصري محمد حسني مبارك في 29 نوفمبر 1993.</span></li><li><span class="tl-year">2011</span><span class="tl-text">وفي الآونة الأخيرة، جرت عمليتي تجديد لقاعات المتحف في 2011 و2020 وأُعيد افتتاحه في 21 أكتوبر 2021.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q6631337\",\"name\":\"المتحف الحربي المصري\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

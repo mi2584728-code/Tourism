@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تقع منطقة سمنة على بعد 15 ميلاً جنوب وادي حلفا وتقع حيث تعترض الصخور نهر النيل مما يضيق تدفقه - شلال سمنة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1485667.jpg" alt="سمنة" width="520" height="340" loading="lazy"><p class="credit">الصورة: MONNIER Franck (monnierfranck@hotmail.com) · CC BY 2.5 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1485667.jpg" alt="سمنة" width="520" height="340" loading="lazy"><p class="credit">الصورة: MONNIER Franck (monnierfranck@hotmail.com) · CC BY 2.5 · Wikimedia Commons · <a href="../assets/places/Q1485667.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تقع منطقة سمنة على بعد 15 ميلاً جنوب وادي حلفا وتقع حيث تعترض الصخور نهر النيل مما يضيق تدفقه - شلال سمنة. كانت سمنة منطقة محصنة تأسست في عهد سنوسرت الأول (1965-1920 قبل الميلاد) على الضفة الغربية لنهر النيل في الطرف الجنوبي لسلسلة من قلاع الدولة الوسطى التي تأسست خلال الأسرة الثانية عشرة في مصر (1985 - 1795 قبل الميلاد) في منطقة الشلا…</p></section>
   <p class="place-about">تقع منطقة سمنة على بعد 15 ميلاً جنوب وادي حلفا وتقع حيث تعترض الصخور نهر النيل مما يضيق تدفقه - شلال سمنة. كانت سمنة منطقة محصنة تأسست في عهد سنوسرت الأول (1965-1920 قبل الميلاد) على الضفة الغربية لنهر النيل في الطرف الجنوبي لسلسلة من قلاع الدولة الوسطى التي تأسست خلال الأسرة الثانية عشرة في مصر (1985 - 1795 قبل الميلاد) في منطقة الشلال الثاني في النوبة السفلى. يوجد في سمنة ثلاث حصون: سمنة غرب (سمنة غرب)، سمنة شرق (سمنة شرق، وتسمى أيضًا كومة أو كومة)، وسمنة جنوب (سمنة قُبلي). القلاع إلى الشرق والغرب من شلال سمنة هما شرق وغرب سمنة على التوالي. جنوب سمنة حوالي كيلومتر واحد جنوب غرب سمنة على الضفة الغربية لنهر النيل. كان مضيق سمنة، على الحافة الجنوبية لمصر القديمة، أضيق جزء من وادي النيل. هنا، في هذا الموقع الاستراتيجي، قام فراعنة الأسرة الثانية عشر ببناء مجموعة من أربع قلاع من الطوب اللبن: سمنة وكوما وسمنة الجنوبية وأورونارتي - وكلها مغطاة بمياه بحيرة ناصر منذ الانتهاء من سد أسوان في عام 1971.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1965</span><span class="tl-text">كانت سمنة منطقة محصنة تأسست في عهد سنوسرت الأول (1965-1920 قبل الميلاد) على الضفة الغربية لنهر النيل في الطرف الجنوبي لسلسلة من قلاع الدو…</span></li><li><span class="tl-year">1971</span><span class="tl-text">هنا، في هذا الموقع الاستراتيجي، قام فراعنة الأسرة الثانية عشر ببناء مجموعة من أربع قلاع من الطوب اللبن: سمنة وكوما وسمنة الجنوبية وأورونا…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1485667\",\"name\":\"سمنة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

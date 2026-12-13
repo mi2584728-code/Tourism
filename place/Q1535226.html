@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلومتر غرب أبو سمبل بمحافظ</p>
-  <figure class="place-photo"><img src="../assets/places/Q1535226.jpg" alt="نبتة بلايا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Raymbetz · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1535226.jpg" alt="نبتة بلايا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Raymbetz · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1535226.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلومتر غرب أبو سمبل بمحافظة الوادي الجديد جنوب مصر، 22.51 ° درجة شمالًا، 30.73 ° درجة شرقًا اليوم تتميز المنطقة بالعديد من المواقع الأثرية. الموقع الأثري لنبتة بلايا، أحد أقدم المواقع في مصر ما قبل التار…</p></section>
   <p class="place-about">كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلومتر غرب أبو سمبل بمحافظة الوادي الجديد جنوب مصر، 22.51 ° درجة شمالًا، 30.73 ° درجة شرقًا اليوم تتميز المنطقة بالعديد من المواقع الأثرية. الموقع الأثري لنبتة بلايا، أحد أقدم المواقع في مصر ما قبل التاريخ، مؤرخ إلى حوالي 13000 قبل الميلاد. تحتوي نبتة بلايا على أقدم المعالم التي صنعها الإنسان مع محاذاة فلكية دقيقة. في أواخر العصر الحجري الحديث (7500 ق.م - 5400 ق.م)، بنى الرعاة البدو مركزًا احتفاليًا على الشاطئ الغربي لنبتة بلايا، يتألف من حوالي 30 هيكلًا صخريًا معقدًا ودوائر حجرية وخطوط من الحجر الكبير. قد يكون الحجر الكبير قد اصطف ذات مرة مع السماك الرامح، و نطاق الجبار، و الشعرى اليمانية، و رجل القنطور. تشير عمليات إعادة توجيه المجموعة الشمالية من الحجر الكبير إلى استجابة للمبادرة. تشير المدافن المتقنة في المقبرة القريبة في جبل رملة إلى أن الرعاة استقروا هنا كأول مستوطنة بشرية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">800</span><span class="tl-text">كان نبتة بلايا في يوم من الأيام عبارة عن حوض ينضب داخليًا في الصحراء الغربية بمصر، يقع على بعد 800 كيلومتر جنوب القاهرة أو حوالي 100 كيلو…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1535226\",\"name\":\"نبتة بلايا\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

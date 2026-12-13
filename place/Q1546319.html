@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · الإسكندرية</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">المتحف اليوناني الروماني هو متحف أثري يقع في مدينة الإسكندرية، مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1546319.jpg" alt="المتحف اليوناني الروماني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1546319.jpg" alt="المتحف اليوناني الروماني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1546319.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المتحف اليوناني الروماني هو متحف أثري يقع في مدينة الإسكندرية، مصر. ويُصنف كأقدم مبنى في مصر صُمم خصيصاً منذ البداية لغرض حفظ الآثار اليونانية والرومانية وعرضها وفق المعايير المتحفية.</p></section>
   <p class="place-about">المتحف اليوناني الروماني هو متحف أثري يقع في مدينة الإسكندرية، مصر. ويُصنف كأقدم مبنى في مصر صُمم خصيصاً منذ البداية لغرض حفظ الآثار اليونانية والرومانية وعرضها وفق المعايير المتحفية. تخصص المتحف في توثيق وحفظ ودراسة نتاج الامتزاج الحضاري بين التراث المصري القديم والثقافتين اليونانية والرومانية، ويضم العرض المتحفي حالياً ما يقرب من 6 آلاف قطعة أثرية نادرة تغطي حقبة زمنية شاسعة تبدأ من القرن الخامس قبل الميلاد، عصر ما قبل الإسكندر الأكبر وصولاً إلى القرن السادي الميلادي، والعصر البيزنطي. تبرز القيمة العلمية للمتحف في كونه المرجع الأول عالمياً لدراسة الفن السكندري وتطور العقائد الجنائزية والمدنية في عصر البطالمة والرومان. كما تحوى مخازن المتحف مقتنيات أخرى، حيث تشير بعض المصادر إلى أن إجمالي القطع الموثقة يزيد عن 45 ألف قطعة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1546319\",\"name\":\"المتحف اليوناني الروماني\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

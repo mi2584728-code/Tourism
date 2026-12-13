@@ -26,7 +26,7 @@
   <p class="place-meta">معلم · السويس</p>
   <p class="place-tags">📍 <span class="tag">معلم</span><span class="tag">السويس</span></p>
   <p class="place-summary">قناة السويس هي ممر مائي اصطناعي في مصر مزدوج المرور في أغلب أجزائه.</p>
-  <figure class="place-photo"><img src="../assets/places/Q899.jpg" alt="قناة السويس" width="520" height="340" loading="lazy"><p class="credit">الصورة: ---=XEON=--- · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q899.jpg" alt="قناة السويس" width="520" height="340" loading="lazy"><p class="credit">الصورة: ---=XEON=--- · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q899.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قناة السويس هي ممر مائي اصطناعي في مصر مزدوج المرور في أغلب أجزائه. يبلغ طول القناة 193.3 كم وتصل بين البحرين المتوسط والأحمر، وتنقسم طولياً إلى قسمين: شمال وجنوب البحيرات المرّة، وعرضياً إلى ممرين منفصلين في معظم أجزائها لتسمح بعبور السفن في اتجاهين في نفس الوقت بين كل من أوروبا وآسيا، وتعتبر أسرع ممر بحري بين القارتين وتوفر نحو 15 يو…</p></section>
   <p class="place-about">قناة السويس هي ممر مائي اصطناعي في مصر مزدوج المرور في أغلب أجزائه. يبلغ طول القناة 193.3 كم وتصل بين البحرين المتوسط والأحمر، وتنقسم طولياً إلى قسمين: شمال وجنوب البحيرات المرّة، وعرضياً إلى ممرين منفصلين في معظم أجزائها لتسمح بعبور السفن في اتجاهين في نفس الوقت بين كل من أوروبا وآسيا، وتعتبر أسرع ممر بحري بين القارتين وتوفر نحو 15 يومًا في المتوسط من وقت الرحلة عبر طريق رأس الرجاء الصالح.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q899\",\"name\":\"قناة السويس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

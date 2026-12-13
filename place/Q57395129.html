@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · الوادي الجديد</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">متحف الخارجة هو متحف مكون من طابقين يقع في الواحات الخارجة التابعة للوادي الجديد بمصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q57395129.jpg" alt="متحف آثار الوادي الجديد" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q57395129.jpg" alt="متحف آثار الوادي الجديد" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q57395129.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف الخارجة هو متحف مكون من طابقين يقع في الواحات الخارجة التابعة للوادي الجديد بمصر. صُمم المتحف ليشبه الهندسة المعمارية للمدن الجنائزية القريبة.</p></section>
   <p class="place-about">متحف الخارجة هو متحف مكون من طابقين يقع في الواحات الخارجة التابعة للوادي الجديد بمصر. صُمم المتحف ليشبه الهندسة المعمارية للمدن الجنائزية القريبة. يعرض المتحف القطع التي تم العثور عليها في واحات الخارجة والداخلة . كما توجد مجموعة متنوعة من العناصر مثل المجوهرات والأدوات والمنسوجات. كما يحتوي على قطع أثرية من عصور مختلفة مثل العصر العثماني. صُمم المتحف على نمط الكهوف، وبُني من الطوب المحلي. تقع القطع الأثرية في الطابق الأرضي والطابق الأول والتي تشمل القطع الأثرية التي توثق رحلة الحضارة الإنسانية التي كانت موجودة في الصحاري المصرية. أنشأت هيئة الآثار المصرية المقر الحالي لمتحف الخارجة وافتُتح في السابع عشر من فبراير عام 1993م. كان الهدف من إنشاء المتحف هو عرض القطع الأثرية الموجودة بالمخازن نتاج حفائر منطقة آثار الوادي الجديد المصرية والإسلامية والقبطية والبعثات الأجنبية العاملة بالمنطقة ونشر الوعي الثقافي والأثري بين سكان الإقليم. تم بناء المتحف على مساحة 3150 م2، ويوجد بالمتحف عدد 4087 قطعة أثرية ما بين معروض ومخزن يرجع تاريخها من بداية عصر ما قبل التاريخ حتى عصر أسرة محمد علي.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1993</span><span class="tl-text">أنشأت هيئة الآثار المصرية المقر الحالي لمتحف الخارجة وافتُتح في السابع عشر من فبراير عام 1993م.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q57395129\",\"name\":\"متحف آثار الوادي الجديد\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

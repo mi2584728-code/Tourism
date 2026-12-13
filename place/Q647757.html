@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · طبيعة · الوادي الجديد</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">طبيعة</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">كهف السباحين هو كهف يقع في هضبة الجلف الكبير في الصحراء الغربية، يقي في محافظة الوادي الجديد جنوب غرب مصر بالقرب من الحدود مع ليبيا.</p>
-  <figure class="place-photo"><img src="../assets/places/Q647757.jpg" alt="كهف السباحين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q647757.jpg" alt="كهف السباحين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q647757.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كهف السباحين هو كهف يقع في هضبة الجلف الكبير في الصحراء الغربية، يقي في محافظة الوادي الجديد جنوب غرب مصر بالقرب من الحدود مع ليبيا. تم اكتشاف الكهف في أكتوبر 1933 من قِبل المستكشف المجري لازلو ألماسي ويحتوي الكهف على رسومات لأشخاص يسبحون نقشت على الصخور منذ أكثر من 10.000 سنة مضت أثناء العصر الجليدي الحديث.</p></section>
   <p class="place-about">كهف السباحين هو كهف يقع في هضبة الجلف الكبير في الصحراء الغربية، يقي في محافظة الوادي الجديد جنوب غرب مصر بالقرب من الحدود مع ليبيا. تم اكتشاف الكهف في أكتوبر 1933 من قِبل المستكشف المجري لازلو ألماسي ويحتوي الكهف على رسومات لأشخاص يسبحون نقشت على الصخور منذ أكثر من 10.000 سنة مضت أثناء العصر الجليدي الحديث. تم الإشارة لهذا الكهف في رواية المريض الإنكليزي، كما تم تصويره، وليس في الكهف نفسه، ضمن أحداث الفيلم</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1933</span><span class="tl-text">تم اكتشاف الكهف في أكتوبر 1933 من قِبل المستكشف المجري لازلو ألماسي ويحتوي الكهف على رسومات لأشخاص يسبحون نقشت على الصخور منذ أكثر من 10.…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q647757\",\"name\":\"كهف السباحين\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

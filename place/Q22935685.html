@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · مصر</p>
   <p class="place-tags">📍 <span class="tag">نصب</span></p>
   <p class="place-summary">فنار جزر الإخوة هو فنار نشط يرجع للقرن التاسع عشر ويقع في جزر الإخوة بمصر في البحر الأحمر، على بعد 65 كم شرق القصير.</p>
-  <figure class="place-photo"><img src="../assets/places/Q22935685.jpg" alt="فنار جزر الإخوة" width="520" height="340" loading="lazy"><p class="credit">الصورة: jon hanson from London, UK · CC BY-SA 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q22935685.jpg" alt="فنار جزر الإخوة" width="520" height="340" loading="lazy"><p class="credit">الصورة: jon hanson from London, UK · CC BY-SA 2.0 · Wikimedia Commons · <a href="../assets/places/Q22935685.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>فنار جزر الإخوة هو فنار نشط يرجع للقرن التاسع عشر ويقع في جزر الإخوة بمصر في البحر الأحمر، على بعد 65 كم شرق القصير. بنى البريطانيون الفنار في 1883 وجُدد في 1993، وتتولى البحرية المصرية إدارته.</p></section>
   <p class="place-about">فنار جزر الإخوة هو فنار نشط يرجع للقرن التاسع عشر ويقع في جزر الإخوة بمصر في البحر الأحمر، على بعد 65 كم شرق القصير. بنى البريطانيون الفنار في 1883 وجُدد في 1993، وتتولى البحرية المصرية إدارته. وهو عادة ما يكون مفتوحًا للزوار الذين يُسمح لهم عادةً بتسلق البرج الذي يبلغ ارتفاعه 31 مترًا (102 قدمًا). لا تزال المنارة تحتفظ بعدسة فرينل أصلية ومصنوعة يدويًا من شركة تشانس برازرز بجانب آلية القيادة، التي تتطلب تدويرها كل أربع ساعات بواسطة حراس الفنار الموجودين.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1883</span><span class="tl-text">بنى البريطانيون الفنار في 1883 وجُدد في 1993، وتتولى البحرية المصرية إدارته.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q22935685\",\"name\":\"فنار جزر الإخوة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

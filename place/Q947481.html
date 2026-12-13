@@ -27,7 +27,7 @@
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 57 وتعرف عالميا باسم KV57، وتقع في الوادي الشرقي بوادي الملوك بمصر وتخص الفرعون حورمحب آخر ملوك الأسرة الثامنة عشر.</p>
   <figure class="place-photo"><img src="../assets/places/Q947481.jpg" alt="مقبرة 57" width="520" height="340" loading="lazy"><p class="credit">الصورة: derivative work: A. Parrot (talk)
-La_tombe_de_Horemheb_(KV.57)_(Vallée_des_Rois_Thèbes_ouest)_-4.jpg: Jean-Pierre Dalbéra · CC BY 2.0 · Wikimedia Commons</p></figure>
+La_tombe_de_Horemheb_(KV.57)_(Vallée_des_Rois_Thèbes_ouest)_-4.jpg: Jean-Pierre Dalbéra · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q947481.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 57 وتعرف عالميا باسم KV57، وتقع في الوادي الشرقي بوادي الملوك بمصر وتخص الفرعون حورمحب آخر ملوك الأسرة الثامنة عشر. تمكن إدوارد راسل آيرتون من تحديد مكان المقبرة في فبراير من عام 1908 عندما كان يعمل في الوادي بمطلق حق التنقيب والحفر الممنوح من الحكومة المصرية لثيودور ديفيز في ذلك الوقت حيث عثر على المقبرة في حالة سيئة نتيجة ما أص…</p></section>
   <p class="place-about">مقبرة 57 وتعرف عالميا باسم KV57، وتقع في الوادي الشرقي بوادي الملوك بمصر وتخص الفرعون حورمحب آخر ملوك الأسرة الثامنة عشر. تمكن إدوارد راسل آيرتون من تحديد مكان المقبرة في فبراير من عام 1908 عندما كان يعمل في الوادي بمطلق حق التنقيب والحفر الممنوح من الحكومة المصرية لثيودور ديفيز في ذلك الوقت حيث عثر على المقبرة في حالة سيئة نتيجة ما أصابها من مياه الفيضانات الموسمية لموقع المقبرة في أرضية الوادي، وتختلف المقبرة من ناحية تصميمها الداخلي عن باقي مقابر ملوك الأسرة الثامنة عشر، حيث كانت أولى المقابر التي يتم تصميمها بأسلوب المحور المستقيم والذي أصبح متبعا فيما بعد، كما اختلف اسلوب النقش على الجدران عن باقي المقابر السابقة حيث عثر على نقوش بالحفر الغائر لأول مرة في مقابر الأسرة الثامنة عشر بدلا من الرسم المباشر على الجدران كما عثر على مشاهد كاملة من كتاب الأبواب لأول مرة في المقابر الملكية بوادي الملوك. كما عثر بداخل المقبرة على التابوت الحجري الخاص بالملك وبداخلها على عظام لإناس مختلفة دفنوا بالمقبرة وإن لم يتم العثور على بقايا لجثة حورمحب داخل التابوت.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1908</span><span class="tl-text">تمكن إدوارد راسل آيرتون من تحديد مكان المقبرة في فبراير من عام 1908 عندما كان يعمل في الوادي بمطلق حق التنقيب والحفر الممنوح من الحكومة ا…</span></li></ol></section>
@@ -55,6 +55,25 @@ La_tombe_de_Horemheb_(KV.57)_(Vallée_des_Rois_Thèbes_ouest)_-4.jpg: Jean-Pierr
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q947481\",\"name\":\"مقبرة 57\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

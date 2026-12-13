@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد ابن طولون أو مسجد أحمد بن طولون أو المسجد الطولوني هو أحد المساجد الأثريّة بالقاهرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q915413.jpg" alt="مسجد ابن طولون" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:Berthold Werner · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q915413.jpg" alt="مسجد ابن طولون" width="520" height="340" loading="lazy"><p class="credit">الصورة: User:Berthold Werner · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q915413.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد ابن طولون أو مسجد أحمد بن طولون أو المسجد الطولوني هو أحد المساجد الأثريّة بالقاهرة. أمر ببنائه أحمد بن طولون مؤسس الدولة الطولونية سنة 263هـ/877م بمدينته الجديدة القطائع ليصبح ثالث مسجد جامع بني في عاصمة مصر الإسلامية بعد جامع عمرو بن العاص الذي بني في الفسطاط، وجامع العسكر الذي بني في مدينة العسكر ورغم أن مسجد عمرو بن العاص لا ي…</p></section>
   <p class="place-about">مسجد ابن طولون أو مسجد أحمد بن طولون أو المسجد الطولوني هو أحد المساجد الأثريّة بالقاهرة. أمر ببنائه أحمد بن طولون مؤسس الدولة الطولونية سنة 263هـ/877م بمدينته الجديدة القطائع ليصبح ثالث مسجد جامع بني في عاصمة مصر الإسلامية بعد جامع عمرو بن العاص الذي بني في الفسطاط، وجامع العسكر الذي بني في مدينة العسكر ورغم أن مسجد عمرو بن العاص لا يزال موجودًا إلا أن المسجد الطولوني يعد أقدم مساجد مصر القائمة حتى الآن لاحتفاظه بحالته الأصلية بالمقارنة مع مسجد عمرو بن العاص الذي توالت عليه الإصلاحات التي غيرت معالمه. شُيد المسجد فوق ربوة صخرية كانت تعرف بجبل يشكر، ويُعتبر من المساجد المعلقة، وهو أحد أكبر المساجد المتواجدة بمصر حيث تبلغ مساحته مع الزيادات الخارجية حوالي ستة أفدنة ونصف الفدان، وقد بُني على شكل مربع مستلهمًا من طرز المساجد العباسية وخاصة مسجد سامراء بالعراق الذي استلهم منه المنارة الملوية. يقع المسجد حاليًا بميدان أحمد بن طولون بحي السيدة زينب التابع للمنطقة الجنوبية بالقاهرة، ويجاور سوره الغربي مسجد صرغتمش الناصري فيما يجاور سوره الشرقي متحف جاير أندرسون.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">263</span><span class="tl-text">أمر ببنائه أحمد بن طولون مؤسس الدولة الطولونية سنة 263هـ/877م بمدينته الجديدة القطائع ليصبح ثالث مسجد جامع بني في عاصمة مصر الإسلامية بعد…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q915413\",\"name\":\"مسجد ابن طولون\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الإسكندرية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">المسرح الروماني هو مسرح روماني قديم يقع بمنطقة كوم الدكة وسط مدينة الإسكندرية في مصر، وهو أحد آثار العصر الروماني وقد تمت إقامته في بداية القرن الرابع الميلادي.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12192976.jpg" alt="المسرح الروماني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Neithsabes · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12192976.jpg" alt="المسرح الروماني" width="520" height="340" loading="lazy"><p class="credit">الصورة: Neithsabes · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12192976.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المسرح الروماني هو مسرح روماني قديم يقع بمنطقة كوم الدكة وسط مدينة الإسكندرية في مصر، وهو أحد آثار العصر الروماني وقد تمت إقامته في بداية القرن الرابع الميلادي. ويوجد مسرح أخر في مصر وهو مسرح بلوزيوم والذي يقع بمنطقة اثار بيلوزيوم 25 كم من شرق قناة السويس.</p></section>
   <p class="place-about">المسرح الروماني هو مسرح روماني قديم يقع بمنطقة كوم الدكة وسط مدينة الإسكندرية في مصر، وهو أحد آثار العصر الروماني وقد تمت إقامته في بداية القرن الرابع الميلادي. ويوجد مسرح أخر في مصر وهو مسرح بلوزيوم والذي يقع بمنطقة اثار بيلوزيوم 25 كم من شرق قناة السويس.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12192976\",\"name\":\"المسرح الروماني\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

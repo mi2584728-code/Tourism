@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">قصر إبريم هُوَ موقع أثري في النوبة السفلى التي ويقع على بعد 240 كم من أسوان و50 كيلومترا من السودان.</p>
-  <figure class="place-photo"><img src="../assets/places/Q2121453.jpg" alt="قصر إبريم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2121453.jpg" alt="قصر إبريم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q2121453.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قصر إبريم هُوَ موقع أثري في النوبة السفلى التي ويقع على بعد 240 كم من أسوان و50 كيلومترا من السودان. المدينة المسورة تحتل التل الصخري المطل على النيل، بشاطئه الشرقي.</p></section>
   <p class="place-about">قصر إبريم هُوَ موقع أثري في النوبة السفلى التي ويقع على بعد 240 كم من أسوان و50 كيلومترا من السودان. المدينة المسورة تحتل التل الصخري المطل على النيل، بشاطئه الشرقي. وتمتد على موقع عنيبة، مقر حاكم المقاطعة. حول ارتفاع مياه بحيرة ناصر، بعد إنشاء السد العالي في أسوان، المكان لجزيرة، وأغرق المناطق المحيطة بها. قصر إبريم هو الموقع الأثري الرئيسي الوحيد في النوبة السفلى الذي نجا من فيضانات من نهر النيل.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">240</span><span class="tl-text">قصر إبريم هُوَ موقع أثري في النوبة السفلى التي ويقع على بعد 240 كم من أسوان و50 كيلومترا من السودان.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2121453\",\"name\":\"قصر إبريم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

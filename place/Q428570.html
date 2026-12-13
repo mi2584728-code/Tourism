@@ -26,7 +26,7 @@
   <p class="place-meta">طبيعة · الوادي الجديد</p>
   <p class="place-tags">📍 <span class="tag">طبيعة</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">الخَارجَة واحة كبيرة ومدينة مصرية وعاصمة محافظة الوادي الجديد.</p>
-  <figure class="place-photo"><img src="../assets/places/Q428570.jpg" alt="الواحات الخارجة" width="520" height="340" loading="lazy"><p class="credit">الصورة: kairoinfo4u (Hanne Siegmeier) · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q428570.jpg" alt="الواحات الخارجة" width="520" height="340" loading="lazy"><p class="credit">الصورة: kairoinfo4u (Hanne Siegmeier) · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q428570.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>الخَارجَة واحة كبيرة ومدينة مصرية وعاصمة محافظة الوادي الجديد. وتقع في الصحراء الغربية، على بعد حوالي 200 كيلومتر (125 ميلاً) إلى الغرب من وادي النيل.</p></section>
   <p class="place-about">الخَارجَة واحة كبيرة ومدينة مصرية وعاصمة محافظة الوادي الجديد. وتقع في الصحراء الغربية، على بعد حوالي 200 كيلومتر (125 ميلاً) إلى الغرب من وادي النيل. تعتبر الخارجة أكثر واحات الصحراء الغربية تطورًا وتحوي أغلب التسهيلات للحياة العصرية مما يجعلها تختلف عن الواحات الواقعة في الصحراء الغربية كواحة سيوة وواحة الداخلة مما يجعل وصف الواحة وصفا غير دقيق قد لا ينطبق عليها.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">200</span><span class="tl-text">وتقع في الصحراء الغربية، على بعد حوالي 200 كيلومتر (125 ميلاً) إلى الغرب من وادي النيل.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q428570\",\"name\":\"الواحات الخارجة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -295,3 +295,8 @@
 
   .tl-card img { height: 170px; }
 }
+
+/* روابط صفحات المعالم جوه كل رحلة (٦٤٠). */
+.trip-place-links { margin: 18px 0 0; font-size: 14px; color: var(--ink-3); }
+
+.trip-place-links a { color: var(--gold-ink); text-decoration: underline; }

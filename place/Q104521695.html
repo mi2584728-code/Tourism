@@ -26,7 +26,7 @@
   <p class="place-meta">طبيعة · مصر</p>
   <p class="place-tags">📍 <span class="tag">طبيعة</span></p>
   <p class="place-summary">حديقة النهر الأخضر (الإنجليزية: Green River Park)، ويُشار إليها أيضًا باسم كابيتال بارك (الإنجليزية: Capital Park)، هي سلسلة شبيهة بالنهر من المتنزهات الحضرية ا</p>
-  <figure class="place-photo"><img src="../assets/places/Q104521695.jpg" alt="النهر الأخضر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdelrhman 1990 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q104521695.jpg" alt="النهر الأخضر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdelrhman 1990 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q104521695.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>حديقة النهر الأخضر (الإنجليزية: Green River Park)، ويُشار إليها أيضًا باسم كابيتال بارك (الإنجليزية: Capital Park)، هي سلسلة شبيهة بالنهر من المتنزهات الحضرية الواقعة في قلب العاصمة الجديدة في مصر. عند الانتهاء بالكامل، من المخطط أن تمتد لأكثر من 35 كيلومترًا وتغطي مساحة إجمالية قدرها 6200 فدان (نحو 2509 هكتارًا)، ما يجعلها من أكبر الح…</p></section>
   <p class="place-about">حديقة النهر الأخضر (الإنجليزية: Green River Park)، ويُشار إليها أيضًا باسم كابيتال بارك (الإنجليزية: Capital Park)، هي سلسلة شبيهة بالنهر من المتنزهات الحضرية الواقعة في قلب العاصمة الجديدة في مصر. عند الانتهاء بالكامل، من المخطط أن تمتد لأكثر من 35 كيلومترًا وتغطي مساحة إجمالية قدرها 6200 فدان (نحو 2509 هكتارًا)، ما يجعلها من أكبر الحدائق الحضرية في العالم ويقارنها البعض بستة أضعاف مساحة سنترال بارك في مدينة نيويورك.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q104521695\",\"name\":\"النهر الأخضر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

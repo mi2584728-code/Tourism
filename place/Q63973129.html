@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · السويس</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">السويس</span></p>
   <p class="place-summary">متحف السويس القومي هو أحد أبرز المتاحف الإقليمية في مصر، يقع في مدينة السويس (منطقة بورتوفيق) ويطل مباشرة على الطرف الجنوبي لـ قناة السويس.</p>
-  <figure class="place-photo"><img src="../assets/places/Q63973129.jpg" alt="متحف السويس القومي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q63973129.jpg" alt="متحف السويس القومي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q63973129.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف السويس القومي هو أحد أبرز المتاحف الإقليمية في مصر، يقع في مدينة السويس (منطقة بورتوفيق) ويطل مباشرة على الطرف الجنوبي لـ قناة السويس. يهدف المتحف إلى توثيق تاريخ السويس وبراعة المصريين في الملاحة البحرية عبر العصور، منذ القنوات المائية القديمة وصولاً إلى حفر قناة السويس الحديثة.</p></section>
   <p class="place-about">متحف السويس القومي هو أحد أبرز المتاحف الإقليمية في مصر، يقع في مدينة السويس (منطقة بورتوفيق) ويطل مباشرة على الطرف الجنوبي لـ قناة السويس. يهدف المتحف إلى توثيق تاريخ السويس وبراعة المصريين في الملاحة البحرية عبر العصور، منذ القنوات المائية القديمة وصولاً إلى حفر قناة السويس الحديثة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q63973129\",\"name\":\"متحف السويس القومي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

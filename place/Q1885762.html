@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · البحيرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">البحيرة</span></p>
   <p class="place-summary">دير السيدة العذراء مريم - السريان، ويُعرف اختصاراً باسم دير السريان، هو أصغر الأديرة الأربعة العامرة في وادي النطرون بـ محافظة البحيرة ويقع غرب دلتا النيل شمال </p>
-  <figure class="place-photo"><img src="../assets/places/Q1885762.jpg" alt="دير العذراء - السريان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Lumen roma · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1885762.jpg" alt="دير العذراء - السريان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Lumen roma · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q1885762.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير السيدة العذراء مريم - السريان، ويُعرف اختصاراً باسم دير السريان، هو أصغر الأديرة الأربعة العامرة في وادي النطرون بـ محافظة البحيرة ويقع غرب دلتا النيل شمال مصر.. يقع الدير بين دير الأنبا مقار ودير البراموس، ويلاصق دير الأنبا بيشوي.</p></section>
   <p class="place-about">دير السيدة العذراء مريم - السريان، ويُعرف اختصاراً باسم دير السريان، هو أصغر الأديرة الأربعة العامرة في وادي النطرون بـ محافظة البحيرة ويقع غرب دلتا النيل شمال مصر.. يقع الدير بين دير الأنبا مقار ودير البراموس، ويلاصق دير الأنبا بيشوي. يحمل الدير أهمية تاريخية وثقافية عالمية، خاصة بفضل مكتبته التي احتوت على آلاف المخطوطات السريانية والقبطية والعربية النادرة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1885762\",\"name\":\"دير العذراء - السريان\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

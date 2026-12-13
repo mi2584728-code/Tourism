@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">كوم الحصن (بالعربية: كوم الحصن، Kawm el-Ḥiṣn) هي مستوطنة بها تل أثري في مركز كوم حمادة بمحافظة البحيرة في دلتا النيل، يعود تاريخها إلى عصر الدولة القديمة في مصر</p>
-  <figure class="place-photo"><img src="../assets/places/Q8048107.jpg" alt="كوم الحصن" width="520" height="340" loading="lazy"><p class="credit">الصورة: Anonymous (Egypt)Unknown author · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q8048107.jpg" alt="كوم الحصن" width="520" height="340" loading="lazy"><p class="credit">الصورة: Anonymous (Egypt)Unknown author · Public domain · Wikimedia Commons · <a href="../assets/places/Q8048107.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كوم الحصن (بالعربية: كوم الحصن، Kawm el-Ḥiṣn) هي مستوطنة بها تل أثري في مركز كوم حمادة بمحافظة البحيرة في دلتا النيل، يعود تاريخها إلى عصر الدولة القديمة في مصر، مع وجود أجزاء منها ترجع إلى عصر الدولة الوسطى. وتقع في الإقليم الثالث من أقاليم مصر السفلى، وكان يُعرف باسم "بيت سيد السفن".</p></section>
   <p class="place-about">كوم الحصن (بالعربية: كوم الحصن، Kawm el-Ḥiṣn) هي مستوطنة بها تل أثري في مركز كوم حمادة بمحافظة البحيرة في دلتا النيل، يعود تاريخها إلى عصر الدولة القديمة في مصر، مع وجود أجزاء منها ترجع إلى عصر الدولة الوسطى. وتقع في الإقليم الثالث من أقاليم مصر السفلى، وكان يُعرف باسم "بيت سيد السفن". وقد تمحور النشاط الديني فيها حول عبادة الإلهة حتحور، كما تشير الأدلة المستمدة من بقايا الحيوانات والنصوص إلى أن المستوطنة أدت دورًا في نقل الماشية بين المناطق المختلفة. ولا يزال من غير المعروف ما إذا كانت كوم الحصن مدينة مكتفية ذاتيًا أم أنها أُنشئت خصيصًا لخدمة المعبد. تشمل أبرز المكتشفات في الموقع مقبرة خسوور، ومدينة جنائزية، ومعبدًا مكرسًا للإلهة سخمت. وقد أسهمت النقوش التي تصف حتحور بأنها "سيدة إيمو"، إلى جانب نقوش أخرى مماثلة، فضلًا عن الموقع الجغرافي لكوم الحصن، في تقديم أدلة على أن الموقع كان عاصمة الإقليم القديم يامو أو إيمو. وقد فُقد قدر كبير من المعلومات المتعلقة بالموقع والناتجة عن أعمال التنقيب السابقة، أو لا يزال غير منشور حتى الآن.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q8048107\",\"name\":\"كوم الحصن\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المقبرة رقم 39 والمعروفة علمياً بالرمز KV39 تقع في وادي الملوك في مصر، وهي واحدة من المواقع المحتملة لمقبرة الملك أمنحتب الأول.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1597218.jpg" alt="مقبرة 39" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1597218.jpg" alt="مقبرة 39" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1597218.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 39 والمعروفة علمياً بالرمز KV39 تقع في وادي الملوك في مصر، وهي واحدة من المواقع المحتملة لمقبرة الملك أمنحتب الأول. وهي تقع على ارتفاع في الجروف الصخرية بعيداً عن قاع الوادي الرئيسي الذي يضم معظم المقابر الملكية.</p></section>
   <p class="place-about">المقبرة رقم 39 والمعروفة علمياً بالرمز KV39 تقع في وادي الملوك في مصر، وهي واحدة من المواقع المحتملة لمقبرة الملك أمنحتب الأول. وهي تقع على ارتفاع في الجروف الصخرية بعيداً عن قاع الوادي الرئيسي الذي يضم معظم المقابر الملكية. وهي تقع في وادي صغير يمتد من الجانب الشرقي من قمة القرن ، مباشرة تحت التلال حيث تقع قرية العمال. وليس فقط موقعها غير معتاد بالنسبة للمقابر الملكية في هذه المنطقة، بل تخطيط المقبرة كذلك فريد من نوعه. فلها محوران عوضاً عن واحد، واحد يمتد نحو الشرق وآخر نحو الجنوب. واكتشافها مكاريوس وأندراوس، الذان كانا يعملان لصالح عالم المصريات الفرنسي فيكتور لوريه، ولكن لم يتم فحصها بشكل كامل. عندما حُفِرت وأعاد فحصها في تسعينات القرن العشرين عالم الآثار جون روز، عُثِر على مقتنيات للملك تحتمس الأول وأمنحتب الأول وربما تحتمس الثاني كذلك. وقد فحص الموقع في عام 2002 إيان باكلي وصحّح فريقه مخطط المقبرة العام وانتشل شظايا من الفخار لفحصها لاحقا.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2002</span><span class="tl-text">وقد فحص الموقع في عام 2002 إيان باكلي وصحّح فريقه مخطط المقبرة العام وانتشل شظايا من الفخار لفحصها لاحقا.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1597218\",\"name\":\"مقبرة 39\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

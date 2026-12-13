@@ -26,7 +26,7 @@
   <p class="place-meta">قصر · قنا</p>
   <p class="place-tags">📍 <span class="tag">قصر</span><span class="tag">قنا</span></p>
   <p class="place-summary">قصر الأمير يوسف كمال هو قصر يقع على ضفاف نهر النيل بمدينة نجع حمادي، محافظة قنا، مصر تم انشائه في عام 1908 من قبل الأمير يوسف كمال، أشرف على بنائه أنطونيو لاشيا</p>
-  <figure class="place-photo"><img src="../assets/places/Q118640137.jpg" alt="قصر الأمير يوسف كمال" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mogad14 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q118640137.jpg" alt="قصر الأمير يوسف كمال" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mogad14 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q118640137.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قصر الأمير يوسف كمال هو قصر يقع على ضفاف نهر النيل بمدينة نجع حمادي، محافظة قنا، مصر تم انشائه في عام 1908 من قبل الأمير يوسف كمال، أشرف على بنائه أنطونيو لاشياك الملقب بمهندس السرايات الخديوية. وتم بناؤه علي مساحة 10 أفدنة، اقتطعت منها الإدارات الحكومية بعد سنوات عدة أقسام.</p></section>
   <p class="place-about">قصر الأمير يوسف كمال هو قصر يقع على ضفاف نهر النيل بمدينة نجع حمادي، محافظة قنا، مصر تم انشائه في عام 1908 من قبل الأمير يوسف كمال، أشرف على بنائه أنطونيو لاشياك الملقب بمهندس السرايات الخديوية. وتم بناؤه علي مساحة 10 أفدنة، اقتطعت منها الإدارات الحكومية بعد سنوات عدة أقسام. تم تسجيل القصر كأثر إسلامى عام 1988.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1908</span><span class="tl-text">قصر الأمير يوسف كمال هو قصر يقع على ضفاف نهر النيل بمدينة نجع حمادي، محافظة قنا، مصر تم انشائه في عام 1908 من قبل الأمير يوسف كمال، أشرف …</span></li><li><span class="tl-year">1988</span><span class="tl-text">تم تسجيل القصر كأثر إسلامى عام 1988.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q118640137\",\"name\":\"قصر الأمير يوسف كمال\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

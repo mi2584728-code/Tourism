@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">تُعرف المقبرة QV55 أيضًا باسم مقبرة آمون حور خبشف، وهي مقبرة مصرية قديمة تقع في وادي الملكات، ضمن جبانة طيبة، وقد شُيدت للأمير آمون حور خبشف، أحد أبناء رمسيس ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q846281.jpg" alt="مقبرة آمون-حور-خبشف (الأسرة 20)" width="520" height="340" loading="lazy"><p class="credit">الصورة: hu:user:Kingtut · CC BY-SA 2.5 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q846281.jpg" alt="مقبرة آمون-حور-خبشف (الأسرة 20)" width="520" height="340" loading="lazy"><p class="credit">الصورة: hu:user:Kingtut · CC BY-SA 2.5 · Wikimedia Commons · <a href="../assets/places/Q846281.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تُعرف المقبرة QV55 أيضًا باسم مقبرة آمون حور خبشف، وهي مقبرة مصرية قديمة تقع في وادي الملكات، ضمن جبانة طيبة، وقد شُيدت للأمير آمون حور خبشف، أحد أبناء رمسيس الثالث، ويعود تاريخها إلى الأسرة المصرية العشرين..</p></section>
   <p class="place-about">تُعرف المقبرة QV55 أيضًا باسم مقبرة آمون حور خبشف، وهي مقبرة مصرية قديمة تقع في وادي الملكات، ضمن جبانة طيبة، وقد شُيدت للأمير آمون حور خبشف، أحد أبناء رمسيس الثالث، ويعود تاريخها إلى الأسرة المصرية العشرين..</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q846281\",\"name\":\"مقبرة آمون-حور-خبشف (الأسرة 20)\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

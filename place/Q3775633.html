@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">تقع قاعة الأعمدة الكبرى داخل مجمع معبد الكرنك في منطقة آمون رع.</p>
-  <figure class="place-photo"><img src="../assets/places/Q3775633.jpg" alt="قاعة الأعمدة الكبرى" width="520" height="340" loading="lazy"><p class="credit">الصورة: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3775633.jpg" alt="قاعة الأعمدة الكبرى" width="520" height="340" loading="lazy"><p class="credit">الصورة: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons · <a href="../assets/places/Q3775633.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تقع قاعة الأعمدة الكبرى داخل مجمع معبد الكرنك في منطقة آمون رع. إنها واحدة من أكثر المعالم الأثرية زيارة في مصر القديمة.</p></section>
   <p class="place-about">تقع قاعة الأعمدة الكبرى داخل مجمع معبد الكرنك في منطقة آمون رع. إنها واحدة من أكثر المعالم الأثرية زيارة في مصر القديمة. تم بناء الهيكل حول الأسرة المصرية التاسعة عشر (1290-1224 قبل الميلاد). تم تصميمه في البداية من قبل حتشبسوت، في المصلى الشمالي الغربي لآمون في الشرفة العلوية في الدير البحري. يشير الاسم إلى النمط المعماري للبهو المعمد.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1290</span><span class="tl-text">تم بناء الهيكل حول الأسرة المصرية التاسعة عشر (1290-1224 قبل الميلاد).</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3775633\",\"name\":\"قاعة الأعمدة الكبرى\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

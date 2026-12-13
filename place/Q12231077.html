@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · الإسكندرية</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">فنار المكس هو فنار يقع على جزيرة صخرية صغيرة قبالة الشاطئ غرب حي المكس، الإسكندرية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12231077.jpg" alt="فنار المكس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ayman F. Khalil · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12231077.jpg" alt="فنار المكس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ayman F. Khalil · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q12231077.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>فنار المكس هو فنار يقع على جزيرة صخرية صغيرة قبالة الشاطئ غرب حي المكس، الإسكندرية. بُني الفنار في 1894 ويبلغ طوله 11 م (36 قدمًا) الفنار عبارة عن برج خرساني سداسي مع قبة مخروطية مهدمة وكان فيما مضى مطليًا باللون الأسود لكنه تلاشى في السنوات الأخيرة.</p></section>
   <p class="place-about">فنار المكس هو فنار يقع على جزيرة صخرية صغيرة قبالة الشاطئ غرب حي المكس، الإسكندرية. بُني الفنار في 1894 ويبلغ طوله 11 م (36 قدمًا) الفنار عبارة عن برج خرساني سداسي مع قبة مخروطية مهدمة وكان فيما مضى مطليًا باللون الأسود لكنه تلاشى في السنوات الأخيرة. خرج الفنار من الخدمة في 1908 عندما تغير خط الاقتراب من 134 درجة (جنوب شرق) إلى 113 درجة حاليًا (شرق جنوب شرق) ومنذ ذلك الحين وهو يعاني من الإهمال. يمكن الوصول إلى الفنار بالقوارب فقط، لكن البرج مغلق. شهد موقع الفنار تصوير عددًا من الأعمال الفنية منها فيلم الوهم ومسلسل عرفة البحر، وذكره الشاعر أحمد شوقي في قصيدة له خلال منفاه في إسبانيا.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1894</span><span class="tl-text">بُني الفنار في 1894 ويبلغ طوله 11 م (36 قدمًا) الفنار عبارة عن برج خرساني سداسي مع قبة مخروطية مهدمة وكان فيما مضى مطليًا باللون الأسود ل…</span></li><li><span class="tl-year">1908</span><span class="tl-text">خرج الفنار من الخدمة في 1908 عندما تغير خط الاقتراب من 134 درجة (جنوب شرق) إلى 113 درجة حاليًا (شرق جنوب شرق) ومنذ ذلك الحين وهو يعاني من…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12231077\",\"name\":\"فنار المكس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

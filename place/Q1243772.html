@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الغربية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الغربية</span></p>
   <p class="place-summary">سَمَنُّود مدينة مصرية تتبع محافظة الغربية إداريا وهي عاصمة مركز سمنود.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1243772.jpg" alt="سمنود" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1243772.jpg" alt="سمنود" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1243772.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>سَمَنُّود مدينة مصرية تتبع محافظة الغربية إداريا وهي عاصمة مركز سمنود. يُعتقد أن سمنود كانت تحتل مكانة هامة في العصور الفرعونية فقد كانت مركز اقتصادي وديني كبير.</p></section>
   <p class="place-about">سَمَنُّود مدينة مصرية تتبع محافظة الغربية إداريا وهي عاصمة مركز سمنود. يُعتقد أن سمنود كانت تحتل مكانة هامة في العصور الفرعونية فقد كانت مركز اقتصادي وديني كبير. وكانت عاصمة لمصر كلها عندما تولى نخت إنبو الأول عرش مصر عام 380 قبل الميلاد من الأسرة المصرية الثلاثون. تشتهر سمنود بآثارها الفريدة من مثل كنيسة الشهيد أبانوب وحمام سمنود. تقع المدينة على فرع دمياط وتبعد المدينة 10 كم عن المحلة الكبرى و130 كم شمال القاهرة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">380</span><span class="tl-text">وكانت عاصمة لمصر كلها عندما تولى نخت إنبو الأول عرش مصر عام 380 قبل الميلاد من الأسرة المصرية الثلاثون.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1243772\",\"name\":\"سمنود\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

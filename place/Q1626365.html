@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · أسوان</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">أسوان</span></p>
   <p class="place-summary">دير الأنبا سمعان بأسوان من أديرة الأقباط الأرثوذكس العريقة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1626365.jpg" alt="دير الأنبا سمعان بأسوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1626365.jpg" alt="دير الأنبا سمعان بأسوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Olaf Tausch · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q1626365.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير الأنبا سمعان بأسوان من أديرة الأقباط الأرثوذكس العريقة. يُعد من أكبر الأديار القبطية في العالم، ويرجع تاريخه إلى القرن السادس.</p></section>
   <p class="place-about">دير الأنبا سمعان بأسوان من أديرة الأقباط الأرثوذكس العريقة. يُعد من أكبر الأديار القبطية في العالم، ويرجع تاريخه إلى القرن السادس. اسمه الأصلي «دير الأنبا هدرا»، وبسبب نقص المياه بعد قرن من بنائه، هُجر الدير وتُرك لعدة سنوات دون المساس به.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1626365\",\"name\":\"دير الأنبا سمعان بأسوان\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

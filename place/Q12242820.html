@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · ديني · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">جامع شاهين الخلوتى، بنى عام(945 هجرية- 1538 ميلادية)، وكانت مصر آنذاك ولاية عثمانية واليها داوود باشا الخصى (945-956)هجرية، بناه جمال الدين شاهين لوالده الشيخ ا</p>
-  <figure class="place-photo"><img src="../assets/places/Q12242820.jpg" alt="مسجد شاهين الخلوتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr ah92 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12242820.jpg" alt="مسجد شاهين الخلوتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr ah92 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q12242820.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع شاهين الخلوتى، بنى عام(945 هجرية- 1538 ميلادية)، وكانت مصر آنذاك ولاية عثمانية واليها داوود باشا الخصى (945-956)هجرية، بناه جمال الدين شاهين لوالده الشيخ الصالح العارف بالله شاهين الخلوتى الذي توفى عام953 هجرية.</p></section>
   <p class="place-about">جامع شاهين الخلوتى، بنى عام(945 هجرية- 1538 ميلادية)، وكانت مصر آنذاك ولاية عثمانية واليها داوود باشا الخصى (945-956)هجرية، بناه جمال الدين شاهين لوالده الشيخ الصالح العارف بالله شاهين الخلوتى الذي توفى عام953 هجرية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">945</span><span class="tl-text">جامع شاهين الخلوتى، بنى عام(945 هجرية- 1538 ميلادية)، وكانت مصر آنذاك ولاية عثمانية واليها داوود باشا الخصى (945-956)هجرية، بناه جمال الد…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12242820\",\"name\":\"مسجد شاهين الخلوتي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · تحصين · مطروح</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">تحصين</span><span class="tag">مطروح</span></p>
   <p class="place-summary">شالي هي المدينة والقلعة القديمة في قلب واحة سيوة في الصحراء الليبية بمصر، وتعد من أشهر معالمها التاريخية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q12218198.jpg" alt="شالي، سيوة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12218198.jpg" alt="شالي، سيوة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12218198.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>شالي هي المدينة والقلعة القديمة في قلب واحة سيوة في الصحراء الليبية بمصر، وتعد من أشهر معالمها التاريخية. ويعود تاريخ المدينة القديمة إلى آلاف السنين قبل الميلاد، حيث تحتوي على معبد آمون الذي أنشأه المصريون القدماء.</p></section>
   <p class="place-about">شالي هي المدينة والقلعة القديمة في قلب واحة سيوة في الصحراء الليبية بمصر، وتعد من أشهر معالمها التاريخية. ويعود تاريخ المدينة القديمة إلى آلاف السنين قبل الميلاد، حيث تحتوي على معبد آمون الذي أنشأه المصريون القدماء. ثم جاء الإسكنر الأكبر إلى ذلك المعبد لدى دخوله مصر كي يتعبد هناك ويعلن نفسه ابن آمون، وذلك لعلمه بأهمية ذلك الإله عند كلا من المصريين، واليونانيين. حتى أنه أوصى أن يدفن هناك، على أنه لم يُعرف أبداً ما إذا كان قد تم ذلك بالفعل أم لا. أما القلعة فهي حصن قديم من الطوب اللبن، وقد تم بناؤها بين القرنين 12 - 13 بهدف رد هجوم العرب والقبائل المتنقلة في الصحراء، حيث سادت الفوضى في الصحراء الغربية بعد عصر الامبراطورية الرومانية، فكانت القبائل تغير على بعضها البعض بهدف الحصول على الغذاء من مناطق الأبار المأهولة بالسكان، مما دفع أهالى سيوة لبناء قلعة عالية لحمايتها من الغزاة، وكان معظمهم من العرب القريبين من واحة سيوة. وتعد قلعة شالى من أهم المزارات السياحية فيها.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12218198\",\"name\":\"شالي، سيوة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الفيوم</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الفيوم</span></p>
   <p class="place-summary">قرية أبجيج هي إحدى القرى التابعة لمركز الفيوم في محافظة الفيوم في جمهورية مصر العربية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q7303115.jpg" alt="أبجيج" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q7303115.jpg" alt="أبجيج" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q7303115.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قرية أبجيج هي إحدى القرى التابعة لمركز الفيوم في محافظة الفيوم في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في أبجيج 10057 نسمة، منهم 5295 رجلا و4762 امرأة.</p></section>
   <p class="place-about">قرية أبجيج هي إحدى القرى التابعة لمركز الفيوم في محافظة الفيوم في جمهورية مصر العربية. حسب إحصاءات سنة 2006، بلغ إجمالي السكان في أبجيج 10057 نسمة، منهم 5295 رجلا و4762 امرأة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2006</span><span class="tl-text">حسب إحصاءات سنة 2006، بلغ إجمالي السكان في أبجيج 10057 نسمة، منهم 5295 رجلا و4762 امرأة.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q7303115\",\"name\":\"أبجيج\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">دير الشلويط (الفرنسية: Deir Chelouit) معبد مصري قديم لإيزيس من العصر اليوناني الروماني.</p>
-  <figure class="place-photo"><img src="../assets/places/Q820028.jpg" alt="دير الشلويط" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q820028.jpg" alt="دير الشلويط" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q820028.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير الشلويط (الفرنسية: Deir Chelouit) معبد مصري قديم لإيزيس من العصر اليوناني الروماني. يقع على الضفة الغربية لنهر النيل في الأقصر، على بعد 1 كيلومتر من الملقطة، وحوالي 4 كيلومتر جنوب مدينة هابو.</p></section>
   <p class="place-about">دير الشلويط (الفرنسية: Deir Chelouit) معبد مصري قديم لإيزيس من العصر اليوناني الروماني. يقع على الضفة الغربية لنهر النيل في الأقصر، على بعد 1 كيلومتر من الملقطة، وحوالي 4 كيلومتر جنوب مدينة هابو. ما تبقى حاليا من المعبد هو المبنى الرئيسي الصغير وأطلال المدخل، إلى جانب جدار من الطوب وبئر. تبلغ مساحة منطقة المعبد 74 × 51 متراً؛ والمعبد نفسه أصغر بكثير بمساحة 13 × 16 م. ومدخله مواجه للجنوب. لا توجد زخارف كثيرة على الجدران الخارجية ولكن بالداخل النقوش محفوظة بحالة جيدة. و يحيط بالضريح ممر يمكن الوصول منه لمصليات جانبية وقاعة التطهير(الإنجليزية: wabet)؛ كما يمكن الوصول للسقف عن طريق سلالم من هذا الممر. على الجانب الجنوبي من الجدار الخارجي، لوحظ استخدام بعض الأحجار من مباني أقدم، لأن النقوش على هذه الأحجار تبدو من معبد رمسيس الثالث. يقع مدخل المعبد (الإنجليزية: propylon)على بعد 60 متراً إلى الشرق من المعبد، ومُزَيَّنْ بصورة مبهرة من جميع الجهات. ترجع أهمية معبد إيزيس في دير الشلويت إلى ندرة المباني الدينية من العصر اليوناني الروماني في هذه المنطقة، وهو الوحيد لإيزيس وليس لثالوث طيبة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q820028\",\"name\":\"دير الشلويط\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

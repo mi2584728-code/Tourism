@@ -26,7 +26,7 @@
   <p class="place-meta">تحصين · مصر</p>
   <p class="place-tags">📍 <span class="tag">تحصين</span></p>
   <p class="place-summary">قلعة القصير، وتُعرف محلياً باسم الطابية، هي قلعة عثمانية تقع في مدينة القصير بمحافظة البحر الأحمر في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q68171278.jpg" alt="قلعة القصير" width="520" height="340" loading="lazy"><p class="credit">الصورة: :de:User:Magellan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q68171278.jpg" alt="قلعة القصير" width="520" height="340" loading="lazy"><p class="credit">الصورة: :de:User:Magellan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q68171278.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قلعة القصير، وتُعرف محلياً باسم الطابية، هي قلعة عثمانية تقع في مدينة القصير بمحافظة البحر الأحمر في مصر. أمر السلطان العثماني سليم الثاني ببنائها عام 1571، بموجب فرمان وُجّه إلى والي مصر سنان باشا، بهدف تأمين ميناء القصير وحماية سكانه من غارات جماعات العربان، وإعادة الاستقرار إلى المنطقة، فضلاً عن حماية حركة التجارة والإمدادات المتجهة…</p></section>
   <p class="place-about">قلعة القصير، وتُعرف محلياً باسم الطابية، هي قلعة عثمانية تقع في مدينة القصير بمحافظة البحر الأحمر في مصر. أمر السلطان العثماني سليم الثاني ببنائها عام 1571، بموجب فرمان وُجّه إلى والي مصر سنان باشا، بهدف تأمين ميناء القصير وحماية سكانه من غارات جماعات العربان، وإعادة الاستقرار إلى المنطقة، فضلاً عن حماية حركة التجارة والإمدادات المتجهة إلى الحجاز. تُعد القلعة من أبرز المنشآت العسكرية العثمانية الباقية على ساحل البحر الأحمر، وقد شهدت تعديلات واسعة خلال الحملة الفرنسية على مصر، ولا سيما عقب القصف البحري البريطاني عام 1799. كما أُجريت عليها أعمال تجديد في عهد محمد علي باشا خلال أوائل القرن التاسع عشر. وسُجلت ضمن الآثار الإسلامية بقرار وزاري رقم 276 لسنة 1984، ثم خضعت لمشروع حفائر وترميم وتطوير نفذه مركز البحوث الأمريكي في مصر بالتعاون مع الوكالة الأمريكية للتنمية الدولية بين عامي 1996 و2005، وشمل إنشاء مركز للزوار داخلها.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">276</span><span class="tl-text">وسُجلت ضمن الآثار الإسلامية بقرار وزاري رقم 276 لسنة 1984، ثم خضعت لمشروع حفائر وترميم وتطوير نفذه مركز البحوث الأمريكي في مصر بالتعاون م…</span></li><li><span class="tl-year">1571</span><span class="tl-text">أمر السلطان العثماني سليم الثاني ببنائها عام 1571، بموجب فرمان وُجّه إلى والي مصر سنان باشا، بهدف تأمين ميناء القصير وحماية سكانه من غارا…</span></li><li><span class="tl-year">1799</span><span class="tl-text">تُعد القلعة من أبرز المنشآت العسكرية العثمانية الباقية على ساحل البحر الأحمر، وقد شهدت تعديلات واسعة خلال الحملة الفرنسية على مصر، ولا سي…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q68171278\",\"name\":\"قلعة القصير\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

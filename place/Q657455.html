@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الفيوم</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الفيوم</span></p>
   <p class="place-summary">كارانيس (Koinē Greek)، الواقعة فيما يعرف الآن بكوم أوشيم، كانت بلدة زراعية في المملكة البطلمية، تقع في الركن الشمالي الشرقي من الفيوم.</p>
-  <figure class="place-photo"><img src="../assets/places/Q657455.jpg" alt="كوم أوشيم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q657455.jpg" alt="كوم أوشيم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q657455.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كارانيس (Koinē Greek)، الواقعة فيما يعرف الآن بكوم أوشيم، كانت بلدة زراعية في المملكة البطلمية، تقع في الركن الشمالي الشرقي من الفيوم. "كرانيس جزء من مخطط لتوطين المرتزقة اليونانيين بين المصريين واستغلال حوض الفيوم الخصب المحتمل.</p></section>
   <p class="place-about">كارانيس (Koinē Greek)، الواقعة فيما يعرف الآن بكوم أوشيم، كانت بلدة زراعية في المملكة البطلمية، تقع في الركن الشمالي الشرقي من الفيوم. "كرانيس جزء من مخطط لتوطين المرتزقة اليونانيين بين المصريين واستغلال حوض الفيوم الخصب المحتمل. كانت واحدة من المدن التي تم انشاؤها في منطقة أرسينويتي تحت قيادة بطليموس الثاني فيلادلفي [2]</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q657455\",\"name\":\"كوم أوشيم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

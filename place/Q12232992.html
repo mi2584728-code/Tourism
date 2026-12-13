@@ -26,7 +26,7 @@
   <p class="place-meta">قصر · الإسكندرية</p>
   <p class="place-tags">📍 <span class="tag">قصر</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">قصر السلاملك يقع على ساحل البحر الأبيض المتوسط بمنطقة المنتزة بالإسكندرية، شيد هذا القصر على يد الخديوي عباس حلمي الثاني عام 1892 ليكون أستراحة له ولصديقته المج</p>
-  <figure class="place-photo"><img src="../assets/places/Q12232992.jpg" alt="قصر السلاملك" width="520" height="340" loading="lazy"><p class="credit">الصورة: Dennis G. Jarvis · CC BY-SA 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12232992.jpg" alt="قصر السلاملك" width="520" height="340" loading="lazy"><p class="credit">الصورة: Dennis G. Jarvis · CC BY-SA 2.0 · Wikimedia Commons · <a href="../assets/places/Q12232992.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قصر السلاملك يقع على ساحل البحر الأبيض المتوسط بمنطقة المنتزة بالإسكندرية، شيد هذا القصر على يد الخديوي عباس حلمي الثاني عام 1892 ليكون أستراحة له ولصديقته المجرية الكونتيسة «ماي توروك هون زندو» والتي تزوجها فيما بعد وعرفت باسم جويدان هانم. و يعد هذا القصر من أهم المباني المشيدة في قصر المنتزه وقد كان المقر الصيفي الملكي للملك والملكة …</p></section>
   <p class="place-about">قصر السلاملك يقع على ساحل البحر الأبيض المتوسط بمنطقة المنتزة بالإسكندرية، شيد هذا القصر على يد الخديوي عباس حلمي الثاني عام 1892 ليكون أستراحة له ولصديقته المجرية الكونتيسة «ماي توروك هون زندو» والتي تزوجها فيما بعد وعرفت باسم جويدان هانم. و يعد هذا القصر من أهم المباني المشيدة في قصر المنتزه وقد كان المقر الصيفي الملكي للملك والملكة قبل تشييد قصر الحرملك عام 1925. وعن تسمية القصر فكلمة السلاملك تعني المكان المخصص لأستقبال وأجتماع الرجال (على العكس من الحرملك) وفي عهد الملك فاروق خصص القصر ليكون مكتبا خاصا للملك ومقرا للضيافة الخاصة بأيواء ضيوف الملك.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1892</span><span class="tl-text">قصر السلاملك يقع على ساحل البحر الأبيض المتوسط بمنطقة المنتزة بالإسكندرية، شيد هذا القصر على يد الخديوي عباس حلمي الثاني عام 1892 ليكون أ…</span></li><li><span class="tl-year">1925</span><span class="tl-text">و يعد هذا القصر من أهم المباني المشيدة في قصر المنتزه وقد كان المقر الصيفي الملكي للملك والملكة قبل تشييد قصر الحرملك عام 1925.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12232992\",\"name\":\"قصر السلاملك\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

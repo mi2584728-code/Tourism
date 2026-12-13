@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المقبرة رقم 45 والمعروفة علمياً بالرمز KV45 تقع في وادي الملوك في مصر، وهي مقبرة وسرحات الحامل للقب المشرف على حقول آمون وهو يعود لعهد الأسرة الثامنة عشرة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q662744.jpg" alt="مقبرة 45" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q662744.jpg" alt="مقبرة 45" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q662744.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المقبرة رقم 45 والمعروفة علمياً بالرمز KV45 تقع في وادي الملوك في مصر، وهي مقبرة وسرحات الحامل للقب المشرف على حقول آمون وهو يعود لعهد الأسرة الثامنة عشرة. أعيد استخدام المقبرة في عهد الأسرة الثانية والعشرين من قبل حارس بيت آمون المسمى ميريسخونس.</p></section>
   <p class="place-about">المقبرة رقم 45 والمعروفة علمياً بالرمز KV45 تقع في وادي الملوك في مصر، وهي مقبرة وسرحات الحامل للقب المشرف على حقول آمون وهو يعود لعهد الأسرة الثامنة عشرة. أعيد استخدام المقبرة في عهد الأسرة الثانية والعشرين من قبل حارس بيت آمون المسمى ميريسخونس. وهذه المقبرة هي واحدة من أربع مقابر على الأقل دفن فيها موظفون كبار في الدولة و ليس ملوكاً، والمقابر الأخرى هي: المقبرة 36: مايحربري - ابن الحضانة الملكية و حامل المروحة على يمين الملك - من عهد تحتمس الرابع.) المقبرة 46: يويا و تويا - والدا الملكة تيي زوجة الملك أمنحتب الثالث. المقبرة 48: الوزير أمنمؤبت المسمى بايري وله مقبرة أخرى في منطقة شيخ عبد القرنة تحت رمز (TT29) - من عهد أمنحتب الثاني و تحتمس الرابع).</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q662744\",\"name\":\"مقبرة 45\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

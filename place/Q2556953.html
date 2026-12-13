@@ -26,7 +26,7 @@
   <p class="place-meta">طبيعة · الوادي الجديد</p>
   <p class="place-tags">📍 <span class="tag">طبيعة</span><span class="tag">الوادي الجديد</span></p>
   <p class="place-summary">محمية الصحراء البيضاء تقع في مصر على بعد 45 كيلومترا (30 ميلا) إلى الشمال من واحة الفرافرة بمحافظة الوادي الجديد على مسافة حوالي 500 كيلومترا من القاهرة ولقد تم</p>
-  <figure class="place-photo"><img src="../assets/places/Q2556953.jpg" alt="محمية الصحراء البيضاء" width="520" height="340" loading="lazy"><p class="credit">الصورة: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q2556953.jpg" alt="محمية الصحراء البيضاء" width="520" height="340" loading="lazy"><p class="credit">الصورة: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons · <a href="../assets/places/Q2556953.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>محمية الصحراء البيضاء تقع في مصر على بعد 45 كيلومترا (30 ميلا) إلى الشمال من واحة الفرافرة بمحافظة الوادي الجديد على مسافة حوالي 500 كيلومترا من القاهرة ولقد تم إعلانها محمية طبيعية في عام 2002 وتبلغ مساحتها الإجمالية 3010 كيلو متر مربع، سميت بالصحراء البيضاء لأنها تملك اللون الأبيض الذي يغطي معظم أرجائها، وتبلغ مساحتها الإجمالية 3010 …</p></section>
   <p class="place-about">محمية الصحراء البيضاء تقع في مصر على بعد 45 كيلومترا (30 ميلا) إلى الشمال من واحة الفرافرة بمحافظة الوادي الجديد على مسافة حوالي 500 كيلومترا من القاهرة ولقد تم إعلانها محمية طبيعية في عام 2002 وتبلغ مساحتها الإجمالية 3010 كيلو متر مربع، سميت بالصحراء البيضاء لأنها تملك اللون الأبيض الذي يغطي معظم أرجائها، وتبلغ مساحتها الإجمالية 3010 كيلو متر مربع. الصحراء البيضاء هي محمية صحاري ومناظر طبيعية، حيث إنها تمثل نموذجاً لظاهرة الكارست كاما تعتبر متحفاً مفتوحاً لدراسة البيئة الصحراوية والظواهر الجغرافية والحفريات والحياة البرية، واحتوائها على آثار لعصور ما قبل التاريخ. وتتميز المحمية بجمال مناظر الكثبان الرملية والتكوينات الجيولوجية لصخور الأحجار الجيرية والطباشيرية ناصعة البياض وما تحتويه من حفريات.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">500</span><span class="tl-text">محمية الصحراء البيضاء تقع في مصر على بعد 45 كيلومترا (30 ميلا) إلى الشمال من واحة الفرافرة بمحافظة الوادي الجديد على مسافة حوالي 500 كيلو…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q2556953\",\"name\":\"محمية الصحراء البيضاء\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

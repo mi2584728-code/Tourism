@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 4 وتعرف عالميا باسم KV4، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وشيدت لتكون المثوى الأخير لفرعون مصر رمسيس الحادي عشر آخر ملوك الأسرة العشرون إلا أن ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q591894.jpg" alt="مقبرة 4" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q591894.jpg" alt="مقبرة 4" width="520" height="340" loading="lazy"><p class="credit">الصورة: R.F.Morgan · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q591894.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 4 وتعرف عالميا باسم KV4، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وشيدت لتكون المثوى الأخير لفرعون مصر رمسيس الحادي عشر آخر ملوك الأسرة العشرون إلا أن العمل بها لم ينته كما لم يتم دفن الملك بداخلها، ومع زوال عصر الرعامسة بوفاة الملك رمسيس الحادي عشر وقيام دولة الكهنة بطيبة، شرع بينوزم الأول كبير كهنة آمون بطيبة إلى انتزاع المقبر…</p></section>
   <p class="place-about">مقبرة 4 وتعرف عالميا باسم KV4، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وشيدت لتكون المثوى الأخير لفرعون مصر رمسيس الحادي عشر آخر ملوك الأسرة العشرون إلا أن العمل بها لم ينته كما لم يتم دفن الملك بداخلها، ومع زوال عصر الرعامسة بوفاة الملك رمسيس الحادي عشر وقيام دولة الكهنة بطيبة، شرع بينوزم الأول كبير كهنة آمون بطيبة إلى انتزاع المقبرة لنفسه ليدفن بها لاحقا (وهو ما يدلل عليه وجود الخرطوش الخاص بها محفورا داخل المقبرة) إلا أنه تنازل عن الفكرة برمتها ولم يدفن هو الآخر بالمقبرة. وترجع شهرة المقبرة إلى أنها آخر المقابر المشيدة في وادي الملوك علاوة على استخدامها كسكنى للعمال الذي تولوا مهمة تخريب المدينة الجنائزية بناء على أوامر كهنة آمون بطيبة مع بداية عصر الإضمحلال الثالث هذا بالإضافة لأولى مقابر وادي الملوك استقبالا للزوار منذ العصور القديمة كما استخدمت كسكنى للأقباط خلال العصر البيزنطي.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q591894\",\"name\":\"مقبرة 4\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

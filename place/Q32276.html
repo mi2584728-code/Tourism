@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · جنوب سيناء</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">جنوب سيناء</span></p>
   <p class="place-summary">سفينة زيستل جورم (الإنجليزية: SS Thistlegorm) هي سفينة شحن بريطانيّة أغرقت عام 1941م في قاع البحر الأحمر شمال الغردقة وعلي مقربة من محمية رأس محمد ، وتعتبر من أ</p>
-  <figure class="place-photo"><img src="../assets/places/Q32276.jpg" alt="سفينة زيستل جورم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Woodym555 at English Wikipedia · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q32276.jpg" alt="سفينة زيستل جورم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Woodym555 at English Wikipedia · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q32276.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>سفينة زيستل جورم (الإنجليزية: SS Thistlegorm) هي سفينة شحن بريطانيّة أغرقت عام 1941م في قاع البحر الأحمر شمال الغردقة وعلي مقربة من محمية رأس محمد ، وتعتبر من أكبر السفن الغارقة علي يد الألمان خلال الحرب العالمية الثانية حيث كانت تحمل أسطول وقطع حربية بريطانية ،تعتبر تلك السفينة من أهم مزارات رحلات الغطس في البحر الأحمر واختير موقع حطا…</p></section>
   <p class="place-about">سفينة زيستل جورم (الإنجليزية: SS Thistlegorm) هي سفينة شحن بريطانيّة أغرقت عام 1941م في قاع البحر الأحمر شمال الغردقة وعلي مقربة من محمية رأس محمد ، وتعتبر من أكبر السفن الغارقة علي يد الألمان خلال الحرب العالمية الثانية حيث كانت تحمل أسطول وقطع حربية بريطانية ،تعتبر تلك السفينة من أهم مزارات رحلات الغطس في البحر الأحمر واختير موقع حطام السفينة ضمن أفضل عشرة مواقع غطس على مستوى العالم، من جانب إتحاد منظمات الغوص العالمية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1941</span><span class="tl-text">سفينة زيستل جورم (الإنجليزية: SS Thistlegorm) هي سفينة شحن بريطانيّة أغرقت عام 1941م في قاع البحر الأحمر شمال الغردقة وعلي مقربة من محمية…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q32276\",\"name\":\"سفينة زيستل جورم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

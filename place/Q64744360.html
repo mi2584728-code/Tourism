@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · القاهرة</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">قصر الخديوي توفيق أو فندق عين الحياة أو قصر عين الحياة هو قصر أنشأه الخديوي توفيق عام 1888 بمنطقة حلوان بمدنية القاهرة وأهداه لزوجته أمينة إلهامي، وبعد حريق قصر</p>
-  <figure class="place-photo"><img src="../assets/places/Q64744360.jpg" alt="قصر الخديوي توفيق" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamedwardany · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q64744360.jpg" alt="قصر الخديوي توفيق" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mohamedwardany · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q64744360.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قصر الخديوي توفيق أو فندق عين الحياة أو قصر عين الحياة هو قصر أنشأه الخديوي توفيق عام 1888 بمنطقة حلوان بمدنية القاهرة وأهداه لزوجته أمينة إلهامي، وبعد حريق قصر عابدين كان يعقد فيه اجتماعته حتى توفي به في عام 1892. ثم سكنت بالقصر الأميرة عين الحياة رفعت زوجة السلطان حسين كامل.</p></section>
   <p class="place-about">قصر الخديوي توفيق أو فندق عين الحياة أو قصر عين الحياة هو قصر أنشأه الخديوي توفيق عام 1888 بمنطقة حلوان بمدنية القاهرة وأهداه لزوجته أمينة إلهامي، وبعد حريق قصر عابدين كان يعقد فيه اجتماعته حتى توفي به في عام 1892. ثم سكنت بالقصر الأميرة عين الحياة رفعت زوجة السلطان حسين كامل.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1888</span><span class="tl-text">قصر الخديوي توفيق أو فندق عين الحياة أو قصر عين الحياة هو قصر أنشأه الخديوي توفيق عام 1888 بمنطقة حلوان بمدنية القاهرة وأهداه لزوجته أمين…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q64744360\",\"name\":\"قصر الخديوي توفيق\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

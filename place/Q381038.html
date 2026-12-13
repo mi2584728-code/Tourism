@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">صا الحجر قديمًا سايس (باليونانية القديمة: Σάϊς)(القبطية: ⲥⲁⲓ) إحدى قرى مركز بسيون التابع لمحافظة الغربية مصر، كانت مدينة قديمة كبيرة تقع على الفرع الكانوبي من ن</p>
-  <figure class="place-photo"><img src="../assets/places/Q381038.jpg" alt="صا الحجر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jean-François Champollion (1790–1832) · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q381038.jpg" alt="صا الحجر" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jean-François Champollion (1790–1832) · Public domain · Wikimedia Commons · <a href="../assets/places/Q381038.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>صا الحجر قديمًا سايس (باليونانية القديمة: Σάϊς)(القبطية: ⲥⲁⲓ) إحدى قرى مركز بسيون التابع لمحافظة الغربية مصر، كانت مدينة قديمة كبيرة تقع على الفرع الكانوبي من نهر النيل. كانت عاصمة مقاطعة ميت نحيت المقاطعة الخامسة في مصر السفلى، ثم شهدت فترات من الأهمية السياسية بعدما أصبحت عاصمة مصر غي عهد الأسرة الرابعة والعشرون (حوالي 732-720 قبل ال…</p></section>
   <p class="place-about">صا الحجر قديمًا سايس (باليونانية القديمة: Σάϊς)(القبطية: ⲥⲁⲓ) إحدى قرى مركز بسيون التابع لمحافظة الغربية مصر، كانت مدينة قديمة كبيرة تقع على الفرع الكانوبي من نهر النيل. كانت عاصمة مقاطعة ميت نحيت المقاطعة الخامسة في مصر السفلى، ثم شهدت فترات من الأهمية السياسية بعدما أصبحت عاصمة مصر غي عهد الأسرة الرابعة والعشرون (حوالي 732-720 قبل الميلاد) والأسرة المصرية السادسة والعشرون (664-525 قبل الميلاد).</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">732</span><span class="tl-text">كانت عاصمة مقاطعة ميت نحيت المقاطعة الخامسة في مصر السفلى، ثم شهدت فترات من الأهمية السياسية بعدما أصبحت عاصمة مصر غي عهد الأسرة الرابعة …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q381038\",\"name\":\"صا الحجر\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

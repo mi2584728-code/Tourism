@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">إسنا مدينة ومركز رئيسي بمحافظة الأقصر بمصر، تبعد 55 كم جنوب الأقصر على الضفة الغربية لنهر النيل.</p>
-  <figure class="place-photo"><img src="../assets/places/Q626031.jpg" alt="إسنا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Badics · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q626031.jpg" alt="إسنا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Badics · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q626031.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>إسنا مدينة ومركز رئيسي بمحافظة الأقصر بمصر، تبعد 55 كم جنوب الأقصر على الضفة الغربية لنهر النيل. كان لإسنا عدداً من الأسماء في القدم: أيونيت، تا-سـِنـِت، ولاتوبوليس.</p></section>
   <p class="place-about">إسنا مدينة ومركز رئيسي بمحافظة الأقصر بمصر، تبعد 55 كم جنوب الأقصر على الضفة الغربية لنهر النيل. كان لإسنا عدداً من الأسماء في القدم: أيونيت، تا-سـِنـِت، ولاتوبوليس. فاز مشروع تطوير قلب المدينة التاريخي بجائزة آغا خان للعمارة (دورة 2023–2025)، وهو مشروع نفذته وزارة السياحة والآثار ومحافظة الأقصر بالتعاون مع الوكالة الأمريكية للتنمية الدولية.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2023</span><span class="tl-text">فاز مشروع تطوير قلب المدينة التاريخي بجائزة آغا خان للعمارة (دورة 2023–2025)، وهو مشروع نفذته وزارة السياحة والآثار ومحافظة الأقصر بالتعا…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q626031\",\"name\":\"إسنا\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

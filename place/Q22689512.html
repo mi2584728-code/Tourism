@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · الجيزة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">متحف الزراعة المصرية القديمة هو أحد أهم وأبرز متاحف المتحف الزراعي المصري.</p>
-  <figure class="place-photo"><img src="../assets/places/Q22689512.jpg" alt="متحف الزراعة المصرية القديمة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr F.Nagy · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q22689512.jpg" alt="متحف الزراعة المصرية القديمة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Amr F.Nagy · Public domain · Wikimedia Commons · <a href="../assets/places/Q22689512.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف الزراعة المصرية القديمة هو أحد أهم وأبرز متاحف المتحف الزراعي المصري. افتُتِح في 26 مارس 1996، وهو الأول من نوعه على مستوى العالم، وقد خُصص لعرض تاريخ الزراعة المصرية منذ ما قبل التاريخ وحتى أوخر العصر الفرعوني، يقع المتحف على مساحة قدرها 2427 م²، ويضم أكثر من 3200 قطعة نادرة.</p></section>
   <p class="place-about">متحف الزراعة المصرية القديمة هو أحد أهم وأبرز متاحف المتحف الزراعي المصري. افتُتِح في 26 مارس 1996، وهو الأول من نوعه على مستوى العالم، وقد خُصص لعرض تاريخ الزراعة المصرية منذ ما قبل التاريخ وحتى أوخر العصر الفرعوني، يقع المتحف على مساحة قدرها 2427 م²، ويضم أكثر من 3200 قطعة نادرة. يعرض المتحف كل ما يتصل بالنشاط الزراعي قديماً، والأدوات والآلات الزراعية، و يشرح كيف اهتدى إليها المصري القديم وطورها، ويعرض مقتنيات هامة مع قطع أثرية توضح أهم الصناعات الزراعية والبيئية. كما يتعرض لنهر النيل من تماثيل ولوحات لإله النيل والأحياء المائية فيه، ويشمل العرض تماثيل للآلهة المرتبطة بالزراعة، والملوك الذين اهتموا بالري والزراعة واستصلاح الأراضي.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1996</span><span class="tl-text">افتُتِح في 26 مارس 1996، وهو الأول من نوعه على مستوى العالم، وقد خُصص لعرض تاريخ الزراعة المصرية منذ ما قبل التاريخ وحتى أوخر العصر الفرع…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q22689512\",\"name\":\"متحف الزراعة المصرية القديمة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

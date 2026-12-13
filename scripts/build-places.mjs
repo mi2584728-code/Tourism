@@ -332,8 +332,10 @@ list.forEach(function (place) {
   const photo = place.photo
     ? '<img src="../' + place.photo + '" alt="' + place.ar + '" width="520" height="340" loading="lazy">'
     : '<p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p>';
+  /* سطر الحقوق ومعاه لينك تحميل الصورة (٦٥٥) — الرخصة حرة والتحميل مسموح بشرط ذكر المصدر. */
   const credit = place.photo
-    ? '<p class="credit">الصورة: ' + (place.artist || 'غير معروف') + ' · ' + (place.license || 'رخصة غير معروفة') + ' · Wikimedia Commons</p>'
+    ? '<p class="credit">الصورة: ' + (place.artist || 'غير معروف') + ' · ' + (place.license || 'رخصة غير معروفة')
+      + ' · Wikimedia Commons · <a href="../' + place.photo + '" download>حمّل الصورة</a></p>'
     : '';
   const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + place.lat + ',' + place.lng;
   const breadcrumbs = JSON.stringify({
@@ -476,6 +478,7 @@ list.forEach(function (place) {
       : place.ar + ' — ' + place.types.join(' · ') + ' في ' + (place.gov || 'مصر'))
     .replaceAll('{{PHOTO}}', photo)
     .replaceAll('{{CREDIT}}', credit)
+    .replaceAll('{{LASTPLACE}}', JSON.stringify(JSON.stringify({ id: place.id, name: place.ar })))
     .replaceAll('{{MAP}}', mapLink)
     .replaceAll('{{ABOUT}}', about)
     .replaceAll('{{SOURCE}}', place.full

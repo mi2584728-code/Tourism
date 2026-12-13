@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الدقهلية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الدقهلية</span></p>
   <p class="place-summary">تل الربع (تاريخيا كانت تسمى منديس ، باليونانية: Μένδης ) مدينة تاريخية تقع في شرق دلتا النيل كانت عاصمة مقاطعة (لخا) وهي المقاطعة السادسة عشر في مصر السفلى حتى </p>
-  <figure class="place-photo"><img src="../assets/places/Q1427162.jpg" alt="تل الربع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1427162.jpg" alt="تل الربع" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1427162.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>تل الربع (تاريخيا كانت تسمى منديس ، باليونانية: Μένδης ) مدينة تاريخية تقع في شرق دلتا النيل كانت عاصمة مقاطعة (لخا) وهي المقاطعة السادسة عشر في مصر السفلى حتى نُقلت العاصمة في عصر مصر اليونانية الرومانية إلى مدينة ثمويس (تسمى اليوم تل التيماي). لا تبعد المدينتان عن بعضهما سوى عدة مئات من الأمتار فقط.</p></section>
   <p class="place-about">تل الربع (تاريخيا كانت تسمى منديس ، باليونانية: Μένδης ) مدينة تاريخية تقع في شرق دلتا النيل كانت عاصمة مقاطعة (لخا) وهي المقاطعة السادسة عشر في مصر السفلى حتى نُقلت العاصمة في عصر مصر اليونانية الرومانية إلى مدينة ثمويس (تسمى اليوم تل التيماي). لا تبعد المدينتان عن بعضهما سوى عدة مئات من الأمتار فقط. كانت منديس أيضًا عاصمة مصر القديمة خلال حكم الأسرة التاسعة والعشرين التي حكمت مصر قرابة العشرين عامًا وكان أول ملوكها نفريتس الذي لعب دورًا كبيرًا في مقاومة الفرس وتقع على أحد فروع نهر النيل (الذي أصبح الآن طميًا) على بعد حوالي 35 كم شرق المنصورة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1427162\",\"name\":\"تل الربع\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · المنيا</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">المنيا</span></p>
   <p class="place-summary">دير أبو فانا هو دير مصري سُمي على اسم أبو فانا - أو آفا فانا أو آفا فيني (حوالي 354-395) – وهو راهب مسيحي مصري؛ كما يُطلق على الدير، في بعض الأحيان، اسم دير «ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q11256333.jpg" alt="دير أبو فانا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q11256333.jpg" alt="دير أبو فانا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q11256333.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>دير أبو فانا هو دير مصري سُمي على اسم أبو فانا - أو آفا فانا أو آفا فيني (حوالي 354-395) – وهو راهب مسيحي مصري؛ كما يُطلق على الدير، في بعض الأحيان، اسم دير «القديس أبو فانا»، ويُعرف أيضًا باسم «دير الصليب» بسبب وجود العديد من الصلبان المزخرفة زخرفة جميلة داخل كنيسته.</p></section>
   <p class="place-about">دير أبو فانا هو دير مصري سُمي على اسم أبو فانا - أو آفا فانا أو آفا فيني (حوالي 354-395) – وهو راهب مسيحي مصري؛ كما يُطلق على الدير، في بعض الأحيان، اسم دير «القديس أبو فانا»، ويُعرف أيضًا باسم «دير الصليب» بسبب وجود العديد من الصلبان المزخرفة زخرفة جميلة داخل كنيسته.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">354</span><span class="tl-text">دير أبو فانا هو دير مصري سُمي على اسم أبو فانا - أو آفا فانا أو آفا فيني (حوالي 354-395) – وهو راهب مسيحي مصري؛ كما يُطلق على الدير، في ب…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q11256333\",\"name\":\"دير أبو فانا\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

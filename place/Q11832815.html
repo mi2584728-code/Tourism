@@ -26,7 +26,7 @@
   <p class="place-meta">تحصين · جنوب سيناء</p>
   <p class="place-tags">📍 <span class="tag">تحصين</span><span class="tag">جنوب سيناء</span></p>
   <p class="place-summary">قلعة الجندي وتعرف أيضاً باسم قلعة سدر وقلعة الباشا هي قلعة تقع في محافظة جنوب سيناء على بعد 70 كم من مدينة رأس سدر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q11832815.jpg" alt="قلعة الجندي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Benno Rothenberg · CC BY 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q11832815.jpg" alt="قلعة الجندي" width="520" height="340" loading="lazy"><p class="credit">الصورة: Benno Rothenberg · CC BY 4.0 · Wikimedia Commons · <a href="../assets/places/Q11832815.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قلعة الجندي وتعرف أيضاً باسم قلعة سدر وقلعة الباشا هي قلعة تقع في محافظة جنوب سيناء على بعد 70 كم من مدينة رأس سدر. بناها صلاح الدين الأيوبي، وتقع علي تل رأس الجندي الذي يصل ارتفاعه إلي 2150 قدماً فوق سطح البحر، ويرتفع 500 قدم فوق السهل المنبسط المتسع حوله من كل الجهات، والتل له شكل فريد، و موقع حاكم يجعلانه هيئة طبيعية ظاهرة بالعين ال…</p></section>
   <p class="place-about">قلعة الجندي وتعرف أيضاً باسم قلعة سدر وقلعة الباشا هي قلعة تقع في محافظة جنوب سيناء على بعد 70 كم من مدينة رأس سدر. بناها صلاح الدين الأيوبي، وتقع علي تل رأس الجندي الذي يصل ارتفاعه إلي 2150 قدماً فوق سطح البحر، ويرتفع 500 قدم فوق السهل المنبسط المتسع حوله من كل الجهات، والتل له شكل فريد، و موقع حاكم يجعلانه هيئة طبيعية ظاهرة بالعين المجردة من علي بعد عدة كيلومترات ومن يقف فوقه يكشف بالطبع أبعد من هذه المسافة. ويرتبط بناء هذه القلعة بوقائع تاريخية، وقد شيدت هذه القلعة لحماية مسار الحجاج إلى مكة ولمقاومة الهجمات المحتملة من الصليبيين في 1183، وكان بنائها في 1187 وهو المقابل للتاريخ الهجري المنقوش حتي الآن علي باب القلعة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">500</span><span class="tl-text">بناها صلاح الدين الأيوبي، وتقع علي تل رأس الجندي الذي يصل ارتفاعه إلي 2150 قدماً فوق سطح البحر، ويرتفع 500 قدم فوق السهل المنبسط المتسع ح…</span></li><li><span class="tl-year">1183</span><span class="tl-text">ويرتبط بناء هذه القلعة بوقائع تاريخية، وقد شيدت هذه القلعة لحماية مسار الحجاج إلى مكة ولمقاومة الهجمات المحتملة من الصليبيين في 1183، وكا…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q11832815\",\"name\":\"قلعة الجندي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

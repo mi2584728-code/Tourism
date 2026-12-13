@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · الإسكندرية</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">جامع القائد إبراهيم، من أشهر المساجد التي بنيت بالإسكندرية في منطقة محطة الرمل، في مصر ويشتهر الجامع بمئذنته الطويلة الرشيقة وأيضا جذبه للمصلين من جميع أحياء ال</p>
-  <figure class="place-photo"><img src="../assets/places/Q10997672.jpg" alt="مسجد القائد إبراهيم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Kareem mamduh Ismail · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q10997672.jpg" alt="مسجد القائد إبراهيم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Kareem mamduh Ismail · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q10997672.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع القائد إبراهيم، من أشهر المساجد التي بنيت بالإسكندرية في منطقة محطة الرمل، في مصر ويشتهر الجامع بمئذنته الطويلة الرشيقة وأيضا جذبه للمصلين من جميع أحياء الإسكندرية خصوصا في شهر رمضان. يعود تاريخ بنائه إلى عام 1948 حيث قام بتصميمه المهندس المعماري الإيطالي المقيم في مصر ماريو روسي.</p></section>
   <p class="place-about">جامع القائد إبراهيم، من أشهر المساجد التي بنيت بالإسكندرية في منطقة محطة الرمل، في مصر ويشتهر الجامع بمئذنته الطويلة الرشيقة وأيضا جذبه للمصلين من جميع أحياء الإسكندرية خصوصا في شهر رمضان. يعود تاريخ بنائه إلى عام 1948 حيث قام بتصميمه المهندس المعماري الإيطالي المقيم في مصر ماريو روسي.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1948</span><span class="tl-text">يعود تاريخ بنائه إلى عام 1948 حيث قام بتصميمه المهندس المعماري الإيطالي المقيم في مصر ماريو روسي.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q10997672\",\"name\":\"مسجد القائد إبراهيم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

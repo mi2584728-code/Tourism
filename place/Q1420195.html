@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة سيتي الأول أو مقبرة رقم KV17 في تصنيف مقابر وادي الملوك، هي واحدة من أشهر وأجمل المقابر الملكية المصرية القديمة.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1420195.jpg" alt="مقبرة 17" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jean-Pierre Dalbéra · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1420195.jpg" alt="مقبرة 17" width="520" height="340" loading="lazy"><p class="credit">الصورة: Jean-Pierre Dalbéra · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q1420195.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة سيتي الأول أو مقبرة رقم KV17 في تصنيف مقابر وادي الملوك، هي واحدة من أشهر وأجمل المقابر الملكية المصرية القديمة. تقع في الوادي الشرقي لوادي الملوك بالأقصر، وتُعرف أيضًا بعدة أسماء مثل «مقبرة بلزوني» نسبة إلى مكتشفها المستكشف الإيطالي جيوفاني بلزوني، وكذلك «مقبرة أبيس» و«مقبرة بساميس ابن نخاو» في بعض المصادر القديمة.</p></section>
   <p class="place-about">مقبرة سيتي الأول أو مقبرة رقم KV17 في تصنيف مقابر وادي الملوك، هي واحدة من أشهر وأجمل المقابر الملكية المصرية القديمة. تقع في الوادي الشرقي لوادي الملوك بالأقصر، وتُعرف أيضًا بعدة أسماء مثل «مقبرة بلزوني» نسبة إلى مكتشفها المستكشف الإيطالي جيوفاني بلزوني، وكذلك «مقبرة أبيس» و«مقبرة بساميس ابن نخاو» في بعض المصادر القديمة. وتمثّل المقبرة المثوى الأخير للملك سيتي الأول، ثاني ملوك الأسرة التاسعة عشرة من الدولة الحديثة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1420195\",\"name\":\"مقبرة 17\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

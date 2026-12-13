@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة 3 وتعرف عالميا باسم KV3، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وهي مقبرة لأحد أبناء فرعون مصر رمسيس الثالث (والذي لم تحدد هويته بشكل قاطع حتى الآن) في</p>
-  <figure class="place-photo"><img src="../assets/places/Q589651.jpg" alt="مقبرة 3" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q589651.jpg" alt="مقبرة 3" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · Public domain · Wikimedia Commons · <a href="../assets/places/Q589651.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة 3 وتعرف عالميا باسم KV3، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وهي مقبرة لأحد أبناء فرعون مصر رمسيس الثالث (والذي لم تحدد هويته بشكل قاطع حتى الآن) في أوائل عهد الأسرة العشرين، وهي تم اتباع تصميم «المحور المستقيم» في تشييد المقبرة وهو التصميم النمطي المتبع في تشييد مقابر الأسرة العشرين، وقد عثر على شقفة بداخل المقبرة (محفوظة …</p></section>
   <p class="place-about">مقبرة 3 وتعرف عالميا باسم KV3، وتقع في الوادي الشرقي بوادي الملوك ببمصر، وهي مقبرة لأحد أبناء فرعون مصر رمسيس الثالث (والذي لم تحدد هويته بشكل قاطع حتى الآن) في أوائل عهد الأسرة العشرين، وهي تم اتباع تصميم «المحور المستقيم» في تشييد المقبرة وهو التصميم النمطي المتبع في تشييد مقابر الأسرة العشرين، وقد عثر على شقفة بداخل المقبرة (محفوظة الآن بالمتحف المصري ببرلين تحت رقم P.10663) ترجع للسنة الثامنة والعشرين من حكم رمسيس الثالث محفورا عليها بالهيراطيقية ويدل عدم استكمال بناء حجرتين داخل المقبرة بالإضافة إلى الدلائل الآثرية القليلة التي تم العثور عليها داخل المقبرة على أنها لم تستخدم على الإطلاق على الأقل من قبل هذا الأمير الذي خصصت من أجله والذي يرجح أن يكون رمسيس الرابع والذي قام بتشييد مقبرته الخاصة (مقبرة 2) بعد اعتلائه عرش مصر. جدير بالذكر أن هذه المقبرة تعد واحدة من مقابر الأمراء القليلة المزينة بالنقوش الجدارية بوادي الملوك.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q589651\",\"name\":\"مقبرة 3\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

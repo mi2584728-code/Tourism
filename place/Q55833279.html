@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">المعبد الجنائزي لمنتوحتب الثالث هو معبد مصري قديم غير مكتمل يقع في الدير البحري، في مدينة طيبة الجنائزية بالقرب من مدينة الأقصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q55833279.jpg" alt="المعبد الجنائزي لمنتوحتب الثالث" width="520" height="340" loading="lazy"><p class="credit">الصورة: Herbert Eustis Winlock · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q55833279.jpg" alt="المعبد الجنائزي لمنتوحتب الثالث" width="520" height="340" loading="lazy"><p class="credit">الصورة: Herbert Eustis Winlock · Public domain · Wikimedia Commons · <a href="../assets/places/Q55833279.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المعبد الجنائزي لمنتوحتب الثالث هو معبد مصري قديم غير مكتمل يقع في الدير البحري، في مدينة طيبة الجنائزية بالقرب من مدينة الأقصر. ولو اكتمل بناء المعبد، فمن المرجح أن يكون شبيهًا بالمعبد الجنائزي الشهير لـمنتوحتب الثاني الواقع بالقرب منه.</p></section>
   <p class="place-about">المعبد الجنائزي لمنتوحتب الثالث هو معبد مصري قديم غير مكتمل يقع في الدير البحري، في مدينة طيبة الجنائزية بالقرب من مدينة الأقصر. ولو اكتمل بناء المعبد، فمن المرجح أن يكون شبيهًا بالمعبد الجنائزي الشهير لـمنتوحتب الثاني الواقع بالقرب منه. والجزء الوحيد من المعبد الذي اكتمل إلى حدٍّ ما هو مقبرة الملك، التي يُرجَّح أنها موضع دفن فرعون منتوحتب الثالث (القرن العشرون قبل الميلاد)، وقد نُحتت في الجبل الطيبي. وعند اكتشافها، صُنِّفت المقبرة تحت الأرض بوصفها مقبرة خاصة، وحملت الرقم TT281 وفق نظام ترقيم المقابر الطيبية في وادي النبلاء.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">281</span><span class="tl-text">وعند اكتشافها، صُنِّفت المقبرة تحت الأرض بوصفها مقبرة خاصة، وحملت الرقم TT281 وفق نظام ترقيم المقابر الطيبية في وادي النبلاء.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q55833279\",\"name\":\"المعبد الجنائزي لمنتوحتب الثالث\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

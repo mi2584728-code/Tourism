@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة خنوم إم حب (تُعرف أثريًا بـ TT26) هي مقبرة المسؤول المصري القديم خنوم إم حب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبا</p>
-  <figure class="place-photo"><img src="../assets/places/Q3512414.jpg" alt="مقبرة خنوم إم حب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3512414.jpg" alt="مقبرة خنوم إم حب" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chabe01 · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q3512414.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة خنوم إم حب (تُعرف أثريًا بـ TT26) هي مقبرة المسؤول المصري القديم خنوم إم حب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. شغل خنوم إم حب منصب المشرف على خزانة معبد الرامسيوم، ضمن أملاك الإله آمون، في عهد الملك رمسيس الثاني.</p></section>
   <p class="place-about">مقبرة خنوم إم حب (تُعرف أثريًا بـ TT26) هي مقبرة المسؤول المصري القديم خنوم إم حب، وتقع في العساسيف، ضمن مدينة طيبة الجنائزية، على الضفة الغربية لنهر النيل، قبالة مدينة الأقصر. شغل خنوم إم حب منصب المشرف على خزانة معبد الرامسيوم، ضمن أملاك الإله آمون، في عهد الملك رمسيس الثاني. وتظهر زوجته مرييسي (أو مري-إيزيس) في مشاهد قاعة المقبرة وغرفتها الداخلية.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3512414\",\"name\":\"مقبرة خنوم إم حب\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

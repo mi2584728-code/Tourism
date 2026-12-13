@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">معبد إدفو أو معبد حورس، هو ثاني معابد مصر القديمة حجماً، بعد معبد الكرنك، يقع بمدينة إدفو في صعيد مصر على الضفة الغربية لنهر النيل والتي عُرفّت خلال الفترة الهل</p>
-  <figure class="place-photo"><img src="../assets/places/Q613037.jpg" alt="معبد إدفو" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ad Meskens · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q613037.jpg" alt="معبد إدفو" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ad Meskens · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q613037.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>معبد إدفو أو معبد حورس، هو ثاني معابد مصر القديمة حجماً، بعد معبد الكرنك، يقع بمدينة إدفو في صعيد مصر على الضفة الغربية لنهر النيل والتي عُرفّت خلال الفترة الهلينستية في اليونانية العامية باسم (Ἀπόλλωνος πόλις) وفي اللاتينية (Apollonopolis Magna)، يمثل المعبد إحدى آخر محاولات البطالمة لبناء معابد على نسق أسلافهم هيئة وفخامة. استغرق بنا…</p></section>
   <p class="place-about">معبد إدفو أو معبد حورس، هو ثاني معابد مصر القديمة حجماً، بعد معبد الكرنك، يقع بمدينة إدفو في صعيد مصر على الضفة الغربية لنهر النيل والتي عُرفّت خلال الفترة الهلينستية في اليونانية العامية باسم (Ἀπόλλωνος πόλις) وفي اللاتينية (Apollonopolis Magna)، يمثل المعبد إحدى آخر محاولات البطالمة لبناء معابد على نسق أسلافهم هيئة وفخامة. استغرق بناء معبد حورس نحو 180 سنة. كُرس المعبد للإله الرئيسي حورس، الذي حُددّ بوصفه أبولو بموجب التفسير الإغريقي. وهو أحد أفضل المزارات المحفوظة في مصر. شُيدّ المعبد إبان حكم المملكة البطلمية بين 237 و57 ق. م. وتقدم النقوش على جدرانه معلومات مهمة عن اللغة والأساطير والدين خلال الفترة الهلنستية في مصر. وخاصة، أن نصوص بناء المعبد المنقوشة «تقدم تفاصيل [على حد سواء] عن بنائه وكذلك حفظ معلومات حول التفسير الأسطوري له ولكل المعابد الأخرى كجزيرة الخلق». توجد أيضاً «مشاهد ونقوش مهمة من الدراما المقدسة التي تروي الصراع القديم بين حورس وسيث.» فُسرّت خلال مشروع إدفو الألماني. خيث تذكر الرموز والحروف المحفورة الطقوس التي اتُبعت قديماً أن مبنى المعبد شُيد حيث دارت معركة عظيمة بين «حورس» و«ست».</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">237</span><span class="tl-text">شُيدّ المعبد إبان حكم المملكة البطلمية بين 237 و57 ق.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q613037\",\"name\":\"معبد إدفو\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

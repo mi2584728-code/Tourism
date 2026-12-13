@@ -26,7 +26,7 @@
   <p class="place-meta">قصر · القاهرة</p>
   <p class="place-tags">📍 <span class="tag">قصر</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">قصر عابدين، هو أحد أشهر قصور مصر التاريخية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q307747.jpg" alt="قصر عابدين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Gérard Ducher (user:Néfermaât) · CC BY-SA 2.5 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q307747.jpg" alt="قصر عابدين" width="520" height="340" loading="lazy"><p class="credit">الصورة: Gérard Ducher (user:Néfermaât) · CC BY-SA 2.5 · Wikimedia Commons · <a href="../assets/places/Q307747.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قصر عابدين، هو أحد أشهر قصور مصر التاريخية. شهد الكثير من الأحداث منذ العهد الملكي وحتى نشأة القاهرة الحديثة.</p></section>
   <p class="place-about">قصر عابدين، هو أحد أشهر قصور مصر التاريخية. شهد الكثير من الأحداث منذ العهد الملكي وحتى نشأة القاهرة الحديثة. يُعد قصر عابدين تحفة تاريخية نادرة بالشكل الذي حوّله إلى متحف يعكس الفخامة التي شُيّد بها القصر والأحداث الهامة التي شهدها منذ العصر الملكي وحتى قيام ثورة يوليو 1952. ويحرص الكثير من المهتمين بالمتاحف على زيارته؛ حيث يُعد من أهم وأشهر القصور التي شيّدت خلال حكم أسرة محمد علي باشا لمصر؛ حيث كان مقراً للحكم من العام 1872 حتى العام 1952. شهد القصر أحداثاً لها دوراً كبيراً في تاريخ مصر الحديث والمعاصر، كما أنه يُعد البداية الأولى لظهور القاهرة الحديثة ففي نفس الوقت الذي كان يجرى فيه بناء القصر أمر الخديوي إسماعيل بتخطيط القاهرة على النمط الأوروبي من ميادين فسيحة وشوارع واسعة وقصور ومباني وجسور على النيل وحدائق غنية بالأشجار وأنواع النخيل والنباتات النادرة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1872</span><span class="tl-text">ويحرص الكثير من المهتمين بالمتاحف على زيارته؛ حيث يُعد من أهم وأشهر القصور التي شيّدت خلال حكم أسرة محمد علي باشا لمصر؛ حيث كان مقراً للح…</span></li><li><span class="tl-year">1952</span><span class="tl-text">يُعد قصر عابدين تحفة تاريخية نادرة بالشكل الذي حوّله إلى متحف يعكس الفخامة التي شُيّد بها القصر والأحداث الهامة التي شهدها منذ العصر المل…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q307747\",\"name\":\"قصر عابدين\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">يُعد الوادي الملكي (المعروف محلياً باسم «وادي أبو حشيش البحري») مدينة جنائزية في تل العمارنة، مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q3531185.jpg" alt="الوادي الملكي ومقابره" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q3531185.jpg" alt="الوادي الملكي ومقابره" width="520" height="340" loading="lazy"><p class="credit">الصورة: Hotepibre · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q3531185.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>يُعد الوادي الملكي (المعروف محلياً باسم «وادي أبو حشيش البحري») مدينة جنائزية في تل العمارنة، مصر. وهو مكان دفن العائلة المالكة لمصر القديمة في العمارنة، والتي حكمت خلال الأسرة الثامنة عشرة.</p></section>
   <p class="place-about">يُعد الوادي الملكي (المعروف محلياً باسم «وادي أبو حشيش البحري») مدينة جنائزية في تل العمارنة، مصر. وهو مكان دفن العائلة المالكة لمصر القديمة في العمارنة، والتي حكمت خلال الأسرة الثامنة عشرة. وتعتبر هذه المقبرة نظيراً محلياً لوادي الملوك. بُذلت جهود كبيرة لتسهيل الوصول إلى المقبرة الملكية لإخناتون، ولحماية المقابر من التلف الناتج عن السيول المفاجئة. بات بالإمكان الآن التنقل على طول الوادي عبر طريق ممهد، والمقبرة محمية بغطاء وقنوات لصرف المياه بعيداً عن مدخلها. تتيح زاوية المدخل والمنحدر وصول ضوء الشمس (آتون) طوال الطريق إلى غرفة الدفن، إلا أن المقبرة غير مكتملة، ولو كانت مكتملة آنذاك لما تمكن ضوء الشمس من الوصول إلى الغرفة. توجد في الوادي نفسه خمس مقابر، وهي المقبرة الملكية لأخناتون، وثلاث مقابر غير مكتملة في وادي جانبي، وما يبدو أنه مخبأ، بالقرب من المقبرة الملكية.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3531185\",\"name\":\"الوادي الملكي ومقابره\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

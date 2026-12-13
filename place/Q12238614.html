@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · مطروح</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">مطروح</span></p>
   <p class="place-summary">متحف العلمين العسكري هو متحف يخلد معارك العلمين الفاصلة التي نشبت خلال الحرب العالمية الثانية على أرض العلمين المصرية وحولها، ويضم مجموعة من الأسلحة والمدرعات و</p>
-  <figure class="place-photo"><img src="../assets/places/Q12238614.jpg" alt="متحف العلمين العسكري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12238614.jpg" alt="متحف العلمين العسكري" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q12238614.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف العلمين العسكري هو متحف يخلد معارك العلمين الفاصلة التي نشبت خلال الحرب العالمية الثانية على أرض العلمين المصرية وحولها، ويضم مجموعة من الأسلحة والمدرعات والمجسمات التي تعبر عن معارك العلمين والقوات التي اشتركت فيها، كما تضم خرائط عن سير المعارك.</p></section>
   <p class="place-about">متحف العلمين العسكري هو متحف يخلد معارك العلمين الفاصلة التي نشبت خلال الحرب العالمية الثانية على أرض العلمين المصرية وحولها، ويضم مجموعة من الأسلحة والمدرعات والمجسمات التي تعبر عن معارك العلمين والقوات التي اشتركت فيها، كما تضم خرائط عن سير المعارك.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12238614\",\"name\":\"متحف العلمين العسكري\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

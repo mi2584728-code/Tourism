@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · البحر الأحمر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">البحر الأحمر</span></p>
   <p class="place-summary">قرية برنيس هي إحدى القرى التابعة لمدينة مرسى علم في محافظة البحر الأحمر في جمهورية مصر العربية.</p>
-  <figure class="place-photo"><img src="../assets/places/Q819050.jpg" alt="برنيس" width="520" height="340" loading="lazy"><p class="credit">الصورة: US Government, damit frei verfuegbar · Public domain · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q819050.jpg" alt="برنيس" width="520" height="340" loading="lazy"><p class="credit">الصورة: US Government, damit frei verfuegbar · Public domain · Wikimedia Commons · <a href="../assets/places/Q819050.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>قرية برنيس هي إحدى القرى التابعة لمدينة مرسى علم في محافظة البحر الأحمر في جمهورية مصر العربية. حسب إحصاءات سنة 2018، بلغ إجمالي السكان في برنيس 869 نسمة، منهم 454 رجل و 415 امرأة.</p></section>
   <p class="place-about">قرية برنيس هي إحدى القرى التابعة لمدينة مرسى علم في محافظة البحر الأحمر في جمهورية مصر العربية. حسب إحصاءات سنة 2018، بلغ إجمالي السكان في برنيس 869 نسمة، منهم 454 رجل و 415 امرأة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">2018</span><span class="tl-text">حسب إحصاءات سنة 2018، بلغ إجمالي السكان في برنيس 869 نسمة، منهم 454 رجل و 415 امرأة.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q819050\",\"name\":\"برنيس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

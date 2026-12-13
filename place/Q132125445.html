@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · أسوان</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">أسوان</span></p>
   <p class="place-summary">مقبرة سارنبوت الثاني، يعد سارنبوت الثاني حاكم إقليم إلفنتين من عصر الدولة الوسطى في عهد الملك أمنمحات الثاني (نوب كاو رع) بمعنى ذهبية قرائن رع حيث وجد إسمه على </p>
-  <figure class="place-photo"><img src="../assets/places/Q132125445.jpg" alt="مقبرة سارنبوت الثاني" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q132125445.jpg" alt="مقبرة سارنبوت الثاني" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons · <a href="../assets/places/Q132125445.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة سارنبوت الثاني، يعد سارنبوت الثاني حاكم إقليم إلفنتين من عصر الدولة الوسطى في عهد الملك أمنمحات الثاني (نوب كاو رع) بمعنى ذهبية قرائن رع حيث وجد إسمه على جدران المقبرة.</p></section>
   <p class="place-about">مقبرة سارنبوت الثاني، يعد سارنبوت الثاني حاكم إقليم إلفنتين من عصر الدولة الوسطى في عهد الملك أمنمحات الثاني (نوب كاو رع) بمعنى ذهبية قرائن رع حيث وجد إسمه على جدران المقبرة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q132125445\",\"name\":\"مقبرة سارنبوت الثاني\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

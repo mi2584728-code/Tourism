@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · المنوفية</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">المنوفية</span></p>
   <p class="place-summary">جامع سيدى شبل الأسود بمدينة الشهداء بمحافظة المنوفية مصر، بنى المسجد على ضريح يُزعم أنه لمحمد بن الفضل بن العباس بن عبد المطلب رغم أن كتب الأنساب والتاريخ أجمعت</p>
-  <figure class="place-photo"><img src="../assets/places/Q12204338.jpg" alt="مسجد سيدي شبل الأسود" width="520" height="340" loading="lazy"><p class="credit">الصورة: احمد سامي · CC BY 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12204338.jpg" alt="مسجد سيدي شبل الأسود" width="520" height="340" loading="lazy"><p class="credit">الصورة: احمد سامي · CC BY 3.0 · Wikimedia Commons · <a href="../assets/places/Q12204338.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>جامع سيدى شبل الأسود بمدينة الشهداء بمحافظة المنوفية مصر، بنى المسجد على ضريح يُزعم أنه لمحمد بن الفضل بن العباس بن عبد المطلب رغم أن كتب الأنساب والتاريخ أجمعت على عدم وجود أي ابن ذَكَر للفضل بن العباس الذي لم يولد له إلا أم كلثوم بنت الفضل بن العباس. قال ابن حجر العسقلاني متحدثا عن الفضل بن العباس: «لم يترك ولدًا إِلّا أم كلثوم، تزوَ…</p></section>
   <p class="place-about">جامع سيدى شبل الأسود بمدينة الشهداء بمحافظة المنوفية مصر، بنى المسجد على ضريح يُزعم أنه لمحمد بن الفضل بن العباس بن عبد المطلب رغم أن كتب الأنساب والتاريخ أجمعت على عدم وجود أي ابن ذَكَر للفضل بن العباس الذي لم يولد له إلا أم كلثوم بنت الفضل بن العباس. قال ابن حجر العسقلاني متحدثا عن الفضل بن العباس: «لم يترك ولدًا إِلّا أم كلثوم، تزوَّجها الحسن بن علي رضي الله عنهما، ثم فارقها، فتزوَّجها أبو موسى الأشعريّ.» وقال الحافظ ابن عمر بن عبد البر: «ولد الفضل بن العبّاس أمّ كلثوم ولم يلد غيرها»</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12204338\",\"name\":\"مسجد سيدي شبل الأسود\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

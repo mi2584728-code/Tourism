@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الشرقية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الشرقية</span></p>
   <p class="place-summary">أواريس ( ؛ المصرية: حت وعرت، يتم نسخها أحيانًا حوت وعرت في الأعمال لجمهور مشهور؛ الإغريقية: Αὔαρις، رومنة: Auaris؛ اليونانية: Άβαρις، رومنة: Avaris) كانت عاصمة </p>
-  <figure class="place-photo"><img src="../assets/places/Q309282.jpg" alt="أواريس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Didia · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q309282.jpg" alt="أواريس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Didia · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q309282.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أواريس ( ؛ المصرية: حت وعرت، يتم نسخها أحيانًا حوت وعرت في الأعمال لجمهور مشهور؛ الإغريقية: Αὔαρις، رومنة: Auaris؛ اليونانية: Άβαρις، رومنة: Avaris) كانت عاصمة مصر تحت حكم الهكسوس. كانت تقع في تل الضبعة الحديثة في المنطقة الشمالية الشرقية من دلتا النيل، عند مفترق المقاطعات الثامنة والرابعة عشر والتاسعة عشرة والعشرون.</p></section>
   <p class="place-about">أواريس ( ؛ المصرية: حت وعرت، يتم نسخها أحيانًا حوت وعرت في الأعمال لجمهور مشهور؛ الإغريقية: Αὔαρις، رومنة: Auaris؛ اليونانية: Άβαρις، رومنة: Avaris) كانت عاصمة مصر تحت حكم الهكسوس. كانت تقع في تل الضبعة الحديثة في المنطقة الشمالية الشرقية من دلتا النيل، عند مفترق المقاطعات الثامنة والرابعة عشر والتاسعة عشرة والعشرون. مع هجرة المجرى الرئيسي لنهر النيل شرقا، جعلها موقعها في محور دلتا مصر من العاصمة الإدارية الرئيسية للهكسوس والتجار الآخرين. تم احتلالها من حوالي 1783 إلى 1550 قبل الميلاد، أو من الأسرة الثالثة عشر خلال الفترة الانتقالية الثانية لمصر حتى استولى عليها أحمس الأول، أول ملك من الأسرة الثامنة عشر. ربما تم نطق الاسم باللغة المصرية في الألفية الثانية قبل الميلاد حت وعرت «بيت المنطقة» ويشير إلى عاصمة التقسيم الإداري للأرض (wʕr.t). اليوم، اسم حوارة باقٍ، مشيرًا إلى الموقع عند مدخل الفيوم. بدلاً من ذلك، أشار إكليمندس الإسكندري إلى اسم هذه المدينة باسم «أثيريا».</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1783</span><span class="tl-text">تم احتلالها من حوالي 1783 إلى 1550 قبل الميلاد، أو من الأسرة الثالثة عشر خلال الفترة الانتقالية الثانية لمصر حتى استولى عليها أحمس الأول،…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q309282\",\"name\":\"أواريس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

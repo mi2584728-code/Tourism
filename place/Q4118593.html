@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · مصر</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span></p>
   <p class="place-summary">متحف الطفل هو متحف أنشئ عام 1985 في حي مصر الجديدة بالقاهرة على مساحة 1200 متر مربع كجزء من مشروع مشترك مع المتحف البريطاني.</p>
-  <figure class="place-photo"><img src="../assets/places/Q4118593.jpg" alt="متحف الطفل بالقاهرة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mallarch · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q4118593.jpg" alt="متحف الطفل بالقاهرة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Mallarch · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q4118593.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف الطفل هو متحف أنشئ عام 1985 في حي مصر الجديدة بالقاهرة على مساحة 1200 متر مربع كجزء من مشروع مشترك مع المتحف البريطاني. وقد شارك في إعداد المتحف خبراء من جميع أنحاء مصر والعالم في جميع المجالات لمساعدة الأطفال.</p></section>
   <p class="place-about">متحف الطفل هو متحف أنشئ عام 1985 في حي مصر الجديدة بالقاهرة على مساحة 1200 متر مربع كجزء من مشروع مشترك مع المتحف البريطاني. وقد شارك في إعداد المتحف خبراء من جميع أنحاء مصر والعالم في جميع المجالات لمساعدة الأطفال. المتحف الذي تم افتتاحه في يونيو 1996 يحوي في طابقه الثاني تمثالا بالحجم الطبيعي للسيدة سوزان مبارك - صاحبة الفكرة -. وهو إهداء من المتحف البريطاني تكريما لها على أعمالها من أجل الأطفال. والمتحف عبارة عن مركز تعليمي وترويحي يقدم المعلومات والخدمات التي تكمل التعليم المدرسي ويهدف المتحف إلي تعريف الأطفال المصريين بالظواهر التاريخية الطبيعية وعلاقتها بالبيئة الطبيعية الثقافية المصرية، ويهدف المتحف أيضا إلي رفع مستوي الفهم وحب الطبيعة والاهتمام بحمايتها والحفاظ عليها لدي زواره.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1985</span><span class="tl-text">متحف الطفل هو متحف أنشئ عام 1985 في حي مصر الجديدة بالقاهرة على مساحة 1200 متر مربع كجزء من مشروع مشترك مع المتحف البريطاني.</span></li><li><span class="tl-year">1996</span><span class="tl-text">المتحف الذي تم افتتاحه في يونيو 1996 يحوي في طابقه الثاني تمثالا بالحجم الطبيعي للسيدة سوزان مبارك - صاحبة الفكرة -.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q4118593\",\"name\":\"متحف الطفل بالقاهرة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

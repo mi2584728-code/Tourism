@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الإسكندرية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الإسكندرية</span></p>
   <p class="place-summary">كوم الدكة هي إحدى مناطق الإسكندرية التاريخية وتتبع حاليا حي وسط الإسكندرية، تعلو تلا يرتفع عن منسوب البحر نحو ثمانية إلى عشرة أمتار، في منطقة متوسطة بين المناطق</p>
-  <figure class="place-photo"><img src="../assets/places/Q12236559.jpg" alt="كوم الدكة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Institute for the Study of the Ancient World · CC BY 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q12236559.jpg" alt="كوم الدكة" width="520" height="340" loading="lazy"><p class="credit">الصورة: Institute for the Study of the Ancient World · CC BY 2.0 · Wikimedia Commons · <a href="../assets/places/Q12236559.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>كوم الدكة هي إحدى مناطق الإسكندرية التاريخية وتتبع حاليا حي وسط الإسكندرية، تعلو تلا يرتفع عن منسوب البحر نحو ثمانية إلى عشرة أمتار، في منطقة متوسطة بين المناطق السياحية الاثرية والمحاور التجارية لوسط المدينة، وهو تل صناعي تكون من ردم المباني التي تهدمت وتراكمت فوق بعضها ويعتبر هذا الحي العتيق بؤرة المنطقة الأثرية في الإسكندرية ولا يزا…</p></section>
   <p class="place-about">كوم الدكة هي إحدى مناطق الإسكندرية التاريخية وتتبع حاليا حي وسط الإسكندرية، تعلو تلا يرتفع عن منسوب البحر نحو ثمانية إلى عشرة أمتار، في منطقة متوسطة بين المناطق السياحية الاثرية والمحاور التجارية لوسط المدينة، وهو تل صناعي تكون من ردم المباني التي تهدمت وتراكمت فوق بعضها ويعتبر هذا الحي العتيق بؤرة المنطقة الأثرية في الإسكندرية ولا يزال إلي اليوم مليئا بالحفريات والآثار وربما يكون من بينها قبر الاسكندر الأكبر نفسه كما استعملت المنطقة كمقبرة في العصر اليوناني والروماني وعصر المماليك.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q12236559\",\"name\":\"كوم الدكة\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

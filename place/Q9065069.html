@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة تيتي، المعروفة أيضًا باسم كيو في 52، هي مرقد في وادي الملكات، ضمن مدينة طيبة الجنائزية، على الضفة الغربية من نهر النيل مقابل الأقصر في مصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q9065069.jpg" alt="مقبرة تيتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q9065069.jpg" alt="مقبرة تيتي" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons · <a href="../assets/places/Q9065069.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة تيتي، المعروفة أيضًا باسم كيو في 52، هي مرقد في وادي الملكات، ضمن مدينة طيبة الجنائزية، على الضفة الغربية من نهر النيل مقابل الأقصر في مصر. وقد نُحِتَت للملكة تيتي، زوجة رمسيس الثالث، ووالدة رمسيس الرابع وفقًا للتعريف الأكثر قبولًا على نطاق واسع.</p></section>
   <p class="place-about">مقبرة تيتي، المعروفة أيضًا باسم كيو في 52، هي مرقد في وادي الملكات، ضمن مدينة طيبة الجنائزية، على الضفة الغربية من نهر النيل مقابل الأقصر في مصر. وقد نُحِتَت للملكة تيتي، زوجة رمسيس الثالث، ووالدة رمسيس الرابع وفقًا للتعريف الأكثر قبولًا على نطاق واسع. تسجّل النقوش الموجودة في المقبرة ألقاب تيتي الملكية؛ وتتبع الزخارف المرسومة والمنحوتة البارزة الملكة المتوفاة في رحلتها عبر الدوات، عالم المصريين القدماء السفلي، وتُظهر حماية أوزيريس والبعث من جديد عبر الدورة الشمسية. ويشتمل مخطط المقبرة على مدخل منحدر، وممر، وحجرة دفن، وحجرتين جانبيتين، وحجرة خلفية. وأُعيد استخدام المقبرة خلال الفترة المصرية الانتقالية الثالثة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q9065069\",\"name\":\"مقبرة تيتي\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

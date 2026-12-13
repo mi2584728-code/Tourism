@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">المتحف القومي للحضارة المصرية هو متحف يقع في مدينة الفسطاط بالقاهرة علي مساحة 33.5 فدان.</p>
-  <figure class="place-photo"><img src="../assets/places/Q29017001.jpg" alt="المتحف القومي للحضارة المصرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q29017001.jpg" alt="المتحف القومي للحضارة المصرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q29017001.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>المتحف القومي للحضارة المصرية هو متحف يقع في مدينة الفسطاط بالقاهرة علي مساحة 33.5 فدان. ويستوعب المتحف خمسين ألف قطعة أثرية تحكي مراحل تطور الحضارة المصرية بالإضافة إلى عرض لإنجازات الإنسان المصري في مجالات الحياة المختلفة منذ فجر التاريخ حتى وقتنا الحاضر، كما يحتوى على نماذج وصور فوتوغرافية ومخطوطات ولوحات زيتية وتحف فنية وآثار من ال…</p></section>
   <p class="place-about">المتحف القومي للحضارة المصرية هو متحف يقع في مدينة الفسطاط بالقاهرة علي مساحة 33.5 فدان. ويستوعب المتحف خمسين ألف قطعة أثرية تحكي مراحل تطور الحضارة المصرية بالإضافة إلى عرض لإنجازات الإنسان المصري في مجالات الحياة المختلفة منذ فجر التاريخ حتى وقتنا الحاضر، كما يحتوى على نماذج وصور فوتوغرافية ومخطوطات ولوحات زيتية وتحف فنية وآثار من العصر الحجري والفرعوني واليوناني الروماني والقبطي والعربي وحضارة السودان والعصر الحديث. ويطل موقع المتحف على بحيره طبيعية وهي بحيرة عين الصيرة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q29017001\",\"name\":\"المتحف القومي للحضارة المصرية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

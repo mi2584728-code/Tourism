@@ -26,7 +26,7 @@
   <p class="place-meta">ديني · القاهرة</p>
   <p class="place-tags">🕌 <span class="tag">ديني</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">مسجد سليمان باشا الخادم ويعرف باسم جامع سارية الجبل، تم انشاءه عام 1528م.</p>
-  <figure class="place-photo"><img src="../assets/places/Q11936598.jpg" alt="مسجد سليمان باشا الخادم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Baldiri · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q11936598.jpg" alt="مسجد سليمان باشا الخادم" width="520" height="340" loading="lazy"><p class="credit">الصورة: Baldiri · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q11936598.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مسجد سليمان باشا الخادم ويعرف باسم جامع سارية الجبل، تم انشاءه عام 1528م. ويقع داخل قلعة صلاح الدين الأيوبي أو قلعة الجبل، في أعلى جبل المقطم.</p></section>
   <p class="place-about">مسجد سليمان باشا الخادم ويعرف باسم جامع سارية الجبل، تم انشاءه عام 1528م. ويقع داخل قلعة صلاح الدين الأيوبي أو قلعة الجبل، في أعلى جبل المقطم. أنشأه سليمان باشا الخادم أحد الولاة العثمانيين على مصر 1528 / 1529م. وتكمن أهمية هذا المسجد في أنه يعتبر أول المساجد التي أنشئت بمصر على الطراز العثماني.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1528</span><span class="tl-text">مسجد سليمان باشا الخادم ويعرف باسم جامع سارية الجبل، تم انشاءه عام 1528م.</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q11936598\",\"name\":\"مسجد سليمان باشا الخادم\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

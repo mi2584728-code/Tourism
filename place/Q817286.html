@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · المنيا</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">المنيا</span></p>
   <p class="place-summary">بني حسن هي منطقة أثرية فيها جبانة مصرية قديمة ، وهي تقع جنوب مدينة المنيا بحوالي 20 كيلومترا في المنطقة المعروفة باسم مصر الوسطى الممتدة بين أسيوط ومنف (ميت رهي</p>
-  <figure class="place-photo"><img src="../assets/places/Q817286.jpg" alt="مقابر بني حسن" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q817286.jpg" alt="مقابر بني حسن" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q817286.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>بني حسن هي منطقة أثرية فيها جبانة مصرية قديمة ، وهي تقع جنوب مدينة المنيا بحوالي 20 كيلومترا في المنطقة المعروفة باسم مصر الوسطى الممتدة بين أسيوط ومنف (ميت رهينة). و برغم وجود بعض المقابر من عهد الدولة القديمة في الجبانة، إلا أن هذه الجبانة كانت تستخدم بشكل رئيسي خلال عصر الدولة الوسطى، والتي تمتد من القرن 21 ق.م إلى القرن 17 ق.م (الع…</p></section>
   <p class="place-about">بني حسن هي منطقة أثرية فيها جبانة مصرية قديمة ، وهي تقع جنوب مدينة المنيا بحوالي 20 كيلومترا في المنطقة المعروفة باسم مصر الوسطى الممتدة بين أسيوط ومنف (ميت رهينة). و برغم وجود بعض المقابر من عهد الدولة القديمة في الجبانة، إلا أن هذه الجبانة كانت تستخدم بشكل رئيسي خلال عصر الدولة الوسطى، والتي تمتد من القرن 21 ق.م إلى القرن 17 ق.م (العصر البرونزي الوسيط). و إلى الجنوب من الموقع يوجد معبد تم تشييده على يد الملكة حتشبسوت و خلفها الملك تحتمس الثالث، و هو مكرّس لعبادة الإلهة المحلية لهذه المنطقة باخت. و هو المعروف حالياً باسم مغارة أرتميس، لأن اليونانيين وحّدوا بين الإلهة المصرية باخت والإلهة اليونانية أرتميس ، و سمي مغارة لأن المعبد مبني تحت الأرض.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q817286\",\"name\":\"مقابر بني حسن\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

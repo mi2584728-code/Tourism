@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · المنيا</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">المنيا</span></p>
   <p class="place-summary">أوكسيرينخوس ،Oxyrhynchus تعني الأنف الحاد، وهي مدينة مصرية، قبطية، قديمة تقع في صعيد مصر، وباللغة العربية المصرية الحديثة يطلق عليها البهنسة، تقع على بعد 160 كي</p>
-  <figure class="place-photo"><img src="../assets/places/Q622640.jpg" alt="أوكسيرينخوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdallah ali · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q622640.jpg" alt="أوكسيرينخوس" width="520" height="340" loading="lazy"><p class="credit">الصورة: Abdallah ali · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q622640.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>أوكسيرينخوس ،Oxyrhynchus تعني الأنف الحاد، وهي مدينة مصرية، قبطية، قديمة تقع في صعيد مصر، وباللغة العربية المصرية الحديثة يطلق عليها البهنسة، تقع على بعد 160 كيلو متراً من جنوب غرب القاهرة في محافظة المنيا. تُعد أيضاً موقعاً أثرياً، وإحدى أهم الاكتشافات الأثرية على الإطلاق.</p></section>
   <p class="place-about">أوكسيرينخوس ،Oxyrhynchus تعني الأنف الحاد، وهي مدينة مصرية، قبطية، قديمة تقع في صعيد مصر، وباللغة العربية المصرية الحديثة يطلق عليها البهنسة، تقع على بعد 160 كيلو متراً من جنوب غرب القاهرة في محافظة المنيا. تُعد أيضاً موقعاً أثرياً، وإحدى أهم الاكتشافات الأثرية على الإطلاق. وتم التنقيب باستمرار عن المنطقة المحيطة بأوكسيرينخوس في القرن الماضي ، مثمراً هذا التنقيب عن مجموعة هائلة من النصوص البردية، والتي تعود إلى العصور البطلمية والرومانية في تاريخ مصر. ومن ضمن النصوص المتكشفة في أوكسيرينخوس: مسرحيات ميناندر، مقتطفات من إنجيل توماس، ومقتطفات من أعمال إقليدس.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q622640\",\"name\":\"أوكسيرينخوس\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

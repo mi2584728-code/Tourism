@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · مصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span></p>
   <p class="place-summary">رأس كسرون أو الكاس، والمعروف أيضًا باسم كاسيوس مونس في اللاتينية، أو كاسيون أوروس، بالنسبة للجغرافيين اليونانيين مثل هيرودوت (الذين اعتبروها علامة على الحدود بي</p>
-  <figure class="place-photo"><img src="../assets/places/Q1734973.jpg" alt="راس كسرون" width="520" height="340" loading="lazy"><p class="credit">الصورة: ניר מאור מוזיאון ההעפלה וחיל הים · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1734973.jpg" alt="راس كسرون" width="520" height="340" loading="lazy"><p class="credit">الصورة: ניר מאור מוזיאון ההעפלה וחיל הים · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1734973.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>رأس كسرون أو الكاس، والمعروف أيضًا باسم كاسيوس مونس في اللاتينية، أو كاسيون أوروس، بالنسبة للجغرافيين اليونانيين مثل هيرودوت (الذين اعتبروها علامة على الحدود بين مصر وسوريا) فهي قمة جبل صغير ومدينة سابقة بالقرب من بحيرة بردويل المستنقعية "المستنقع الصربي" لهيرودوت، حيث قيل إن خصم زيوس القديم تيفون "كان مختبئًا". هنا، عرف اليونانيون أن …</p></section>
   <p class="place-about">رأس كسرون أو الكاس، والمعروف أيضًا باسم كاسيوس مونس في اللاتينية، أو كاسيون أوروس، بالنسبة للجغرافيين اليونانيين مثل هيرودوت (الذين اعتبروها علامة على الحدود بين مصر وسوريا) فهي قمة جبل صغير ومدينة سابقة بالقرب من بحيرة بردويل المستنقعية "المستنقع الصربي" لهيرودوت، حيث قيل إن خصم زيوس القديم تيفون "كان مختبئًا". هنا، عرف اليونانيون أن بعل سيفون كان يُعبد. تبرز الجبال الرملية في المناظر الطبيعية المسطحة، على الرغم من أنها تقع على ارتفاع 100 متر فقط فوق سطح البحر. يُطلق اسمها على الكرسي الكاثوليكي كاسيوس. مثل جبل كاسيوس الآخر في سوريا، ارتبط تاريخيًا بمزار زيوس، الذي كان أحد ألقابه كاسيوس. والمثل القائل "عقدة كاسيوتيك"، والذي يعني في اللغة اليونانية في العصور الوسطى "شخص ملتوي في طرقه"، يأتي من اسم المدينة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1734973\",\"name\":\"راس كسرون\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

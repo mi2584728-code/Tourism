@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · القليوبية</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">القليوبية</span></p>
   <p class="place-summary">القناطر الخيرية إحدى مدن محافظة القليوبية، وهي المنطقة التي يتفرع فيها نهر النيل لفرعية فرع رشيد وفرع دمياط، وتستمد اسمها من قناطر بناها محمد علي باشا بالمدينة،</p>
-  <figure class="place-photo"><img src="../assets/places/Q7266461.jpg" alt="القناطر الخيرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Elghol · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q7266461.jpg" alt="القناطر الخيرية" width="520" height="340" loading="lazy"><p class="credit">الصورة: Elghol · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q7266461.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>القناطر الخيرية إحدى مدن محافظة القليوبية، وهي المنطقة التي يتفرع فيها نهر النيل لفرعية فرع رشيد وفرع دمياط، وتستمد اسمها من قناطر بناها محمد علي باشا بالمدينة، تتحكم في تدفق المياه للثلاث رياحات الرئيسية في دلتا النيل وتتميز بمساحات كبيرة جدا من الحدائق والمتنزهات، وتعتبر واحدة من أهم المعابر لوسط الدلتا، وهي تبعد في حدود 20 كم من الق…</p></section>
   <p class="place-about">القناطر الخيرية إحدى مدن محافظة القليوبية، وهي المنطقة التي يتفرع فيها نهر النيل لفرعية فرع رشيد وفرع دمياط، وتستمد اسمها من قناطر بناها محمد علي باشا بالمدينة، تتحكم في تدفق المياه للثلاث رياحات الرئيسية في دلتا النيل وتتميز بمساحات كبيرة جدا من الحدائق والمتنزهات، وتعتبر واحدة من أهم المعابر لوسط الدلتا، وهي تبعد في حدود 20 كم من القاهرة.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q7266461\",\"name\":\"القناطر الخيرية\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

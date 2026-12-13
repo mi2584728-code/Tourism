@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · كفر الشيخ</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">كفر الشيخ</span></p>
   <p class="place-summary">سخا، هي جزء من مدينة كفر الشيخ بمحافظة كفر الشيخ بمصر.</p>
-  <figure class="place-photo"><img src="../assets/places/Q1068140.jpg" alt="سخا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q1068140.jpg" alt="سخا" width="520" height="340" loading="lazy"><p class="credit">الصورة: Roland Unger · CC BY-SA 3.0 · Wikimedia Commons · <a href="../assets/places/Q1068140.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>سخا، هي جزء من مدينة كفر الشيخ بمحافظة كفر الشيخ بمصر. بين فرعي النيل بالدلتا - وتبعد 22 ميلاً شمال طنطا، 20 ميلاً شمال غرب سمنود.</p></section>
   <p class="place-about">سخا، هي جزء من مدينة كفر الشيخ بمحافظة كفر الشيخ بمصر. بين فرعي النيل بالدلتا - وتبعد 22 ميلاً شمال طنطا، 20 ميلاً شمال غرب سمنود. وبها مقر مطرانية دمياط كفر الشيخ والبراري تحت قيادة الأنبا بيشوي مطران كرسي دمياط وكفر الشيخ ودير القديسة دميانة بالبراري. وهي «خاسوت» الفرعونية و«اكسويز» اليونانية الرومانية وكانت سخا عاصمة الإقليم السادس من أقاليم الوجه البحري وقد كانت مقراً وعاصمة للأسرة الرابعة عشرة الفرعونية التي حكمت شمال مصر في القرن الثامن عشر قبل الميلاد. كما ينسب إليها الحافظ شمس الدين السخاوي. استقرت بها قبيلة الخزاعلة فرع من قبيلة سنبس من طيء، وكانت مقر زعامة قبائل سنبس في مصر، وبمدينة سخا دارت رحى معركة سخا، التي انهزمت فيها قوات الحلف القرشي أمام جيش المماليك.</p>
   
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1068140\",\"name\":\"سخا\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

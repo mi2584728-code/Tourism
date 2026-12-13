@@ -26,7 +26,7 @@
   <p class="place-meta">نصب · الجيزة</p>
   <p class="place-tags">📍 <span class="tag">نصب</span><span class="tag">الجيزة</span></p>
   <p class="place-summary">لوحة أبي الهول أو لوحة الحلم هي لوحة تذكارية أمر بوضعها الملك تحتمس الرابع بين اليدين الممتدتين لتمثال أبو الهول في الجيزة، تخليدا لحلم حلم به هذا الملك قبل أن </p>
-  <figure class="place-photo"><img src="../assets/places/Q45687.jpg" alt="لوحة أبي الهول" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chanel Wheeler · CC BY-SA 2.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q45687.jpg" alt="لوحة أبي الهول" width="520" height="340" loading="lazy"><p class="credit">الصورة: Chanel Wheeler · CC BY-SA 2.0 · Wikimedia Commons · <a href="../assets/places/Q45687.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>لوحة أبي الهول أو لوحة الحلم هي لوحة تذكارية أمر بوضعها الملك تحتمس الرابع بين اليدين الممتدتين لتمثال أبو الهول في الجيزة، تخليدا لحلم حلم به هذا الملك قبل أن يعتلي عرش مصر في عام 1401 قبل الميلاد. كان الملك أميرا شابا في عصر الدولة الحديثة وكان يقوم ذات يوم بالصيد على هضبة الجيزة.</p></section>
   <p class="place-about">لوحة أبي الهول أو لوحة الحلم هي لوحة تذكارية أمر بوضعها الملك تحتمس الرابع بين اليدين الممتدتين لتمثال أبو الهول في الجيزة، تخليدا لحلم حلم به هذا الملك قبل أن يعتلي عرش مصر في عام 1401 قبل الميلاد. كان الملك أميرا شابا في عصر الدولة الحديثة وكان يقوم ذات يوم بالصيد على هضبة الجيزة. وعندما أصابه التعب لجأ إلى أبي الهول الذي كانت قد غطته رمال الصحراء ولا يظهر منه سوى رأسه، و اراد الأمير النوم. وراوده حلم بأن ظهر له أبو الهول في المنام وبشره بأنه سوف يتبؤ عرش مصر، وطلب منه أن يزيل فيما بعد ما تراكم عليه من رمال. بعد عدة سنوات حدث بالفعل أن اعتلى الأمير عرش مصر، وأمر خلال السنة الأولى من حكمه بتسجيل هذا الحلم على لوحة كبيرة، توضع بين يدي أبي الهول الممتدتين بعد إزالة الرمال عن أبي الهول. أي كان ذلك بعد مضي نحو 1300 سنة من تشييد أبي الهول حيث يرجع إنشاء أبي الهول إلى عصر الملك خوفو أو عصر الملك خفرع إبنه نحو 2600 -2700 قبل الميلاد. كان من عادة فراعنة الدولة الحديثة أن يؤكدوا على أهليتهم في حكم مصر من قبل الآلهة.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1401</span><span class="tl-text">لوحة أبي الهول أو لوحة الحلم هي لوحة تذكارية أمر بوضعها الملك تحتمس الرابع بين اليدين الممتدتين لتمثال أبو الهول في الجيزة، تخليدا لحلم ح…</span></li><li><span class="tl-year">1300</span><span class="tl-text">أي كان ذلك بعد مضي نحو 1300 سنة من تشييد أبي الهول حيث يرجع إنشاء أبي الهول إلى عصر الملك خوفو أو عصر الملك خفرع إبنه نحو 2600 -2700 قبل …</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q45687\",\"name\":\"لوحة أبي الهول\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

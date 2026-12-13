@@ -26,7 +26,7 @@
   <p class="place-meta">أثري · الأقصر</p>
   <p class="place-tags">🏛 <span class="tag">أثري</span><span class="tag">الأقصر</span></p>
   <p class="place-summary">مقبرة ماي وتاميت (المعروفة أيضًا بالرمز «TT338») أو «مقصورة ماي» مكان دفن الفنان المصري القديم ماي وزوجته تاميت في جبانة دير المدينة بالقرب من مدينة الأقصر الحد</p>
-  <figure class="place-photo"><img src="../assets/places/Q58656825.jpg" alt="مقبرة ماي وتاميت" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q58656825.jpg" alt="مقبرة ماي وتاميت" width="520" height="340" loading="lazy"><p class="credit">الصورة: غير معروف · CC0 · Wikimedia Commons · <a href="../assets/places/Q58656825.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>مقبرة ماي وتاميت (المعروفة أيضًا بالرمز «TT338») أو «مقصورة ماي» مكان دفن الفنان المصري القديم ماي وزوجته تاميت في جبانة دير المدينة بالقرب من مدينة الأقصر الحديثة في مصر. حمل ماي لقب «رسام التخطيط الأول لـ أمون»، وعمل خلال أواخر فترة الأسرة المصرية الثامنة عشرة.</p></section>
   <p class="place-about">مقبرة ماي وتاميت (المعروفة أيضًا بالرمز «TT338») أو «مقصورة ماي» مكان دفن الفنان المصري القديم ماي وزوجته تاميت في جبانة دير المدينة بالقرب من مدينة الأقصر الحديثة في مصر. حمل ماي لقب «رسام التخطيط الأول لـ أمون»، وعمل خلال أواخر فترة الأسرة المصرية الثامنة عشرة. اكتشف العالم الإيطالي المختص في المصريات إرنيستو سكياباريللي المقصورة ونقب عنها في الفترة بين عامي 1905 و1906 بالقرب من مقبرة خع ومريت. تُصوِّر الجدران الداخلية الملونة موكب الجنازة وولائم المتوفى؛ ونزع المرمم فابريزيو لوكاريني الزخارف الملونة عام 1906 لتُعرض اليوم في المتحف المصري في مدينة تورينو بإيطاليا.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">338</span><span class="tl-text">مقبرة ماي وتاميت (المعروفة أيضًا بالرمز «TT338») أو «مقصورة ماي» مكان دفن الفنان المصري القديم ماي وزوجته تاميت في جبانة دير المدينة بالق…</span></li><li><span class="tl-year">1905</span><span class="tl-text">اكتشف العالم الإيطالي المختص في المصريات إرنيستو سكياباريللي المقصورة ونقب عنها في الفترة بين عامي 1905 و1906 بالقرب من مقبرة خع ومريت.</span></li><li><span class="tl-year">1906</span><span class="tl-text">تُصوِّر الجدران الداخلية الملونة موكب الجنازة وولائم المتوفى؛ ونزع المرمم فابريزيو لوكاريني الزخارف الملونة عام 1906 لتُعرض اليوم في المت…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q58656825\",\"name\":\"مقبرة ماي وتاميت\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {

@@ -26,7 +26,7 @@
   <p class="place-meta">متحف · القاهرة</p>
   <p class="place-tags">🖼 <span class="tag">متحف</span><span class="tag">القاهرة</span></p>
   <p class="place-summary">متحف الشمع في حلوان متحف مصري يقع في مدينة حلوان بالقاهرة، تم تأسيسه عام 1934، ويضم المتحف العديد من الأعمال الفنية من الشمع وكذلك مقتنيات نادرة لمراحل تطور الت</p>
-  <figure class="place-photo"><img src="../assets/places/Q13635773.jpg" alt="متحف الشمع في حلوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ibrahim.ID · CC BY-SA 4.0 · Wikimedia Commons</p></figure>
+  <figure class="place-photo"><img src="../assets/places/Q13635773.jpg" alt="متحف الشمع في حلوان" width="520" height="340" loading="lazy"><p class="credit">الصورة: Ibrahim.ID · CC BY-SA 4.0 · Wikimedia Commons · <a href="../assets/places/Q13635773.jpg" download>حمّل الصورة</a></p></figure>
   <section class="place-story"><h2>حكاية المكان</h2><p>متحف الشمع في حلوان متحف مصري يقع في مدينة حلوان بالقاهرة، تم تأسيسه عام 1934، ويضم المتحف العديد من الأعمال الفنية من الشمع وكذلك مقتنيات نادرة لمراحل تطور التاريخ المصري، بداية من الفراعنة وصولا إلى العصر الحديث، يوجد بالمتحف العديد من تماثيل شمعية صنعت بدقة متناهية دفعت متخصصين إلى تصنيفه في المركز الرابع في قائمة أفضل متاحف الشمع ف…</p></section>
   <p class="place-about">متحف الشمع في حلوان متحف مصري يقع في مدينة حلوان بالقاهرة، تم تأسيسه عام 1934، ويضم المتحف العديد من الأعمال الفنية من الشمع وكذلك مقتنيات نادرة لمراحل تطور التاريخ المصري، بداية من الفراعنة وصولا إلى العصر الحديث، يوجد بالمتحف العديد من تماثيل شمعية صنعت بدقة متناهية دفعت متخصصين إلى تصنيفه في المركز الرابع في قائمة أفضل متاحف الشمع في العالم، كما صنف ثاني أشهر متحف شمع في العالم. عانى المتحف في الفترة الاخيرة من الإهمال وعدم الصيانة والتجديد، وفي سبتمبر 2009 أصدرت وزارة الثقافة المصرية قراراً بغلق متحف الشمع حفاظاً على سلامة الزائرين بعد تقارير على عدم وجود مواصفات الأمان نتيجة تصدع المباني بالإضافة إلى عدم وجود وسائل تهوية مناسبة أو تأمين للمنشأة ولا يزال مغلق حتى الآن.</p>
   <section class="place-timeline"><h2>خط زمني</h2><ol><li><span class="tl-year">1934</span><span class="tl-text">متحف الشمع في حلوان متحف مصري يقع في مدينة حلوان بالقاهرة، تم تأسيسه عام 1934، ويضم المتحف العديد من الأعمال الفنية من الشمع وكذلك مقتنيا…</span></li><li><span class="tl-year">2009</span><span class="tl-text">عانى المتحف في الفترة الاخيرة من الإهمال وعدم الصيانة والتجديد، وفي سبتمبر 2009 أصدرت وزارة الثقافة المصرية قراراً بغلق متحف الشمع حفاظاً…</span></li></ol></section>
@@ -54,6 +54,25 @@
 </main>
 <script>
 /* نسخ لينك المكان (٣٦٥): بننسخ اللينك ومعاه اسم المكان جاهز للصق. */
+/* بانر انقطاع النت (٦٦٤): الصفحة شغالة من الكاش، فبنقول للزائر إنه أوفلاين. */
+(function () {
+  const banner = document.createElement('div');
+  banner.className = 'offline-banner';
+  banner.setAttribute('role', 'status');
+  banner.textContent = 'النت قطع — الصفحة دي شغالة من الكاش، والصفحات اللي مفتحتهاش قبل كده مش هتفتح.';
+  banner.hidden = navigator.onLine;
+  document.body.appendChild(banner);
+  window.addEventListener('offline', function () { banner.hidden = false; });
+  window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */
+try {
+  localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q13635773\",\"name\":\"متحف الشمع في حلوان\"}");
+} catch (error) {
+  /* التخزين ممكن يكون مقفول */
+}
+
 const copyButton = document.getElementById('copyPlace');
 if (copyButton) {
   copyButton.addEventListener('click', function () {
