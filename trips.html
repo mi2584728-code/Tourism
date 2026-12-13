@@ -334,8 +334,8 @@ if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("pl
 
   /* رقم بالفاصلة العربية للآلاف: ١٢٠٠ → ١٬٢٠٠. */
   function arabicNumber(n) {
-    var digits = String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
-    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    var grouped = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    return grouped.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
   }
 
   trips.forEach(function (trip) {
