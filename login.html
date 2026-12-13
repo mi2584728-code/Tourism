@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دخول ديمو — مصر ٣٦٠</title>
+  <meta name="description" content="صفحة دخول تجريبية بأدوار جاهزة: مدير النظام، مدير المحتوى، مرشد سياحي، زائر. بيانات وهمية للعرض فقط.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icons/icon-192.png">
+</head>
+<body class="doc auth-page">
+  <header class="doc-head">
+    <a class="back" href="./">رجوع للمشهد</a>
+    <h1>دخول ديمو</h1>
+    <p>الحسابات هنا وهمية للعرض والدفاع بس. مفيش بيانات حقيقية وراها، ومفيش سيرفر بيسجّل حد.</p>
+  </header>
+
+  <main class="auth-wrap">
+    <form class="auth-card" id="loginForm" autocomplete="off">
+      <h2>سجّل الدخول</h2>
+      <label class="field"><span>الإيميل</span>
+        <input id="loginEmail" type="email" name="email" placeholder="admin@demo.misr360" required></label>
+      <label class="field"><span>الباسورد</span>
+        <input id="loginPassword" type="password" name="password" placeholder="demo1234" required></label>
+      <p class="auth-error" id="loginError" role="alert" hidden>الإيميل أو الباسورد مش مطابق لحساب ديمو.</p>
+      <button class="btn-primary" type="submit">دخول</button>
+    </form>
+
+    <section class="auth-roles" aria-labelledby="rolesTitle">
+      <h2 id="rolesTitle">أو ادخل بدور جاهز</h2>
+      <p class="auth-hint">الضغط على الدور بيملّي الإيميل والباسورد وبيدخّلك على طول.</p>
+      <div class="role-grid" id="roleGrid"></div>
+    </section>
+  </main>
+
+  <script src="js/min/auth.js"></script>
+  <script>
+    /* أزرار الأدوار: كل زرار بياخد بياناته من DEMO_USERS، فمفيش بيانات مكتوبة مرتين. */
+    const roleGrid = document.getElementById('roleGrid');
+
+    DEMO_USERS.forEach(function (user) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'role-card';
+      card.dataset.role = user.role;
+      card.dataset.email = user.email;
+      card.dataset.password = user.password;
+      card.innerHTML = '<strong>' + user.name + '</strong>' +
+        '<span class="role-email">' + user.email + '</span>' +
+        '<span class="role-perms">' + user.perms + '</span>';
+      card.addEventListener('click', function () {
+        document.getElementById('loginEmail').value = user.email;
+        document.getElementById('loginPassword').value = user.password;
+        signIn();
+      });
+      roleGrid.appendChild(card);
+    });
+
+    function signIn() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const user = demoLogin(email, password);
+      const error = document.getElementById('loginError');
+      if (!user) {
+        error.hidden = false;
+        return;
+      }
+      error.hidden = true;
+      location.href = 'dashboard.html';
+    }
+
+    /* ?auto=admin بيدوس على زرار الدور بدل ما تفتح الصفحة وتدوس بنفسك،
+       مفيد للينك سريع وللتحقق الآلي إن الضغطة بتدخّل فعلًا. */
+    const auto = new URLSearchParams(location.search).get('auto');
+    if (auto) {
+      const target = roleGrid.querySelector('[data-role="' + auto + '"]');
+      if (target) {
+        target.click();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      signIn();
+    });
+  </script>
+</body>
+</html>

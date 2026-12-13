@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم — مصر ٣٦٠</title>
+  <meta name="description" content="لوحة تحكم تجريبية بأدوار: مدير النظام، مدير المحتوى، مرشد سياحي، زائر. بيانات ديمو للعرض فقط.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icons/icon-192.png">
+</head>
+<body class="doc auth-page">
+  <header class="doc-head">
+    <a class="back" href="./">رجوع للمشهد</a>
+    <h1>لوحة التحكم</h1>
+    <p id="whoLine">بنجهّز الجلسة…</p>
+  </header>
+
+  <main class="dash-wrap">
+    <p class="dash-banner" id="dashBanner" hidden>دي جلسة ديمو: البيانات وهمية، ومفيش أي حاجة بتتحفظ على سيرفر.</p>
+    <div class="dash-grid" id="dashGrid"></div>
+    <p class="dash-actions">
+      <button class="btn-ghost" type="button" id="logoutBtn">خروج</button>
+      <a class="btn-ghost" href="login.html">تبديل الدور</a>
+    </p>
+  </main>
+
+  <script src="js/min/auth.js"></script>
+  <script>
+    const user = currentUser();
+    const whoLine = document.getElementById('whoLine');
+    const grid = document.getElementById('dashGrid');
+
+    const SECTIONS = {
+      stats: {
+        title: 'إحصائيات الموقع',
+        body: '١١ مشهد · ٩١٥ معلم · ٧٢٥ صورة مرخّصة · ٩٨ اختبار آلي.'
+      },
+      content: {
+        title: 'إدارة المحتوى',
+        body: 'تعديل بيانات معلم، مراجعة الأسعار والمواعيد، ومتابعة الصور الناقصة (٢٤١ معلم بدون صورة).'
+      },
+      plans: {
+        title: 'خطط الرحلات',
+        body: 'الخطط المحفوظة على الجهاز، وميزانية كل خطة، وقايمة الحجز.'
+      },
+      guide: {
+        title: 'جدول المرشد',
+        body: 'أماكن اليوم، مواعيد البداية، ومسافات الانتقال بين المحطات.'
+      },
+      account: {
+        title: 'إدارة الحسابات',
+        body: 'أربع أدوار ديمو: مدير النظام، مدير المحتوى، مرشد سياحي، زائر.'
+      }
+    };
+
+    function renderSections(role) {
+      const allowed = ROLE_SECTIONS[role] || [];
+      Object.keys(SECTIONS).forEach(function (key) {
+        const card = document.createElement('section');
+        const open = allowed.indexOf(key) !== -1;
+        card.className = 'dash-card' + (open ? '' : ' is-locked');
+        card.innerHTML = '<h2>' + SECTIONS[key].title + '</h2>' +
+          '<p>' + (open ? SECTIONS[key].body : 'الدور ده مش مسموح له يشوف القسم ده.') + '</p>';
+        grid.appendChild(card);
+      });
+    }
+
+    /* لو مفيش جلسة، بنرجّعه لصفحة الدخول. وبنشغّل الرسم بعد تعريف SECTIONS
+       عشان ما نستخدمش const قبل ما تتعرف. */
+    if (!user) {
+      location.replace('login.html');
+    } else {
+      whoLine.textContent = 'مسجّل بصفة: ' + user.name + ' · ' + user.email;
+      document.getElementById('dashBanner').hidden = false;
+      renderSections(user.role);
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+      demoLogout();
+      location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -2334,3 +2334,100 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
   font-size: 14px;
   padding: 8px 14px;
 }
+
+/* صفحة الدخول الديمو ولوحة التحكم */
+.auth-wrap,
+.dash-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;
+  display: grid;
+  gap: 22px;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.auth-card h2,
+.auth-roles h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.auth-hint,
+.dash-banner {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.auth-error {
+  margin: 0;
+  color: #ff9d8a;
+  font-size: 14px;
+}
+
+.role-grid,
+.dash-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.role-card {
+  text-align: start;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  background: rgba(13, 11, 8, 0.55);
+  color: var(--cream);
+  cursor: pointer;
+  font: inherit;
+}
+
+.role-card:hover,
+.role-card:focus-visible {
+  border-color: var(--gold);
+  background: rgba(200, 162, 74, 0.12);
+}
+
+.role-email {
+  font-size: 12px;
+  opacity: 0.75;
+  direction: ltr;
+  text-align: start;
+}
+
+.role-perms {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.dash-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 162, 74, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dash-card.is-locked {
+  opacity: 0.45;
+}
+
+.dash-card h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.dash-actions {
+  display: flex;
+  gap: 10px;
+}

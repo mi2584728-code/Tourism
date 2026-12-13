@@ -484,6 +484,25 @@ function testDemoAndBrand() {
   check('كل التبويبات بترجع في النسخة الكاملة', tabsBox.querySelectorAll('.tab').length === LANDMARKS.length, String(tabsBox.querySelectorAll('.tab').length));
 }
 
+// ٣٩) الدخول الديمو بالأدوار
+function testDemoAuth() {
+  const roles = DEMO_USERS.map(function (user) { return user.role; });
+  check('فيه أربع أدوار ديمو', roles.length === 4, roles.join(' · '));
+  let allWork = true;
+  DEMO_USERS.forEach(function (user) {
+    demoLogout();
+    const result = demoLogin(user.email, user.password);
+    if (!result || currentUser().role !== user.role) {
+      allWork = false;
+    }
+  });
+  check('كل دور بيدخل فعلًا وبيحفظ الجلسة', allWork, currentUser() ? currentUser().role : 'مفيش جلسة');
+  demoLogout();
+  check('الباسورد الغلط مابيدخلش', demoLogin('admin@demo.misr360', 'wrong') === null, '');
+  check('كل دور ليه أقسام محددة', ROLE_SECTIONS.visitor.length < ROLE_SECTIONS.admin.length, 'زائر ' + ROLE_SECTIONS.visitor.length + ' · مدير ' + ROLE_SECTIONS.admin.length);
+  demoLogout();
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -496,7 +515,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand, testDemoAuth].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
