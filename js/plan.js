@@ -1015,7 +1015,7 @@ function renderSheet() {
         '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
         '<li><span>الأكل (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.food) + ' ج</strong></li>' +
         '<li><span>تنقل داخل المدينة (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.local) + ' ج</strong></li>' +
-        '<li><span>بقشيش تقديري (١٠٪ من الأكل والمواصلات)</span><strong>' + arabicNumber(cost.tips) + ' ج</strong></li>' +
+        '<li><span>باقشيش تقديري (١٠٪ من الأكل والمواصلات)</span><strong>' + arabicNumber(cost.tips) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
         '<li><span>المتوسط في اليوم (' + arabicNumber(planState.days) + ' أيام)</span><strong>' + arabicNumber(cost.perDay) + ' ج</strong></li>' +
       '</ul>' +

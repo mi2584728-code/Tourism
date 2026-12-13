@@ -29,8 +29,9 @@ for (let i = 0; i < parts.length; i += 2) {
 
 /* المدى في نص عربي بيتقلب (بيتقري من الكبير للصغير)، فبنعزله في bdi dir=ltr. */
 function bdiRanges(text) {
+  /* LRM حوالين الشرطة ضروري: من غيره الأرقام العربية بتقلب الترتيب جوه bdi. */
   return String(text).replace(/([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)\s*–\s*([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)/g,
-    '<bdi dir="ltr">$1–$2</bdi>');
+    '<bdi dir="ltr">$1\u200e–\u200e$2</bdi>');
 }
 
 const table = rows.map(function (r) {
