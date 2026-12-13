@@ -41,6 +41,7 @@ const planState = {
   times: {},          // وقت بداية كل يوم (٣٤١)
   farthestFirst: false, // ابدأ بالأبعد (٣٣٩)
   locked: [],
+  restDays: [],       // أيام راحة من غير معالم (٦٠٢)
   groups: [],
   start: new Date().toISOString().slice(0, 10)
 };
@@ -279,7 +280,7 @@ function distribute(ids, days, locked, previous) {
 
   const openDays = [];
   for (let day = 0; day < days; day++) {
-    if (locked.indexOf(day) === -1) {
+    if (locked.indexOf(day) === -1 && planState.restDays.indexOf(day) === -1) {
       openDays.push(day);
     }
   }
@@ -383,7 +384,7 @@ function budget() {
 function warnings() {
   const list = [];
   planState.groups.forEach(function (group, day) {
-    if (group.length === 0) {
+    if (group.length === 0 && planState.restDays.indexOf(day) === -1) {
       list.push('اليوم ' + DAY_NAMES[day] + ' فاضي — ضيف مكان أو خليه راحة.');
     }
     if (group.length > 3) {
@@ -613,6 +614,7 @@ function saveCurrentPlan() {
     category: planState.category,
     notes: planState.notes,
     locked: planState.locked,
+    restDays: planState.restDays,
     travelMode: planState.travelMode
   };
   saveSavedPlans();
@@ -632,6 +634,7 @@ function openSavedPlan(name) {
   planState.children = plan.children || 0;
   planState.category = plan.category || 'egyptian';
   planState.travelMode = plan.travelMode || 'mixed';
+  planState.restDays = plan.restDays || [];
   planState.notes = plan.notes || {};
   planState.locked = plan.locked || [];
   renderAll();
@@ -951,6 +954,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="importPlan" type="button">استورد من لينك</button>' +
       '<label class="btn-ghost">استورد CSV<input id="importCsv" type="file" accept=".csv,text/csv" hidden></label>' +
       '<button class="btn-ghost" id="suggestNear" type="button">اقترح مكان قريب</button>' +
+      '<button class="btn-ghost" id="restDay" type="button">يوم راحة في النص</button>' +
     '</div>';
 
   bindSheetEvents();
@@ -1010,6 +1014,7 @@ function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
   document.getElementById('textPlan').addEventListener('click', copyPlanText);
+  document.getElementById('restDay').addEventListener('click', toggleRestDay);
   document.getElementById('textPlanEn').addEventListener('click', copyPlanTextEn);
   document.getElementById('bwPlan').addEventListener('click', function () {
     document.body.classList.add('print-bw');
@@ -1426,9 +1431,27 @@ function renderAll() {
   renderSavedPlans();
 }
 
+/* يوم راحة في النص (٦٠٢): بنعلّم يوم في وسط الخطة فاضي، والمعالم بتتوزع على الباقي. */
+function toggleRestDay() {
+  const middle = Math.floor(planState.days / 2);
+  const at = planState.restDays.indexOf(middle);
+  if (at === -1) {
+    planState.restDays.push(middle);
+    toast('اليوم ' + DAY_NAMES[middle] + ' بقى يوم راحة.');
+  } else {
+    planState.restDays.splice(at, 1);
+    toast('اليوم ' + DAY_NAMES[middle] + ' رجع للخطة.');
+  }
+  recalculate();
+  renderSheet();
+}
+
 function changeDays(step) {
   planState.days = Math.max(1, Math.min(10, planState.days + step));
   planState.locked = planState.locked.filter(function (day) {
+    return day < planState.days;
+  });
+  planState.restDays = planState.restDays.filter(function (day) {
     return day < planState.days;
   });
   recalculate();
