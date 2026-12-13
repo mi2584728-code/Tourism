@@ -128,3 +128,75 @@
   .trip-cols { grid-template-columns: 1fr; }
   .trip-wrap { padding: 36px 0 56px; gap: 48px; }
 }
+
+/* ------------------------- قايمة التحضير ------------------------- */
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 40px;
+}
+
+.check-col h4 { font-size: 16px; margin: 0 0 10px; color: var(--gold-ink); }
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.checklist input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
+
+.checklist input:checked + span,
+.checklist input:checked { }
+
+.check-count { font-size: 14px; color: var(--ink-3); margin: 0; }
+
+@media (max-width: 900px) {
+  .checklist { grid-template-columns: 1fr; }
+}
+
+/* ------------------------- حاسبة الميزانية ------------------------- */
+
+.budget { display: grid; gap: 24px; }
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.budget-form { display: grid; gap: 16px; }
+
+.budget-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.budget-form input,
+.budget-form select {
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.budget-form input:focus,
+.budget-form select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.budget-table { max-width: 100%; }
+
+@media (max-width: 900px) {
+  .budget-grid { grid-template-columns: 1fr; gap: 24px; }
+}

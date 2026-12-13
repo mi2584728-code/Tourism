@@ -22,6 +22,7 @@
       <a href="#places">ماذا تشوف</a>
       <a href="#trips">رحلات جاهزة</a>
       <a href="#when">أفضل وقت</a>
+      <a href="first-time.html">أول مرة</a>
       <a href="places.html">كل المعالم</a>
       <a href="experience.html">التجربة 3D</a>
     </nav>
@@ -190,6 +191,36 @@
   </div>
 
 
+  <section class="budget" id="budget">
+    <div class="trip-doc-head">
+      <p class="kicker">حاسبة الميزانية</p>
+      <h2>احسب تقدير رحلتك في ثانية</h2>
+      <p>اختار عدد الأيام وعدد الأفراد ومستوى الإقامة. الأرقام تقديرية للفرد في اليوم، ومبنية على متوسطات مش أسعار رسمية.</p>
+    </div>
+    <div class="budget-grid">
+      <div class="budget-form">
+        <label>عدد الأيام
+          <input id="budgetDays" type="number" min="1" max="30" value="5" inputmode="numeric">
+        </label>
+        <label>عدد الأفراد
+          <input id="budgetPeople" type="number" min="1" max="20" value="2" inputmode="numeric">
+        </label>
+        <label>مستوى الإقامة
+          <select id="budgetLevel">
+            <option value="budget">اقتصادي</option>
+            <option value="mid" selected>متوسط</option>
+            <option value="comfort">فاخر</option>
+          </select>
+        </label>
+      </div>
+      <table class="price-table budget-table">
+        <caption>تقدير للفرد في غرفة مزدوجة · آخر مراجعة ديسمبر ٢٠٢٦</caption>
+        <tbody id="budgetOut"></tbody>
+      </table>
+    </div>
+    <p class="check-count">الحساب بيتم في متصفحك، مفيش أي بيانات بتتبعت. الأرقام تقديرية وبتتغيّر حسب الموسم والفندق.</p>
+  </section>
+
   <div class="note-box">
     <h3>قبل ما تحجز</h3>
     <ul>
@@ -258,5 +289,6 @@
     } catch (e) { this.textContent = 'الرابط: ' + location.href; }
   });
 </script>
+<script src="js/budget.js"></script>
 </body>
 </html>
