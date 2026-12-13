@@ -71,6 +71,8 @@
     var perPerson = hotel + food + transport + tickets;
     var total = perPerson * people;
 
+    renderCompare(days, people);
+
     out.innerHTML =
       '<tr><th>إقامة ' + countAr(nights, 'ليلة واحدة', 'ليلتين', 'ليالي', 'ليلة') + '</th><td>' + money(hotel) + '</td></tr>' +
       '<tr><th>أكل وشرب ' + countAr(days, 'يوم واحد', 'يومين', 'أيام', 'يومًا') + '</th><td>' + money(food) + '</td></tr>' +
@@ -78,6 +80,23 @@
       '<tr><th>تذاكر دخول تقديرية</th><td>' + money(tickets) + '</td></tr>' +
       '<tr class="total"><th>للفرد (' + rate.label + ')</th><td>' + money(perPerson) + '</td></tr>' +
       '<tr class="total"><th>الإجمالي لـ' + countAr(people, 'فرد واحد', 'فردين', 'أفراد', 'فردًا') + '</th><td>' + money(total) + '</td></tr>';
+  }
+
+  /* مقارنة المستويات (٧٨٢): نفس الأيام والأفراد، وكل مستوى بسعره — بنحسب
+     الإجمالي لكل مستوى بنفس معادلة الحاسبة وبنسطر الفرق عن المستوى المختار. */
+  var compareOut = document.getElementById('budgetCompare');
+
+  function renderCompare(days, people) {
+    if (!compareOut) { return; }
+    var nights = Math.max(1, days - 1);
+    var chosen = levelInput.value;
+    compareOut.innerHTML = Object.keys(RATES).map(function (key) {
+      var rate = RATES[key];
+      var total = (rate.hotel * nights + (rate.food + rate.transport + rate.tickets) * days) * people;
+      var mark = key === chosen ? ' (المختار)' : '';
+      return '<tr' + (key === chosen ? ' class="total"' : '') + '><th>' + rate.label + mark +
+        '</th><td>' + money(total) + '</td></tr>';
+    }).join('');
   }
 
   [daysInput, peopleInput, levelInput].forEach(function (el) {
