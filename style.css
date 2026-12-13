@@ -2457,3 +2457,50 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
     text-shadow: none !important;
   }
 }
+
+/* وسوم وصفحة المكان: أيقونة النوع، الملخص، QR، ولينكات المصدر */
+.place-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.place-tags .tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  font-size: 13px;
+}
+
+.place-summary {
+  font-size: 16px;
+  opacity: 0.92;
+  margin: 6px 0 12px;
+}
+
+.place-missing {
+  font-size: 13px;
+  color: #e0b978;
+}
+
+.place-qr {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin: 16px 0;
+}
+
+.place-qr svg {
+  background: #fff;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.place-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

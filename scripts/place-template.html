@@ -24,6 +24,8 @@
   <h1>{{NAME}}</h1>
   <p class="place-en">{{NAME_EN}}</p>
   <p class="place-meta">{{TYPES}} · {{GOV}}</p>
+  {{TAGS}}
+  {{SUMMARY}}
   <figure class="place-photo">{{PHOTO}}{{CREDIT}}</figure>
   {{STORY}}
   {{ABOUT}}
@@ -39,6 +41,15 @@
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
   </p>
   {{NEARBY}}
+  {{MISSING}}
+  <div class="place-qr">
+    {{QR}}
+    <p class="place-note">امسح الكود بكاميرا الموبايل تفتح الصفحة دي على طول.</p>
+  </div>
+  <p class="place-links">
+    <a class="btn-ghost" href="{{WIKI}}" target="_blank" rel="noopener noreferrer">المصدر على ويكي بيانات</a>
+    <a class="btn-ghost" href="{{REPORT}}" target="_blank" rel="noopener noreferrer">أبلغ عن خطأ</a>
+  </p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>

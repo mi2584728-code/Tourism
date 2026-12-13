@@ -303,6 +303,23 @@ const SCENE_LINKS = {
   Q185362: 'sinai',    // دير سانت كاترين
   Q312342: 'cairo'     // الجامع الأزهر
 };
+/* مولّد QR بيتحمّل من js/qr.js نفسه عشان نفس الكود يشتغل في المتصفح
+   وفي البناء من غير تكرار (٣٧٠). */
+const qrSource = fs.readFileSync('js/qr.js', 'utf8');
+const qrApi = new Function(qrSource + '; return { qrSvg: qrSvg };')();
+
+/* أيقونة لكل نوع مكان (٤٣٧) */
+const TYPE_ICONS = {
+  'أثري': '🏛',
+  'ديني': '🕌',
+  'طبيعي': '🌿',
+  'متحف': '🖼',
+  'معلم سياحي': '📍',
+  'قلعة': '🏰',
+  'سوق': '🛍',
+  'شاطئ': '🏖'
+};
+
 fs.mkdirSync('place', { recursive: true });
 const template = fs.readFileSync('scripts/place-template.html', 'utf8');
 list.forEach(function (place) {
@@ -366,6 +383,38 @@ list.forEach(function (place) {
     '@type': 'FAQPage',
     mainEntity: faqItems
   });
+  /* ملخص في سطر (٤١٧): أول جملة من النص المصدر نفسه، مش نص متألف. */
+  const firstSentence = place.full ? (place.full.split(/(?<=[.!؟])\s/)[0] || '').slice(0, 160) : '';
+  const summary = firstSentence ? '<p class="place-summary">' + firstSentence + '</p>' : '';
+
+  /* وسوم (٤٢٧) وأيقونة النوع (٤٣٧) */
+  const typeIcon = (place.types || []).map(function (type) {
+    return TYPE_ICONS[type] || '📍';
+  })[0] || '📍';
+  const tags = '<p class="place-tags">' + typeIcon + ' ' +
+    (place.types || []).map(function (type) { return '<span class="tag">' + type + '</span>'; }).join('') +
+    (place.gov ? '<span class="tag">' + place.gov + '</span>' : '') + '</p>';
+
+  /* مؤشر «البيانات ناقصة» (٤٣١) */
+  const missing = [];
+  if (!place.photo) { missing.push('صورة'); }
+  if (!place.gov) { missing.push('محافظة'); }
+  if (!place.full) { missing.push('وصف'); }
+  const missingBadge = missing.length
+    ? '<p class="place-missing">البيانات الناقصة هنا: ' + missing.join('، ') + ' — لو عندك مصدر، ابعت من صفحة «ساهم».</p>'
+    : '';
+
+  /* لينك ويكي (٤٣٥) وزرار الإبلاغ (٤٣٢) */
+  const wikiLink = 'https://www.wikidata.org/wiki/' + place.id;
+  const reportLink = 'https://github.com/mi2584728-code/Tourism/issues/new?title=' +
+    encodeURIComponent('خطأ في صفحة: ' + place.ar) +
+    '&body=' + encodeURIComponent('الصفحة: https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html%0A%0Aالخطأ: ');
+
+  /* QR لكل صفحة (٣٧٠) */
+  const qr = qrApi.qrSvg('https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html')
+    .replace('width="undefined" height="undefined"', 'width="120" height="120"')
+    .replace('aria-label="كود QR يفتح الخطة"', 'aria-label="كود QR يفتح صفحة المكان"');
+
   const about = place.full
     ? '<p class="place-about">' + place.full + '</p>'
     : '';
@@ -427,6 +476,12 @@ list.forEach(function (place) {
       ? '<p class="place-source">نص الوصف من ويكيبيديا العربية تحت رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://ar.wikipedia.org/wiki/Special:EntityPage/' + place.id + '" target="_blank" rel="noopener noreferrer">المقال الأصلي</a></p>'
       : '')
     .replaceAll('{{SPEAK}}', speak)
+    .replaceAll('{{SUMMARY}}', summary)
+    .replaceAll('{{TAGS}}', tags)
+    .replaceAll('{{MISSING}}', missingBadge)
+    .replaceAll('{{WIKI}}', wikiLink)
+    .replaceAll('{{REPORT}}', reportLink)
+    .replaceAll('{{QR}}', qr)
     .replaceAll('{{STORY}}', story)
     .replaceAll('{{TIMELINE}}', timelineHtml)
     .replaceAll('{{FACTS}}', '<section class="place-facts"><h2>معلومات سريعة (تقديرية)</h2><div class="fact-grid">' + facts + '</div></section>')
