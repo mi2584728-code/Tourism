@@ -40,6 +40,34 @@ function isolateForeign(text) {
   });
 }
 
+/* أرقام لاتينية في نص عربي بتتكسر مع اتجاه السطر، فبنحوّلها عربي-هندي. */
+function arabicDigits(text) {
+  return text
+    .replace(/[0-9]/g, function (digit) {
+      return '٠١٢٣٤٥٦٧٨٩'[Number(digit)];
+    })
+    /* نطاق أرقام زي ٢٥٠٣-٢٥١٠ بيتقلب في العربي، فبنعزله LTR عشان الترتيب
+       يفضل زي المصدر. */
+    .replace(/[٠-٩]+(?:[-–][٠-٩]+)+/g, function (range) {
+      return '<bdi dir="ltr">' + range + '</bdi>';
+    });
+}
+
+/* علامات التنصيص اللاتينية بتتقلب «» زي باقي الموقع. */
+function arabicQuotes(text) {
+  return text.replace(/"([^"]+)"/g, '«$1»');
+}
+
+/* قطع النص عند آخر كلمة كاملة بدل ما يقطع كلمة نصها. */
+function clampWords(text, limit) {
+  if (text.length <= limit) {
+    return text;
+  }
+  const cut = text.slice(0, limit);
+  const space = cut.lastIndexOf(' ');
+  return (space > 40 ? cut.slice(0, space) : cut).replace(/[،.؛:]$/, '') + '…';
+}
+
 function stripForeign(text) {
   return text.replace(FOREIGN, '')
     .replace(/\s{2,}/g, ' ')
@@ -317,8 +345,8 @@ places.forEach(function (place) {
     artist: meta ? meta.artist : '',
     page: 'place/' + place.id + '.html',
     occ: occasionsFor(types.length ? types : ['معلم']),
-    desc: stripForeign(extracts[place.id] || '').slice(0, 240),
-    full: isolateForeign(extracts[place.id] || '')
+    desc: clampWords(arabicQuotes(arabicDigits(stripForeign(extracts[place.id] || ''))), 240),
+    full: arabicQuotes(arabicDigits(isolateForeign(extracts[place.id] || '')))
   });
 });
 
@@ -459,7 +487,9 @@ list.forEach(function (place) {
     mainEntity: faqItems
   });
   /* ملخص في سطر (٤١٧): أول جملة من النص المصدر نفسه، مش نص متألف. */
-  const firstSentence = place.full ? (place.full.split(/(?<=[.!؟])\s/)[0] || '').slice(0, 160) : '';
+  const firstSentence = place.full
+    ? clampWords(place.full.split(/(?<=[.!؟])\s/)[0] || '', 160)
+    : '';
   const summary = firstSentence ? '<p class="place-summary">' + firstSentence + '</p>' : '';
 
   /* وسوم (٤٢٧) وأيقونة النوع (٤٣٧) */

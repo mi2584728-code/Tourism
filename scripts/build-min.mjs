@@ -28,6 +28,33 @@ files.forEach(function (name) {
   after += fs.statSync(out).size;
 });
 
+/* تصغير CSS (٨٧٣): بنشيل التعليقات والمسافات الزيادة، وبنكتب نسخة .min.css،
+   والصفحات بتقرا منها. الملف الأصلي بيفضل زي ما هو عشان الكود يتقري. */
+function minifyCss(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};:,>+~])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
+const cssFiles = ['style.css'].concat(
+  fs.readdirSync(path.join(root, 'css')).filter(function (name) { return name.endsWith('.css'); })
+    .map(function (name) { return path.join('css', name); })
+);
+let cssBefore = 0;
+let cssAfter = 0;
+cssFiles.forEach(function (rel) {
+  const src = path.join(root, rel);
+  const out = path.join(root, rel.replace(/\.css$/, '.min.css'));
+  const original = fs.readFileSync(src, 'utf8');
+  const small = minifyCss(original);
+  fs.writeFileSync(out, small);
+  cssBefore += original.length;
+  cssAfter += small.length;
+});
+
 // تحويل مسارات السكربتات في الصفحات
 const pages = fs.readdirSync(root).filter(function (name) {
   return name.endsWith('.html');
@@ -36,7 +63,10 @@ let rewritten = 0;
 pages.forEach(function (name) {
   const file = path.join(root, name);
   const html = fs.readFileSync(file, 'utf8');
-  const next = html.replace(/src="js\/(?!min\/)([a-z-]+\.js)"/g, 'src="js/min/$1"');
+  const next = html
+    .replace(/src="js\/(?!min\/)([a-z-]+\.js)"/g, 'src="js/min/$1"')
+    /* CSS المضغوط (٨٧٣) — بما فيها المسارات النسبية زي ../style.css */
+    .replace(/href="((?:\.\.\/)?(?:css\/)?[a-z-]+)\.css"/g, 'href="$1.min.css"');
   if (next !== html) {
     fs.writeFileSync(file, next);
     rewritten += 1;
@@ -45,4 +75,5 @@ pages.forEach(function (name) {
 
 console.log('ملفات مضغوطة: ' + files.length);
 console.log('الحجم قبل: ' + Math.round(before / 1024) + ' KB · بعد: ' + Math.round(after / 1024) + ' KB');
+console.log('CSS قبل: ' + Math.round(cssBefore / 1024) + ' KB · بعد: ' + Math.round(cssAfter / 1024) + ' KB');
 console.log('صفحات اتحدّثت: ' + rewritten);
