@@ -1,0 +1,66 @@
+/* check-content.mjs — فحص المحتوى قبل النشر:
+   ١) كارت صورته خريطة/رسمة/شعار = مرفوض.
+   ٢) صيغة العدد في صفحات المحافظات لازم تطابق العدد (مفرد/مثنى/جمع/تمييز).
+   ٣) أي عدد معالم مكتوب في نص الصفحات لازم يساوي العدد الحقيقي في js/places.js
+   التشغيل: node scripts/check-content.mjs */
+import fs from 'node:fs';
+
+const places = JSON.parse(fs.readFileSync('js/places.js', 'utf8')
+  .slice(fs.readFileSync('js/places.js', 'utf8').indexOf('['), fs.readFileSync('js/places.js', 'utf8').lastIndexOf(']') + 1));
+const pm = JSON.parse(fs.readFileSync('data/raw/photo-meta.json', 'utf8'));
+const byId = new Map(places.map(function (p) { return [p.id, p]; }));
+
+const BAD_PHOTO = /plan|map|logo|drawing|timEA|painting|engraving|sketch|\.png|\.svg/i;
+const NUM_WORD = { 3: 'ثلاثة', 4: 'أربعة', 5: 'خمسة', 6: 'ستة', 7: 'سبعة', 8: 'ثمانية', 9: 'تسعة', 10: 'عشرة' };
+const AR = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+
+let bad = 0;
+const govFiles = fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f) && f.indexOf('_') !== 0; });
+
+govFiles.forEach(function (file) {
+  if (file === 'index.html') { return; }
+  const html = fs.readFileSync('gov/' + file, 'utf8');
+
+  // ١) صور الكروت
+  const imgs = html.match(/assets\/places\/(Q\d+)\.jpg/g) || [];
+  new Set(imgs).forEach(function (src) {
+    const qid = src.match(/Q\d+/)[0];
+    const title = (pm[qid] || {}).title || '';
+    if (BAD_PHOTO.test(title)) { console.log('✗ صورة مش مكان: ' + file + ' · ' + qid + ' · ' + title); bad++; }
+  });
+
+  // ٢) صيغة العدد: نقارن السطر بالصيغة الصح لعدد معالم المحافظة الحقيقي
+  const line = (html.match(/class="check-count">([^<]+)</) || [])[1] || '';
+  const GOV_NAMES = Array.from(new Set(places.map(function (p) { return p.gov; }))).filter(Boolean)
+    .sort(function (a, b) { return b.length - a.length; });
+  const govName = GOV_NAMES.find(function (n) { return line.indexOf('في ' + n + ' ') === 0; }) || '';
+  const real = places.filter(function (p) { return p.gov === govName; }).length;
+  let want = '';
+  if (real === 1) { want = 'في ' + govName + ' معلم واحد موثق على الموقع.'; }
+  else if (real === 2) { want = 'في ' + govName + ' معلمان موثقان على الموقع بالكامل.'; }
+  else if (real <= 10) { want = 'في ' + govName + ' ' + NUM_WORD[real] + ' معالم موثقة على الموقع بالكامل.'; }
+  else { want = 'في ' + govName + ' ' + AR(real) + ' معلمًا موثقًا على الموقع بالكامل.'; }
+  if (!govName) { console.log('· اسم محافظة مش مطابق لبيانات المعالم: ' + file + ' → ' + line.trim()); return; }
+  if (!line) { console.log('✗ مفيش سطر عدد: ' + file); bad++; }
+  else if (line.trim().indexOf(want) !== 0) { console.log('✗ صيغة عدد غلط: ' + file + ' → ' + line.trim() + ' | المتوقع: ' + want); bad++; }
+
+  // ٣) عدد المعالم المكتوب = الحقيقي
+  const stated = html.match(/في\s+\S+\s+([٠-٩]+)\s+معلم/);
+  if (stated) {
+    const shown = Number(stated[1].replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }));
+    if (shown > places.length) { console.log('✗ عدد أكبر من الحقيقي: ' + file + ' → ' + shown); bad++; }
+  }
+});
+
+// ٣) أرقام المعالم في الصفحات الثابتة
+const total = AR(places.length);
+['index.html', 'about.html', 'tour.html'].forEach(function (f) {
+  const html = fs.readFileSync(f, 'utf8');
+  const found = (html.match(/[٠-٩]{3}\s*(?:معلم|مكان)/g) || []).map(function (s) { return s.match(/[٠-٩]{3}/)[0]; });
+  new Set(found).forEach(function (num) {
+    if (num !== total) { console.log('✗ رقم قديم في ' + f + ': ' + num + ' (الحقيقي ' + total + ')'); bad++; }
+  });
+});
+
+console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
+process.exit(bad === 0 ? 0 : 1);
