@@ -372,6 +372,17 @@ function buildCairo(world) {
 // ---------------------------------------------------------------------------
 // 5) أسوان: جزيرة فيلة والسد العالي
 // ---------------------------------------------------------------------------
+/* مشهد الليل (٢٥٠): نفس بناء معبد الأقصر + كشافات على جانبي الممشى،
+   عشان الإضاءة تبان زي إضاءة المعابد بالليل مش مجرد مشهد غامق. */
+function buildLuxorNight(world) {
+  buildLuxor(world);
+  for (let i = 0; i < 8; i += 1) {
+    const z = 26 - i * 8;
+    addLantern(world, -7, 3.2, z);
+    addLantern(world, 7, 3.2, z);
+  }
+}
+
 function buildAswan(world) {
   const sand = [0.90, 0.80, 0.62];
   const stone = [0.88, 0.77, 0.57];
@@ -700,6 +711,33 @@ const LANDMARKS = [
     build: buildCairo
   }
   ,
+  {
+    /* مشهد تاسع (٢٥٠): نفس معبد الأقصر بس بالليل، بإضاءة المعبد.
+       alwaysNight بيخلّي الإضاءة على ٢١:٣٠ مهما كانت ساعة الزائر. */
+    id: 'luxor-night', alwaysNight: true,
+    name: 'الأقصر بالليل',
+    nameEn: 'Luxor by night',
+    taglineEn: 'The temple lit up after sunset',
+    descriptionEn: 'Luxor Temple after dark, when the columns and statues are lit and the sky is deep blue.',
+    short: 'الأقصر ليلاً',
+    region: 'الأقصر',
+    tagline: 'المعبد منوّر بعد ما الشمس تغيب',
+    description: 'نفس معبد الأقصر بعد الغروب: الأعمدة والتماثيل منوّرة بكشافات دافية، والسما بقت كحلي غامق، والناس بتتمشى في بهو الأعمدة على ضوء الكشافات.',
+    facts: [
+      { title: 'أفضل وقت', value: 'بعد المغرب لحد ١٠ بالليل' },
+      { title: 'مدة الزيارة', value: 'ساعة ونص' }
+    ],
+    tip: 'خد كاميرا بإعداد ليلي، الإضاءة الدافية بتطلع صور أحلى من النهار.',
+    photos: [
+      { src: 'assets/photos/luxor-1.jpg', caption: 'بهو الأعمدة في معبد الأقصر', credit: 'Marc Ryckaert · CC BY-SA 4.0' }
+    ],
+    sky: { top: [0.06, 0.09, 0.24], bottom: [0.16, 0.14, 0.28] },
+    fog: { color: [0.10, 0.11, 0.22], near: 80, far: 360 },
+    shadow: null,
+    light: { dir: [-0.40, -0.55, -0.45], color: [1.0, 0.86, 0.62], ambient: 0.30 },
+    camera: { target: [0, 6, 0], yaw: 0.55, pitch: 0.16, distance: 62, walk: [0, 40], walkYaw: Math.PI },
+    build: buildLuxorNight
+  },
   {
     id: 'aswan', birds: true,
     name: 'أسوان وجزيرة فيلة',

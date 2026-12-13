@@ -653,7 +653,10 @@ function draw(seconds) {
 
   const fov = fovFor(aspect);
   state.fov = fov;
-  const lighting = lightingFor(landmark, state.hour);
+  /* مشاهد ليها وقت ثابت (زي الأقصر بالليل، ٢٥٠): بنستخدم ساعتهم
+     بدل ساعة الزائر عشان الإضاءة تفضل زي ما المفروض. */
+  const sceneHour = landmark.alwaysNight ? 21.5 : state.hour;
+  const lighting = lightingFor(landmark, sceneHour);
   const basis = cameraBasis();
 
   state.drawCalls = 0;
@@ -669,7 +672,7 @@ function draw(seconds) {
     const halfView = mat4Multiply(halfProjection, cameraView(camera));
 
     const other = findLandmark(state.compareId);
-    const otherLighting = lightingFor(other, state.hour);
+    const otherLighting = lightingFor(other, other.alwaysNight ? 21.5 : state.hour);
 
     drawHalf(0, half, landmark, state.world, halfView, lighting, basis, halfAspect, seconds);
     drawHalf(half, canvas.width - half, other, state.compareWorld, halfView, otherLighting, basis, halfAspect, seconds);
