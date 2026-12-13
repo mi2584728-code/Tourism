@@ -155,9 +155,12 @@ function renderMap(list) {
   renderMapLabels(list);
 }
 
-/* أسماء أكبر التجمعات على الخريطة: كل اسم في «حبة» غامقة عشان النقط ما
-   تتقراش من تحته، وخط رفيع بيوصّل الحبة بنقطة التجمع. لو حبتين اتلزقوا،
-   التانية بتنزل لتحت شوية. */
+/* أسماء أكبر التجمعات على الخريطة. القاهرة والجيزة على مقياس مصر بينهم
+   حوالي ١١ بكسل، فأي إزاحة بتخليهم تحت بعض — فبنجمعهم في اسم واحد
+   «القاهرة الكبرى». وكل اسم بيقف جنب أقرب معلم حقيقي لتجمعهم (مش على
+   المتوسط الحسابي اللي ممكن يقع في صحرا فاضية). */
+const MAP_GROUPS = { 'القاهرة': 'القاهرة الكبرى', 'الجيزة': 'القاهرة الكبرى' };
+
 function renderMapLabels(list) {
   const box = document.getElementById('mapLabels');
   if (!box) {
@@ -166,23 +169,27 @@ function renderMapLabels(list) {
   const map = EGYPT_MAP;
   const sx = map.width / (map.maxLng - map.minLng);
   const sy = map.height / (map.maxLat - map.minLat);
-  const byGov = {};
+
+  const groups = {};
   list.forEach(function (place) {
     if (!place.gov) {
       return;
     }
-    const row = byGov[place.gov] || (byGov[place.gov] = { count: 0, lat: 0, lng: 0 });
-    row.count += 1;
-    row.lat += place.lat;
-    row.lng += place.lng;
+    const label = MAP_GROUPS[place.gov] || place.gov;
+    const group = groups[label] || (groups[label] = { label: label, places: [] });
+    group.places.push(place);
   });
-  const top = Object.keys(byGov).map(function (gov) {
-    return {
-      gov: gov,
-      count: byGov[gov].count,
-      lat: byGov[gov].lat / byGov[gov].count,
-      lng: byGov[gov].lng / byGov[gov].count
-    };
+
+  const top = Object.keys(groups).map(function (label) {
+    const group = groups[label];
+    const lat = group.places.reduce(function (sum, place) { return sum + place.lat; }, 0) / group.places.length;
+    const lng = group.places.reduce(function (sum, place) { return sum + place.lng; }, 0) / group.places.length;
+    /* أقرب معلم حقيقي للمتوسط، عشان الاسم يقف على نقطة مش في الفراغ. */
+    const anchor = group.places.reduce(function (best, place) {
+      const distance = Math.abs(place.lat - lat) + Math.abs(place.lng - lng);
+      return !best || distance < best.distance ? { place: place, distance: distance } : best;
+    }, null).place;
+    return { label: label, count: group.places.length, lat: lat, lng: lng, anchor: anchor };
   }).sort(function (a, b) {
     return b.count - a.count;
   }).slice(0, 6);
@@ -190,12 +197,12 @@ function renderMapLabels(list) {
   const placed = [];
   const parts = [];
   top.forEach(function (row) {
-    const anchorX = (row.lng - map.minLng) * sx;
-    const anchorY = (map.maxLat - row.lat) * sy;
-    const width = row.gov.length * 8 + 14;
+    const anchorX = (row.anchor.lng - map.minLng) * sx;
+    const anchorY = (map.maxLat - row.anchor.lat) * sy;
+    const width = row.label.length * 8 + 14;
     const height = 20;
     let x = anchorX;
-    let y = anchorY - 14;
+    let y = anchorY - 20;
     for (let tries = 0; tries < 14; tries++) {
       const clash = placed.some(function (pill) {
         return Math.abs(pill.x - x) < (pill.width + width) / 2 + 4 &&
@@ -204,19 +211,21 @@ function renderMapLabels(list) {
       if (!clash) {
         break;
       }
-      y += 22;
-      if (y > anchorY + 70) {
-        y = anchorY - 14;
-        x += width / 2 + 6;
+      y -= 24;
+      if (y < anchorY - 90) {
+        y = anchorY - 20;
+        x += width / 2 + 8;
       }
     }
     placed.push({ x: x, y: y, width: width, height: height });
-    parts.push('<line class="map-leader" x1="' + anchorX.toFixed(1) + '" y1="' + anchorY.toFixed(1) +
-      '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"></line>');
+    /* خط واضح من تحت الحبة لنقطة المعلم نفسها. */
+    parts.push('<line class="map-leader" x1="' + x.toFixed(1) + '" y1="' + (y + height / 2).toFixed(1) +
+      '" x2="' + anchorX.toFixed(1) + '" y2="' + anchorY.toFixed(1) + '"></line>');
+    parts.push('<circle class="map-anchor" cx="' + anchorX.toFixed(1) + '" cy="' + anchorY.toFixed(1) + '" r="4.2"></circle>');
     parts.push('<rect class="map-pill" x="' + (x - width / 2).toFixed(1) + '" y="' + (y - height / 2).toFixed(1) +
       '" width="' + width.toFixed(1) + '" height="' + height + '" rx="9"></rect>');
     parts.push('<text class="map-label" x="' + x.toFixed(1) + '" y="' + (y + 4.5).toFixed(1) +
-      '" text-anchor="middle">' + row.gov + '</text>');
+      '" text-anchor="middle">' + row.label + '</text>');
   });
   box.innerHTML = parts.join('');
 }

@@ -1191,7 +1191,8 @@ button {
 /* أسماء أكبر التجمعات على الخريطة. */
 /* حبة الاسم وخط الوصل ونصه. */
 .map-pill { fill: #100e0a; stroke: rgba(200, 162, 74, 0.5); stroke-width: 1; }
-.map-leader { stroke: rgba(200, 162, 74, 0.45); stroke-width: 1; }
+.map-leader { stroke: rgba(246, 241, 232, 0.65); stroke-width: 1.4; }
+.map-anchor { fill: none; stroke: var(--cream); stroke-width: 1.4; }
 .map-label { fill: var(--cream); font-family: inherit; font-size: 12px; }
 
 .map-box {
