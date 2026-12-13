@@ -370,7 +370,7 @@ function budget() {
   const carbon = Math.round(totalDistance() * 0.12);
   /* تنقل داخل المدينة (٧٨٤): ١٥٠ ج للفرد في اليوم، تقديري للتخطيط. */
   const local = Math.round(planState.days * (planState.visitors + planState.children) * 150);
-  /* البقشيش (٧٨٥): ١٠٪ من الأكل والمواصلات، تقديري. */
+  /* الباقشيش (٧٨٥): ١٠٪ من الأكل والمواصلات، تقديري. */
   const tips = Math.round((food + transport) * 0.1);
   const total = tickets + transport + stay + food + local + tips;
 
@@ -1017,7 +1017,7 @@ function renderSheet() {
         '<li><span>تنقل داخل المدينة (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.local) + ' ج</strong></li>' +
         '<li><span>بقشيش تقديري (١٠٪ من الأكل والمواصلات)</span><strong>' + arabicNumber(cost.tips) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
-        '<li><span>المتوسط في اليوم</span><strong>' + arabicNumber(cost.perDay) + ' ج</strong></li>' +
+        '<li><span>المتوسط في اليوم (' + arabicNumber(planState.days) + ' أيام)</span><strong>' + arabicNumber(cost.perDay) + ' ج</strong></li>' +
       '</ul>' +
       '<p class="sheet-note">البصمة الكربونية التقديرية للتنقل: ' + arabicNumber(cost.carbon) + ' كجم CO₂.</p>' +
       '<p class="sheet-note">أرقام تقديرية للتخطيط، والأطفال تحت ٦ سنين مجانًا في أغلب المواقع. للـPDF اختار «حفظ كـ PDF» في نافذة الطباعة.</p>' +

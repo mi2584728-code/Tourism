@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بطاقة «أنا رايح مصر» للطباعة · مصر ٣٦٠</title>
+  <meta name="description" content="بطاقة صغيرة تتطبع وتتحط في الشنطة أو تتهدّى: اكتب اسمك وتاريخ سفرك، وخليها معاك.">
+  <link rel="stylesheet" href="style.min.css">
+  <link rel="icon" href="assets/icons/icon-192.png">
+</head>
+<body class="doc">
+  <header class="doc-head">
+    <a class="back" href="./">رجوع للمشهد</a>
+    <h1>بطاقة «أنا رايح مصر»</h1>
+    <p>اطبعها، اكتب اسمك وتاريخ سفرك بالقلم، وحطها في الشنطة أو اهديها لحد بيسافر.</p>
+  </header>
+  <main class="legal">
+    <section>
+      <div class="travel-card" id="travelCard">
+        <p class="card-kicker">مصر ٣٦٠ · EGYPT 360</p>
+        <p class="card-title">أنا رايح مصر</p>
+        <div class="card-fields">
+          <p><span>الاسم</span><i class="line"></i></p>
+          <p><span>المدينة</span><i class="line"></i></p>
+          <p><span>التاريخ</span><i class="line"></i></p>
+        </div>
+        <p class="card-foot">mi2584728-code.github.io/Tourism</p>
+      </div>
+
+      <p class="card-actions">
+        <button class="btn-ghost" type="button" id="printCard">اطبع البطاقة</button>
+      </p>
+      <p>البطاقة مقاس كارت (A6 تقريبًا) وبتطلع لوحدها على ورقة فاضية، من غير قوايم ولا أزرار. لو بتطبع على ورق A4 عادي هتطلع في نص الورقة.</p>
+      <p>عايز بطاقة فيها اسم مكان معيّن؟ كل صفحة معلم فيها زرار «نسخة نصية» وزرار مشاركة — ولو عندك اقتراح لبطاقة تانية، <a href="contribute.html">ابعتلنا</a>.</p>
+    </section>
+  </main>
+  <footer class="doc-foot">
+    <a href="./">المشهد</a> · <a href="places.html">كل المعالم</a> · <a href="trips.html">رحلات جاهزة</a> · <a href="pages.html">كل الصفحات</a>
+  </footer>
+<style>
+/* بطاقة «أنا رايح مصر» (٦٤٣): مستطيل بحدود ذهبية، سطور فاضية تتكتب بالقلم، وطباعة لوحدها. */
+.travel-card { max-width: 380px; margin: 8px auto 18px; padding: 26px 24px; border: 2px solid #c8a24a;
+  border-radius: 18px; background: #faf6ee; color: #241f18; text-align: center; }
+.card-kicker { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.08em; color: #8a6d2f; }
+.card-title { margin: 0 0 20px; font-size: 30px; font-weight: 700; }
+.card-fields { display: grid; gap: 14px; text-align: start; }
+.card-fields p { margin: 0; display: flex; align-items: flex-end; gap: 8px; font-size: 15px; }
+.card-fields span { color: #6b6154; min-width: 56px; }
+.card-fields .line { flex: 1; border-bottom: 1px solid #b9a67d; height: 18px; }
+.card-foot { margin: 20px 0 0; font-size: 11.5px; color: #8a6d2f; direction: ltr; }
+.card-actions { text-align: center; margin: 0 0 10px; }
+@media print {
+  body.doc { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .doc-head, .doc-foot, .card-actions, .legal > section > p { display: none !important; }
+  .travel-card { border-color: #000; background: #fff; margin: 24px auto; }
+}
+</style>
+<script>
+/* نسخة نصية بلينك (٨٣٦): ?plain=1 بتفتح الصفحة نص بس. */
+if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }
+
+/* طباعة البطاقة (٦٤٣): نفس زرار الطباعة اللي في باقي الصفحات. */
+(function () {
+  var button = document.getElementById('printCard');
+  if (button) { button.addEventListener('click', function () { window.print(); }); }
+})();
+</script>
+</body>
+</html>

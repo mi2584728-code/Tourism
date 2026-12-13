@@ -27,10 +27,16 @@ for (let i = 0; i < parts.length; i += 2) {
     ticket: field('ticket'), date: field('ticketDate'), sources: sources });
 }
 
+/* المدى في نص عربي بيتقلب (بيتقري من الكبير للصغير)، فبنعزله في bdi dir=ltr. */
+function bdiRanges(text) {
+  return String(text).replace(/([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)\s*–\s*([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)/g,
+    '<bdi dir="ltr">$1–$2</bdi>');
+}
+
 const table = rows.map(function (r) {
   return '      <tr><th scope="row">' + r.name + '</th>' +
-    '<td data-label="المواعيد">' + r.hours + '</td>' +
-    '<td data-label="التذاكر">' + r.ticket + '</td>' +
+    '<td data-label="المواعيد">' + bdiRanges(r.hours) + '</td>' +
+    '<td data-label="التذاكر">' + bdiRanges(r.ticket) + '</td>' +
     '<td data-label="آخر مراجعة">' + r.date + '</td></tr>';
 }).join('\n');
 

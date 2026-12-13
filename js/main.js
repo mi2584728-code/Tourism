@@ -1273,11 +1273,25 @@ function renderInfo() {
       '</figure>';
   }).join('');
 
+/* المدى (٠٧:٠٠–١٦:٠٠) في نص عربي بيتقلب ترتيبه: الاتجاه بيحط الرقم التاني
+   على الشمال، فبيتقري من الكبير للصغير. بنعزل المدى في bdi dir=ltr عشان
+   يتقري من الأصغر للأكبر زي ما هو مكتوب في البيانات. */
+function bdiRanges(text) {
+  return String(text).replace(/([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)\s*–\s*([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)/g,
+    '<bdi dir="ltr">$1–$2</bdi>');
+}
+
+/* نفس الحاجة للكانفس: محارف العزل (LRI/PDI) بدل وسم HTML. */
+function isolateRanges(text) {
+  return String(text).replace(/([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)\s*–\s*([\u0660-\u0669]+(?::[\u0660-\u0669]+)?)/g,
+    '\u2066$1–$2\u2069');
+}
+
   // معلومات عملية من data.js: تذاكر ومواعيد ومطار ومحطة
   const info = (typeof PLACE_INFO !== 'undefined' && PLACE_INFO[landmark.id]) || null;
   const practical = info ? [
-    { title: 'التذكرة', value: info.ticket },
-    { title: 'المواعيد', value: info.hours },
+    { title: 'التذكرة', value: bdiRanges(info.ticket) },
+    { title: 'المواعيد', value: bdiRanges(info.hours) },
     { title: 'أقرب مطار', value: info.airport },
     { title: 'أقرب محطة', value: info.station }
   ].map(function (row) {
@@ -1559,7 +1573,7 @@ function sharePlaceCard(landmark) {
       ctx.fillStyle = '#0d0b08';
       ctx.font = '32px Cairo, Tahoma, sans-serif';
       ctx.fillText('التذكرة: ' + info.ticket, canvas.width - 60, photoHeight + 360);
-      ctx.fillText('المواعيد: ' + info.hours, canvas.width - 60, photoHeight + 420);
+      ctx.fillText('المواعيد: ' + isolateRanges(info.hours), canvas.width - 60, photoHeight + 420);
     }
 
     ctx.fillStyle = '#8a7a5c';
