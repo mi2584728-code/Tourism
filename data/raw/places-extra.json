@@ -1,0 +1,58 @@
+[
+ {
+  "id": "Q501851",
+  "nameAr": "مكتبة الإسكندرية الجديدة",
+  "nameEn": "Bibliotheca Alexandrina",
+  "governorate": "الإسكندرية",
+  "types": [
+   "متحف"
+  ],
+  "coord": [
+   31.208888888889,
+   29.909166666667
+  ],
+  "image": "Bibliotheca Alexandrina (Alexandrie bibliothèque).jpg"
+ },
+ {
+  "id": "Q1938065",
+  "nameAr": "قلعة قايتباي",
+  "nameEn": "Citadel of Qaitbay",
+  "governorate": "محافظة الإسكندرية",
+  "types": [
+   "قلعة"
+  ],
+  "coord": [
+   31.213,
+   29.8852
+  ],
+  "image": "Alexandria Egypt (235108463).jpeg"
+ },
+ {
+  "id": "Q492487",
+  "nameAr": "عمود السواري",
+  "nameEn": "Pompey's Pillar",
+  "governorate": "محافظة الإسكندرية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.1825,
+   29.89638888888889
+  ],
+  "image": "Egypt.Alexandria.PompeysPillar.01.jpg"
+ },
+ {
+  "id": "Q12192976",
+  "nameAr": "المسرح الروماني",
+  "nameEn": "Roman Theatre of Alexandria",
+  "governorate": "الإسكندرية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.19463,
+   29.90405
+  ],
+  "image": "Alexandrie 112004 02.jpg"
+ }
+]

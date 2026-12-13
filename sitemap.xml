@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mi2584728-code.github.io/Tourism/</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/trips.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/first-time.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/places.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/experience.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/how-to.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/faq.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/about.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/credits.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/privacy.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/contribute.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/status.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/a11y.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/login.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/alexandria.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/aswan.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/cairo.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/fayoum.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/giza.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/luxor.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/matrouh.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/new-valley.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/red-sea.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/gov/sinai.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q335278.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q781775.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q336098.html</loc></url>
@@ -67,7 +90,6 @@
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q7126258.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q7267044.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q145361.html</loc></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1350295.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q68171278.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q4025931.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q2975928.html</loc></url>
@@ -197,17 +219,21 @@
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q9278.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q31689.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1546319.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12192976.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q7684735.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12204300.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q6898337.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q492487.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q2696558.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q43244.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12231077.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12232986.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12232992.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q25455473.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1350295.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1637098.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1893940.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1938065.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1145180.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q12235855.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1546313.html</loc></url>
@@ -236,6 +262,7 @@
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q6862876.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q64035120.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q64076670.html</loc></url>
+  <url><loc>https://mi2584728-code.github.io/Tourism/place/Q501851.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q3013168.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q1246866.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q121316177.html</loc></url>
@@ -916,15 +943,4 @@
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q6109927.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q139895168.html</loc></url>
   <url><loc>https://mi2584728-code.github.io/Tourism/place/Q16915695.html</loc></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/trips.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/first-time.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/cairo.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/giza.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/luxor.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/aswan.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/red-sea.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/sinai.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/fayoum.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/matrouh.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mi2584728-code.github.io/Tourism/gov/new-valley.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

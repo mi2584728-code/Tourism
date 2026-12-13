@@ -3,6 +3,12 @@
 import fs from 'node:fs';
 
 const places = JSON.parse(fs.readFileSync('data/raw/places-merged.json', 'utf8'));
+// معالم محددة اتجابت لوحدها (scripts/fetch-extra.mjs) وبنضيفها للقايمة الكبيرة.
+if (fs.existsSync('data/raw/places-extra.json')) {
+  const extra = JSON.parse(fs.readFileSync('data/raw/places-extra.json', 'utf8'));
+  const have = new Set(places.map(function (p) { return p.id; }));
+  extra.forEach(function (p) { if (!have.has(p.id)) { places.push(p); } });
+}
 const photoMeta = fs.existsSync('data/raw/photo-meta.json')
   ? JSON.parse(fs.readFileSync('data/raw/photo-meta.json', 'utf8'))
   : {};
@@ -496,7 +502,18 @@ list.forEach(function (place) {
   fs.writeFileSync('place/' + place.id + '.html', html);
 });
 
+// صفحات ثابتة + صفحات المحافظات + صفحة لكل معلم
+const STATIC_PAGES = [
+  'trips.html', 'first-time.html', 'places.html', 'experience.html', 'how-to.html',
+  'faq.html', 'about.html', 'credits.html', 'privacy.html', 'contribute.html',
+  'status.html', 'a11y.html', 'login.html'
+];
+const govPages = fs.existsSync('gov')
+  ? fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f) && f.indexOf('shot') !== 0 && f.indexOf('s-') !== 0; })
+  : [];
 const urls = ['https://mi2584728-code.github.io/Tourism/']
+  .concat(STATIC_PAGES.map(function (page) { return 'https://mi2584728-code.github.io/Tourism/' + page; }))
+  .concat(govPages.map(function (page) { return 'https://mi2584728-code.github.io/Tourism/gov/' + page; }))
   .concat(list.map(function (place) {
     return 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html';
   }));
