@@ -52,6 +52,7 @@
   <p class="place-links">
     <a class="btn-ghost" href="https://www.wikidata.org/wiki/Q29513945" target="_blank" rel="noopener noreferrer">المصدر على ويكي بيانات</a>
     <a class="btn-ghost" href="https://github.com/mi2584728-code/Tourism/issues/new?title=%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%3A%20%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%85%D9%8A%D9%86%D8%A7%D8%A1&body=%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%3A%20https%3A%2F%2Fmi2584728-code.github.io%2FTourism%2Fplace%2FQ29513945.html%250A%250A%D8%A7%D9%84%D8%AE%D8%B7%D8%A3%3A%20" target="_blank" rel="noopener noreferrer">أبلغ عن خطأ</a>
+    <button class="btn-ghost" type="button" id="saveOffline">احفظ للقراءة أوفلاين</button>
   </p>
   <p class="place-fs" role="group" aria-label="حجم الخط">
     <span class="place-fs-label">حجم الخط</span>
@@ -99,6 +100,39 @@ try {
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
 }
+
+/* حفظ صفحة المكان للقراءة أوفلاين (٦٥٤): بنحط الصفحة وصورتها في كاش مستقل
+   عشان تفتح من غير نت حتى لو المستخدم مسح كاش الموقع العادي. */
+(function () {
+  const button = document.getElementById('saveOffline');
+  if (!button || !('caches' in window)) { if (button) { button.hidden = true; } return; }
+  const CACHE = 'misr360-saved';
+  const key = location.pathname;
+
+  function showSaved(saved) {
+    button.textContent = saved ? 'محفوظة للقراءة ✓' : 'احفظ للقراءة أوفلاين';
+    button.setAttribute('aria-pressed', saved ? 'true' : 'false');
+  }
+
+  caches.open(CACHE).then(function (cache) { return cache.match(key); }).then(function (hit) {
+    showSaved(!!hit);
+  }).catch(function () { showSaved(false); });
+
+  button.addEventListener('click', function () {
+    const photo = document.querySelector('.place-photo img');
+    const files = [key].concat(photo ? [photo.getAttribute('src')] : []);
+    button.disabled = true;
+    caches.open(CACHE).then(function (cache) {
+      return cache.addAll(files);
+    }).then(function () {
+      showSaved(true);
+      button.disabled = false;
+    }).catch(function () {
+      button.disabled = false;
+      button.textContent = 'مقدرناش نحفظ — جرّب تاني';
+    });
+  });
+})();
 
 /* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
 /* لينك نسخة نصية (٨٣٦): ?plain=1 بيفتح الصفحة نص بس من غير ما تدوس زرار. */
