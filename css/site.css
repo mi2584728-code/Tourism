@@ -798,3 +798,41 @@ img { display: block; max-width: 100%; }
   }
   body { padding-bottom: 88px; }
 }
+
+/* ------------------------- قائمة الموبايل ------------------------- */
+/* details/summary: القائمة بتفتح وتقفل من غير جافاسكريبت. */
+.menu { display: none; }
+
+@media (max-width: 900px) {
+  .menu { display: block; position: relative; }
+  .menu > summary {
+    list-style: none; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .38);
+    display: grid; place-items: center; color: var(--ivory);
+  }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .site-head.is-solid .menu > summary { color: var(--ink); border-color: var(--line); }
+  .menu[open] > summary { background: rgba(179, 137, 74, .16); }
+  .menu-panel {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 12px);
+    min-width: 210px; padding: 6px;
+    background: var(--ivory); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); z-index: 70;
+  }
+  .menu-panel a {
+    display: block; padding: 11px 12px; border-radius: 9px;
+    font-size: 15px; color: var(--ink-2);
+  }
+  .menu-panel a:hover { color: var(--ink); background: rgba(179, 137, 74, .09); }
+}
+
+/* هيدر الموبايل: البراند + زرار القائمة بس. زر «ابنِ خطتك» موجود في الشريط السفلي. */
+@media (max-width: 900px) {
+  .site-head .wrap { gap: 12px; justify-content: space-between; }
+  .site-head .head-cta { display: none; }
+  .brand { font-size: 20px; flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.1; }
+  .brand span { font-size: 9px; letter-spacing: 0.16em; }
+  .menu { flex: 0 0 auto; }
+}
