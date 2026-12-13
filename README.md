@@ -12,15 +12,19 @@
 
 ## الصور
 
-| أهرامات الجيزة — ١٤٤٠ | معبد الأقصر بالليل — ١٤٤٠ |
+| أهرامات الجيزة — ١٤٤٠ | الأقصر بالليل — ١٤٤٠ |
 | --- | --- |
-| ![أهرامات الجيزة على شاشة 1440](docs/screens/desktop-giza-dusk.jpg) | ![معبد الأقصر بالليل](docs/screens/desktop-luxor-night.jpg) |
+| ![أهرامات الجيزة على شاشة 1440](docs/screens/final-giza-1440.jpg) | ![الأقصر بالليل](docs/screens/final-night-1440.jpg) |
+
+| أبو سمبل — ١٤٤٠ | أهرامات الجيزة — موبايل ٣٩٠ |
+| --- | --- |
+| ![أبو سمبل](docs/screens/final-abu-1440.jpg) | ![الجيزة على الموبايل](docs/screens/final-giza-390.jpg) |
 
 | البحر الأحمر — موبايل ٣٩٠ | صفحة الأماكن — ١٤٤٠ |
 | --- | --- |
 | ![البحر الأحمر على موبايل 390](docs/screens/mobile-sea.jpg) | ![صفحة الأماكن](docs/screens/desktop-places.jpg) |
 
-![صفحة الأماكن على الموبايل](docs/screens/mobile-places.jpg)
+![صفحة الأماكن على الموبايل](docs/screens/final-places-390.jpg)
 
 اللقطات دي متاخدة من الموقع المنشور على ١٤٤٠×٩٠٠ و٣٩٠×٨٤٤. فيديو ٦٠ ثانية و٣٠ ثانية في [صفحة الفيديو](tour.html)، وملف المشروع في ٦ صفحات: [docs/project.pdf](docs/project.pdf)، ودليل الاستخدام للعميل: [docs/guide.pdf](docs/guide.pdf). التوثيق الكامل: [الرياضيات](docs/math.md) · [الدفاع](docs/defence.md) · [الفرق عن مشاريع WebGL التانية](docs/comparison.md) · [خطة لو جيت هاب وقف](docs/fallback-plan.md) · [قبل/بعد](docs/before-after.md) · [أخطاء وحلول](docs/bugs.md) · [مراجعة الحقن](docs/security-notes.md) · [دليل مراجعة البيانات](docs/data-review.md).
 
