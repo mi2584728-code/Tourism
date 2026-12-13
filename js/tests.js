@@ -524,6 +524,35 @@ function testVisitedAndOffline() {
   updateVisitedCount();
 }
 
+// ٤١) اختبارات إضافية: الخطة والبحث واللغة والفصحى (٤٨٣، ٤٨٤، ٤٨٦، ٤٨٧)
+function testPlanSearchLanguage() {
+  /* الخطة: كل مكان لازم يقع في يوم واحد بس */
+  const flat = planState.groups.reduce(function (all, group) {
+    return all.concat(group);
+  }, []);
+  const unique = flat.filter(function (id, index) {
+    return flat.indexOf(id) === index;
+  });
+  check('كل مكان في يوم واحد بس', flat.length === unique.length, flat.length + ' مكان / ' + unique.length + ' فريد');
+
+  /* البحث: التطبيع العربي */
+  check('البحث بيتجاهل الهمزة', normalizeAr('الأقصر') === normalizeAr('الاقصر'), normalizeAr('الأقصر'));
+  /* بيانات المعالم (٩١٥) مش بتتحمل في الصفحة الرئيسية، فبنجرب على كائن صغير
+     بنفس الشكل اللي البحث بيتعامل معاه. */
+  const sample = { ar: 'هضبة الجيزة', en: 'Giza Plateau' };
+  check('البحث بيلاقي الاسم الإنجليزي', matchesQuery(sample, 'giza', normalizeAr('giza')), sample.en);
+  check('البحث بيتسامح مع حرف غلط', matchesQuery({ ar: 'الأقصر', en: 'Luxor' }, 'الاقصرر', normalizeAr('الاقصرر')), 'الاقصرر');
+
+  /* اللغة والفصحى */
+  applyLanguage('en');
+  check('التبديل للإنجليزي بيغير اتجاه الصفحة', document.documentElement.dir === 'ltr', document.documentElement.dir);
+  applyLanguage('ar');
+  applyRegister('fusha');
+  check('الفصحى بتغير نص الواجهة', document.body.textContent.indexOf('كيف تستخدم الموقع') !== -1, '');
+  applyRegister('ammeya');
+  check('العامية بترجع النص الأصلي', document.body.textContent.indexOf('إزاي تستخدم الموقع') !== -1, '');
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -536,7 +565,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand, testDemoAuth, testVisitedAndOffline].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint, testDemoAndBrand, testDemoAuth, testVisitedAndOffline, testPlanSearchLanguage].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
