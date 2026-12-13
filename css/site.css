@@ -757,3 +757,44 @@ img { display: block; max-width: 100%; }
   .services { grid-template-columns: 1fr; }
   .service:nth-child(odd), .service:nth-child(even) { padding-inline: 0; border-inline-start: none; }
 }
+
+
+/* ------------------- شريط الموبايل الثابت (تحويل الزائر) ------------------- */
+
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-bar {
+    display: flex;
+    gap: 10px;
+    position: fixed;
+    inset-inline: 12px;
+    bottom: 12px;
+    z-index: 50;
+    padding: 10px;
+    border-radius: 16px;
+    background: rgba(250, 246, 238, 0.94);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(20, 17, 14, 0.18);
+    backdrop-filter: blur(8px);
+  }
+  .mobile-bar a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .mobile-bar a.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  body { padding-bottom: 88px; }
+}

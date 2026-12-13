@@ -185,6 +185,10 @@
     <a class="btn btn-line dark" href="places.html">تصفح معالم الرحلة</a>
   </div>
 </article>
+<div class="trip-actions" style="margin-top:-8px">
+    <button class="btn btn-line dark" type="button" id="shareBtn">شارك الصفحة</button>
+  </div>
+
 
   <div class="note-box">
     <h3>قبل ما تحجز</h3>
@@ -238,5 +242,21 @@
     </div>
   </div>
 </footer>
+<nav class="mobile-bar" aria-label="اختصارات">
+  <a class="primary" href="trips.html#d3">ابنِ خطتك</a>
+  <a href="places.html">كل المعالم</a>
+</nav>
+
+<script>
+  // مشاركة الصفحة: Web Share لو مدعومة، وإلا نسخ الرابط.
+  document.getElementById('shareBtn').addEventListener('click', async function () {
+    var data = { title: document.title, text: 'رحلات جاهزة لمصر بخطة يوم بيوم', url: location.href };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(location.href);
+      this.textContent = 'اتنسخ الرابط';
+    } catch (e) { this.textContent = 'الرابط: ' + location.href; }
+  });
+</script>
 </body>
 </html>
