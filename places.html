@@ -25,14 +25,18 @@
     <select id="typeSelect" aria-label="النوع"></select>
     <select id="occSelect" aria-label="المناسبة"></select>
     <button class="near-btn" id="nearBtn" type="button">قريب مني</button>
-    <label class="hotel-spot"><span>فندقك في:</span>
-      <select id="hotelSpot" aria-label="المحافظة اللي فيها فندقك">
-        <option value="">اختار المحافظة…</option>
-      </select>
-    </label>
-    <button class="near-btn" id="hotelBtn" type="button">قريب من فندقي</button>
-    <label class="check"><input type="checkbox" id="photoOnly" checked> بصور بس</label>
-    <label class="check"><input type="checkbox" id="saveData"> توفير البيانات</label>
+    <div class="hotel-row">
+      <label class="hotel-spot"><span>فندقك في:</span>
+        <select id="hotelSpot" aria-label="المحافظة اللي فيها فندقك">
+          <option value="">اختار المحافظة…</option>
+        </select>
+      </label>
+      <button class="near-btn" id="hotelBtn" type="button">قريب من فندقي</button>
+    </div>
+    <div class="check-row">
+      <label class="check"><input type="checkbox" id="photoOnly" checked> بصور بس</label>
+      <label class="check"><input type="checkbox" id="saveData"> توفير البيانات</label>
+    </div>
   </section>
 
   <section class="map-box" aria-label="خريطة المعالم">
@@ -42,9 +46,9 @@
       <g id="mapLabels"></g>
     </svg>
     <div class="map-tools">
-      <button class="map-btn" id="mapZoomIn" type="button" aria-label="كبّر الخريطة">+</button>
-      <button class="map-btn" id="mapZoomOut" type="button" aria-label="صغّر الخريطة">−</button>
-      <button class="map-btn" id="mapReset" type="button" aria-label="رجّع الخريطة لحجمها">رجّع</button>
+      <button class="map-btn" id="mapZoomIn" type="button" aria-label="كبّر الخريطة" title="كبّر الخريطة">+</button>
+      <button class="map-btn" id="mapZoomOut" type="button" aria-label="صغّر الخريطة" title="صغّر الخريطة">−</button>
+      <button class="map-btn" id="mapReset" type="button" aria-label="رجّع الخريطة لحجمها" title="رجّع الخريطة لحجمها">رجّع</button>
     </div>
     <p class="map-legend">كل نقطة = معلم · دوس على النقطة تفتح صفحته · أسماء أكبر التجمعات مكتوبة على الخريطة</p>
   </section>

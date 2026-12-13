@@ -1108,6 +1108,10 @@ button {
 }
 
 .filters input[type="search"] { flex: 1 1 220px; }
+/* صف الفندق وصف العرض، كل واحد لوحده عشان الزرار يبقى جنب الحقل بتاعه. */
+.hotel-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 100%; }
+.check-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; flex: 1 1 100%; }
+
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); min-height: 44px; }
 
 /* مربع الاختيار بشكل الموقع (ذهبي على أسود) بدل شكل المتصفح الافتراضي. */
@@ -1185,15 +1189,10 @@ button {
 .map-legend { margin: 8px 4px 0; font-size: calc(11.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.55); }
 
 /* أسماء أكبر التجمعات على الخريطة. */
-.map-label {
-  fill: rgba(246, 241, 232, 0.8);
-  font-family: inherit;
-  font-size: 13px;
-  paint-order: stroke;
-  stroke: #100e0a;
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
+/* حبة الاسم وخط الوصل ونصه. */
+.map-pill { fill: #100e0a; stroke: rgba(200, 162, 74, 0.5); stroke-width: 1; }
+.map-leader { stroke: rgba(200, 162, 74, 0.45); stroke-width: 1; }
+.map-label { fill: var(--cream); font-family: inherit; font-size: 12px; }
 
 .map-box {
   background: #100e0a;

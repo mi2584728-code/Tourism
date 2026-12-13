@@ -155,8 +155,9 @@ function renderMap(list) {
   renderMapLabels(list);
 }
 
-/* أسماء أكبر التجمعات (حسب المحافظة) على الخريطة، عشان الزائر يعرف
-   الدلتا من القاهرة من غير ما يدوس على كل نقطة. */
+/* أسماء أكبر التجمعات على الخريطة: كل اسم في «حبة» غامقة عشان النقط ما
+   تتقراش من تحته، وخط رفيع بيوصّل الحبة بنقطة التجمع. لو حبتين اتلزقوا،
+   التانية بتنزل لتحت شوية. */
 function renderMapLabels(list) {
   const box = document.getElementById('mapLabels');
   if (!box) {
@@ -176,17 +177,48 @@ function renderMapLabels(list) {
     row.lng += place.lng;
   });
   const top = Object.keys(byGov).map(function (gov) {
-    return { gov: gov, count: byGov[gov].count, lat: byGov[gov].lat / byGov[gov].count, lng: byGov[gov].lng / byGov[gov].count };
+    return {
+      gov: gov,
+      count: byGov[gov].count,
+      lat: byGov[gov].lat / byGov[gov].count,
+      lng: byGov[gov].lng / byGov[gov].count
+    };
   }).sort(function (a, b) {
     return b.count - a.count;
   }).slice(0, 6);
 
-  /* الأسماء بتتباعد فوق وتحت بالتبادل عشان التجمعات المتلزقة متغطيش بعضها. */
-  box.innerHTML = top.map(function (row, index) {
-    const x = ((row.lng - map.minLng) * sx).toFixed(1);
-    const y = ((map.maxLat - row.lat) * sy + (index % 2 === 0 ? -10 : 16)).toFixed(1);
-    return '<text class="map-label" x="' + x + '" y="' + y + '" text-anchor="middle">' + row.gov + '</text>';
-  }).join('');
+  const placed = [];
+  const parts = [];
+  top.forEach(function (row) {
+    const anchorX = (row.lng - map.minLng) * sx;
+    const anchorY = (map.maxLat - row.lat) * sy;
+    const width = row.gov.length * 8 + 14;
+    const height = 20;
+    let x = anchorX;
+    let y = anchorY - 14;
+    for (let tries = 0; tries < 14; tries++) {
+      const clash = placed.some(function (pill) {
+        return Math.abs(pill.x - x) < (pill.width + width) / 2 + 4 &&
+          Math.abs(pill.y - y) < (pill.height + height) / 2 + 4;
+      });
+      if (!clash) {
+        break;
+      }
+      y += 22;
+      if (y > anchorY + 70) {
+        y = anchorY - 14;
+        x += width / 2 + 6;
+      }
+    }
+    placed.push({ x: x, y: y, width: width, height: height });
+    parts.push('<line class="map-leader" x1="' + anchorX.toFixed(1) + '" y1="' + anchorY.toFixed(1) +
+      '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"></line>');
+    parts.push('<rect class="map-pill" x="' + (x - width / 2).toFixed(1) + '" y="' + (y - height / 2).toFixed(1) +
+      '" width="' + width.toFixed(1) + '" height="' + height + '" rx="9"></rect>');
+    parts.push('<text class="map-label" x="' + x.toFixed(1) + '" y="' + (y + 4.5).toFixed(1) +
+      '" text-anchor="middle">' + row.gov + '</text>');
+  });
+  box.innerHTML = parts.join('');
 }
 
 /* تكبير وتصغير الخريطة بتغيير viewBox حوالين النص. */
