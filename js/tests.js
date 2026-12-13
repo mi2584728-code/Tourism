@@ -450,6 +450,12 @@ function testTourCaption() {
   check('الشرح بيختفي لما الجولة تقف', tourCaption.hidden, '');
 }
 
+// ٣٦) الوصف الصوتي للمشهد (٢٨٩)
+function testSceneDescription() {
+  const text = sceneDescription();
+  check('وصف المشهد بيتولد من الأجسام الفعلية', text.length > 5 && text.indexOf('هرم') !== -1, text.slice(0, 40));
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -462,7 +468,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

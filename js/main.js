@@ -277,7 +277,8 @@ let lastTime = 0;
 
 function setupWebGL() {
   mainProgram = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
-  waterProgram = createProgram(gl, WATER_VERTEX_SHADER, WATER_FRAGMENT_SHADER);
+  /* شيدر المياه غالي في التجهيز، و٧ مشاهد من ٨ مالهاش مياه.
+     فبنجهّزه أول مرة نشوف فيها مياه بدل ما ندفع تمنه في كل مشهد (٢٨٤). */
   skyProgram = createProgram(gl, SKY_VERTEX_SHADER, SKY_FRAGMENT_SHADER);
 
   mainUniforms = getUniforms(gl, mainProgram, [
@@ -286,10 +287,7 @@ function setupWebGL() {
     'uFogColor', 'uFogNear', 'uFogFar', 'uCameraPosition'
   ]);
 
-  waterUniforms = getUniforms(gl, waterProgram, [
-    'uModel', 'uViewProjection', 'uTime', 'uWaveScale', 'uDeepColor', 'uShallowColor',
-    'uLightDirection', 'uLightColor', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
-  ]);
+
 
   skyUniforms = getUniforms(gl, skyProgram, [
     'uTopColor', 'uBottomColor', 'uSunColor', 'uSunDirection',
@@ -576,10 +574,22 @@ function drawObjects(landmark, world, viewProjection, lighting) {
   });
 }
 
+function setupWater() {
+  if (waterProgram) {
+    return;
+  }
+  waterProgram = createProgram(gl, WATER_VERTEX_SHADER, WATER_FRAGMENT_SHADER);
+  waterUniforms = getUniforms(gl, waterProgram, [
+    'uModel', 'uViewProjection', 'uTime', 'uWaveScale', 'uDeepColor', 'uShallowColor',
+    'uLightDirection', 'uLightColor', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
+  ]);
+}
+
 function drawWater(landmark, world, viewProjection, seconds, lighting) {
   if (!world.water) {
     return;
   }
+  setupWater();
   gl.useProgram(waterProgram);
   gl.uniformMatrix4fv(waterUniforms.uViewProjection, false, viewProjection);
   // في وضع توفير الطاقة بنجمّد الموج (الوقت ثابت = مياه ساكنة)
@@ -1225,6 +1235,7 @@ function renderInfo() {
         '<button class="info-link" type="button" id="shareCardBtn">شارك كارت المكان كصورة</button>' +
         '<button class="info-link" type="button" id="speakBtn">اقرا التفاصيل بصوت عالي</button>' +
         '<button class="info-link" type="button" id="speakEnBtn">اسمع الاسم بالإنجليزي</button>' +
+        '<button class="info-link" type="button" id="speakSceneBtn">وصف صوتي للمشهد</button>' +
       '</p>' +
       disclaimer +
       priceReviewWarning(info) +
@@ -1243,6 +1254,10 @@ function renderInfo() {
 
   document.getElementById('speakBtn').addEventListener('click', function () {
     speakPlace(landmark, this);
+  });
+
+  document.getElementById('speakSceneBtn').addEventListener('click', function () {
+    speakScene(this);
   });
 
   document.getElementById('speakEnBtn').addEventListener('click', function () {
@@ -1961,6 +1976,44 @@ function speakPlace(landmark, button) {
   button.textContent = 'وقّف القراءة';
 }
 
+
+/* وصف صوتي للمشهد (٢٨٩): بنوصف اللي في المشهد من عدّ الأجسام نفسها،
+   فالكلام مطابق للمشهد اللي قدام المستخدم مش وصف متألف. */
+function sceneDescription() {
+  if (!state.world) {
+    return '';
+  }
+  const counts = {};
+  state.world.objects.forEach(function (object) {
+    Object.keys(MESHES).forEach(function (key) {
+      if (MESHES[key] === object.mesh && MESH_NAMES[key]) {
+        counts[key] = (counts[key] || 0) + 1;
+      }
+    });
+  });
+  const parts = Object.keys(counts)
+    .filter(function (key) { return key !== 'ground' && counts[key] > 0; })
+    .map(function (key) { return arabicNumber(counts[key]) + ' ' + MESH_NAMES[key]; });
+  return parts.join('، ');
+}
+
+function speakScene(button) {
+  if (!('speechSynthesis' in window)) {
+    showToast('المتصفح ده مش بيدعم القراءة الصوتية.');
+    return;
+  }
+  const landmark = state.landmark;
+  const text = 'المشهد ده ' + landmarkName(landmark) + '. ' +
+    landmarkTagline(landmark) + '. ' + sceneDescription() + '.';
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ar-EG';
+  utterance.rate = 0.95;
+  utterance.onend = function () {
+    button.textContent = 'وصف صوتي للمشهد';
+  };
+  speechSynthesis.speak(utterance);
+  button.textContent = 'وقّف الوصف';
+}
 
 /* قاموس النطق (٢٣٦): بنسمع الاسم الإنجليزي بصوت إنجليزي من المتصفح،
    فالنطق بيطلع من محرّك صوت حقيقي مش من كتابة تقديرية. */
