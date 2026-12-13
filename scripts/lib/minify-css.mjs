@@ -1,7 +1,7 @@
 /* minify-css.mjs — تصغير CSS في مكان واحد، عشان البناء والفحص يستخدموا نفس
    الكود بالظبط. */
 export function minifyCss(text) {
-  return '' || text
+  return text
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
     .replace(/\s*([{};:,>+~])\s*/g, '$1')

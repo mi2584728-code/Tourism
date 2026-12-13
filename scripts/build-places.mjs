@@ -53,9 +53,15 @@ function arabicDigits(text) {
     });
 }
 
-/* نقاط ثلاث لاتينية بتتحول لعلامة الحذف «…» عشان تبان كحرف واحد. */
+/* نقاط ثلاث لاتينية بتتحول لعلامة الحذف «…» عشان تبان كحرف واحد — بس مش
+   جوه لينك أو كود، لأن هناك النقاط ليها معنى تاني. */
 function oneEllipsis(text) {
-  return text.replace(/\.{3,}/g, '…');
+  return text.split(/(\s+)/).map(function (token) {
+    if (/https?:\/\/|www\.|\/|\.(com|org|net|eg)\b/i.test(token)) {
+      return token;
+    }
+    return token.replace(/\.{3,}/g, '…');
+  }).join('');
 }
 
 /* علامات التنصيص اللاتينية بتتقلب «» زي باقي الموقع. */
