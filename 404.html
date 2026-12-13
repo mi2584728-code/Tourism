@@ -14,6 +14,14 @@
   <p class="place-about">اللينك اللي فتحته مش موجود في الموقع. يمكن المكان اتغيّر أو اللينك اتكتب غلط.</p>
   <p><a class="btn" href="./">ارجع لتجربة مصر ٣٦٠</a></p>
   <p><a class="btn" href="places.html">شوف كل معالم مصر</a></p>
+  <h2>أو دوّر على المكان</h2>
+  <form class="notfound-search" action="places.html" method="get">
+    <label for="nfq">اسم المكان</label>
+    <input id="nfq" name="q" type="search" placeholder="مثال: الكرنك" autocomplete="off">
+    <button class="btn" type="submit">دوّر</button>
+  </form>
+  <p class="place-note" id="nfPath"></p>
+
   <h2>أو ابدأ من أشهر الأماكن</h2>
   <ul class="place-near">
     <li><a href="place/Q130958.html">أبو الهول</a></li>
@@ -25,6 +33,15 @@
   </ul>
 </main>
 <script>
+/* صفحة ٤٠٤ مفيدة (٦٩١): بنكتب اللينك اللي فشل عشان الزائر يبلّغ بيه بدقة،
+   والبحث بيودّي لصفحة المعالم بنفس كلمة البحث (?q=). */
+(function () {
+  var note = document.getElementById('nfPath');
+  if (note && location.pathname) {
+    note.textContent = 'اللينك اللي فتحته: ' + location.pathname;
+  }
+})();
+
 /* نسخة نصية بلينك (٨٣٦): ?plain=1 بتفتح الصفحة نص بس — تنفع تتبعت لحد على نت بطيء. */
 if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }
 </script>
