@@ -61,5 +61,29 @@ const total = AR(places.length);
   });
 });
 
+/* ٤) الأرقام المخلوطة (٨٣٢): نص عربي فيه أرقام هندية (٠-٩) وأرقام لاتينية (0-9)
+   في نفس الجملة = قارئ بيلخبط. المسموح: اسم العلامة «مصر ٣٦٠ EGYPT 360»،
+   وأي كود محصور في <code dir="ltr"> أو <bdi dir="ltr">. */
+const AR_DIGIT = /[\u0660-\u0669]/;
+const LAT_DIGIT = /[0-9]/;
+const pages = fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); });
+
+pages.forEach(function (file) {
+  let html = fs.readFileSync(file, 'utf8');
+  html = html.replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<code[\s\S]*?<\/code>/g, ' ')
+    .replace(/<bdi[\s\S]*?<\/bdi>/g, ' ');
+  const nodes = html.replace(/<[^>]+>/g, '\n').split('\n');
+  nodes.forEach(function (node) {
+    const text = node.trim();
+    if (text.indexOf('EGYPT 360') !== -1) { return; }
+    if (AR_DIGIT.test(text) && LAT_DIGIT.test(text)) {
+      console.log('✗ أرقام مخلوطة: ' + file + ' · ' + text.slice(0, 80));
+      bad++;
+    }
+  });
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);
