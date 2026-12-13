@@ -144,6 +144,17 @@ function update() {
   renderCards(list);
   renderMap(list);
 
+  /* معاينة لينك مخصصة لكل محافظة (٣٧٨): عنوان الصفحة ووصفها بيتغيروا
+     حسب الفلتر المختار عشان اللينك يبان صح لما يتبعت. */
+  const titleBase = 'كل معالم مصر — مصر ٣٦٠';
+  document.title = view.gov ? ('معالم ' + view.gov + ' — مصر ٣٦٠') : titleBase;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) {
+    meta.setAttribute('content', view.gov
+      ? ('كل المعالم السياحية في ' + view.gov + ' بصور حقيقية ومعلومات ومصادر، ' + list.length + ' مكان.')
+      : ('٩١٥ معلم سياحي في كل محافظات مصر بصور حقيقية مرخّصة، مع بحث وفلترة وخريطة.'));
+  }
+
   const params = new URLSearchParams();
   if (view.query) { params.set('q', view.query); }
   if (view.gov) { params.set('gov', view.gov); }

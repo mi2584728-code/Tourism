@@ -23,6 +23,7 @@ const PLAN_PRICES = {
 /* خطط جاهزة (٥٨): كل واحدة قايمة أماكن مرتبة من الجنوب للشمال أو العكس
    عشان التوزيع الجغرافي يطلع منطقي من أول مرة. */
 const PLAN_TEMPLATES = {
+  7: ['giza', 'cairo', 'luxor', 'aswan', 'sea', 'sinai', 'alex'],
   3: ['giza', 'cairo', 'sea'],
   5: ['giza', 'cairo', 'luxor', 'aswan', 'sea'],
   7: ['giza', 'cairo', 'siwa', 'luxor', 'aswan', 'sea', 'sinai']
@@ -37,6 +38,7 @@ const planState = {
   category: 'egyptian',
   notes: {},
   times: {},          // وقت بداية كل يوم (٣٤١)
+  farthestFirst: false, // ابدأ بالأبعد (٣٣٩)
   locked: [],
   groups: [],
   start: new Date().toISOString().slice(0, 10)
@@ -285,10 +287,34 @@ function distribute(ids, days, locked, previous) {
     return groups;
   }
 
-  const clusters = balanceClusters(clusterPlaces(free).map(orderChain), openDays.length);
-  clusters.sort(function (a, b) {
-    return centroid(b)[0] - centroid(a)[0];
-  });
+  let clusters = balanceClusters(clusterPlaces(free).map(orderChain), openDays.length);
+  /* خطة عائلية (٣٣٥): لو فيه أطفال، بنقص عدد الأماكن في اليوم بحد أقصى ٢
+     وبنوزع الباقي على الأيام. */
+  if (planState.children > 0) {
+    const extra = [];
+    clusters = clusters.map(function (cluster) {
+      if (cluster.length > 2) {
+        extra.push(cluster.slice(2));
+        return cluster.slice(0, 2);
+      }
+      return cluster;
+    });
+    const rest = extra.reduce(function (all, part) { return all.concat(part); }, []);
+    rest.forEach(function (id, index) {
+      clusters[index % clusters.length].push(id);
+    });
+  }
+  /* ابدأ بالأبعد (٣٣٩): الترتيب الافتراضي من الشمال للجنوب، ولو الزائر
+     اختار «ابدأ بالأبعد» بنعكس الترتيب حسب البعد عن القاهرة. */
+  if (planState.farthestFirst) {
+    clusters.sort(function (a, b) {
+      return distanceKm([30.04, 31.23], centroid(b)) - distanceKm([30.04, 31.23], centroid(a));
+    });
+  } else {
+    clusters.sort(function (a, b) {
+      return centroid(b)[0] - centroid(a)[0];
+    });
+  }
 
   clusters.forEach(function (cluster, index) {
     const day = openDays[index % openDays.length];
@@ -884,7 +910,10 @@ function renderSheet() {
       '<button class="btn-ghost" id="textPlan" type="button">نسخ الخطة كنص</button>' +
       '<button class="btn-ghost" id="bwPlan" type="button">طباعة أبيض وأسود</button>' +
       '<button class="btn-ghost" id="fillDay" type="button">املأ اليوم الأول</button>' +
+      '<button class="btn-ghost" id="farFirst" type="button" aria-pressed="false">ابدأ بالأبعد</button>' +
+      '<button class="btn-ghost" id="compareBudget" type="button">قارن بخطة محفوظة</button>' +
       '<button class="btn-ghost" id="importPlan" type="button">استورد من لينك</button>' +
+      '<label class="btn-ghost">استورد CSV<input id="importCsv" type="file" accept=".csv,text/csv" hidden></label>' +
       '<button class="btn-ghost" id="suggestNear" type="button">اقترح مكان قريب</button>' +
     '</div>';
 
@@ -952,8 +981,53 @@ function bindSheetEvents() {
       document.body.classList.remove('print-bw');
     }, 500);
   });
+  document.getElementById('compareBudget').addEventListener('click', compareBudget);
   document.getElementById('fillDay').addEventListener('click', fillDay);
+  const farButton = document.getElementById('farFirst');
+  farButton.setAttribute('aria-pressed', planState.farthestFirst ? 'true' : 'false');
+  farButton.addEventListener('click', function () {
+    planState.farthestFirst = !planState.farthestFirst;
+    this.setAttribute('aria-pressed', planState.farthestFirst ? 'true' : 'false');
+    renderAll();
+  });
   document.getElementById('suggestNear').addEventListener('click', suggestNearby);
+  /* استيراد خطة من CSV (٣٥٦): بنقرا العمود الأول، وبنطابق الاسم أو الـid
+     مع أماكن الخطة المعروفة. */
+  document.getElementById('importCsv').addEventListener('change', function () {
+    const file = this.files && this.files[0];
+    if (!file) {
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function () {
+      const text = String(reader.result || '');
+      const rows = text.split(/\r?\n/).slice(1);
+      const found = [];
+      rows.forEach(function (row) {
+        const cell = (row.split(',')[0] || '').replace(/"/g, '').trim();
+        if (!cell) {
+          return;
+        }
+        const byId = PLACE_INFO[cell] ? cell : null;
+        const byName = Object.keys(PLACE_INFO).filter(function (id) {
+          return nameOf(id) === cell;
+        })[0];
+        const id = byId || byName;
+        if (id && found.indexOf(id) === -1) {
+          found.push(id);
+        }
+      });
+      if (found.length === 0) {
+        toast('ملف CSV مفيهوش أسماء أماكن معروفة.');
+        return;
+      }
+      planState.places = found;
+      renderAll();
+      toast('اتضاف ' + arabicNumber(found.length) + ' مكان من الملف.');
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
   document.getElementById('importPlan').addEventListener('click', function () {
     const link = window.prompt('الصق لينك الخطة اللي وصلك:');
     if (link) {
@@ -1079,6 +1153,27 @@ function planCsv() {
       return '"' + String(cell).replace(/"/g, '""') + '"';
     }).join(',');
   }).join('\r\n');
+}
+
+/* مقارنة الميزانية (٣٦٠): بنقارن الخطة الحالية بأول خطة محفوظة،
+   وبنقول الفرق في الإجمالي وعدد الأماكن. */
+function compareBudget() {
+  const names = Object.keys(savedPlans);
+  if (names.length === 0) {
+    toast('مفيش خطة محفوظة تقارن بيها. احفظ الخطة الأول.');
+    return;
+  }
+  const other = savedPlans[names[0]];
+  const current = budget();
+  const before = { places: planState.places.slice(), days: planState.days };
+  planState.places = other.places.slice();
+  planState.days = other.days || planState.days;
+  const saved = budget();
+  planState.places = before.places;
+  planState.days = before.days;
+  const diff = current.total - saved.total;
+  toast('«' + names[0] + '»: ' + arabicNumber(saved.total) + ' ج · خطتك: ' + arabicNumber(current.total) +
+    ' ج · الفرق ' + (diff >= 0 ? '+' : '−') + arabicNumber(Math.abs(diff)) + ' ج');
 }
 
 /* نسخ الخطة كنص (٣٤٨): نفس اللي بيتطبع بس على شكل نص عادي. */
