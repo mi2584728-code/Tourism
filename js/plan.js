@@ -1128,6 +1128,10 @@ function bindSheetEvents() {
       state[this.dataset.check] = this.checked;
       saveChecklist(state);
       toast(this.checked ? 'تمام، البند اتعلّم خلص.' : 'رجعنا البند لسه مطلوب.');
+      /* آخر بند بيتعلّم = الشهادة بتظهر (٦٥١)، فبنعيد رسم اللوحة مرة واحدة. */
+      if (this.checked && CHECKLIST.every(function (_, i) { return state[i]; })) {
+        renderSheet();
+      }
     });
   });
   document.getElementById('printPlan').addEventListener('click', printPlan);
