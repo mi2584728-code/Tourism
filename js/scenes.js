@@ -665,7 +665,9 @@ const LANDMARKS = [
     ],
     sky: { top: [0.20, 0.38, 0.70], bottom: [0.99, 0.72, 0.48] },
     fog: { color: [0.99, 0.72, 0.48], near: 100, far: 400 },
-    shadow: null,
+    /* ظل النخيل على الرمل (٢٥٧): لون الظل رمل غامق مش أسود، عشان يبان
+       طبيعي على الشط بدل ما يبقى بقعة سودة. */
+    shadow: [0.79, 0.71, 0.55],
     light: { dir: [-0.30, -0.45, -0.85], color: [1.0, 0.88, 0.72], ambient: 0.50 },
     camera: { target: [0, 3, -18], yaw: 0.10, pitch: 0.20, distance: 86, walk: [0, 40], walkYaw: Math.PI },
     build: buildRedSea

@@ -132,6 +132,7 @@ varying float vHeight;
 uniform vec3 uDeepColor;
 uniform vec3 uShallowColor;
 uniform vec3 uLightDirection;
+uniform vec3 uLightColor;
 uniform vec3 uCameraPosition;
 uniform vec3 uFogColor;
 uniform float uFogNear;
@@ -151,6 +152,13 @@ void main() {
   vec3 halfDirection = normalize(viewDirection - uLightDirection);
   float specular = pow(max(dot(normal, halfDirection), 0.0), 40.0);
   color += specular * 0.55;
+
+  /* انعكاس الشمس على الميه (٢٥٦): بنعكس شعاع النظر على سطح الموجة، ولو
+     الشعاع العاكس رايح ناحية الشمس يبقى ده مكان اللمعة. الأس ٩٠ بيدي
+     مسار ضيق زي اللي بنشوفه على البحر، والأس ١٢ بيدي هالة أوسع حواليه. */
+  vec3 reflected = reflect(-viewDirection, normal);
+  float sunAlign = max(dot(reflected, -uLightDirection), 0.0);
+  color += uLightColor * (pow(sunAlign, 90.0) * 1.3 + pow(sunAlign, 12.0) * 0.16);
 
   float distance = length(uCameraPosition - vWorld);
   float fog = clamp((distance - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
@@ -279,7 +287,7 @@ function setupWebGL() {
 
   waterUniforms = getUniforms(gl, waterProgram, [
     'uModel', 'uViewProjection', 'uTime', 'uWaveScale', 'uDeepColor', 'uShallowColor',
-    'uLightDirection', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
+    'uLightDirection', 'uLightColor', 'uCameraPosition', 'uFogColor', 'uFogNear', 'uFogFar'
   ]);
 
   skyUniforms = getUniforms(gl, skyProgram, [
@@ -586,6 +594,7 @@ function drawWater(landmark, world, viewProjection, seconds, lighting) {
   gl.uniform3fv(waterUniforms.uShallowColor, shallow);
   gl.uniform1f(waterUniforms.uWaveScale, state.quality.water ? (water.waves === undefined ? 1 : water.waves) : 0);
   gl.uniform3fv(waterUniforms.uLightDirection, lighting.dir);
+  gl.uniform3fv(waterUniforms.uLightColor, lighting.color);
   gl.uniform3fv(waterUniforms.uCameraPosition, camera.eye);
   gl.uniform3fv(waterUniforms.uFogColor, lighting.fog);
   gl.uniform1f(waterUniforms.uFogNear, landmark.fog.near);
