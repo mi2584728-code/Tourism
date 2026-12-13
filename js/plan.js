@@ -1086,13 +1086,32 @@ function saveChecklist(state) {
   }
 }
 
+/* صيغة العدد في العربي: ١ = مفرد، ٢ = مثنى، ٣–١٠ = جمع، ١١+ = تمييز منصوب. */
+function arCount(n, one, two, few, many) {
+  if (n === 1) { return one; }
+  if (n === 2) { return two; }
+  if (n >= 3 && n <= 10) { return arabicNumber(n) + ' ' + few; }
+  return arabicNumber(n) + ' ' + many;
+}
+
 function checklistHtml() {
   const done = checklistState();
+  const finished = CHECKLIST.filter(function (_, index) { return done[index]; }).length;
+  /* شهادة مشاركة (٦٥١): بتظهر لما كل بنود الحجز تتعلّم، وبتتطبع مع الخطة. */
+  const certificate = finished === CHECKLIST.length && planState.places.length
+    ? '<div class="plan-cert"><p class="cert-kicker">شهادة إكمال</p>' +
+      '<h4>خطة رحلتك جاهزة</h4>' +
+      '<p>خلصت ' + arCount(CHECKLIST.length, 'بند واحد', 'بندين', 'بنود', 'بندًا') +
+      '. الخطة ' + arCount(planState.days, 'يوم واحد', 'يومين', 'أيام', 'يومًا') + ' لـ' +
+      arCount(planState.places.length, 'مكان واحد', 'مكانين', 'أماكن', 'مكانًا') + ' في ' +
+      arCount(governorateCount(), 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة') + '.</p>' +
+      '<p class="cert-date">' + arabicDate(new Date()) + '</p></div>'
+    : '';
   return '<div class="plan-checklist"><h3>قايمة الحجز</h3><ul>' +
     CHECKLIST.map(function (item, index) {
       return '<li><label><input type="checkbox" data-check="' + index + '"' +
         (done[index] ? ' checked' : '') + '> ' + item + '</label></li>';
-    }).join('') + '</ul></div>';
+    }).join('') + '</ul>' + certificate + '</div>';
 }
 
 function bindSheetEvents() {
