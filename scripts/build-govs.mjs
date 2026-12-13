@@ -320,11 +320,28 @@ function card(place) {
     + '</a>';
 }
 
-/* بنحوّل عدد الكروت لكلمة عربية، عشان العنوان ميقولش «ستة» والمحافظة معاها ٥ */
-function COUNT_WORD(n) {
-  const words = { 1: 'مكان واحد', 2: 'اتنين', 3: 'تلاتة', 4: 'أربعة', 5: 'خمسة', 6: 'ستة', 7: 'سبعة' };
-  if (n === 1) { return 'مكان واحد'; }
-  return words[n] || String(n);
+/* صيغ العدد بالعربي: ١ مفرد، ٢ مثنى، ٣-١٠ جمع، ١١+ تمييز مفرد منصوب. */
+const NUM_WORD = { 3: 'ثلاثة', 4: 'أربعة', 5: 'خمسة', 6: 'ستة', 7: 'سبعة', 8: 'ثمانية', 9: 'تسعة', 10: 'عشرة' };
+
+function heading(n) {
+  if (n === 1) { return 'مكان واحد تبدأ بيه'; }
+  if (n === 2) { return 'مكانين تبدأ بيهم'; }
+  if (n <= 10) { return NUM_WORD[n] + ' أماكن تبدأ بيها'; }
+  return arabicNumber(n) + ' مكان تبدأ بيهم';
+}
+
+function countLine(n, govName) {
+  if (n === 1) { return 'في ' + govName + ' معلم واحد موثق على الموقع.'; }
+  if (n === 2) { return 'في ' + govName + ' معلمان موثقان على الموقع بالكامل.'; }
+  if (n <= 10) { return 'في ' + govName + ' ' + NUM_WORD[n] + ' معالم موثقة على الموقع بالكامل.'; }
+  return 'في ' + govName + ' ' + arabicNumber(n) + ' معلمًا موثقًا على الموقع بالكامل.';
+}
+
+function shortCount(n) {
+  if (n === 1) { return 'معلم واحد'; }
+  if (n === 2) { return 'معلمان'; }
+  if (n <= 10) { return NUM_WORD[n] + ' معالم'; }
+  return arabicNumber(n) + ' معلمًا';
 }
 
 let made = 0;
@@ -358,9 +375,9 @@ GOVS.forEach(function (gov) {
     + '  </div>\n</section>\n\n'
     + '<main class="wrap trip-wrap">\n'
     + '  <section>\n'
-    + '    <div class="trip-doc-head"><p class="kicker">أهم اللي تشوفه</p><h2>' + COUNT_WORD(picked.length) + ' أماكن تبدأ بيها</h2></div>\n'
+    + '    <div class="trip-doc-head"><p class="kicker">أهم اللي تشوفه</p><h2>' + heading(picked.length) + '</h2></div>\n'
     + '    <div class="gov-grid">\n      ' + picked.map(card).join('\n      ') + '\n    </div>\n'
-    + '    <p class="check-count">في ' + gov.name + ' ' + arabicNumber(all.length) + ' معلم موثق على الموقع. <a href="../places.html?gov=' + encodeURIComponent(placesGov) + '">شوف القايمة كلها</a>.</p>\n'
+    + '    <p class="check-count">' + countLine(all.length, gov.name) + ' <a href="../places.html?gov=' + encodeURIComponent(placesGov) + '">شوف القايمة كلها</a>.</p>\n'
     + '  </section>\n\n'
     + '  <section class="gov-info">\n'
     + '    <div><h3>إزاي توصل</h3><p>' + gov.arrive + '</p></div>\n'
@@ -390,7 +407,7 @@ const indexCards = GOVS.map(function (gov) {
   return '<a class="gov-index-card" href="' + gov.slug + '.html">'
     + '<img src="../assets/heroes/gov-card/' + gov.slug + '.webp" alt="' + gov.name + '" loading="lazy" decoding="async" width="480" height="320">'
     + '<span class="gov-index-body"><h3>' + gov.name + '</h3>'
-    + '<span>' + arabicNumber(count) + ' معلم موثق</span></span></a>';
+    + '<span>' + shortCount(count) + '</span></span></a>';
 }).join('\n      ');
 
 const indexHtml = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
