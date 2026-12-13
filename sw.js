@@ -13,6 +13,7 @@ const SHELL = [
   'trips.html',
   'first-time.html',
   'gov/cairo.html', 'gov/giza.html', 'gov/luxor.html', 'gov/aswan.html', 'gov/red-sea.html',
+  'gov/sinai.html', 'gov/fayoum.html', 'gov/matrouh.html', 'gov/new-valley.html',
   'css/gov.css',
   'login.html',
   'privacy.html',

@@ -63,6 +63,51 @@ const GOVS = [
     arrive: 'مطارات الغردقة ومرسى علم وشرم. التنقل بين المدن على الساحل بالعربية أو الباصات.',
     when: 'الغوص حلو طول السنة. الشتاء أهدى وأرخص، والصيف مناسب للعيلة والبحر.',
     trips: ['trips.html#d5']
+  },
+  {
+    slug: 'sinai',
+    name: 'سيناء',
+    govs: ['جنوب سيناء', 'شمال سيناء'],
+    hero: 'assets/heroes/wide/sinai.webp',
+    title: 'سيناء: جبل وبحر في نفس الرحلة',
+    intro: 'سيناء حاجتين في مكان واحد: جبال فيها دير سانت كاترين ومسارات مشي قديمة، وساحل على البحر الأحمر فيه شعاب رأس محمد. اللي بيحب الهدوء والمشي بيلاقي هنا الاتنين، والمسافة بينهم مش كبيرة.',
+    highlights: ['Q185362', 'Q1028367', 'Q933219', 'Q1462523', 'Q11832815', 'Q9285798'],
+    arrive: 'مطار شرم الشيخ بيغطي جنوب سيناء، ومنه ساعات لدهب ونويبع. ومن القاهرة في باصات لشرم بتمر على نفق أحمد حمدي.',
+    when: 'من أكتوبر لأبريل الجو مناسب للجبال والمشي. البحر حلو طول السنة، والصيف موسم الغطس.',
+    trips: ['trips.html#d5']
+  },
+  {
+    slug: 'fayoum',
+    name: 'الفيوم',
+    hero: 'assets/heroes/wide/hitan.webp',
+    title: 'الفيوم: منخفض فيه مية وتاريخ',
+    intro: 'الفيوم منخفض بعيد عن زحمة القاهرة، فيه بحيرة قارون وآثار من عصور مصرية قديمة ويونانية ورومانية. الحياة فيه ماشية على الزراعة والصيد، والمدينة نفسها هادية.',
+    highlights: ['Q11944146', 'Q56924', 'Q688720', 'Q657455', 'Q1399125', 'Q7303115'],
+    arrive: 'الفيوم على ساعتين من القاهرة بالعربية، وفي مواصلات من الجيزة. جوه المحافظة التنقل بالعربية أو التوك توك.',
+    when: 'من أكتوبر لأبريل الجو لطيف. الصيف حر، والربيع حلو للطيور والمشي.',
+    trips: ['trips.html#d5']
+  },
+  {
+    slug: 'matrouh',
+    name: 'مطروح',
+    hero: 'assets/heroes/wide/siwa.webp',
+    title: 'مطروح: سيوة والبحر في محافظة واحدة',
+    intro: 'مطروح ساحلها طويل على البحر المتوسط، وفي نفس المحافظة واحة سيوة في قلب الصحرا. الساحل رملة بيضا ومية فيروزي، وسيوة عالم تاني: بساتين نخيل وآثار قديمة وبحيرات ملح.',
+    highlights: ['Q12218198', 'Q14209830', 'Q12218163', 'Q4843911', 'Q12238614', 'Q14207392'],
+    arrive: 'مطار مرسى مطروح بيوصل للساحل، وسيوة ليها مطار صغير. الطريق من القاهرة لمطروح ساحلي طويل، وسيوة أبعد جوّه الصحرا.',
+    when: 'الصيف (يونيو–سبتمبر) موسم الساحل. سيوة أحسن من أكتوبر لأبريل لأن الحرارة أقل.',
+    trips: ['trips.html#d5']
+  },
+  {
+    slug: 'new-valley',
+    name: 'الوادي الجديد',
+    hero: 'assets/heroes/wide/desert.webp',
+    title: 'الوادي الجديد: واحات وصحرا مفتوحة',
+    intro: 'الوادي الجديد أكبر محافظات مصر مساحة وأقلها زحمة. فيه واحات الخارجة والداخلة والفرافرة، ومعبد هيبس، ومحمية الصحراء البيضاء اللي تكويناتها الطباشيرية بتبان زي جبل تلج.',
+    highlights: ['Q4115642', 'Q12244492', 'Q2556953', 'Q1015386', 'Q647638', 'Q14300376'],
+    arrive: 'الطريق من أسيوط أو المنيا للخارجة طويل بس مستقيم، وفي مطار صغير للخارجة. التنقل بين الواحات بالعربية.',
+    when: 'من أكتوبر لأبريل، والليل في الصحرا بارد. الصيف حرارته عالية جدًا.',
+    trips: ['trips.html#d5']
   }
 ];
 
@@ -89,7 +134,9 @@ function card(place) {
 
 let made = 0;
 GOVS.forEach(function (gov) {
-  const all = PLACES.filter(function (p) { return p.gov === gov.name; });
+  const names = gov.govs || [gov.name];
+  const all = PLACES.filter(function (p) { return names.indexOf(p.gov) !== -1; });
+  const placesGov = names[0];
   const picked = gov.highlights.map(findPlace).filter(Boolean).slice(0, 6);
   const tripLinks = gov.trips.map(function (href, i) {
     return '<a class="btn btn-line dark" href="' + href + '">' + (i === 0 ? 'شوف رحلة جاهزة' : 'رحلة تانية') + '</a>';
@@ -118,13 +165,18 @@ GOVS.forEach(function (gov) {
     + '  <section>\n'
     + '    <div class="trip-doc-head"><p class="kicker">أهم اللي تشوفه</p><h2>ستة أماكن تبدأ بيها</h2></div>\n'
     + '    <div class="gov-grid">\n      ' + picked.map(card).join('\n      ') + '\n    </div>\n'
-    + '    <p class="check-count">في ' + gov.name + ' ' + arabicNumber(all.length) + ' معلم موثق على الموقع. <a href="../places.html?gov=' + encodeURIComponent(gov.name) + '">شوف القايمة كلها</a>.</p>\n'
+    + '    <p class="check-count">في ' + gov.name + ' ' + arabicNumber(all.length) + ' معلم موثق على الموقع. <a href="../places.html?gov=' + encodeURIComponent(placesGov) + '">شوف القايمة كلها</a>.</p>\n'
     + '  </section>\n\n'
     + '  <section class="gov-info">\n'
     + '    <div><h3>إزاي توصل</h3><p>' + gov.arrive + '</p></div>\n'
     + '    <div><h3>امتى تروح</h3><p>' + gov.when + '</p></div>\n'
     + '  </section>\n\n'
-    + '  <div class="trip-actions">\n      ' + tripLinks + '\n      <a class="btn btn-line dark" href="../places.html?gov=' + encodeURIComponent(gov.name) + '">كل معالم ' + gov.name + '</a>\n  </div>\n'
+    + '  <div class="trip-actions">\n      ' + tripLinks + '\n      <a class="btn btn-line dark" href="../places.html?gov=' + encodeURIComponent(placesGov) + '">كل معالم ' + gov.name + '</a>\n  </div>\n'
+    + '  <section class="gov-links">\n'
+    + '    <p class="kicker">محافظات تانية</p>\n'
+    + '    <div class="gov-chips">' + GOVS.filter(function (g) { return g.slug !== gov.slug; })
+          .map(function (g) { return '<a href="' + g.slug + '.html">' + g.name + '</a>'; }).join('') + '</div>\n'
+    + '  </section>\n'
     + '</main>\n\n'
     + siteFooter.replace(/href="(?!http|#|\.\.)/g, 'href="../') + '\n\n'
     + '<nav class="mobile-bar" aria-label="اختصارات">\n  <a class="primary" href="../trips.html#d3">ابنِ خطتك</a>\n  <a href="../places.html">كل المعالم</a>\n</nav>\n'

@@ -46,3 +46,13 @@
   .gov-grid { grid-template-columns: 1fr 1fr; }
   .gov-info { grid-template-columns: 1fr; }
 }
+
+/* ------------------------- محافظات تانية ------------------------- */
+.gov-links { margin: 44px 0 4px; }
+.gov-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.gov-chips a {
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 14px; color: var(--ink-2); text-decoration: none; background: #fff;
+  transition: border-color .25s ease, color .25s ease;
+}
+.gov-chips a:hover { border-color: var(--gold); color: var(--ink); }
