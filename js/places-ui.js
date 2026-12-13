@@ -405,8 +405,26 @@ govSelect.addEventListener('change', function () {
   view.shown = PAGE_SIZE;
   update();
 });
+/* تخطيط حسب الاهتمام (٥٩٦): شرايط سريعة بتضبط فلتر النوع، والضغط التاني بيرجّعه. */
+const interestChips = document.querySelectorAll('[data-interest]');
+interestChips.forEach(function (chip) {
+  chip.addEventListener('click', function () {
+    const same = typeSelect.value === chip.dataset.interest;
+    typeSelect.value = same ? '' : chip.dataset.interest;
+    typeSelect.dispatchEvent(new Event('change'));
+  });
+});
+
+/* الشرايط بتتزامن مع الفلتر مهما اتغيّر (من الفلتر نفسه أو من لينك). */
+function syncInterestChips() {
+  interestChips.forEach(function (chip) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.interest === typeSelect.value));
+  });
+}
+
 typeSelect.addEventListener('change', function () {
   view.type = typeSelect.value;
+  syncInterestChips();
   view.shown = PAGE_SIZE;
   update();
 });

@@ -434,11 +434,17 @@ function warnings() {
 
 /* تاريخ بالعربي: ١٢/٤/٢٠٢٧ — من غير فاصل آلاف (arabicNumber بتحط فاصل،
    وسنة ٢٠٢٧ كانت بتطلع ٢٬٠٢٧)، وبنكتبه يدوي عشان ميتغيرش مع لغة المتصفح. */
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+/* التاريخ بالعربي باسم الشهر: «٥ مارس ٢٠٢٧».
+   الأرقام لوحدها بتعمل لبس مع حقل التاريخ الأصلي (اللي بيرسمه المتصفح بشهر/يوم
+   أو يوم/شهر حسب لغة الجهاز)، فاسم الشهر بيقطع الشك. */
 function arabicDate(date) {
   const plain = function (n) {
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
   };
-  return plain(date.getDate()) + '/' + plain(date.getMonth() + 1) + '/' + plain(date.getFullYear());
+  return plain(date.getDate()) + ' ' + AR_MONTHS[date.getMonth()] + ' ' + plain(date.getFullYear());
 }
 
 /* اقتراح مكان قريب من خطة اليوم (٢٦٩): بنجيب أقرب مكان مش مختار

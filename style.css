@@ -2777,3 +2777,9 @@ a[target="_blank"]::after {
    فبنكسر السطر ونحط التاريخ العربي تحته على نفس جهة الحقل. */
 .field-date { flex-wrap: wrap; }
 .field-date .date-ar { flex-basis: 100%; text-align: end; font-size: calc(14px * var(--fs-scale)); color: var(--gold); }
+
+/* شرايط الاهتمام في صفحة المعالم (٥٩٦): زرار واحد لكل اهتمام، والحالة بتظهر بـaria-pressed. */
+.interest-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.interest-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(200, 162, 74, 0.5);
+  background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.interest-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #14110c; font-weight: 600; }
