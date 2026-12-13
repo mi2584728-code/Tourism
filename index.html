@@ -470,10 +470,10 @@
     { name: 'الوادي الجديد', slug: 'new-valley' },
     { name: 'مطروح', slug: 'matrouh' }
   ];
-  /* رقم الأسبوع: بنحسبه من أول يناير (كل ٧ أيام أسبوع) — أبسط من ISO ومش محتاج مكتبة. */
-  var now = new Date();
-  var start = new Date(now.getFullYear(), 0, 1);
-  var week = Math.floor((now - start) / (7 * 86400000)) % WEEK.length;
+  /* رقم الأسبوع: بنعدّ من يوم جمعة ثابت (٥ يناير ٢٠٢٤) كل ٧ أيام، فالاقتراح
+     بيتغيّر يوم الجمعة فعلًا زي ما مكتوب، من غير مكتبة ولا سيرفر. */
+  var FRIDAY_EPOCH = Date.UTC(2024, 0, 5);
+  var week = Math.floor((Date.now() - FRIDAY_EPOCH) / (7 * 86400000)) % WEEK.length;
   var pick = WEEK[week];
 
   var title = document.getElementById('weekTitle');
