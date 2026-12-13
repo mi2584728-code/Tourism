@@ -2783,3 +2783,9 @@ a[target="_blank"]::after {
 .interest-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(200, 162, 74, 0.5);
   background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
 .interest-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #14110c; font-weight: 600; }
+
+/* لوحة حالة المحتوى (٦٩٨): جدول بسيط تحت فحص الملفات. */
+.status-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 15px; }
+.status-table caption { text-align: start; font-size: 13.5px; color: var(--gold); padding-bottom: 8px; }
+.status-table th, .status-table td { padding: 8px 10px; border-bottom: 1px solid rgba(246, 241, 230, 0.16); text-align: start; }
+.status-table th { font-weight: 600; }
