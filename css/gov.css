@@ -134,3 +134,45 @@
 .gov-story .story-src { margin: 16px 0 0; font-size: 12.5px; color: var(--ink-3); }
 
 .gov-story .story-src a { color: inherit; text-decoration: underline; }
+
+/* شارة «صور ناقصة» على كارت المحافظة (٧٣٨) */
+.gov-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 74, 0.55);
+  color: #c8a24a;
+  font-size: 12px;
+}
+
+/* أدوات البحث والفهرس الأبجدي في صفحة المحافظات (٧٤٢) */
+.gov-index-tools { margin: 0 0 22px; display: grid; gap: 10px; }
+
+.gov-index-tools input[type="search"] {
+  width: 100%;
+  max-width: 420px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  background: #fffdf8;
+  color: #241f18;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.gov-letters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 14px; }
+
+.gov-letters button {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.gov-empty { margin: 18px 0; font-size: 15px; }

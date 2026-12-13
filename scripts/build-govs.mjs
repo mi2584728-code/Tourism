@@ -420,14 +420,36 @@ GOVS.forEach(function (gov) {
 console.log('صفحات محافظات:', made);
 
 // ---------- صفحة فهرس: كل المحافظات في مكان واحد ----------
-const indexCards = GOVS.map(function (gov) {
+/* إحصائيات كل محافظة (٧٣٨): قد إيه من معالمها عندها صورة ووصف، عشان شارة
+   «بيانات ناقصة» تبقى محسوبة مش تخمين. */
+function govStats(gov) {
   const names = gov.govs || [gov.name];
-  const count = PLACES.filter(function (p) { return names.indexOf(p.gov) !== -1; }).length;
-  return '<a class="gov-index-card" href="' + gov.slug + '.html">'
-    + '<img src="../assets/heroes/gov-card/' + gov.slug + '.webp" alt="' + gov.name + '" loading="lazy" decoding="async" width="480" height="320">'
-    + '<span class="gov-index-body"><h3>' + gov.name + '</h3>'
-    + '<span>' + shortCount(count) + '</span></span></a>';
-}).join('\n      ');
+  const list = PLACES.filter(function (p) { return names.indexOf(p.gov) !== -1; });
+  const withPhoto = list.filter(function (p) { return p.photo; }).length;
+  const withDesc = list.filter(function (p) { return p.desc; }).length;
+  return { total: list.length, withPhoto: withPhoto, withDesc: withDesc };
+}
+
+const indexCards = GOVS.slice()
+  .sort(function (a, b) { return a.name.localeCompare(b.name, 'ar'); })
+  .map(function (gov) {
+    const stats = govStats(gov);
+    /* شارة «صور ناقصة» لو أقل من ٨٠٪ من معالم المحافظة عندها صورة حرة —
+       دي الفجوة الحقيقية في البيانات (الأوصاف موجودة في ٩٩٪ من المعالم). */
+    const badge = stats.total && stats.withPhoto / stats.total < 0.8
+      ? '<span class="gov-badge" title="معالم من غير صورة">صور ناقصة · ' +
+        arabicNumber(stats.total - stats.withPhoto) + ' من ' + arabicNumber(stats.total) + '</span>'
+      : '';
+    return '<a class="gov-index-card" data-name="' + gov.name + '" href="' + gov.slug + '.html">'
+      + '<img src="../assets/heroes/gov-card/' + gov.slug + '.webp" alt="' + gov.name + '" loading="lazy" decoding="async" width="480" height="320">'
+      + '<span class="gov-index-body"><h3>' + gov.name + '</h3>'
+      + '<span>' + shortCount(stats.total) + '</span>' + badge + '</span></a>';
+  }).join('\n      ');
+
+/* حروف الفهرس الأبجدي (٧٤٢) */
+const letters = [...new Set(GOVS.map(function (gov) { return gov.name.charAt(0); }))].sort(function (a, b) {
+  return a.localeCompare(b, 'ar');
+});
 
 const indexHtml = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
   + '  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -449,11 +471,43 @@ const indexHtml = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
   + '    <p>من سينا لأسوان، ومن البحر المتوسط للوادي الجديد. كل محافظة ليها صفحة فيها أهم معالمها بالصور، وإزاي توصل، وامتى تزور. اختار اللي يناسبك وابدأ منها.</p>\n'
   + '  </div>\n</section>\n\n'
   + '<main class="wrap trip-wrap">\n  <section>\n'
+  + '    <div class="gov-index-tools">\n'
+  + '      <input type="search" id="govSearch" placeholder="دوّر على محافظة…" aria-label="بحث في المحافظات">\n'
+  + '      <p class="gov-letters" aria-label="فهرس بالحروف">اختار بالحرف: '
+  + letters.map(function (letter) { return '<button type="button" data-letter="' + letter + '">' + letter + '</button>'; }).join(' ')
+  + '</p>\n    </div>\n'
   + '    <div class="gov-index-grid">\n      ' + indexCards + '\n    </div>\n'
+  + '    <p class="gov-empty" id="govEmpty" hidden>مفيش محافظة بالاسم ده. جرّب حرف تاني أو ارجع لكل المحافظات.</p>\n'
   + '    <p class="check-count">بندّي تفاصيل أكتر لكل معلم على حدة في <a href="../places.html">قايمة المعالم</a>، ولو مش عارف تبدأ منين شوف <a href="../trips.html">الرحلات الجاهزة</a>.</p>\n'
   + '  </section>\n</main>\n\n'
   + siteFooter.replace(/href="(?!http|#|\.\.)/g, 'href="../') + '\n\n'
   + '<nav class="mobile-bar" aria-label="اختصارات">\n  <a class="primary" href="../trips.html#d3">ابنِ خطتك</a>\n  <a href="../places.html">كل المعالم</a>\n</nav>\n'
+  + '<script>\n'
+  + '/* بحث وفهرس أبجدي في صفحة المحافظات (٧٤٢) */\n'
+  + '(function () {\n'
+  + '  const input = document.getElementById("govSearch");\n'
+  + '  const cards = [...document.querySelectorAll(".gov-index-card")];\n'
+  + '  const empty = document.getElementById("govEmpty");\n'
+  + '  function apply(query) {\n'
+  + '    const text = query.trim();\n'
+  + '    let shown = 0;\n'
+  + '    cards.forEach(function (card) {\n'
+  + '      const ok = !text || (card.dataset.name || "").indexOf(text) !== -1;\n'
+  + '      card.hidden = !ok;\n'
+  + '      if (ok) { shown += 1; }\n'
+  + '    });\n'
+  + '    empty.hidden = shown > 0;\n'
+  + '  }\n'
+  + '  input.addEventListener("input", function () { apply(input.value); });\n'
+  + '  document.querySelectorAll("[data-letter]").forEach(function (button) {\n'
+  + '    button.addEventListener("click", function () {\n'
+  + '      input.value = button.dataset.letter;\n'
+  + '      apply(input.value);\n'
+  + '      input.focus();\n'
+  + '    });\n'
+  + '  });\n'
+  + '})();\n'
+  + '</script>\n'
   + '</body>\n</html>\n';
 
 fs.writeFileSync('gov/index.html', indexHtml);
