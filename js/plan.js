@@ -730,6 +730,21 @@ function calendarLink() {
 
 /* نقل مكان ليوم تاني (٥٦): قايمة صغيرة تحت كل مكان،
    وبتشتغل على الموبايل زي الديسكتوب، وكمان السحب والإفلات شغال بالماوس. */
+/* شيل مكان من الخطة (٧٩٩): بنشيله من القايمة ومن اليوم اللي هو فيه،
+   وبنعيد حساب الأيام والمسافات والميزانية. */
+function removePlace(id) {
+  const position = planState.places.indexOf(id);
+  if (position === -1) {
+    return;
+  }
+  planState.places.splice(position, 1);
+  planState.groups = planState.groups.map(function (group) {
+    return group.filter(function (placeId) { return placeId !== id; });
+  });
+  renderAll();
+  toast('اتشال ' + nameOf(id) + ' من الخطة.');
+}
+
 function moveSelect(id, currentDay) {
   const options = planState.groups.map(function (group, day) {
     if (day === currentDay) {
@@ -829,6 +844,7 @@ function renderDay(group, day) {
       '<em>' + (info.duration || '') + '</em></span>' +
       '<a class="mini" href="' + mapsUrl(id) + '" target="_blank" rel="noopener">الاتجاهات</a>' +
       moveSelect(id, day) +
+      '<button class="mini remove" type="button" data-remove="' + id + '" aria-label="شيل ' + nameOf(id) + ' من الخطة" title="شيل من الخطة">✕</button>' +
       (next ? '<span class="hop">' + arabicNumber(Math.round(hop)) + ' كم · ' + arabicNumber(driveMinutes(hop)) + ' دقيقة · ' + transportHint(hop) + '</span>' : '') +
       '</li>';
   }).join('');
@@ -1056,6 +1072,12 @@ function bindSheetEvents() {
       if (box.value !== '') {
         movePlace(box.dataset.move, Number(box.value));
       }
+    });
+  });
+
+  document.querySelectorAll('[data-remove]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      removePlace(button.dataset.remove);
     });
   });
 

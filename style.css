@@ -2516,3 +2516,26 @@ body.cb-safe .plan-alerts li,
 body.cb-safe .auth-error {
   color: #e08a2e;
 }
+
+/* زرار «شيل من الخطة» جوه صف المكان: صغير، رمادي، وبيبقى أحمر لما تقف عليه. */
+.day .mini.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  background: none;
+  border: 1px solid rgba(246, 241, 232, 0.22);
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  color: rgba(246, 241, 232, 0.62);
+}
+
+.day .mini.remove:hover,
+.day .mini.remove:focus-visible {
+  border-color: #a33;
+  color: #a33;
+}
