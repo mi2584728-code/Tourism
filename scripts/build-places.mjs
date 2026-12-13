@@ -509,7 +509,8 @@ list.forEach(function (place) {
 const STATIC_PAGES = [
   'trips.html', 'first-time.html', 'places.html', 'experience.html', 'how-to.html',
   'faq.html', 'about.html', 'credits.html', 'privacy.html', 'contribute.html',
-  'status.html', 'a11y.html', 'login.html', 'brief.html', 'timeline.html'
+  'status.html', 'a11y.html', 'login.html', 'brief.html', 'timeline.html',
+  'photos.html', 'open-data.html'
 ];
 const govPages = fs.existsSync('gov')
   ? fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f) && f.indexOf('shot') !== 0 && f.indexOf('s-') !== 0; })
@@ -524,6 +525,28 @@ fs.writeFileSync('sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(function (url) { return '  <url><loc>' + url + '</loc></url>'; }).join('\n') +
   '\n</urlset>\n');
+
+/* بيانات مفتوحة للقراءة (٦٤٨ + ٦٤٩): ملف JSON صغير بحقول أساسية عن كل معلم،
+   أي حد يقدر يقراه من موقعه أو من سكربت. من غير صور ولا نصوص. */
+fs.mkdirSync('api', { recursive: true });
+fs.writeFileSync('api/places.json', JSON.stringify({
+  source: 'https://mi2584728-code.github.io/Tourism/',
+  licence: 'بيانات ويكيداتا بترخيص CC0، والتجميع بترخيص MIT',
+  updated: DATA_REVIEW,
+  count: list.length,
+  places: list.map(function (place) {
+    return {
+      id: place.id,
+      name: place.ar,
+      name_en: place.en || '',
+      governorate: place.gov || '',
+      types: place.types || [],
+      lat: place.lat,
+      lng: place.lng,
+      page: 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html'
+    };
+  })
+}));
 
 const withPhoto = list.filter(function (place) { return place.photo; }).length;
 const withGov = list.filter(function (place) { return place.gov; }).length;

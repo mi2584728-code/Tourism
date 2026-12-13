@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيانات المعالم للاستخدام — مصر ٣٦٠</title>
+<meta name="description" content="ملف JSON فيه ٩٤١ معلم مصري: الاسم والمحافظة والنوع والإحداثيات ولينك الصفحة. مجاني للاستخدام.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="doc">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الأساسي</a>
+<header class="doc-head">
+  <a class="back" href="./">رجوع للمشهد</a>
+  <h1>بيانات المعالم للاستخدام</h1>
+  <p>ملف واحد فيه كل معالم الموقع، تقدر تقراه من أي موقع أو سكربت.</p>
+</header>
+<main class="legal" id="main">
+  <section>
+    <h2>الملف</h2>
+    <p><a href="api/places.json">api/places.json</a> — ٩٤١ معلم، حجمه حوالي ٢٠٠ كيلوبايت، وبيتحدّث مع كل بناء للموقع.</p>
+    <p>مثال من أول الملف:</p>
+    <pre><code>{
+  "id": "Q335278",
+  "name": "أبو رواش",
+  "name_en": "Abu Rawash",
+  "governorate": "",
+  "types": ["أثري"],
+  "lat": 30.032222222,
+  "lng": 31.074722222,
+  "page": "https://mi2584728-code.github.io/Tourism/place/Q335278.html"
+}</code></pre>
+  </section>
+  <section>
+    <h2>الحقول</h2>
+    <ul>
+      <li><code>id</code>: رقم المكان على ويكيداتا.</li>
+      <li><code>name</code> و<code>name_en</code>: الاسم بالعربي والإنجليزي.</li>
+      <li><code>governorate</code>: المحافظة، وفاضية لو مش معروفة.</li>
+      <li><code>types</code>: نوع المكان (أثري، طبيعة، ديني…).</li>
+      <li><code>lat</code> و<code>lng</code>: الإحداثيات.</li>
+      <li><code>page</code>: صفحة المكان على الموقع.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>الترخيص</h2>
+    <ul>
+      <li>البيانات نفسها من ويكيداتا بترخيص CC0، يعني مفيش قيود على إعادة الاستخدام.</li>
+      <li>تجميع الملف وترتيبه هنا بترخيص MIT زي باقي كود المشروع.</li>
+      <li>الصور مش جزء من الملف. لو عايز صورة، خدها من صفحة المكان ومعاها اسم المصوّر والترخيص.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>قبل ما تعتمد عليه</h2>
+    <p>الملف فيه أسماء وإحداثيات وأنواع، ومفيهوش أسعار ولا مواعيد فتح. لو محتاج سعر تذكرة أو موعد، راجع المصدر الرسمي للمكان.</p>
+  </section>
+</main>
+<footer class="doc-foot">
+  <a href="./">المشهد</a> · <a href="places.html">كل المعالم</a> · <a href="api/places.json">الملف نفسه</a> · <a href="about.html">عن المشروع</a>
+</footer>
+</body>
+</html>
