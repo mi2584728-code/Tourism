@@ -315,10 +315,11 @@ a[target="_blank"]::after {
 }
 
 /* ميزانية محدودة (٨١١): صندوق صغير تحت روابط الرحلات + شارة تحت عنوان كل رحلة. */
-.budget-filter { margin: 18px 0 0; display: grid; gap: 6px; max-width: 420px; }
+.budget-filter { margin: 0 0 22px; display: grid; gap: 6px; max-width: 420px; background: #fff;
+  border: 1px solid rgba(200, 162, 74, 0.35); border-radius: 14px; padding: 14px 16px; }
 .budget-filter label { font-size: 14px; color: var(--ink-2); }
-.budget-filter input { min-height: 46px; padding: 10px 14px; border-radius: 12px;
-  border: 1px solid rgba(200, 162, 74, 0.45); background: #fffdf8; font-family: inherit; font-size: 15px; }
+.budget-filter input { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; box-sizing: border-box;
+  border: 1px solid rgba(200, 162, 74, 0.45); background: #fffdf8; color: #241f18; font-family: inherit; font-size: 16px; }
 .budget-hint { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .budget-badge { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #2f6b4f; }
 .trip-doc.over-budget .budget-badge { color: #a4442f; }
