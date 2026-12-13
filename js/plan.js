@@ -1034,7 +1034,10 @@ function renderSheet() {
     '</div>' +
     checklistHtml() +
     '<label class="field"><span>بداية الرحلة</span>' +
-      '<input id="startDate" type="date" value="' + planState.start + '"></label>' +
+      '<input id="startDate" type="date" lang="ar-EG" value="' + planState.start + '">' +
+      /* حقل التاريخ الأصلي بيرسمه المتصفح بلغة الجهاز (12/13/2026)، فبنكتب
+         التاريخ بصيغة عربية تحته عشان مفيش لبس في اليوم والشهر (٦٧٨). */
+      '<span class="date-ar" id="startDateAr">' + arabicDate(new Date(planState.start + 'T00:00:00')) + '</span></label>' +
     '<div class="plan-actions">' +
       '<button class="btn-primary" id="printPlan" type="button">اطبع الخطة</button>' +
       '<button class="btn-ghost" id="printOne" type="button">صفحة واحدة</button>' +
