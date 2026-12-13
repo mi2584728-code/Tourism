@@ -2728,6 +2728,11 @@ body.plain-mode .place-photo,
 body.plain-mode .qr,
 body.plain-mode .place-qr { display: none !important; }
 
+/* على صفحة البداية المشهد ثلاثي الأبعاد كمان (٨٣٦): في النسخة النصية بنخفي الكانفس. */
+body.plain-mode canvas,
+body.plain-mode .scene-hint,
+body.plain-mode #scene { display: none !important; }
+
 body.plain-mode a { color: #0b4f9c !important; text-decoration: underline; }
 
 body.plain-mode h1,

@@ -102,6 +102,8 @@ try {
 }
 
 /* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+/* لينك نسخة نصية (٨٣٦): ?plain=1 بيفتح الصفحة نص بس من غير ما تدوس زرار. */
+if (location.search.indexOf('plain=1') !== -1) { document.body.classList.add('plain-mode'); }
 const plainButton = document.getElementById('plainMode');
 if (plainButton) {
   plainButton.addEventListener('click', function () {
