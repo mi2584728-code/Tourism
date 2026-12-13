@@ -55,6 +55,8 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الأساسي</a>
+
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a class="brand" href="./">مصر ٣٦٠ <span>EGYPT 360</span></a>
@@ -86,7 +88,7 @@ const html = `<!DOCTYPE html>
   </div>
 </section>
 
-<main class="wrap trip-wrap">
+<main class="wrap trip-wrap" id="main">
   <article class="trip-doc">
     <div class="trip-doc-head">
       <p class="kicker">الخط الزمني</p>
