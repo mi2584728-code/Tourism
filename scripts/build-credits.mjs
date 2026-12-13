@@ -20,7 +20,10 @@ const rows = places
   .join('\n');
 
 // صور المعالم الثمانية (assets/photos) ليها ملف تراخيص لوحده
-const landmarkCredits = JSON.parse(fs.readFileSync('assets/photos/credits.json', 'utf8'));
+const landmarkCredits = JSON.parse(fs.readFileSync('assets/photos/credits.json', 'utf8'))
+  .concat(fs.existsSync('data/raw/hero-credits.json')
+    ? JSON.parse(fs.readFileSync('data/raw/hero-credits.json', 'utf8'))
+    : []);
 /* عدد المصورين المختلفين في بيانات الصور (٣٣٢). */
 const photographers = new Set(places.map(function (place) { return place.artist; }).filter(Boolean)).size;
 

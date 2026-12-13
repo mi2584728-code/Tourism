@@ -97,3 +97,22 @@
 
 /* تغميق زيادة للهيرو: صور المحافظات فيها تفاصيل كتير والكلام لازم يبان عليها */
 .trip-hero::after { background: linear-gradient(180deg, rgba(20, 17, 14, 0.84), rgba(20, 17, 14, 0.62)); }
+
+/* الهيرو أطول شوية: صور المحافظات ٣:٢، والشريط الضيق كان بيقصّها لشريط رقيق */
+.trip-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 460px;
+}
+
+@media (max-width: 900px) {
+  .trip-hero { min-height: 380px; }
+}
+
+/* نخلي القصّة تبان من فوق شوية (السما والمبنى) بدل نص الصورة */
+.trip-hero img { object-position: center 32%; }
+
+/* تغميق أخف + ظل للنص: الصورة تفضل باينة والكلام يفضل مقروء */
+.trip-hero::after { background: linear-gradient(180deg, rgba(20, 17, 14, 0.66), rgba(20, 17, 14, 0.42)); }
+.trip-hero h1, .trip-hero p, .trip-hero .eyebrow { text-shadow: 0 1px 20px rgba(20, 17, 14, 0.55); }

@@ -771,7 +771,7 @@ img { display: block; max-width: 100%; }
     gap: 10px;
     position: fixed;
     inset-inline: 12px;
-    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 50;
     padding: 10px;
     border-radius: 16px;
@@ -796,7 +796,9 @@ img { display: block; max-width: 100%; }
     color: var(--ink);
     font-weight: 600;
   }
-  body { padding-bottom: 88px; }
+  /* الشريط السفلي ارتفاعه ٧٥ بكسل + ١٢ مسافة تحت، فنسيب مساحة أكبر منه
+     عشان آخر حاجة في الفوتر ما تتخبّاش تحته لو الكلام لفّ على سطرين أو الشاشة فيها safe area. */
+  body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 }
 
 /* ------------------------- قائمة الموبايل ------------------------- */
