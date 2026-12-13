@@ -414,6 +414,20 @@ function warnings() {
       DAY_NAMES[Math.floor(planState.days / 2)] + ') بدل ما تزور كل يوم.');
   }
 
+  /* مواعيد الغلق الأسبوعية (٥٩٩): البيانات بتقول «ما عدا الأحد» لبعض الأماكن،
+     فبنحسب يوم الأسبوع لكل يوم في الخطة وننبّه لو التعارض وقع. */
+  planState.groups.forEach(function (group, day) {
+    const date = new Date(new Date(planState.start + 'T00:00:00').getTime() + day * 86400000);
+    const weekday = date.getDay();
+    group.forEach(function (id) {
+      const info = PLACE_INFO[id] || {};
+      if (weekday === 0 && String(info.hours || '').indexOf('ما عدا الأحد') !== -1) {
+        list.push('اليوم ' + DAY_NAMES[day] + ' (' + arabicDate(date) + ') يوم أحد، و' +
+          nameOf(id) + ' مقفول الأحد — انقله ليوم تاني.');
+      }
+    });
+  });
+
   /* تنبيه الجواز (٧٩٠) والتأشيرة (٧٩١):
      القاعدة المعروفة إن الجواز لازم يكون صالح ٦ شهور بعد آخر يوم في الرحلة،
      فبنحسب التاريخ ده من بداية الخطة + عدد الأيام وبنقوله للزائر بالنص. */
