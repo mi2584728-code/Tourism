@@ -82,13 +82,13 @@ ${sourceList}
 /* جدول التذاكر (٥٠٦): بيتقلب لكروت على الموبايل عشان الأرقام تبان من غير سحب أفقي. */
 .tickets-wrap { overflow-x: auto; }
 .tickets-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.tickets-table th, .tickets-table td { padding: 10px 12px; border-bottom: 1px solid #e6ddcb; text-align: start; vertical-align: top; }
-.tickets-table thead th { background: #faf6ee; font-size: 13.5px; color: #6b6154; }
+.tickets-table th, .tickets-table td { padding: 10px 12px; border-bottom: 1px solid rgba(246, 241, 230, 0.18); text-align: start; vertical-align: top; }
+.tickets-table thead th { background: rgba(246, 241, 230, 0.06); font-size: 13.5px; color: var(--gold); }
 @media (max-width: 700px) {
   .tickets-table thead { display: none; }
-  .tickets-table tr { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid #e6ddcb; }
+  .tickets-table tr { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid rgba(246, 241, 230, 0.18); }
   .tickets-table th, .tickets-table td { border: 0; padding: 0; }
-  .tickets-table td::before { content: attr(data-label); color: #6b6154; font-size: 12.5px; margin-inline-end: 6px; }
+  .tickets-table td::before { content: attr(data-label); color: var(--gold); font-size: 12.5px; margin-inline-end: 6px; }
 }
 </style>
 <script>
