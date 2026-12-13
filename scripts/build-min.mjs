@@ -28,16 +28,8 @@ files.forEach(function (name) {
   after += fs.statSync(out).size;
 });
 
-/* تصغير CSS (٨٧٣): بنشيل التعليقات والمسافات الزيادة، وبنكتب نسخة .min.css،
-   والصفحات بتقرا منها. الملف الأصلي بيفضل زي ما هو عشان الكود يتقري. */
-function minifyCss(text) {
-  return text
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\s+/g, ' ')
-    .replace(/\s*([{};:,>+~])\s*/g, '$1')
-    .replace(/;}/g, '}')
-    .trim();
-}
+/* تصغير CSS (٨٧٣): الدالة والحارس في scripts/lib/minify-css.mjs. */
+import { minifyCss, assertMinified } from './lib/minify-css.mjs';
 
 const cssFiles = ['style.css'].concat(
   fs.readdirSync(path.join(root, 'css')).filter(function (name) {
@@ -52,14 +44,7 @@ cssFiles.forEach(function (rel) {
   const out = path.join(root, rel.replace(/\.css$/, '.min.css'));
   const original = fs.readFileSync(src, 'utf8');
   const small = minifyCss(original);
-  /* حارس (طلب محمد): لو التصغير رجّع فاضي أو نص ناقص، البناء يقف بصوت عالي
-     بدل ما ينشر ستايل مقطوع على ٩٤١ صفحة. */
-  const openBraces = (small.match(/\{/g) || []).length;
-  const closeBraces = (small.match(/\}/g) || []).length;
-  if (!small || small.length < original.length * 0.5 || openBraces !== closeBraces) {
-    throw new Error('تصغير CSS فشل في ' + rel + ' — الأصل ' + original.length +
-      ' حرف، الناتج ' + small.length + ' حرف، أقواس ' + openBraces + '/' + closeBraces);
-  }
+  assertMinified(rel, original, small);
   fs.writeFileSync(out, small);
   cssBefore += original.length;
   cssAfter += small.length;
