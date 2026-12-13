@@ -53,6 +53,12 @@
     <a class="btn-ghost" href="https://www.wikidata.org/wiki/Q1937532" target="_blank" rel="noopener noreferrer">المصدر على ويكي بيانات</a>
     <a class="btn-ghost" href="https://github.com/mi2584728-code/Tourism/issues/new?title=%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%3A%20%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D8%A3%D8%A8%D9%88%20%D8%B9%D9%85%D8%B1&body=%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%3A%20https%3A%2F%2Fmi2584728-code.github.io%2FTourism%2Fplace%2FQ1937532.html%250A%250A%D8%A7%D9%84%D8%AE%D8%B7%D8%A3%3A%20" target="_blank" rel="noopener noreferrer">أبلغ عن خطأ</a>
   </p>
+  <p class="place-fs" role="group" aria-label="حجم الخط">
+    <span class="place-fs-label">حجم الخط</span>
+    <button class="btn-ghost" type="button" data-fs="1">١٠٠٪</button>
+    <button class="btn-ghost" type="button" data-fs="1.5">١٥٠٪</button>
+    <button class="btn-ghost" type="button" data-fs="2">٢٠٠٪</button>
+  </p>
   <p class="place-note">المعلومات دي مجمّعة من ويكيبيديا وويكيميديا كومنز، والصور بتراخيص حرة مذكورة تحت كل صورة.</p>
 </main>
 <script>
@@ -67,6 +73,24 @@
   document.body.appendChild(banner);
   window.addEventListener('offline', function () { banner.hidden = false; });
   window.addEventListener('online', function () { banner.hidden = true; });
+})();
+
+/* تكبير الخط (٨٢٣): --fs-scale بتكبر كل المقاسات في style.css، وبنفتكر اختيار الزائر. */
+(function () {
+  const buttons = document.querySelectorAll('[data-fs]');
+  function apply(scale) {
+    document.documentElement.style.setProperty('--fs-scale', scale);
+    buttons.forEach(function (button) {
+      button.classList.toggle('on', button.dataset.fs === scale);
+    });
+  }
+  apply(localStorage.getItem('misr360.fs') || '1');
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      localStorage.setItem('misr360.fs', button.dataset.fs);
+      apply(button.dataset.fs);
+    });
+  });
 })();
 
 /* آخر معلم اتفتح (٦٥٣): بنحفظه عشان صفحة المعالم تقترحه لما ترجع. */

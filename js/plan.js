@@ -1566,6 +1566,46 @@ function toggleRestDay() {
   renderSheet();
 }
 
+/* توزيع متساوي بين مدينتين (٦٠٣): بنقسم الأيام نصين بين أكبر منطقتين في
+   الخطة، وكل منطقة بتتوزّع على أيامها بالتبادل. بعدها بنقفل الأيام عشان
+   التوزيع يثبت لو الزائر غيّر أي حاجة تانية. */
+function evenSplit() {
+  const regions = clusterPlaces(planState.places).sort(function (a, b) {
+    return b.length - a.length;
+  });
+  if (regions.length < 2) {
+    toast('اختار معالم من أكتر من محافظة الأول.');
+    return;
+  }
+  const days = planState.days;
+  const rest = regions.slice(1).reduce(function (all, part) {
+    return all.concat(part);
+  }, []);
+  /* الأيام بتتقسم بنسبة عدد الأماكن، فمفيش يوم فاضي وأماكن مستنية. */
+  const half = Math.max(1, Math.min(days - 1, Math.round(days * regions[0].length /
+    (regions[0].length + rest.length))));
+  const groups = [];
+  for (let day = 0; day < days; day++) {
+    groups.push([]);
+  }
+  const put = function (list, from, to) {
+    const slots = Math.max(1, to - from);
+    list.forEach(function (id, index) {
+      groups[from + (index % slots)].push(id);
+    });
+  };
+  put(orderChain(regions[0]), 0, half);
+  put(orderChain(rest), half, days);
+  planState.groups = groups;
+  planState.restDays = [];
+  planState.locked = groups.map(function (group, day) {
+    return day;
+  });
+  recalculate();
+  renderAll();
+  toast('اتوزّعت ' + arabicNumber(days) + ' أيام بين منطقتين بالتساوي.');
+}
+
 function changeDays(step) {
   planState.days = Math.max(1, Math.min(10, planState.days + step));
   planState.locked = planState.locked.filter(function (day) {
@@ -1660,6 +1700,7 @@ function setupPlan() {
     planState.name = event.target.value.trim() || 'خطتي';
   });
   document.getElementById('buildPlan').addEventListener('click', renderSheet);
+  document.getElementById('evenSplit').addEventListener('click', evenSplit);
 
   document.querySelectorAll('[data-template]').forEach(function (button) {
     button.addEventListener('click', function () {

@@ -410,7 +410,7 @@ list.forEach(function (place) {
   if (!place.full) { missing.push('وصف'); }
   const missingBadge = missing.length
     ? '<p class="place-missing">البيانات الناقصة هنا: ' + missing.join('، ') + ' — لو عندك مصدر، ابعت من صفحة «ساهم».</p>'
-    : '';
+    : '<p class="place-complete">البيانات مكتملة: صورة ووصف ومحافظة.</p>';
 
   /* لينك ويكي (٤٣٥) وزرار الإبلاغ (٤٣٢) */
   const wikiLink = 'https://www.wikidata.org/wiki/' + place.id;

@@ -11,6 +11,7 @@ const govSelect = document.getElementById('govSelect');
 const typeSelect = document.getElementById('typeSelect');
 const occSelect = document.getElementById('occSelect');
 const photoOnly = document.getElementById('photoOnly');
+const saveData = document.getElementById('saveData');
 const cardsBox = document.getElementById('cards');
 const countText = document.getElementById('placesCount');
 const moreButton = document.getElementById('moreBtn');
@@ -114,10 +115,16 @@ function renderCards(list) {
   const slice = list.slice(0, view.shown);
   cardsBox.innerHTML = slice.map(function (place) {
     const km = distanceTo(place);
-    const image = place.photo
-      ? cardPicture(place)
-      : '<span class="card-no-photo">مفيش صورة</span>';
-    return '<a class="card" href="' + place.page + '">' +
+    /* وضع توفير البيانات (٦٥٦): بنشيل صور الكروت ونعرض الاسم والمحافظة بس،
+       مفيد على نت بطيء أو باقة محدودة. */
+    /* وضع توفير البيانات (٦٥٦): مش بنحط <img> خالص عشان الصورة ماتتنزّلش،
+       والكارت بيفضل نص بس. */
+    const image = view.saveData
+      ? ''
+      : (place.photo
+        ? cardPicture(place)
+        : '<span class="card-no-photo">مفيش صورة</span>');
+    return '<a class="card' + (view.saveData ? ' card-text' : '') + '" href="' + place.page + '">' +
       '<span class="card-photo">' + image + '</span>' +
       '<span class="card-body"><strong>' + placeName(place) + '</strong>' +
       '<small>' + (place.gov || 'مصر') + ' · ' + place.types.join(' · ') + '</small>' +
@@ -210,6 +217,16 @@ if (nearButton) {
   });
 }
 
+saveData.addEventListener('change', function () {
+  view.saveData = saveData.checked;
+  try {
+    localStorage.setItem('misr360.saveData', view.saveData ? '1' : '0');
+  } catch (error) {
+    /* التخزين ممكن يكون مقفول */
+  }
+  view.shown = PAGE_SIZE;
+  update();
+});
 photoOnly.addEventListener('change', function () {
   view.photoOnly = photoOnly.checked;
   view.shown = PAGE_SIZE;
@@ -284,6 +301,7 @@ if (params.get('near')) {
   }
 }
 if (params.get('all') === '1') { view.photoOnly = false; photoOnly.checked = false; }
+if (localStorage.getItem('misr360.saveData') === '1') { view.saveData = true; saveData.checked = true; }
 if (!userSpot && localStorage.getItem(HOTEL_KEY)) {
   const saved = parseSpot(localStorage.getItem(HOTEL_KEY));
   if (saved) {

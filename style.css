@@ -11,6 +11,7 @@
   --sea: #1f7d8c;
   --panel: 44vh;
   --radius: 18px;
+  --fs-scale: 1;
 }
 
 *,
@@ -68,7 +69,7 @@ button {
   top: 50%;
   margin: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.75);
   z-index: 12;
   padding: 0 24px;
@@ -105,7 +106,7 @@ button {
   background: var(--gold);
   color: #1b1305;
   font-weight: 800;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   letter-spacing: -0.5px;
 }
 
@@ -113,13 +114,13 @@ button {
   display: flex;
   flex-direction: column;
   font-weight: 800;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs-scale));
   line-height: 1.15;
 }
 
 .brand-text small {
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--fs-scale));
   opacity: 0.65;
 }
 
@@ -128,7 +129,7 @@ button {
   background: rgba(200, 162, 74, 0.16);
   border-radius: 999px;
   padding: 9px 16px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -157,7 +158,7 @@ button {
   border: 1px solid rgba(246, 241, 232, 0.18);
   background: rgba(20, 17, 12, 0.55);
   backdrop-filter: blur(10px);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.85);
 }
 
@@ -186,7 +187,7 @@ button {
   border: 1px solid rgba(246, 241, 232, 0.16);
   background: rgba(20, 17, 12, 0.6);
   backdrop-filter: blur(10px);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--fs-scale));
   white-space: nowrap;
 }
 
@@ -237,7 +238,7 @@ button {
   border-radius: 999px;
   background: rgba(13, 11, 8, 0.55);
   backdrop-filter: blur(8px);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.75);
   white-space: nowrap;
   transition: opacity 0.6s ease;
@@ -281,13 +282,13 @@ button {
 }
 
 .info-head small {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--fs-scale));
   opacity: 0.6;
 }
 
 .info-head strong {
   font-family: "Amiri", serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--fs-scale));
   font-weight: 700;
 }
 
@@ -305,13 +306,13 @@ button {
 
 .info-tagline {
   margin: 4px 0 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
   color: var(--gold);
 }
 
 .info-text {
   margin: 8px 0 10px;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
   line-height: 1.8;
   color: rgba(246, 241, 232, 0.84);
 }
@@ -329,12 +330,12 @@ button {
   padding: 8px 9px;
   border-radius: 12px;
   background: rgba(246, 241, 232, 0.07);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   line-height: 1.5;
 }
 
 .fact span {
-  font-size: 10px;
+  font-size: calc(10px * var(--fs-scale));
   opacity: 0.6;
 }
 
@@ -364,11 +365,11 @@ button {
   flex-direction: column;
   gap: 2px;
   padding: 6px 8px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--fs-scale));
 }
 
 .photo small {
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--fs-scale));
   opacity: 0.55;
 }
 
@@ -376,7 +377,7 @@ button {
   margin: 0;
   padding-top: 9px;
   border-top: 1px solid rgba(246, 241, 232, 0.12);
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   line-height: 1.7;
   color: rgba(246, 241, 232, 0.78);
 }
@@ -422,7 +423,7 @@ button {
 .sheet-head h2 {
   margin: 0;
   font-family: "Amiri", serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--fs-scale));
 }
 
 .sheet-close {
@@ -431,7 +432,7 @@ button {
   border-radius: 50%;
   border: 1px solid rgba(246, 241, 232, 0.18);
   background: none;
-  font-size: 20px;
+  font-size: calc(20px * var(--fs-scale));
   line-height: 1;
 }
 
@@ -442,7 +443,7 @@ button {
 
 .sheet-lead {
   margin: 0 0 12px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.7);
 }
 
@@ -454,7 +455,7 @@ button {
 
 .picks legend {
   padding: 0 0 8px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.6);
 }
 
@@ -481,7 +482,7 @@ button {
 }
 
 .pick small {
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   opacity: 0.6;
 }
 
@@ -493,7 +494,7 @@ button {
   padding: 10px 14px;
   border-radius: 14px;
   background: rgba(246, 241, 232, 0.05);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .stepper {
@@ -508,7 +509,7 @@ button {
   border-radius: 10px;
   border: 1px solid rgba(246, 241, 232, 0.18);
   background: rgba(246, 241, 232, 0.06);
-  font-size: 16px;
+  font-size: calc(16px * var(--fs-scale));
 }
 
 .stepper output {
@@ -525,7 +526,7 @@ button {
   background: var(--gold);
   color: #1b1305;
   font-weight: 800;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .plan-result {
@@ -534,12 +535,12 @@ button {
 
 .plan-summary {
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   color: var(--gold);
 }
 
 .plan-empty {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.7);
 }
 
@@ -553,7 +554,7 @@ button {
 
 .day h3 {
   margin: 0 0 6px;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
 }
 
 .day ul {
@@ -569,7 +570,7 @@ button {
   gap: 8px;
   padding: 6px 0;
   border-top: 1px dashed rgba(246, 241, 232, 0.1);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .day li:first-child {
@@ -579,7 +580,7 @@ button {
 .day .slot {
   flex: 0 0 62px;
   color: var(--gold);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
 }
 
 .day .place {
@@ -590,13 +591,13 @@ button {
 
 .day .place em {
   font-style: normal;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--fs-scale));
   opacity: 0.6;
 }
 
 .day li.empty {
   color: rgba(246, 241, 232, 0.55);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
 }
 
 .plan-result .btn-primary {
@@ -605,7 +606,7 @@ button {
 
 .sheet-note {
   margin: 18px 0 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   line-height: 1.7;
   color: rgba(246, 241, 232, 0.45);
 }
@@ -658,7 +659,7 @@ button {
   }
 
   .info-text {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs-scale));
   }
 
   .photo img {
@@ -729,17 +730,17 @@ button {
 
   .print-head h1 {
     margin: 0 0 4px;
-    font-size: 22px;
+    font-size: calc(22px * var(--fs-scale));
   }
 
   .print-head p {
     margin: 0;
-    font-size: 12px;
+    font-size: calc(12px * var(--fs-scale));
     color: #444;
   }
 
   .print-sheet .plan-summary {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs-scale));
     color: #444;
   }
 
@@ -753,12 +754,12 @@ button {
 
   .print-sheet .day h3 {
     margin: 0 0 4px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs-scale));
   }
 
   .print-sheet .day li {
     border-top: 1px dashed #ccc;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs-scale));
   }
 
   .print-sheet .day .slot {
@@ -769,7 +770,7 @@ button {
     margin-top: 16px;
     padding-top: 8px;
     border-top: 1px solid #ccc;
-    font-size: 11px;
+    font-size: calc(11px * var(--fs-scale));
     color: #555;
   }
 }
@@ -791,7 +792,7 @@ button {
 
 .plan-checklist h3 {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
 }
 
 .plan-checklist ul {
@@ -806,12 +807,12 @@ button {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .pick-label a {
   color: #c8a24a;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   text-decoration: underline;
 }
 
@@ -826,7 +827,7 @@ button {
   background: rgba(13, 11, 8, 0.82);
   border: 1px solid rgba(200, 162, 74, 0.4);
   color: var(--cream);
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
   line-height: 1.6;
   text-align: center;
   pointer-events: none;
@@ -842,7 +843,7 @@ button {
   border-radius: 999px;
   background: rgba(13, 11, 8, 0.72);
   color: #f6f1e8;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   border: 1px solid rgba(200, 162, 74, 0.45);
   pointer-events: none;
 }
@@ -865,7 +866,7 @@ button {
   align-items: center;
   gap: 6px;
   color: var(--cream);
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   opacity: 0.8;
   pointer-events: none;
   z-index: 4;
@@ -892,7 +893,7 @@ button {
   background: rgba(13, 11, 8, 0.86);
   border: 1px solid rgba(200, 162, 74, 0.45);
   color: var(--cream);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   z-index: 30;
 }
 
@@ -929,7 +930,7 @@ button {
 
 .plan-checklist h3 {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
 }
 
 .plan-checklist ul {
@@ -944,12 +945,12 @@ button {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .pick-label a {
   color: #c8a24a;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   text-decoration: underline;
 }
 
@@ -964,7 +965,7 @@ button {
   background: rgba(13, 11, 8, 0.82);
   border: 1px solid rgba(200, 162, 74, 0.4);
   color: var(--cream);
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
   line-height: 1.6;
   text-align: center;
   pointer-events: none;
@@ -980,7 +981,7 @@ button {
   border-radius: 999px;
   background: rgba(13, 11, 8, 0.72);
   color: #f6f1e8;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   border: 1px solid rgba(200, 162, 74, 0.45);
   pointer-events: none;
 }
@@ -1005,7 +1006,7 @@ button {
   background: rgba(13, 11, 8, 0.88);
   border: 1px solid rgba(200, 162, 74, 0.4);
   color: var(--cream);
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   z-index: 22;
 }
 
@@ -1016,7 +1017,7 @@ button {
   border-radius: 8px;
   padding: 4px 8px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
 }
 
 /* اسم الجسم اللي الزائر ضغط عليه في المشهد */
@@ -1028,7 +1029,7 @@ button {
   background: rgba(13, 11, 8, 0.92);
   border: 1px solid rgba(200, 162, 74, 0.5);
   color: var(--cream);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   display: grid;
   gap: 4px;
   z-index: 24;
@@ -1037,7 +1038,7 @@ button {
 /* ------------------------------- تفاصيل إضافية في الكارت ------------------------------- */
 .info-h3 {
   margin: 14px 0 6px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   font-weight: 600;
   color: var(--gold);
   letter-spacing: 0.02em;
@@ -1046,7 +1047,7 @@ button {
 .info-list {
   margin: 0;
   padding-inline-start: 18px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   line-height: 1.7;
   color: rgba(246, 241, 232, 0.88);
 }
@@ -1059,20 +1060,20 @@ button {
 
 .info-more {
   margin: 10px 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.88);
 }
 
 .info-more summary {
   cursor: pointer;
   color: var(--gold);
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   padding: 4px 0;
 }
 
 .info-note {
   margin: 12px 0 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   line-height: 1.6;
   color: rgba(246, 241, 232, 0.6);
 }
@@ -1087,9 +1088,9 @@ button {
 }
 
 .places-head { padding: 28px 18px 10px; max-width: 1100px; margin: 0 auto; }
-.places-brand { color: var(--gold); text-decoration: none; font-size: 13px; }
+.places-brand { color: var(--gold); text-decoration: none; font-size: calc(13px * var(--fs-scale)); }
 .places-head h1 { margin: 6px 0 4px; font-size: clamp(24px, 5vw, 34px); }
-.places-sub { margin: 0; color: rgba(246, 241, 232, 0.7); font-size: 13px; }
+.places-sub { margin: 0; color: rgba(246, 241, 232, 0.7); font-size: calc(13px * var(--fs-scale)); }
 .places-main { max-width: 1100px; margin: 0 auto; padding: 0 18px 60px; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
@@ -1102,15 +1103,15 @@ button {
   border-radius: 10px;
   padding: 10px 12px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   min-height: 44px;
 }
 
 .filters input[type="search"] { flex: 1 1 220px; }
-.check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(246, 241, 232, 0.8); }
+.check { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); }
 
 /* إحداثيات فندق الزائر (٥٩٤): بنلصقها من جوجل مابس ونرتّب المعالم بالأقرب. */
-.hotel-spot { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(246, 241, 232, 0.8); }
+.hotel-spot { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.8); }
 
 .hotel-spot input {
   width: 168px;
@@ -1121,7 +1122,7 @@ button {
   border-radius: 10px;
   padding: 10px 12px;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
 }
 
 .map-box {
@@ -1158,13 +1159,13 @@ button {
   display: grid;
   place-items: center;
   height: 100%;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   color: rgba(246, 241, 232, 0.45);
 }
 
 .card-body { padding: 10px 12px 12px; display: grid; gap: 3px; }
-.card-body strong { font-size: 14px; font-weight: 600; }
-.card-body small { font-size: 11.5px; color: rgba(246, 241, 232, 0.6); }
+.card-body strong { font-size: calc(14px * var(--fs-scale)); font-weight: 600; }
+.card-body small { font-size: calc(11.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.6); }
 
 .btn-more {
   display: block;
@@ -1176,21 +1177,29 @@ button {
   background: transparent;
   color: var(--gold);
   font-family: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   cursor: pointer;
 }
 
 /* صفحة المعلم الواحد */
+.card-text .card-photo { display: none; }
+
+.place-complete { margin-block: 10px 0; font-size: calc(11.5px * var(--fs-scale)); color: #7fae8a; }
+
+.place-fs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 26px 0; }
+.place-fs-label { font-size: calc(11px * var(--fs-scale)); color: #9a8f7a; }
+.place-fs .btn-ghost.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
 .place-page { margin: 0; background: #0d0b08; color: var(--cream); font-family: "Cairo", system-ui, sans-serif; }
 .place-wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
-.place-back { color: var(--gold); text-decoration: none; font-size: 13px; }
+.place-back { color: var(--gold); text-decoration: none; font-size: calc(13px * var(--fs-scale)); }
 .place-wrap h1 { margin: 14px 0 2px; font-size: clamp(24px, 5vw, 32px); }
-.place-en { margin: 0; color: rgba(246, 241, 232, 0.55); font-size: 13px; direction: ltr; text-align: right; }
-.place-meta { margin: 6px 0 18px; color: var(--gold); font-size: 13px; }
+.place-en { margin: 0; color: rgba(246, 241, 232, 0.55); font-size: calc(13px * var(--fs-scale)); direction: ltr; text-align: right; }
+.place-meta { margin: 6px 0 18px; color: var(--gold); font-size: calc(13px * var(--fs-scale)); }
 .place-photo { margin: 0 0 18px; }
 .place-photo img { width: 100%; height: auto; border-radius: 12px; display: block; }
-.place-photo .credit { margin: 6px 0 0; font-size: 11px; color: rgba(246, 241, 232, 0.55); }
-.place-photo .no-photo { font-size: 13px; color: rgba(246, 241, 232, 0.6); }
+.place-photo .credit { margin: 6px 0 0; font-size: calc(11px * var(--fs-scale)); color: rgba(246, 241, 232, 0.55); }
+.place-photo .no-photo { font-size: calc(13px * var(--fs-scale)); color: rgba(246, 241, 232, 0.6); }
 
 .btn {
   display: inline-block;
@@ -1200,10 +1209,10 @@ button {
   border: 1px solid rgba(200, 162, 74, 0.5);
   color: var(--gold);
   text-decoration: none;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
-.place-note { margin-top: 22px; font-size: 11.5px; line-height: 1.7; color: rgba(246, 241, 232, 0.5); }
+.place-note { margin-top: 22px; font-size: calc(11.5px * var(--fs-scale)); line-height: 1.7; color: rgba(246, 241, 232, 0.5); }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 
 .btn-ghost {
@@ -1215,7 +1224,7 @@ button {
   border: 1px solid rgba(200, 162, 74, 0.45);
   color: var(--gold);
   text-decoration: none;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .info-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
@@ -1229,13 +1238,13 @@ button {
   border: 1px solid rgba(200, 162, 74, 0.45);
   color: var(--gold);
   text-decoration: none;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
 }
 
-.card-desc { font-size: 11.5px; line-height: 1.55; color: rgba(246, 241, 232, 0.55); display: block; }
-.place-about { font-size: 15px; line-height: 1.9; color: rgba(246, 241, 232, 0.9); }
+.card-desc { font-size: calc(11.5px * var(--fs-scale)); line-height: 1.55; color: rgba(246, 241, 232, 0.55); display: block; }
+.place-about { font-size: calc(15px * var(--fs-scale)); line-height: 1.9; color: rgba(246, 241, 232, 0.9); }
 
-.info-season { margin: 10px 0; font-size: 13px; line-height: 1.7; color: rgba(246, 241, 232, 0.88); }
+.info-season { margin: 10px 0; font-size: calc(13px * var(--fs-scale)); line-height: 1.7; color: rgba(246, 241, 232, 0.88); }
 .info-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
 
 .info-chip {
@@ -1248,7 +1257,7 @@ button {
   border: 1px solid rgba(200, 162, 74, 0.35);
   color: var(--cream);
   text-decoration: none;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
 }
 
 /* ------------------------------- قايمة الخيارات ------------------------------- */
@@ -1272,7 +1281,7 @@ button {
   border: 0;
   color: var(--cream);
   font-family: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   padding: 10px 12px;
   min-height: 44px;
   border-radius: 9px;
@@ -1294,14 +1303,14 @@ button {
   background: rgba(13, 11, 8, 0.88);
   border: 1px solid rgba(200, 162, 74, 0.35);
   color: var(--cream);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--fs-scale));
   line-height: 1.7;
   max-width: 250px;
   pointer-events: none;
 }
 
 .proof p { margin: 0; }
-.proof-matrix { direction: ltr; font-family: ui-monospace, monospace; font-size: 9.5px; color: rgba(246, 241, 232, 0.6); white-space: pre; margin-top: 4px !important; }
+.proof-matrix { direction: ltr; font-family: ui-monospace, monospace; font-size: calc(9.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.6); white-space: pre; margin-top: 4px !important; }
 
 body.photo-mode .topbar,
 body.photo-mode .tabs,
@@ -1378,7 +1387,7 @@ summary:focus-visible,
   justify-content: space-between;
   gap: 10px;
   margin: 10px 0;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .field select,
@@ -1415,7 +1424,7 @@ summary:focus-visible,
 }
 
 .lock {
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   opacity: 0.85;
   display: flex;
   align-items: center;
@@ -1441,14 +1450,14 @@ summary:focus-visible,
 .day .hop {
   flex-basis: 100%;
   display: block;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   opacity: 0.75;
   margin-top: 2px;
 }
 
 .day .mini,
 .saved .mini {
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   color: var(--gold);
   text-decoration: none;
 }
@@ -1465,7 +1474,7 @@ summary:focus-visible,
   justify-content: space-between;
   padding: 4px 0;
   border-bottom: 1px dashed rgba(200, 162, 74, 0.25);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .plan-budget li.total {
@@ -1474,7 +1483,7 @@ summary:focus-visible,
 }
 
 .plan-alerts li {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   padding: 6px 10px;
   margin-bottom: 6px;
   border-radius: 8px;
@@ -1516,7 +1525,7 @@ summary:focus-visible,
   padding: 4px 8px;
   border: 1px solid rgba(200, 162, 74, 0.4);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .saved-plan button {
@@ -1532,7 +1541,7 @@ summary:focus-visible,
   padding: 8px 12px;
   border-radius: 10px;
   background: rgba(200, 162, 74, 0.2);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 /* قايمة ماذا تحمل */
@@ -1546,7 +1555,7 @@ summary:focus-visible,
 }
 
 .plan-pack li {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(200, 162, 74, 0.14);
@@ -1560,7 +1569,7 @@ summary:focus-visible,
   }
 
   body.compact-print .print-sheet {
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--fs-scale));
     line-height: 1.35;
   }
 
@@ -1582,7 +1591,7 @@ summary:focus-visible,
   margin-inline-start: 4px;
   vertical-align: middle;
   font: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--fs-scale));
   padding: 1px 4px;
   border-radius: 8px;
   border: 1px solid rgba(200, 162, 74, 0.4);
@@ -1675,7 +1684,7 @@ summary:focus-visible,
   background: rgba(13, 11, 8, 0.92);
   border: 1px solid rgba(200, 162, 74, 0.55);
   color: var(--cream);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   line-height: 1.6;
   text-align: center;
 }
@@ -1711,7 +1720,7 @@ summary:focus-visible,
   .first-time {
     inset-inline: 10px;
     bottom: 150px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs-scale));
   }
 }
 
@@ -1780,19 +1789,19 @@ summary:focus-visible,
 
 .doc-head h1 {
   margin: 12px 0 6px;
-  font-size: 26px;
+  font-size: calc(26px * var(--fs-scale));
 }
 
 .doc-head p {
   margin: 0 0 18px;
   opacity: 0.75;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .doc .back {
   color: var(--gold);
   text-decoration: none;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .legal section {
@@ -1801,21 +1810,21 @@ summary:focus-visible,
 }
 
 .legal h2 {
-  font-size: 18px;
+  font-size: calc(18px * var(--fs-scale));
   margin-bottom: 8px;
   color: var(--gold);
 }
 
 .legal li,
 .legal p {
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--fs-scale));
   line-height: 1.9;
 }
 
 .credits table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .credits th,
@@ -1840,7 +1849,7 @@ summary:focus-visible,
 
 .doc-foot a {
   color: var(--gold);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   text-decoration: none;
 }
 
@@ -1851,7 +1860,7 @@ summary:focus-visible,
   gap: 12px;
   justify-content: center;
   padding: 14px 16px 22px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
   opacity: 0.8;
 }
 
@@ -1876,7 +1885,7 @@ body.doc {
   border-radius: 10px;
   color: inherit;
   text-decoration: none;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .menu a:hover {
@@ -1900,7 +1909,7 @@ body.doc {
 
 .credits td {
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   line-height: 1.6;
   color: var(--cream);
 }
@@ -1910,7 +1919,7 @@ body.doc {
   top: 0;
   background: var(--ink);
   color: var(--gold);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
 }
 
 /* لوحة الاختبارات (?test=1) */
@@ -1924,13 +1933,13 @@ body.doc {
   background: rgba(13, 11, 8, 0.96);
   border: 1px solid rgba(200, 162, 74, 0.5);
   color: var(--cream);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   line-height: 1.7;
 }
 
 .test-panel h2 {
   margin: 0 0 8px;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs-scale));
   color: var(--gold);
 }
 
@@ -1948,18 +1957,18 @@ body.text-lg .info,
 body.text-lg .card-body,
 body.text-lg .plan-result,
 body.text-lg .sheet-body {
-  font-size: 17px;
+  font-size: calc(17px * var(--fs-scale));
 }
 
 body.text-lg .info h2,
 body.text-lg .card-body strong {
-  font-size: 20px;
+  font-size: calc(20px * var(--fs-scale));
 }
 
 body.text-lg .card-desc,
 body.text-lg .sheet-note,
 body.text-lg .hint {
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
 }
 
 /* كود QR في ورقة الطباعة */
@@ -1968,7 +1977,7 @@ body.text-lg .hint {
   align-items: center;
   gap: 12px;
   margin: 12px 0 6px;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--fs-scale));
 }
 
 .print-qr svg {
@@ -1987,7 +1996,7 @@ body.text-lg .hint {
   border-radius: 10px;
   background: var(--gold);
   color: var(--ink);
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   text-decoration: none;
   transition: top 150ms ease;
 }
@@ -2060,7 +2069,7 @@ body.photo-mode .loader {
   color: #f6f1e8;
   background: rgba(13, 11, 8, 0.85);
   text-decoration: none;
-  font-size: 15px;
+  font-size: calc(15px * var(--fs-scale));
 }
 
 /* صف المشاركة: زرارين جنب بعض */
@@ -2075,7 +2084,7 @@ body.photo-mode .loader {
   border: 1px solid rgba(200, 162, 74, 0.6);
   border-radius: 999px;
   padding: 8px 14px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 /* سطر شكر المصورين في صفحة الحقوق */
@@ -2086,7 +2095,7 @@ body.photo-mode .loader {
   border-inline-start: 3px solid var(--gold);
   background: rgba(200, 162, 74, 0.1);
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
   line-height: 1.9;
 }
 
@@ -2107,36 +2116,36 @@ body.page {
 
 .page-head h1 {
   margin: 12px 0 6px;
-  font-size: 26px;
+  font-size: calc(26px * var(--fs-scale));
 }
 
 .page-head p {
   margin: 0 0 16px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   opacity: 0.8;
 }
 
 .page-head .back {
   color: var(--gold);
   text-decoration: none;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .credits h2 {
   margin: 22px 0 8px;
-  font-size: 17px;
+  font-size: calc(17px * var(--fs-scale));
   color: var(--gold);
 }
 
 .credits p {
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 /* الوضع الأفقي على الموبايل: الخريطة بتقصر عشان الكروت تبان بدري */
 @media (orientation: landscape) and (max-height: 520px) {
   .map-box svg { max-height: 190px; }
   .map-box { margin-bottom: 14px; }
-  .page-head h1 { font-size: 20px; }
+  .page-head h1 { font-size: calc(20px * var(--fs-scale)); }
   .filters { gap: 6px; }
 }
 
@@ -2152,7 +2161,7 @@ body.page {
   background: rgba(13, 11, 8, 0.96);
   border: 1px solid rgba(200, 162, 74, 0.55);
   color: var(--cream);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
   line-height: 1.8;
 }
 
@@ -2172,7 +2181,7 @@ body.page {
 .place-facts { margin: 26px 0; }
 
 .place-facts h2,
-.place-near h2 { font-size: 17px; color: var(--gold); margin: 0 0 12px; }
+.place-near h2 { font-size: calc(17px * var(--fs-scale)); color: var(--gold); margin: 0 0 12px; }
 
 .fact-grid {
   display: grid;
@@ -2190,58 +2199,58 @@ body.page {
   background: rgba(255, 255, 255, 0.02);
 }
 
-.fact-key { font-size: 12px; color: rgba(246, 241, 232, 0.6); }
-.fact-val { font-size: 14px; line-height: 1.7; }
+.fact-key { font-size: calc(12px * var(--fs-scale)); color: rgba(246, 241, 232, 0.6); }
+.fact-val { font-size: calc(14px * var(--fs-scale)); line-height: 1.7; }
 
 .place-near { margin: 26px 0; }
 .place-near ul { list-style: none; padding: 0; margin: 0; }
 .place-near li { padding: 10px 0; border-bottom: 1px solid rgba(200, 162, 74, 0.16); }
 .place-near a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(200, 162, 74, 0.5); }
-.near-km { color: rgba(246, 241, 232, 0.55); font-size: 12.5px; margin-inline-start: 6px; }
+.near-km { color: rgba(246, 241, 232, 0.55); font-size: calc(12.5px * var(--fs-scale)); margin-inline-start: 6px; }
 
 /* حكاية المكان + الخط الزمني في صفحة المكان */
 .place-story { margin: 24px 0; padding: 16px 18px; border-inline-start: 3px solid var(--gold); background: rgba(200, 162, 74, 0.06); border-radius: 10px; }
-.place-story h2 { font-size: 17px; color: var(--gold); margin: 0 0 8px; }
+.place-story h2 { font-size: calc(17px * var(--fs-scale)); color: var(--gold); margin: 0 0 8px; }
 .place-story p { margin: 0; line-height: 1.9; }
 
 .place-timeline { margin: 26px 0; }
-.place-timeline h2 { font-size: 17px; color: var(--gold); margin: 0 0 12px; }
+.place-timeline h2 { font-size: calc(17px * var(--fs-scale)); color: var(--gold); margin: 0 0 12px; }
 .place-timeline ol { list-style: none; margin: 0; padding: 0; }
 .place-timeline li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(200, 162, 74, 0.16); }
-.tl-year { flex: 0 0 64px; color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
-.tl-text { font-size: 14px; line-height: 1.8; }
+.tl-year { flex: 0 0 64px; color: var(--gold); font-size: calc(14px * var(--fs-scale)); font-variant-numeric: tabular-nums; }
+.tl-text { font-size: calc(14px * var(--fs-scale)); line-height: 1.8; }
 
-.place-source { font-size: 12.5px; color: rgba(246, 241, 232, 0.6); margin: 10px 0 18px; }
+.place-source { font-size: calc(12.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.6); margin: 10px 0 18px; }
 .place-source a { color: var(--gold); }
 
 /* صفحة «إزاي تستخدم الموقع» */
-.places-how { color: var(--gold); font-size: 13px; text-decoration: none; margin-inline-start: 12px; }
+.places-how { color: var(--gold); font-size: calc(13px * var(--fs-scale)); text-decoration: none; margin-inline-start: 12px; }
 .how-to img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(200, 162, 74, 0.25); margin: 10px 0 6px; }
 .how-to section { margin-bottom: 34px; }
-.how-to h2 { font-size: 18px; color: var(--gold); }
+.how-to h2 { font-size: calc(18px * var(--fs-scale)); color: var(--gold); }
 .how-to p { line-height: 1.9; }
 
 /* موبايل ضيق: صف الأماكن يفضل سطر واحد بيتزحلق بدل ما يتلخبط مع أزرار التحكم */
 @media (max-width: 520px) {
   .topbar { padding: 8px 10px 6px; gap: 8px; }
-  .brand-text { font-size: 15px; }
-  .brand-text small { font-size: 9.5px; }
+  .brand-text { font-size: calc(15px * var(--fs-scale)); }
+  .brand-text small { font-size: calc(9.5px * var(--fs-scale)); }
   .tabs {
     flex-wrap: nowrap;
     top: calc(52px + env(safe-area-inset-top));
     padding: 2px 10px 8px;
   }
-  .tab { padding: 7px 11px; font-size: 12px; }
+  .tab { padding: 7px 11px; font-size: calc(12px * var(--fs-scale)); }
   .topbar-actions { flex-wrap: nowrap; gap: 5px; }
   .topbar-actions .tab,
-  .topbar-actions .chip { white-space: nowrap; padding: 6px 9px; font-size: 11px; }
+  .topbar-actions .chip { white-space: nowrap; padding: 6px 9px; font-size: calc(11px * var(--fs-scale)); }
   .hud { top: calc(96px + env(safe-area-inset-top)); gap: 5px; }
-  .chip { padding: 6px 10px; font-size: 11px; }
+  .chip { padding: 6px 10px; font-size: calc(11px * var(--fs-scale)); }
 }
 
 /* روابط وأكواد الصفحات النصية بألوان الهوية */
 .legal a { color: var(--gold); }
-.legal code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: rgba(200, 162, 74, 0.12); color: var(--cream); padding: 1px 5px; border-radius: 5px; }
+.legal code { font-family: ui-monospace, Menlo, monospace; font-size: calc(12.5px * var(--fs-scale)); background: rgba(200, 162, 74, 0.12); color: var(--cream); padding: 1px 5px; border-radius: 5px; }
 
 .info-stale {
   margin: 10px 0 0;
@@ -2250,7 +2259,7 @@ body.page {
   border: 1px solid rgba(200, 120, 74, 0.6);
   background: rgba(200, 120, 74, 0.12);
   color: #f0d9c8;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--fs-scale));
 }
 
 /* وضع العرض (٢٦٥): كل الواجهة بتختفي ويفضل المشهد لوحده */
@@ -2273,9 +2282,9 @@ body.presentation-mode .scale { display: none !important; }
   background: rgba(200, 162, 74, 0.12);
   color: var(--gold);
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
-.card-km { display: block; margin-top: 4px; font-size: 12px; color: var(--gold); }
+.card-km { display: block; margin-top: 4px; font-size: calc(12px * var(--fs-scale)); color: var(--gold); }
 
 /* خفض الحركة (٢٩٣): لو النظام طالب حركة أقل، بنشيل الانتقالات والأنيميشن. */
 @media (prefers-reduced-motion: reduce) {
@@ -2323,7 +2332,7 @@ body.high-contrast .places-sub {
 /* خريطة مسار الخطة (٢٧٨، ٢٧٩) */
 .plan-map { margin: 14px 0; }
 .plan-map svg { width: 100%; height: auto; max-height: 320px; display: block; background: rgba(255, 255, 255, 0.02); border-radius: 12px; }
-.plan-map-note { margin: 8px 0 0; font-size: 12.5px; color: rgba(246, 241, 232, 0.75); }
+.plan-map-note { margin: 8px 0 0; font-size: calc(12.5px * var(--fs-scale)); color: rgba(246, 241, 232, 0.75); }
 .route-line { stroke: #c8a24a; opacity: 0.85; }
 .route-dot { fill: #f6f1e8; }
 .route-day-1 { stroke: #e0b95f; }
@@ -2346,7 +2355,7 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
 }
 
 .place-share .btn-ghost {
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   padding: 8px 14px;
 }
 
@@ -2372,20 +2381,20 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
 .auth-card h2,
 .auth-roles h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: calc(18px * var(--fs-scale));
 }
 
 .auth-hint,
 .dash-banner {
   margin: 0;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   opacity: 0.85;
 }
 
 .auth-error {
   margin: 0;
   color: #ff9d8a;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .role-grid,
@@ -2415,14 +2424,14 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
 }
 
 .role-email {
-  font-size: 12px;
+  font-size: calc(12px * var(--fs-scale));
   opacity: 0.75;
   direction: ltr;
   text-align: start;
 }
 
 .role-perms {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   opacity: 0.9;
 }
 
@@ -2439,7 +2448,7 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
 
 .dash-card h2 {
   margin: 0 0 8px;
-  font-size: 16px;
+  font-size: calc(16px * var(--fs-scale));
 }
 
 .dash-actions {
@@ -2480,24 +2489,24 @@ html[dir="ltr"] .info { left: 12px; right: auto; }
   gap: 6px;
   align-items: center;
   margin: 8px 0;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
 }
 
 .place-tags .tag {
   padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid rgba(200, 162, 74, 0.45);
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
 }
 
 .place-summary {
-  font-size: 16px;
+  font-size: calc(16px * var(--fs-scale));
   opacity: 0.92;
   margin: 6px 0 12px;
 }
 
 .place-missing {
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   color: #e0b978;
 }
 
@@ -2543,7 +2552,7 @@ body.cb-safe .auth-error {
   border: 1px solid rgba(246, 241, 232, 0.22);
   border-radius: 8px;
   padding: 0 8px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fs-scale));
   line-height: 1;
   cursor: pointer;
   color: rgba(246, 241, 232, 0.62);
@@ -2563,7 +2572,7 @@ body.cb-safe .auth-error {
   border-radius: 999px;
   border: 1px solid rgba(200, 162, 74, 0.45);
   color: #c8a24a;
-  font-size: 13px;
+  font-size: calc(13px * var(--fs-scale));
   text-decoration: none;
 }
 
@@ -2576,7 +2585,7 @@ body.cb-safe .auth-error {
   background: #2a2018;
   color: #faf6ee;
   text-align: center;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--fs-scale));
   border-top: 1px solid rgba(200, 162, 74, 0.5);
 }
 
