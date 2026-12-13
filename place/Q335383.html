@@ -39,6 +39,7 @@
     <a class="btn-ghost" href="https://wa.me/?text=%D8%A3%D8%A8%D9%88%20%D8%B5%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D9%84%D9%82%20%E2%80%94%20Ab%C5%AB%20%E1%B9%A2%C4%ABr%20el-Malaq%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A3%D8%A8%D9%88%20%D8%B5%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D9%84%D9%82%20%E2%80%94%20Ab%C5%AB%20%E1%B9%A2%C4%ABr%20el-Malaq%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q335383.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q56924.html">اللاهون</a> <span class="near-km">12.4 كم</span></li><li><a href="Q12212334.html">دير الميمون</a> <span class="near-km">12.6 كم</span></li><li><a href="Q688720.html">هرم سيلا</a> <span class="near-km">15.0 كم</span></li><li><a href="Q1066424.html">ميدوم</a> <span class="near-km">15.5 كم</span></li><li><a href="Q13444093.html">هرم ميدوم</a> <span class="near-km">16.5 كم</span></li></ul></section>
   <p class="place-missing">البيانات الناقصة هنا: صورة، محافظة — لو عندك مصدر، ابعت من صفحة «ساهم».</p>
@@ -71,6 +72,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q335383\",\"name\":\"أبو صير الملق\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

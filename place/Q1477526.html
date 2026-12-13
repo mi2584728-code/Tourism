@@ -40,6 +40,7 @@ derivative work: JMCC1 (talk) · CC BY-SA 2.5 · Wikimedia Commons · <a href=".
     <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2020%20%E2%80%94%20KV20%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%2020%20%E2%80%94%20KV20%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1477526.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q1719150.html">مقبرة 40</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1636434.html">مقبرة 55</a> <span class="near-km">0.0 كم</span></li><li><a href="Q2300538.html">مقبرة 25</a> <span class="near-km">0.0 كم</span></li><li><a href="Q1061643.html">مقبرة 64</a> <span class="near-km">0.0 كم</span></li><li><a href="Q940028.html">مقبرة با رن نفر</a> <span class="near-km">0.0 كم</span></li></ul></section>
   
@@ -72,6 +73,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1477526\",\"name\":\"مقبرة 20\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

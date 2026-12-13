@@ -39,6 +39,7 @@
     <a class="btn-ghost" href="https://wa.me/?text=%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%81%D8%B1%D8%A9%20%E2%80%94%20Farafra%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%81%D8%B1%D8%A9%20%E2%80%94%20Farafra%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q647638.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   
   
@@ -71,6 +72,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q647638\",\"name\":\"الفرافرة\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

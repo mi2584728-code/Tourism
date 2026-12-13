@@ -39,6 +39,7 @@
     <a class="btn-ghost" href="https://wa.me/?text=%D9%81%D9%86%D8%A7%D8%B1%20%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20%E2%80%94%20Port%20Said%20Lighthouse%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%81%D9%86%D8%A7%D8%B1%20%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20%E2%80%94%20Port%20Said%20Lighthouse%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q3064168.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q55387555.html">كنيسة العذراء والملاك ميخائيل</a> <span class="near-km">0.5 كم</span></li><li><a href="Q111276688.html">كنيسة سانت أوجيني</a> <span class="near-km">0.7 كم</span></li><li><a href="Q28715618.html">متحف هيئة قناة السويس</a> <span class="near-km">0.8 كم</span></li><li><a href="Q12238561.html">مبنى هيئة قناة السويس ببورسعيد</a> <span class="near-km">0.8 كم</span></li><li><a href="Q7230918.html">مسلة الشهداء</a> <span class="near-km">0.8 كم</span></li></ul></section>
   
@@ -71,6 +72,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q3064168\",\"name\":\"فنار بورسعيد القديم\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

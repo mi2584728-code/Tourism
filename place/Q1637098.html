@@ -39,6 +39,7 @@
     <a class="btn-ghost" href="https://wa.me/?text=%D9%82%D8%B5%D8%B1%20%D8%A3%D9%86%D8%B7%D9%88%D9%86%D9%8A%D8%A7%D8%AF%D8%B3%20%E2%80%94%20Palais%20d%E2%80%99Antoniadis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%82%D8%B5%D8%B1%20%D8%A3%D9%86%D8%B7%D9%88%D9%86%D9%8A%D8%A7%D8%AF%D8%B3%20%E2%80%94%20Palais%20d%E2%80%99Antoniadis%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q1637098.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q12242784.html">مسجد المواساة</a> <span class="near-km">2.1 كم</span></li><li><a href="Q7591811.html">كنيسة الأنبا تكلاهيمانوت</a> <span class="near-km">2.5 كم</span></li><li><a href="Q12243747.html">معبد الراس السوداء</a> <span class="near-km">3.1 كم</span></li><li><a href="Q6862876.html">مقابر مصطفى كامل</a> <span class="near-km">3.2 كم</span></li><li><a href="Q12186241.html">الحديقة الدولية</a> <span class="near-km">3.3 كم</span></li></ul></section>
   
@@ -71,6 +72,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q1637098\",\"name\":\"قصر أنطونيادس\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

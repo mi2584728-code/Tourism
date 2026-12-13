@@ -2581,3 +2581,21 @@ body.cb-safe .auth-error {
 }
 
 .offline-banner[hidden] { display: none; }
+
+/* نسخة نصية لصفحة المعلم (٦٦٥): صور مخفية، خلفية بيضا، ونص أسود واضح. */
+body.plain-mode { background: #fff; color: #111; }
+
+body.plain-mode img,
+body.plain-mode svg,
+body.plain-mode figure,
+body.plain-mode .place-photo,
+body.plain-mode .qr,
+body.plain-mode .place-qr { display: none !important; }
+
+body.plain-mode a { color: #0b4f9c !important; text-decoration: underline; }
+
+body.plain-mode h1,
+body.plain-mode h2,
+body.plain-mode h3,
+body.plain-mode p,
+body.plain-mode li { color: #111; }

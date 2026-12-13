@@ -39,6 +39,7 @@
     <a class="btn-ghost" href="https://wa.me/?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%B7%D9%87%20%D8%AD%D8%B3%D9%8A%D9%86%20%E2%80%94%20Taha%20Hussein%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0" target="_blank" rel="noopener noreferrer">شارك على واتساب</a>
     <a class="btn-ghost" href="https://twitter.com/intent/tweet?text=%D9%85%D8%AA%D8%AD%D9%81%20%D8%B7%D9%87%20%D8%AD%D8%B3%D9%8A%D9%86%20%E2%80%94%20Taha%20Hussein%20Museum%20%C2%B7%20%D9%85%D8%B5%D8%B1%20%D9%A3%D9%A6%D9%A0&amp;url=https://mi2584728-code.github.io/Tourism/place/Q22689513.html" target="_blank" rel="noopener noreferrer">شارك على X</a>
     <button class="btn-ghost" type="button" id="copyPlace">انسخ اللينك</button>
+    <button class="btn-ghost" type="button" id="plainMode">نسخة نصية</button>
   </p>
   <section class="place-near"><h2>معالم قريبة من هنا</h2><ul><li><a href="Q140195564.html">متحف الفنون الشعبية</a> <span class="near-km">1.2 كم</span></li><li><a href="Q12191277.html">القرية الفرعونية</a> <span class="near-km">3.0 كم</span></li><li><a href="Q124589403.html">النصب التذكاري لشهداء جامعة القاهرة</a> <span class="near-km">3.5 كم</span></li><li><a href="Q372088.html">متحف أحمد شوقي</a> <span class="near-km">3.6 كم</span></li><li><a href="Q141911100.html">متحف آدم حنين</a> <span class="near-km">3.8 كم</span></li></ul></section>
   
@@ -71,6 +72,15 @@ try {
   localStorage.setItem('misr360.lastPlace', "{\"id\":\"Q22689513\",\"name\":\"متحف طه حسين\"}");
 } catch (error) {
   /* التخزين ممكن يكون مقفول */
+}
+
+/* نسخة نصية (٦٦٥): بتشيل الصور والألوان وتسيب النص لوحده، مفيدة على نت بطيء أو قارئ شاشة. */
+const plainButton = document.getElementById('plainMode');
+if (plainButton) {
+  plainButton.addEventListener('click', function () {
+    document.body.classList.toggle('plain-mode');
+    plainButton.textContent = document.body.classList.contains('plain-mode') ? 'رجّع الصور' : 'نسخة نصية';
+  });
 }
 
 const copyButton = document.getElementById('copyPlace');

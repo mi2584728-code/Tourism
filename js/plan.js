@@ -678,6 +678,61 @@ function toast(message) {
 
 function recalculate() {
   planState.groups = distribute(planState.places, planState.days, planState.locked, planState.groups);
+  saveAutoPlan();
+}
+
+/* حفظ تلقائي للخطة (٦٦٣): أي تعديل بيتحفظ على الجهاز، فلو الزائر قفل الصفحة
+   أو النت قطع، الخطة ترجع زي ما هي. */
+const AUTO_KEY = 'misr360.plan.auto';
+let autoReady = false;
+
+function saveAutoPlan() {
+  if (!autoReady) {
+    return;
+  }
+  try {
+    localStorage.setItem(AUTO_KEY, JSON.stringify({
+      places: planState.places,
+      days: planState.days,
+      visitors: planState.visitors,
+      children: planState.children,
+      category: planState.category,
+      travelMode: planState.travelMode,
+      restDays: planState.restDays,
+      notes: planState.notes,
+      times: planState.times,
+      locked: planState.locked,
+      name: planState.name
+    }));
+  } catch (error) {
+    /* التخزين ممكن يكون مقفول */
+  }
+}
+
+function loadAutoPlan() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(AUTO_KEY) || 'null');
+  } catch (error) {
+    return false;
+  }
+  if (!saved || !saved.places || !saved.places.length) {
+    return false;
+  }
+  planState.places = saved.places.filter(function (id) {
+    return !!PLACE_INFO[id];
+  });
+  planState.days = Math.min(10, Math.max(1, Number(saved.days) || 3));
+  planState.visitors = Math.max(1, Number(saved.visitors) || 2);
+  planState.children = Math.max(0, Number(saved.children) || 0);
+  planState.category = saved.category === 'foreign' ? 'foreign' : 'egyptian';
+  planState.travelMode = ['mixed', 'car', 'public'].indexOf(saved.travelMode) !== -1 ? saved.travelMode : 'mixed';
+  planState.restDays = Array.isArray(saved.restDays) ? saved.restDays : [];
+  planState.notes = saved.notes || {};
+  planState.times = saved.times || {};
+  planState.locked = Array.isArray(saved.locked) ? saved.locked : [];
+  planState.name = saved.name || planState.name;
+  return planState.places.length > 0;
 }
 
 /* قايمة «ماذا تحمل» (٥٣): بتتغير حسب الشهر (صيف/شتا) وعدد الأيام.
@@ -1424,6 +1479,12 @@ function renderSavedPlans() {
 }
 
 function renderAll() {
+  /* لو الخطة اترسمت قبل setupPlan (مثلًا الصفحة اتفتحت على طول)، بنسترجع
+     الحفظ التلقائي هنا مرة واحدة (٦٦٣). */
+  if (!autoReady) {
+    loadAutoPlan();
+    autoReady = true;
+  }
   renderControls();
   renderPicks();
   recalculate();
@@ -1476,11 +1537,21 @@ function openPlanSheet(open) {
   sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
 }
 
+let planReady = false;
+
 function setupPlan() {
+  /* لو اتنادت مرتين (main.js + DOMContentLoaded) منعملش ربط مكرر. */
+  if (planReady) {
+    return;
+  }
+  planReady = true;
   loadSavedPlans();
   if (loadFromUrl()) {
     openPlanSheet(true);
+  } else {
+    loadAutoPlan();
   }
+  autoReady = true;
   renderAll();
 
   document.getElementById('planBtn').addEventListener('click', function () {
@@ -1557,3 +1628,11 @@ if (new URLSearchParams(location.search).get('print') === '1') {
 if (new URLSearchParams(location.search).get('tab') === 'plan') {
   openPlanSheet(true);
 }
+
+/* لو الصفحة اشتغلت من غير WebGL، main.js بيقف قبل ما يجهّز الخطة،
+   فبنجهّزها هنا عشان «ابنِ خطتك» يفضل شغال (٦٦٣). */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!planReady && document.getElementById('planBtn')) {
+    setupPlan();
+  }
+});
