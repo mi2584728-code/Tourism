@@ -10,6 +10,7 @@ const SHELL = [
   'index.html',
   'experience.html',
   'places.html',
+  'trips.html',
   'login.html',
   'privacy.html',
   'credits.html',
