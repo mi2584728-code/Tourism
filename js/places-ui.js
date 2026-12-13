@@ -224,6 +224,17 @@ function renderMapLabels(list) {
     return dx > 0 && dy > 0 ? dx * dy : 0;
   }
 
+  /* الحبة بتتحشر جوه حدود الخريطة الأول، وبعدين بنقيس المسافة من الحبة
+     النهائية لنقطتها — عشان الحشر عند الحدود ما يقرّبش الحبة من الدايرة. */
+  function clampPill(x, y, width, height) {
+    return {
+      x: Math.max(width / 2 + 4, Math.min(map.width - width / 2 - 4, x)),
+      y: Math.max(height / 2 + 4, Math.min(map.height - height / 2 - 4, y)),
+      width: width,
+      height: height
+    };
+  }
+
   const placed = [];
   top.forEach(function (row, index) {
     const anchor = anchors[index];
@@ -252,7 +263,7 @@ function renderMapLabels(list) {
     }
 
     const turns = [0, 40, -40, 80, -80, 120, -120, 160, -160, 180];
-    const radii = [30, 46, 62];
+    const radii = [30, 46, 62, 78];
     let best = null;
     let fallback = null;
     turns.forEach(function (turn) {
@@ -260,7 +271,7 @@ function renderMapLabels(list) {
       const dx = awayX * Math.cos(angle) - awayY * Math.sin(angle);
       const dy = awayX * Math.sin(angle) + awayY * Math.cos(angle);
       radii.forEach(function (radius) {
-        const candidate = { x: anchor.x + dx * radius, y: anchor.y + dy * radius, width: width, height: height };
+        const candidate = clampPill(anchor.x + dx * radius, anchor.y + dy * radius, width, height);
         let score = radius * 0.4 + Math.abs(turn) * 0.15;
         placed.forEach(function (pill) {
           score += overlapArea(candidate, pill) * 40;
@@ -274,7 +285,8 @@ function renderMapLabels(list) {
         if (!fallback || score < fallback.score) {
           fallback = result;
         }
-        if (rectDistance(candidate, anchor) < 42) {
+        /* ٤٦px من حد الحبة لنقطة المعلم: ٤٢ مسافة + نص قطر الدايرة والحد. */
+        if (rectDistance(candidate, anchor) < 46) {
           return;
         }
         if (placed.some(function (pill) { return rectGap(candidate, pill) < 12; })) {
@@ -288,8 +300,8 @@ function renderMapLabels(list) {
 
     const chosen = best || fallback;
     placed.push({
-      x: Math.max(width / 2 + 4, Math.min(map.width - width / 2 - 4, chosen.x)),
-      y: Math.max(height / 2 + 4, Math.min(map.height - height / 2 - 4, chosen.y)),
+      x: chosen.x,
+      y: chosen.y,
       width: width,
       height: height,
       label: row.label,
@@ -297,8 +309,7 @@ function renderMapLabels(list) {
     });
   });
 
-  /* لو حبتين وقعوا في نفس العمود، التانية بتتحرك جنب الأولى (مش تحتها)،
-     وبنختار الجهة اللي فيها نقط أقل. */
+  /* لو حبتين وقعوا في نفس العمود، التانية بتتحرك جنب الأولى (مش تحتها). */
   placed.forEach(function (pill, index) {
     placed.forEach(function (other, otherIndex) {
       if (otherIndex >= index) {
@@ -313,22 +324,29 @@ function renderMapLabels(list) {
       const left = other.x - (other.width + pill.width) / 2 - 8;
       const roomRight = map.width - right - pill.width / 2;
       const roomLeft = left - pill.width / 2;
-      pill.x = roomRight > roomLeft ? right : left;
-      pill.x = Math.max(pill.width / 2 + 4, Math.min(map.width - pill.width / 2 - 4, pill.x));
+      const moved = clampPill(roomRight > roomLeft ? right : left, pill.y, pill.width, pill.height);
+      /* بنقبل الحركة بس لو الحبة لسه بعيدة عن نقطتها بالمسافة المسموحة. */
+      if (rectDistance(moved, pill.anchor) >= 46) {
+        pill.x = moved.x;
+      }
     });
   });
 
-  const parts = [];
+  /* الخطوط والدواير بتترسم الأول كلها، وبعدين الحبات — فمفيش خط بيعدي فوق
+     خلفية حبة. */
+  const leaderParts = [];
+  const pillParts = [];
   placed.forEach(function (pill) {
-    /* خط واضح من الحبة لنقطة المعلم نفسها. */
-    parts.push('<line class="map-leader" x1="' + pill.x.toFixed(1) + '" y1="' + pill.y.toFixed(1) +
+    leaderParts.push('<line class="map-leader" x1="' + pill.x.toFixed(1) + '" y1="' + pill.y.toFixed(1) +
       '" x2="' + pill.anchor.x.toFixed(1) + '" y2="' + pill.anchor.y.toFixed(1) + '"></line>');
-    parts.push('<circle class="map-anchor" cx="' + pill.anchor.x.toFixed(1) + '" cy="' + pill.anchor.y.toFixed(1) + '" r="4.2"></circle>');
-    parts.push('<rect class="map-pill" x="' + (pill.x - pill.width / 2).toFixed(1) + '" y="' + (pill.y - pill.height / 2).toFixed(1) +
+    leaderParts.push('<circle class="map-anchor" cx="' + pill.anchor.x.toFixed(1) + '" cy="' + pill.anchor.y.toFixed(1) + '" r="4.2"></circle>');
+    pillParts.push('<rect class="map-pill" x="' + (pill.x - pill.width / 2).toFixed(1) + '" y="' + (pill.y - pill.height / 2).toFixed(1) +
       '" width="' + pill.width.toFixed(1) + '" height="' + pill.height + '" rx="9"></rect>');
-    parts.push('<text class="map-label" x="' + pill.x.toFixed(1) + '" y="' + (pill.y + 4.5).toFixed(1) +
+    pillParts.push('<text class="map-label" x="' + pill.x.toFixed(1) + '" y="' + (pill.y + 4.5).toFixed(1) +
       '" text-anchor="middle">' + pill.label + '</text>');
   });
+  const parts = ['<g class="map-leaders">' + leaderParts.join('') + '</g>',
+    '<g class="map-pills">' + pillParts.join('') + '</g>'];
   box.innerHTML = parts.join('');
 }
 
