@@ -145,6 +145,31 @@ function dayCard(row) {
     + '<p>' + row.airport + ' · ' + row.station + '</p></div></div>';
 }
 
+/* أماكن مغطاة للجو الحر والممطر: المتاحف في الدليل، مجموعة بالمحافظة */
+const museums = PLACES.filter(function (place) {
+  return (place.types || []).indexOf('متحف') !== -1 && place.gov && place.photo
+    && !/كلية|جامعة/.test(place.ar);
+});
+const museumByGov = {};
+museums.forEach(function (place) {
+  museumByGov[place.gov] = museumByGov[place.gov] || [];
+  museumByGov[place.gov].push(place);
+});
+const museumRows = Object.keys(museumByGov)
+  .filter(function (gov) { return museumByGov[gov].length >= 2; })
+  .sort(function (a, b) { return museumByGov[b].length - museumByGov[a].length; })
+  .slice(0, 5)
+  .map(function (gov) {
+    const list = museumByGov[gov].slice(0, 3).map(function (place) {
+      return '<a href="' + place.page + '">' + place.ar + '</a>';
+    }).join(' · ');
+    const more = museumByGov[gov].length > 3
+      ? ' <a href="places.html?gov=' + encodeURIComponent(gov) + '">و' + ar(museumByGov[gov].length - 3) + ' غيرهم</a>'
+      : '';
+    return '<tr><th scope="row">' + gov + '</th><td>' + list + more + '</td></tr>';
+  })
+  .join('\n        ');
+
 /* المسارات: أقرب ترتيب للزيارة في كل محافظة */
 const routeRows = govs.map(function (gov) {
   const result = bestRoute(gov.places);
@@ -185,6 +210,7 @@ const html = `<!DOCTYPE html>
     <nav class="nav" aria-label="التنقل الأساسي">
       <a href="#numbers">الأرقام</a>
       <a href="#days">يوم ولا نص يوم</a>
+      <a href="#weather">حر ولا مطر</a>
       <a href="#routes">المسارات</a>
       <a href="#arrive">إزاي توصل</a>
       <a href="places.html">كل المعالم</a>
@@ -196,7 +222,8 @@ const html = `<!DOCTYPE html>
       <nav class="menu-panel" aria-label="قائمة الموبايل">
         <a href="#numbers">الأرقام</a>
         <a href="#days">يوم ولا نص يوم</a>
-        <a href="#routes">المسارات</a>
+        <a href="#weather">حر ولا مطر</a>
+      <a href="#routes">المسارات</a>
         <a href="#arrive">إزاي توصل</a>
         <a href="places.html">كل المعالم</a>
         <a href="experience.html">التجربة 3D</a>
@@ -214,6 +241,7 @@ const html = `<!DOCTYPE html>
     <nav class="trip-jump" aria-label="أقسام الصفحة">
       <a href="#numbers">الأرقام</a>
       <a href="#days">يوم ولا نص يوم</a>
+      <a href="#weather">حر ولا مطر</a>
       <a href="#routes">المسارات</a>
       <a href="#arrive">إزاي توصل</a>
     </nav>
@@ -268,9 +296,46 @@ ${numbers.map(function (row) {
     </div>
   </article>
 
+  <article class="trip-doc" id="weather">
+    <div class="trip-doc-head">
+      <p class="kicker">٣ · لو الجو حر أو ممطر</p>
+      <h2>خطط بديلة من غير ما تضيّع يوم</h2>
+      <p>الصيف في الصعيد حر، وشتا الإسكندرية والقاهرة فيه أيام مطر. الفكرة واحدة: بدّل الأماكن المكشوفة بأماكن مغطاة في نفس اليوم بدل ما تلغي اليوم كله.</p>
+    </div>
+    <div class="trip-cols">
+      <div>
+        <h4>لو الحر شديد</h4>
+        <ul>
+          <li>ابدأ ٦–٩ الصبح للأماكن المكشوفة، وريّح من ١٢ لـ٤.</li>
+          <li>ارجع تاني بعد العصر لحد الغروب.</li>
+          <li>الأهرامات وأبيدوس ووادي الحيتان على أول الصبح، مش في الضهر.</li>
+          <li>خد مياه وقبعة، والأماكن المكشوفة مفيهاش ظل كتير.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>لو الدنيا مطرت</h4>
+        <ul>
+          <li>حوّل اليوم للمتاحف والمساجد والكنائس والأسواق المغطاة.</li>
+          <li>الأماكن الأثرية المكشوفة بتتزحم بعد المطر، فخليها لبكرة.</li>
+          <li>الشوارع الضيقة في القاهرة القديمة بتتغرق بسرعة، فخد عربية مش مشي.</li>
+          <li>راجع مواعيد المتحف قبل ما تروح، في متاحف بتقفل بدري.</li>
+        </ul>
+      </div>
+    </div>
+    <table class="price-table wide">
+      <caption>متاحف في الدليل تقدر تعتمد عليها في يوم حر أو ممطر (من بيانات الموقع)</caption>
+      <thead>
+        <tr><th scope="col">المحافظة</th><th scope="col">متاحف</th></tr>
+      </thead>
+      <tbody>
+        ${museumRows}
+      </tbody>
+    </table>
+  </article>
+
   <article class="trip-doc" id="routes">
     <div class="trip-doc-head">
-      <p class="kicker">٣ · المسارات</p>
+      <p class="kicker">٤ · المسارات</p>
       <h2>أقرب ترتيب للزيارة في كل محافظة</h2>
       <p>الترتيب محسوب بمسافة الخط المستقيم بين المعالم، مش بمسافة الطريق. الأرقام للترتيب والتقدير، والمسافة الحقيقية على الأرض أطول شوية.</p>
     </div>
@@ -287,7 +352,7 @@ ${numbers.map(function (row) {
 
   <article class="trip-doc" id="arrive">
     <div class="trip-doc-head">
-      <p class="kicker">٤ · إزاي توصل</p>
+      <p class="kicker">٥ · إزاي توصل</p>
       <h2>أقرب مطار ومحطة لكل مكان</h2>
       <p>ده اللي بيفرق في ترتيب الخطة: مكان مطاره بعيد بياخد يوم كامل من رحلتك حتى لو زيارته قصيرة.</p>
     </div>
