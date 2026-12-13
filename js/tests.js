@@ -419,6 +419,11 @@ function testChecklistAndReminder() {
 
 // ٣٤) بطاقة النقرة في المشهد (٢٥٩)
 function testPickCard() {
+  /* بنرجع لمشهد الجيزة الأول: الأهرامات كبيرة وواقعة في وسط الشاشة،
+     فالنقرة بتلاقي جسم بسهولة مهما كان المشهد اللي قبله. */
+  loadLandmark('giza');
+  updateCamera(camera);
+  draw(0);
   const rect = canvas.getBoundingClientRect();
   let found = false;
   let hasLink = false;
@@ -456,6 +461,17 @@ function testSceneDescription() {
   check('وصف المشهد بيتولد من الأجسام الفعلية', text.length > 5 && text.indexOf('هرم') !== -1, text.slice(0, 40));
 }
 
+// ٣٧) زمن أول رسم (٢٨٢): بنقرا أرقام المتصفح الحقيقية ونطبعها في التقرير
+function testFirstPaint() {
+  const paint = performance.getEntriesByType ? performance.getEntriesByType('paint') : [];
+  const first = paint.filter(function (entry) {
+    return entry.name === 'first-contentful-paint';
+  })[0];
+  check('المتصفح بيدي زمن أول محتوى', !!first, first ? Math.round(first.startTime) + ' مللي' : 'مش متاح');
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  check('زمن تحميل الصفحة مسجل', !!nav, nav ? 'DOM ' + Math.round(nav.domContentLoadedEventEnd) + ' مللي' : 'مش متاح');
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -468,7 +484,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard, testTourCaption, testSceneDescription, testFirstPaint].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
