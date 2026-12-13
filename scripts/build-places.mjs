@@ -345,8 +345,10 @@ places.forEach(function (place) {
     artist: meta ? meta.artist : '',
     page: 'place/' + place.id + '.html',
     occ: occasionsFor(types.length ? types : ['معلم']),
-    desc: clampWords(arabicQuotes(arabicDigits(stripForeign(extracts[place.id] || ''))), 240),
-    full: arabicQuotes(arabicDigits(isolateForeign(extracts[place.id] || '')))
+    /* الأقواس الأول وبعدها الأرقام، عشان دالة الأرقام بتحط وسم bdi فيه
+       علامات تنصيص ما تتقلبش لـ«». */
+    desc: clampWords(arabicDigits(arabicQuotes(stripForeign(extracts[place.id] || ''))), 240),
+    full: arabicDigits(arabicQuotes(isolateForeign(extracts[place.id] || '')))
   });
 });
 
