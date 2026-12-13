@@ -185,7 +185,7 @@ const LANDMARK_NAMES = {
 
 function dayCard(row) {
   return '<div class="day"><div class="day-num">' + (LANDMARK_NAMES[row.id] || row.id) + '</div>'
-    + '<div class="day-body"><h4>' + row.duration + '</h4>'
+    + '<div class="day-body"><h3>' + row.duration + '</h3>'
     + '<p>' + row.airport + ' · ' + row.station + '</p></div></div>';
 }
 
@@ -346,11 +346,11 @@ ${numbers.map(function (row) {
     </details>
     <div class="trip-cols">
       <div>
-        <h4>أكتر محافظات فيها معالم</h4>
+        <h3>أكتر محافظات فيها معالم</h3>
         <ul>${govLines}</ul>
       </div>
       <div>
-        <h4>إيه اللي تقدر تعمله بالأرقام دي</h4>
+        <h3>إيه اللي تقدر تعمله بالأرقام دي</h3>
         <ul>
           <li>تعرف إن مصر مش القاهرة والأهرامات بس.</li>
           <li>تختار محافظة على قد وقتك.</li>
@@ -367,10 +367,10 @@ ${numbers.map(function (row) {
       <p>المدة دي تقديرية من بيانات كل معلم، والفرق بينها وبين المطار أو المحطة بيحدد إنت محتاج تنام جنبه ولا لأ.</p>
     </div>
     <div class="days">
-      <div class="day"><div class="day-num">يوم كامل أو أكتر</div><div class="day-body"><h4>سيب له يوم</h4><ul>${full.map(function (row) {
+      <div class="day"><div class="day-num">يوم كامل أو أكتر</div><div class="day-body"><h3>سيب له يوم</h3><ul>${full.map(function (row) {
   return '<li>' + (LANDMARK_NAMES[row.id] || row.id) + ' — ' + row.duration + '</li>';
 }).join('')}</ul></div></div>
-      <div class="day"><div class="day-num">نص يوم</div><div class="day-body"><h4>ينفع مع حاجة تانية</h4><ul>${half.map(function (row) {
+      <div class="day"><div class="day-num">نص يوم</div><div class="day-body"><h3>ينفع مع حاجة تانية</h3><ul>${half.map(function (row) {
   return '<li>' + (LANDMARK_NAMES[row.id] || row.id) + ' — ' + row.duration + '</li>';
 }).join('')}</ul></div></div>
     </div>
@@ -384,7 +384,7 @@ ${numbers.map(function (row) {
     </div>
     <div class="trip-cols">
       <div>
-        <h4>لو الحر شديد</h4>
+        <h3>لو الحر شديد</h3>
         <ul>
           <li>ابدأ ${bdiRanges('٦–٩')} الصبح للأماكن المكشوفة، وريّح من ١٢ لـ٤.</li>
           <li>ارجع تاني بعد العصر لحد الغروب.</li>
@@ -393,7 +393,7 @@ ${numbers.map(function (row) {
         </ul>
       </div>
       <div>
-        <h4>لو الدنيا مطرت</h4>
+        <h3>لو الدنيا مطرت</h3>
         <ul>
           <li>حوّل اليوم للمتاحف والمساجد والكنائس والأسواق المغطاة.</li>
           <li>الأماكن الأثرية المكشوفة بتتزحم بعد المطر، فخليها لبكرة.</li>

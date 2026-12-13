@@ -85,13 +85,13 @@
 
 .gov-index-body { display: grid; gap: 4px; padding: 14px 16px 16px; }
 
-.gov-index-body h3 { margin: 0; font-size: 19px; }
+.gov-index-body h2 { margin: 0; font-size: 19px; }
 
 .gov-index-body span { font-size: 13px; color: var(--ink-3); }
 
 @media (max-width: 900px) {
   .gov-index-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .gov-index-body h3 { font-size: 17px; }
+  .gov-index-body h2 { font-size: 17px; }
   .trip-hero.plain { padding: 96px 0 44px; }
 }
 

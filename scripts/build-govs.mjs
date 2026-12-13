@@ -461,7 +461,7 @@ const indexCards = GOVS.slice()
       : '';
     return '<a class="gov-index-card" data-name="' + gov.name + '" href="' + gov.slug + '.html">'
       + '<img src="../assets/heroes/gov-card/' + gov.slug + '.webp" alt="' + gov.name + '" loading="lazy" decoding="async" width="480" height="320">'
-      + '<span class="gov-index-body"><h3>' + gov.name + '</h3>'
+      + '<span class="gov-index-body"><h2>' + gov.name + '</h2>'
       + '<span>' + shortCount(stats.total) + '</span>' + badge + '</span></a>';
   }).join('\n      ');
 

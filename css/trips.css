@@ -71,13 +71,13 @@
   padding-top: 3px;
 }
 
-.day-body h4 { font-size: 19px; margin: 0 0 8px; }
+.day-body h3 { font-size: 19px; margin: 0 0 8px; }
 
 .day-body ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--ink-3); font-size: 15px; }
 
 .trip-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
-.trip-cols h4 { font-size: 16px; margin: 0 0 10px; }
+.trip-cols h3 { font-size: 16px; margin: 0 0 10px; }
 
 .trip-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--ink-3); }
 
@@ -154,7 +154,7 @@
   gap: 24px 40px;
 }
 
-.check-col h4 { font-size: 16px; margin: 0 0 10px; color: var(--gold-ink); }
+.check-col h3 { font-size: 16px; margin: 0 0 10px; color: var(--gold-ink); }
 
 .checklist label {
   display: flex;

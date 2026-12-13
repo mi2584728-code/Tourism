@@ -153,5 +153,31 @@ placeFiles.forEach(function (file) {
   }
 });
 
+/* ٩) ترتيب العناوين (٨٢١): صفحة واحدة = h1 واحد، ومفيش قفزة في المستوى
+   (h2 → h4 ممنوع). قارئ الشاشة بيعتمد على الترتيب ده في التنقل. */
+const headPages = fs.readdirSync('.').filter(function (f) { return /\.html$/.test(f); })
+  .concat(fs.readdirSync('gov').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'gov/' + f; }))
+  .concat(fs.readdirSync('place').filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'place/' + f; }));
+
+headPages.forEach(function (file) {
+  const html = fs.readFileSync(file, 'utf8');
+  const levels = (html.match(/<h[1-6][\s>]/g) || []).map(function (tag) { return Number(tag[2]); });
+  const h1 = levels.filter(function (n) { return n === 1; }).length;
+  if (h1 !== 1) {
+    console.log('✗ عدد h1 مش ١: ' + file + ' · ' + h1);
+    bad++;
+    return;
+  }
+  let prev = null;
+  for (let i = 0; i < levels.length; i++) {
+    if (prev && levels[i] > prev + 1) {
+      console.log('✗ قفزة في العناوين: ' + file + ' · h' + prev + ' → h' + levels[i]);
+      bad++;
+      return;
+    }
+    prev = levels[i];
+  }
+});
+
 console.log(bad === 0 ? '✓ المحتوى سليم: ' + govFiles.length + ' صفحة محافظة · ' + places.length + ' معلم' : 'مشاكل: ' + bad);
 process.exit(bad === 0 ? 0 : 1);
