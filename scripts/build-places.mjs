@@ -391,8 +391,13 @@ const TYPE_ICONS = {
 fs.mkdirSync('place', { recursive: true });
 const template = fs.readFileSync('scripts/place-template.html', 'utf8');
 list.forEach(function (place) {
+  /* الصورة بصيغة webp الأول (٨٦٨) وjpg كبديل للمتصفحات القديمة. */
+  const webp = place.photo
+    ? '../' + place.photo.replace('assets/places/', 'assets/places/webp/').replace(/\.jpg$/, '.webp')
+    : '';
   const photo = place.photo
-    ? '<img src="../' + place.photo + '" alt="' + place.ar + '" width="520" height="340" loading="lazy">'
+    ? '<picture><source type="image/webp" srcset="' + webp + '">' +
+      '<img src="../' + place.photo + '" alt="' + place.ar + '" width="520" height="340" loading="lazy"></picture>'
     : '<p class="no-photo">مفيش صورة حرة متاحة للمكان ده لحد دلوقتي.</p>';
   /* سطر الحقوق ومعاه لينك تحميل الصورة (٦٥٥) — الرخصة حرة والتحميل مسموح بشرط ذكر المصدر. */
   const credit = place.photo
