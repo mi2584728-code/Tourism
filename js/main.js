@@ -1467,14 +1467,18 @@ function pickObject(clientX, clientY) {
       name = MESH_NAMES[key];
     }
   });
-  pickLabel.textContent = name;
+  /* بطاقة صغيرة (٢٥٩): اسم الجزء اللي اتدوس عليه + لينك لصفحة المكان
+     الكاملة، فالزائر يقدر ينط من المشهد للتفاصيل على طول. */
+  const landmark = state.landmark;
+  pickLabel.innerHTML = '<strong>' + name + '</strong>' +
+    (landmark ? '<a href="' + scenePageLink(landmark) + '">صفحة ' + landmarkName(landmark) + '</a>' : '');
   pickLabel.style.left = (rect.left + best.x) + 'px';
   pickLabel.style.top = (rect.top + best.y) + 'px';
   pickLabel.hidden = false;
   clearTimeout(pickObject.timer);
   pickObject.timer = setTimeout(function () {
     pickLabel.hidden = true;
-  }, 2600);
+  }, 4200);
 }
 
 /* وضع المقارنة: نفس الكاميرا بترسم مكانين جنب بعض (لازم شاشة كبيرة) */

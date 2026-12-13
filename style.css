@@ -809,6 +809,12 @@ button {
   font-size: 14px;
 }
 
+.pick-label a {
+  color: #c8a24a;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
 .here-pill {
   position: absolute;
   inset-inline-start: 50%;
@@ -924,6 +930,12 @@ button {
   font-size: 14px;
 }
 
+.pick-label a {
+  color: #c8a24a;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
 .here-pill {
   position: absolute;
   inset-inline-start: 50%;
@@ -977,13 +989,14 @@ button {
 .pick-label {
   position: fixed;
   transform: translate(-50%, -140%);
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(13, 11, 8, 0.9);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(13, 11, 8, 0.92);
   border: 1px solid rgba(200, 162, 74, 0.5);
   color: var(--cream);
-  font-size: 12px;
-  pointer-events: none;
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
   z-index: 24;
 }
 

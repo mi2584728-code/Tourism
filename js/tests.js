@@ -417,6 +417,25 @@ function testChecklistAndReminder() {
   check('ملف التقويم فيه تذكير قبل الرحلة بأسبوع', ics.indexOf('BEGIN:VALARM') !== -1 && ics.indexOf('TRIGGER:-P7D') !== -1, ics.indexOf('TRIGGER:-P7D') !== -1 ? 'موجود' : 'ناقص');
 }
 
+// ٣٤) بطاقة النقرة في المشهد (٢٥٩)
+function testPickCard() {
+  const rect = canvas.getBoundingClientRect();
+  let found = false;
+  let hasLink = false;
+  for (let ix = 1; ix <= 5 && !found; ix += 1) {
+    for (let iy = 1; iy <= 5 && !found; iy += 1) {
+      pickObject(rect.left + rect.width * ix / 6, rect.top + rect.height * iy / 6);
+      if (!pickLabel.hidden) {
+        found = true;
+        hasLink = pickLabel.innerHTML.indexOf('<a href=') !== -1;
+      }
+    }
+  }
+  pickLabel.hidden = true;
+  check('النقرة في المشهد بتفتح بطاقة صغيرة', found, found ? 'ظهرت' : 'مفيش جسم تحت النقرة');
+  check('البطاقة فيها لينك لصفحة المكان', hasLink, hasLink ? 'موجود' : 'ناقص');
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -429,7 +448,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder, testPickCard].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;
