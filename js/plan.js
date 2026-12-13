@@ -413,7 +413,31 @@ function warnings() {
     list.push('خطة طويلة: خد يوم راحة في النص (مثلًا اليوم ' +
       DAY_NAMES[Math.floor(planState.days / 2)] + ') بدل ما تزور كل يوم.');
   }
+
+  /* تنبيه الجواز (٧٩٠) والتأشيرة (٧٩١):
+     القاعدة المعروفة إن الجواز لازم يكون صالح ٦ شهور بعد آخر يوم في الرحلة،
+     فبنحسب التاريخ ده من بداية الخطة + عدد الأيام وبنقوله للزائر بالنص. */
+  const start = new Date(planState.start + 'T00:00:00');
+  const lastDay = new Date(start.getTime() + (planState.days - 1) * 86400000);
+  const passportUntil = new Date(lastDay.getTime());
+  passportUntil.setMonth(passportUntil.getMonth() + 6);
+  list.push('جواز السفر: لازم يكون صالح لحد ' + arabicDate(passportUntil) +
+    ' (٦ شهور بعد آخر يوم في الرحلة).');
+
+  /* التأشيرة: بنفكّر قبل السفر بوقت كافي — شهرين قبل البداية. */
+  const daysToStart = Math.ceil((start - new Date()) / 86400000);
+  if (daysToStart > 0 && daysToStart <= 60) {
+    list.push('فاضل ' + arabicNumber(daysToStart) + ' يوم على الرحلة — لو لسه ما قدّمتش التأشيرة أو الموافقة الإلكترونية، قدّمها دلوقتي.');
+  }
   return list;
+}
+
+/* تاريخ بالعربي للأرقام بس: ٢٠٢٧/٠٤/١٢ — بنكتبه يدوي عشان ميتغيرش مع لغة المتصفح. */
+function arabicDate(date) {
+  const y = arabicNumber(date.getFullYear());
+  const m = arabicNumber(date.getMonth() + 1);
+  const d = arabicNumber(date.getDate());
+  return d + '/' + m + '/' + y;
 }
 
 /* اقتراح مكان قريب من خطة اليوم (٢٦٩): بنجيب أقرب مكان مش مختار
