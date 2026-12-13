@@ -366,7 +366,7 @@ GOVS.forEach(function (gov) {
   /* معالم أقل شهرة في نفس المحافظة (٧٣٩): اللي مش في «أهم اللي تشوفه»،
      بس عندها صورة، عشان الزائر يلاقي حاجة تانية غير المشهور. */
   const others = all
-    .filter(function (place) { return picked.indexOf(place) === -1 && place.photo; })
+    .filter(function (place) { return picked.indexOf(place) === -1 && place.photo && !place.lowTourism; })
     .sort(function (a, b) { return a.ar.localeCompare(b.ar, 'ar'); })
     .slice(0, 10);
 

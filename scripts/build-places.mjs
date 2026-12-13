@@ -319,6 +319,15 @@ function nearbyFor(place, all) {
 
 /* معالم مصرية أصلها في مصر ومكانها الحالي بره البلد (متحف أو موقع اتنقل).
    بنقول للزائر هي فين بدل ما نشيل الصفحة. */
+/* معالم اتوسمت غلط على ويكيداتا ومش سياحية (٨٤٧): بنسيب صفحتها للمراجعة،
+   بس مش بنرشّحها في أي مكان على الموقع. القايمة في data/raw/low-tourism.json. */
+const LOW_TOURISM = {};
+if (fs.existsSync('data/raw/low-tourism.json')) {
+  JSON.parse(fs.readFileSync('data/raw/low-tourism.json', 'utf8')).forEach(function (row) {
+    LOW_TOURISM[row.id] = row.reason;
+  });
+}
+
 const ABROAD = {
   Q1188062: 'المتحف البريطاني في لندن',
   Q1140249: 'مدينة مدريد في إسبانيا',
@@ -344,6 +353,7 @@ places.forEach(function (place) {
     place.coord[1] >= 24.6 && place.coord[1] <= 36.9);
   list.push({
     outside: outside,
+    lowTourism: !!LOW_TOURISM[place.id],
     id: place.id,
     ar: place.nameAr || place.nameEn,
     en: place.nameEn || place.nameAr,
@@ -520,6 +530,10 @@ list.forEach(function (place) {
   if (!place.photo) { missing.push('صورة'); }
   if (!place.gov) { missing.push('محافظة'); }
   if (!place.full) { missing.push('وصف'); }
+  const lowNote = place.lowTourism
+    ? '<p class="place-outside">المكان ده متوسّم على ويكيداتا كأثر، بس هو مش معلم سياحي. ' +
+      'سايبين الصفحة للمراجعة ومش بنرشّحه في أي قايمة.</p>'
+    : '';
   const outsideNote = place.outside
     ? (ABROAD[place.id]
       ? '<p class="place-outside">أصل المكان مصري، وهو دلوقتي في ' + ABROAD[place.id] +
@@ -606,7 +620,7 @@ list.forEach(function (place) {
     .replaceAll('{{SPEAK}}', speak)
     .replaceAll('{{SUMMARY}}', summary)
     .replaceAll('{{TAGS}}', tags)
-    .replaceAll('{{MISSING}}', outsideNote + missingBadge)
+    .replaceAll('{{MISSING}}', lowNote + outsideNote + missingBadge)
     .replaceAll('{{WIKI}}', wikiLink)
     .replaceAll('{{REPORT}}', reportLink)
     .replaceAll('{{QR}}', qr)
