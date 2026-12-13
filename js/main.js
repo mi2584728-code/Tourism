@@ -194,6 +194,7 @@ uniform vec3 uForward;
 uniform float uFovTan;
 uniform float uAspect;
 uniform float uNight;
+uniform float uTime;
 
 // دالة عشوائية صغيرة: نفس المدخل بيدي نفس الرقم، عشان النجوم تبقى ثابتة.
 // بنستخدم ٣ معاملات مختلفة عشان النجوم تتنثر ومتصفش في خطوط قطرية.
@@ -218,7 +219,15 @@ void main() {
 
   // نجوم بالليل: شبكة في السما، وأي خلية رقمها قريب من ١ تبقى نجمة
   if (uNight > 0.02) {
-    vec3 cell = floor(dir * 260.0);
+    /* النجوم بتلف ببطء مع الوقت (٤٤٤): بنلف اتجاه الشعاع حوالين المحور
+       الرأسي بمقدار صغير، فالشبكة كلها بتزحف زي السما الحقيقية. */
+    float spin = uTime * 0.004;
+    vec3 spun = vec3(
+      dir.x * cos(spin) - dir.z * sin(spin),
+      dir.y,
+      dir.x * sin(spin) + dir.z * cos(spin)
+    );
+    vec3 cell = floor(spun * 260.0);
     float star = step(0.994, starHash(cell));
     float fade = smoothstep(0.0, 0.35, uNight) * smoothstep(0.02, 0.30, dir.y);
     color += vec3(star * fade);
@@ -291,7 +300,7 @@ function setupWebGL() {
 
   skyUniforms = getUniforms(gl, skyProgram, [
     'uTopColor', 'uBottomColor', 'uSunColor', 'uSunDirection',
-    'uRight', 'uUp', 'uForward', 'uFovTan', 'uAspect', 'uNight'
+    'uRight', 'uUp', 'uForward', 'uFovTan', 'uAspect', 'uNight', 'uTime'
   ]);
 
   // كل شكل بيترفع على الكارت مرة واحدة وبيتخزن جوه نفسه
@@ -500,7 +509,7 @@ function cameraBasis() {
   return { forward: forward, right: right, up: up };
 }
 
-function drawSky(lighting, basis, aspect) {
+function drawSky(lighting, basis, aspect, seconds) {
   gl.useProgram(skyProgram);
   const position = gl.getAttribLocation(skyProgram, 'aPosition');
   gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
@@ -513,6 +522,7 @@ function drawSky(lighting, basis, aspect) {
   gl.uniform3fv(skyUniforms.uRight, basis.right);
   gl.uniform3fv(skyUniforms.uUp, basis.up);
   gl.uniform3fv(skyUniforms.uForward, basis.forward);
+  gl.uniform1f(skyUniforms.uTime, seconds || 0);
   gl.uniform1f(skyUniforms.uFovTan, Math.tan(state.fov / 2));
   gl.uniform1f(skyUniforms.uAspect, aspect);
   gl.uniform1f(skyUniforms.uNight, lighting.night);
@@ -542,7 +552,9 @@ function drawObjects(landmark, world, viewProjection, lighting) {
   gl.uniform1f(mainUniforms.uAmbient, lighting.ambient);
   gl.uniform3fv(mainUniforms.uFogColor, lighting.fog);
   gl.uniform1f(mainUniforms.uFogNear, landmark.fog.near);
-  gl.uniform1f(mainUniforms.uFogFar, landmark.fog.far);
+  /* ضباب متحرك خفيف (٤٤٣): مدى الضباب بيتنفس شوية مع الوقت. */
+  const fogBreath = Math.sin(sceneSeconds * 0.15) * 12;
+  gl.uniform1f(mainUniforms.uFogFar, landmark.fog.far + fogBreath);
   gl.uniform3fv(mainUniforms.uCameraPosition, camera.eye);
 
   const shadow = shadowMatrix(lighting.dir);
@@ -663,7 +675,10 @@ function watchFrameRate(delta) {
   }
 }
 
+let sceneSeconds = 0;
+
 function draw(seconds) {
+  sceneSeconds = seconds || 0;
   resizeCanvas();
   const landmark = state.landmark;
   const aspect = canvas.width / Math.max(1, canvas.height);
@@ -719,7 +734,7 @@ function draw(seconds) {
   // السماء الأول، من غير اختبار عمق عشان تغطي الشاشة كلها
   gl.disable(gl.DEPTH_TEST);
   gl.depthMask(false);
-  drawSky(lighting, basis, aspect);
+  drawSky(lighting, basis, aspect, seconds);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
 
@@ -732,7 +747,7 @@ function drawHalf(x, width, landmark, world, viewProjection, lighting, basis, as
   gl.viewport(x, 0, width, canvas.height);
   gl.disable(gl.DEPTH_TEST);
   gl.depthMask(false);
-  drawSky(lighting, basis, aspect);
+  drawSky(lighting, basis, aspect, seconds);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
   drawObjects(landmark, world, viewProjection, lighting);
