@@ -1033,7 +1033,7 @@ function renderSheet() {
       }).join('') + '</ul>' +
     '</div>' +
     checklistHtml() +
-    '<label class="field"><span>بداية الرحلة</span>' +
+    '<label class="field field-date"><span>بداية الرحلة</span>' +
       '<input id="startDate" type="date" lang="ar-EG" value="' + planState.start + '">' +
       /* حقل التاريخ الأصلي بيرسمه المتصفح بلغة الجهاز (12/13/2026)، فبنكتب
          التاريخ بصيغة عربية تحته عشان مفيش لبس في اليوم والشهر (٦٧٨). */
