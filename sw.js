@@ -4,7 +4,7 @@
    - أي طلب تاني (صور وصفحات معالم) بيتحفظ أول ما يفتح، وبعدها بييجي من الكاش.
    ========================================================================== */
 
-const CACHE_NAME = 'misr360-v3';
+const CACHE_NAME = 'misr360-v4';
 const SHELL = [
   './',
   'index.html',
@@ -12,6 +12,8 @@ const SHELL = [
   'places.html',
   'trips.html',
   'first-time.html',
+  'gov/cairo.html', 'gov/giza.html', 'gov/luxor.html', 'gov/aswan.html', 'gov/red-sea.html',
+  'css/gov.css',
   'login.html',
   'privacy.html',
   'credits.html',
