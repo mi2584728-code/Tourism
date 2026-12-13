@@ -8,9 +8,13 @@ const DEBUG_PORT = 9421;
 /* --3g بيمشي على شبكة 3G بطيئة (٤٠٠ ك.ب/ث و٤٠٠ms تأخير) عشان نشوف
    سرعة التحميل الحقيقية (٨٨٣). */
 const SLOW = process.argv.includes('--3g');
+/* --live بيقيس الموقع المنشور (Pages بيضغط gzip) بدل السيرفر المحلي اللي
+   مش بيضغط، فالأرقام المحلية بتطلع أسوأ من الحقيقة. */
+const LIVE = process.argv.includes('--live');
+const BASE = LIVE ? 'https://mi2584728-code.github.io/Tourism/' : 'http://127.0.0.1:' + PORT + '/';
 const PAGES = ['index.html', 'places.html', 'trips.html', 'brief.html', 'place/Q1004589.html', 'gov/cairo.html'];
 
-const server = spawn('python3', ['-m', 'http.server', String(PORT)], { stdio: 'ignore' });
+const server = LIVE ? null : spawn('python3', ['-m', 'http.server', String(PORT)], { stdio: 'ignore' });
 const chrome = spawn('/usr/bin/google-chrome', [
   '--headless=new', '--no-sandbox', '--disable-dev-shm-usage',
   '--remote-debugging-port=' + DEBUG_PORT, '--window-size=390,844', 'about:blank'
@@ -70,7 +74,7 @@ async function run() {
   });
 
   for (const page of PAGES) {
-    await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/' + page });
+    await send('Page.navigate', { url: BASE + page + (LIVE ? '?cb=' + Date.now() : '') });
     /* على 3G بنستنى أطول عشان أكبر عنصر يترسم ويتقاس. */
     await sleep(SLOW ? 7000 : 3100);
     const result = await send('Runtime.evaluate', {
@@ -91,5 +95,5 @@ run().catch(function (error) {
   console.error(error.message);
 }).finally(function () {
   chrome.kill();
-  server.kill();
+  if (server) { server.kill(); }
 });

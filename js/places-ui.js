@@ -101,13 +101,15 @@ function visibleList() {
 
 /* صورة الكارت (٦٧): بنجرب WebP الأول (أخف بكتير) وبعدها JPEG
    كبديل لأي متصفح قديم، والمقاس ٣٢٠ بكسل عرض يكفي كارت ٢٦٠. */
-function cardPicture(place) {
+function cardPicture(place, first) {
   const webp = place.photo
     .replace('/places/', '/places/card/')
     .replace(/\.jpg$/, '.webp');
   return '<picture>' +
     '<source type="image/webp" srcset="' + webp + '">' +
-    '<img src="' + place.photo + '" alt="صورة ' + place.ar + (place.gov ? ' في ' + place.gov : '') + '" loading="lazy" decoding="async" width="260" height="170">' +
+    '<img src="' + place.photo + '" alt="صورة ' + place.ar + (place.gov ? ' في ' + place.gov : '') +
+    '" loading="' + (first ? 'eager' : 'lazy') + '"' + (first ? ' fetchpriority="high"' : '') +
+    ' decoding="async" width="260" height="170">' +
     '</picture>';
 }
 
@@ -117,7 +119,7 @@ function placeName(place) {
 
 function renderCards(list) {
   const slice = list.slice(0, view.shown);
-  cardsBox.innerHTML = slice.map(function (place) {
+  cardsBox.innerHTML = slice.map(function (place, index) {
     const km = distanceTo(place);
     /* وضع توفير البيانات (٦٥٦): بنشيل صور الكروت ونعرض الاسم والمحافظة بس،
        مفيد على نت بطيء أو باقة محدودة. */
@@ -126,7 +128,7 @@ function renderCards(list) {
     const image = view.saveData
       ? ''
       : (place.photo
-        ? cardPicture(place)
+        ? cardPicture(place, index === 0)
         : '<span class="card-no-photo">مفيش صورة</span>');
     return '<a class="card' + (view.saveData ? ' card-text' : '') + '" href="' + place.page + '">' +
       '<span class="card-photo">' + image + '</span>' +
