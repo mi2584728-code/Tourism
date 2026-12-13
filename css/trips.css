@@ -307,3 +307,9 @@
 .rank-box summary { cursor: pointer; font-size: 15px; color: var(--ink-2); }
 
 .rank-box .price-table { margin-top: 12px; font-size: 14px; }
+
+/* علامة إن اللينك بيفتح في تاب جديد (٨٣٠): سهم صغير جنب اللينك. */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
+}

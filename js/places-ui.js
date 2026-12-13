@@ -3,7 +3,11 @@
    البيانات جاية من js/places.js اللي بيتولد من سكربتات data/.
    ========================================================================== */
 
-const allPlaces = typeof PLACES !== 'undefined' ? PLACES : [];
+/* المعالم اللي إحداثياتها بره مصر (٨٤٣) مش بتظهر في القايمة ولا على الخريطة،
+   وصفحتها فيها ملاحظة تشرح السبب. */
+const allPlaces = (typeof PLACES !== 'undefined' ? PLACES : []).filter(function (place) {
+  return !place.outside;
+});
 const PAGE_SIZE = 48;
 
 const searchInput = document.getElementById('searchInput');

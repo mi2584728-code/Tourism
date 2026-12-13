@@ -273,7 +273,12 @@ places.forEach(function (place) {
       types.push(mapped);
     }
   });
+  /* حدود مصر: أي إحداثي بره البلد غالبًا قطعة اتنقلت لمتحف بره مصر (٨٤٣)،
+     فبنعلّمها وما بنحطهاش على خريطة الموقع ولا في الخطة. */
+  const outside = !(place.coord[0] >= 22 && place.coord[0] <= 31.7 &&
+    place.coord[1] >= 24.6 && place.coord[1] <= 36.9);
   list.push({
+    outside: outside,
     id: place.id,
     ar: place.nameAr || place.nameEn,
     en: place.nameEn || place.nameAr,
@@ -408,6 +413,10 @@ list.forEach(function (place) {
   if (!place.photo) { missing.push('صورة'); }
   if (!place.gov) { missing.push('محافظة'); }
   if (!place.full) { missing.push('وصف'); }
+  const outsideNote = place.outside
+    ? '<p class="place-outside">الأثر ده الإحداثيات المسجّلة له على ويكيداتا بره حدود مصر، ' +
+      'وغالبًا القطعة اتنقلت لمتحف بره البلد. عشان كده مش ظاهر على خريطة الموقع ولا في الخطة.</p>'
+    : '';
   const missingBadge = missing.length
     ? '<p class="place-missing">البيانات الناقصة هنا: ' + missing.join('، ') + ' — لو عندك مصدر، ابعت من صفحة «ساهم».</p>'
     : '<p class="place-complete">البيانات مكتملة: صورة ووصف ومحافظة.</p>';
@@ -487,7 +496,7 @@ list.forEach(function (place) {
     .replaceAll('{{SPEAK}}', speak)
     .replaceAll('{{SUMMARY}}', summary)
     .replaceAll('{{TAGS}}', tags)
-    .replaceAll('{{MISSING}}', missingBadge)
+    .replaceAll('{{MISSING}}', outsideNote + missingBadge)
     .replaceAll('{{WIKI}}', wikiLink)
     .replaceAll('{{REPORT}}', reportLink)
     .replaceAll('{{QR}}', qr)
@@ -543,6 +552,7 @@ fs.writeFileSync('api/places.json', JSON.stringify({
       types: place.types || [],
       lat: place.lat,
       lng: place.lng,
+      outside_egypt: !!place.outside,
       page: 'https://mi2584728-code.github.io/Tourism/place/' + place.id + '.html'
     };
   })

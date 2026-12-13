@@ -1191,6 +1191,11 @@ button {
 
 .card-text .card-photo { display: none; }
 
+/* كود طويل في صفحة الشرح بيسحب أفقي جوه نفسه بدل ما يكبّر الصفحة على الموبايل. */
+.legal pre { max-width: 100%; overflow-x: auto; padding: 12px; background: #14110c; border-radius: 12px; }
+
+.place-outside { margin-block: 12px 0; padding: 10px 12px; border-inline-start: 3px solid #c8a24a; background: rgba(200,162,74,0.08); font-size: calc(12px * var(--fs-scale)); }
+
 .place-complete { margin-block: 10px 0; font-size: calc(11.5px * var(--fs-scale)); color: #7fae8a; }
 
 .place-fs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 26px 0; }
@@ -2631,4 +2636,10 @@ body.plain-mode li { color: #111; }
     align-items: center;
     justify-content: center;
   }
+}
+
+/* علامة إن اللينك بيفتح في تاب جديد (٨٣٠): سهم صغير جنب اللينك. */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
 }

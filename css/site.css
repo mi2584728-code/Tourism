@@ -868,3 +868,9 @@ img { display: block; max-width: 100%; }
 .skip-link:focus {
   top: 12px;
 }
+
+/* علامة إن اللينك بيفتح في تاب جديد (٨٣٠): سهم صغير جنب اللينك. */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
