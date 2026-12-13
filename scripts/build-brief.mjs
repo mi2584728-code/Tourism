@@ -108,6 +108,20 @@ const numbers = [
   ['٩٠٠+', 'سطر بيانات محسوب من الموقع: مسافات، تكاليف، أوقات تنقل']
 ];
 
+/* ترتيب كل المحافظات بعدد المعالم الموثقة (٧٣٧) — من بيانات الدليل نفسها. */
+const allGovs = Object.keys(byGov).map(function (name) {
+  return { name: name, count: byGov[name] };
+}).sort(function (a, b) {
+  return b.count - a.count || a.name.localeCompare(b.name, 'ar');
+});
+const rankRows = allGovs.map(function (gov, i) {
+  const page = govs.filter(function (g) { return g.name === gov.name; })[0];
+  const link = page
+    ? '<a href="gov/' + page.file + '">' + gov.name + '</a>'
+    : gov.name;
+  return '<tr><th scope="row">' + ar(i + 1) + '</th><td>' + link + '</td><td>' + ar(gov.count) + '</td></tr>';
+}).join('\n          ');
+
 const govLines = topGovs.map(function (gov) {
   return '<li><strong>' + gov.name + '</strong> ' + ar(gov.count) + ' معلم</li>';
 }).join('');
@@ -264,6 +278,17 @@ ${numbers.map(function (row) {
 }).join('\n')}
       </tbody>
     </table>
+    <details class="rank-box">
+      <summary>ترتيب كل المحافظات بعدد المعالم الموثقة</summary>
+      <table class="price-table wide">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">المحافظة</th><th scope="col">معالم</th></tr>
+        </thead>
+        <tbody>
+          ${rankRows}
+        </tbody>
+      </table>
+    </details>
     <div class="trip-cols">
       <div>
         <h4>أكتر محافظات فيها معالم</h4>

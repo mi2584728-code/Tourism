@@ -300,3 +300,10 @@
 .trip-place-links { margin: 18px 0 0; font-size: 14px; color: var(--ink-3); }
 
 .trip-place-links a { color: var(--gold-ink); text-decoration: underline; }
+
+/* ترتيب المحافظات بعدد المعالم (٧٧٣ / ٧٣٧) */
+.rank-box { margin: 18px 0; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; background: #fff; }
+
+.rank-box summary { cursor: pointer; font-size: 15px; color: var(--ink-2); }
+
+.rank-box .price-table { margin-top: 12px; font-size: 14px; }

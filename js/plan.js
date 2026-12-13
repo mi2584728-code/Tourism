@@ -345,6 +345,7 @@ function totalDistance() {
    الإقامة = عدد الليالي × ١٢٠٠ جنيه لغرفة مزدوجة. */
 /* سعر الكيلومتر التقديري لكل وسيلة تنقل (٥٩٧ + ٥٩٨). */
 const KM_PRICE = { mixed: 8, car: 12, public: 3 };
+const TRAVEL_NAMES = { mixed: 'تاكسي وقطر', car: 'عربية خاصة', public: 'مواصلات عامة' };
 
 function budget() {
   const priceKey = planState.category;
@@ -971,7 +972,7 @@ function renderSheet() {
       '<h3>الميزانية التقديرية</h3>' +
       '<ul>' +
         '<li><span>تذاكر الدخول</span><strong>' + arabicNumber(cost.tickets) + ' ج</strong></li>' +
-        '<li><span>المواصلات (٨ ج/كم)</span><strong>' + arabicNumber(cost.transport) + ' ج</strong></li>' +
+        '<li><span>المواصلات (' + arabicNumber(KM_PRICE[planState.travelMode]) + ' ج/كم · ' + TRAVEL_NAMES[planState.travelMode] + ')</span><strong>' + arabicNumber(cost.transport) + ' ج</strong></li>' +
         '<li><span>الإقامة (' + arabicNumber(cost.nights) + ' ليلة)</span><strong>' + arabicNumber(cost.stay) + ' ج</strong></li>' +
         '<li><span>الأكل (١٥٠ ج للفرد/يوم)</span><strong>' + arabicNumber(cost.food) + ' ج</strong></li>' +
         '<li class="total"><span>الإجمالي</span><strong>' + arabicNumber(cost.total) + ' ج</strong></li>' +
