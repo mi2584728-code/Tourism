@@ -36,6 +36,7 @@ const planState = {
   visitors: 2,
   children: 0,
   category: 'egyptian',
+  travelMode: 'mixed', // إزاي الزائر بيتنقّل (٥٩٧ + ٥٩٨)
   notes: {},
   times: {},          // وقت بداية كل يوم (٣٤١)
   farthestFirst: false, // ابدأ بالأبعد (٣٣٩)
@@ -341,6 +342,9 @@ function totalDistance() {
 /* الميزانية (٥٢ + ٥٤): تذاكر = سعر الفئة × عدد البالغين، والأطفال تحت ٦ سنين مجانًا.
    المواصلات = مجموع المسافات × ٨ جنيه للكيلومتر (تقديري).
    الإقامة = عدد الليالي × ١٢٠٠ جنيه لغرفة مزدوجة. */
+/* سعر الكيلومتر التقديري لكل وسيلة تنقل (٥٩٧ + ٥٩٨). */
+const KM_PRICE = { mixed: 8, car: 12, public: 3 };
+
 function budget() {
   const priceKey = planState.category;
   let tickets = 0;
@@ -354,7 +358,8 @@ function budget() {
   });
   tickets = Math.round(tickets);
 
-  const transport = Math.round(totalDistance() * 8);
+  /* سعر الكيلومتر بيتغيّر حسب وسيلة التنقل (٥٩٧ + ٥٩٨): تقديري للتخطيط. */
+  const transport = Math.round(totalDistance() * KM_PRICE[planState.travelMode]);
   const nights = Math.max(0, planState.days - 1);
   const stay = nights * 1200;
   /* تكلفة الأكل (٣٣٧): ١٥٠ ج للفرد في اليوم، رقم تقديري للتخطيط. */
@@ -534,6 +539,7 @@ function shareUrl() {
   params.set('v', String(planState.visitors));
   params.set('c', String(planState.children));
   params.set('t', planState.category);
+  params.set('m', planState.travelMode);
   return location.origin + location.pathname + '?' + params.toString();
 }
 
@@ -551,6 +557,7 @@ function loadFromUrl() {
   planState.visitors = Math.max(1, Number(params.get('v')) || 2);
   planState.children = Math.max(0, Number(params.get('c')) || 0);
   planState.category = params.get('t') === 'foreign' ? 'foreign' : 'egyptian';
+  planState.travelMode = ['mixed', 'car', 'public'].indexOf(params.get('m')) !== -1 ? params.get('m') : 'mixed';
   return true;
 }
 
@@ -580,6 +587,7 @@ function importPlanFromLink(link) {
   planState.visitors = Math.max(1, Number(params.get('v')) || 2);
   planState.children = Math.max(0, Number(params.get('c')) || 0);
   planState.category = params.get('t') === 'foreign' ? 'foreign' : 'egyptian';
+  planState.travelMode = ['mixed', 'car', 'public'].indexOf(params.get('m')) !== -1 ? params.get('m') : 'mixed';
   renderAll();
   toast('اتستوردت خطة فيها ' + arabicNumber(ids.length) + ' أماكن.');
 }
@@ -604,7 +612,8 @@ function saveCurrentPlan() {
     children: planState.children,
     category: planState.category,
     notes: planState.notes,
-    locked: planState.locked
+    locked: planState.locked,
+    travelMode: planState.travelMode
   };
   saveSavedPlans();
   renderSavedPlans();
@@ -622,6 +631,7 @@ function openSavedPlan(name) {
   planState.visitors = plan.visitors || 2;
   planState.children = plan.children || 0;
   planState.category = plan.category || 'egyptian';
+  planState.travelMode = plan.travelMode || 'mixed';
   planState.notes = plan.notes || {};
   planState.locked = plan.locked || [];
   renderAll();
@@ -820,6 +830,15 @@ function dayMapUrl(group) {
 
 /* اقتراح وسيلة المواصلات (٣٥٣): قاعدة بسيطة حسب المسافة */
 function transportHint(km) {
+  if (planState.travelMode === 'car') {
+    return km < 3 ? 'مشي شوية' : 'بالعربية';
+  }
+  if (planState.travelMode === 'public') {
+    if (km < 3) {
+      return 'مشي';
+    }
+    return km < 350 ? 'قطر أو باص' : 'قطر أو طيران داخلي';
+  }
   if (km < 3) {
     return 'مشي';
   }
@@ -1361,6 +1380,7 @@ function renderControls() {
   document.getElementById('childrenOut').textContent = arabicNumber(planState.children);
   document.getElementById('planName').value = planState.name;
   document.getElementById('ticketCategory').value = planState.category;
+  document.getElementById('travelMode').value = planState.travelMode;
 }
 
 function renderSavedPlans() {
@@ -1477,6 +1497,10 @@ function setupPlan() {
   });
   document.getElementById('ticketCategory').addEventListener('change', function (event) {
     planState.category = event.target.value;
+    renderSheet();
+  });
+  document.getElementById('travelMode').addEventListener('change', function (event) {
+    planState.travelMode = event.target.value;
     renderSheet();
   });
   document.getElementById('planName').addEventListener('change', function (event) {
