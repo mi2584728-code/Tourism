@@ -4,12 +4,11 @@ import fs from 'node:fs';
 
 const UA = 'TourismProject/1.0 (educational project; contact mi2584728@gmail.com)';
 const WANT = [
-  { slug: 'minya', qid: 'Q817286' },
-  { slug: 'sohag', qid: 'Q192268' },
-  { slug: 'qena', qid: 'Q29019' },
-  { slug: 'asyut', qid: 'Q690841' },
-  { slug: 'asyut2', qid: 'Q2177194' },
-  { slug: 'beheira', qid: 'Q3320218' }
+  { slug: 'asyut', qid: 'Q2177194' },
+  { slug: 'portsaid', qid: 'Q3064168' },
+  { slug: 'ismailia', qid: 'Q610013' },
+  { slug: 'benisuef', qid: 'Q13444093' },
+  { slug: 'damietta', qid: 'Q7294653' },
 ];
 
 const meta = JSON.parse(fs.readFileSync('data/raw/photo-meta.json', 'utf8'));

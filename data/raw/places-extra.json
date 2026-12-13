@@ -54,5 +54,145 @@
    29.90405
   ],
   "image": "Alexandrie 112004 02.jpg"
+ },
+ {
+  "id": "Q12238627",
+  "nameAr": "متحف بورسعيد الحربي",
+  "nameEn": "Port Said Military Museum",
+  "governorate": "بورسعيد",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.2699029,
+   32.299837
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q12238561",
+  "nameAr": "مبنى هيئة قناة السويس ببورسعيد",
+  "nameEn": "Building of Suez Canal Authority",
+  "governorate": "بورسعيد",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.257156,
+   32.308565
+  ],
+  "image": "Port Said, Egypt, Suez Canal Authority (SCA).jpg"
+ },
+ {
+  "id": "Q7230918",
+  "nameAr": "مسلة الشهداء",
+  "nameEn": "Port Said Martyrs Memorial",
+  "governorate": "بورسعيد",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.26775,
+   32.304055555556
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q65383052",
+  "nameAr": "مقابر الكومنولث ببورسعيد",
+  "nameEn": "Port Said War Memorial Cemetery",
+  "governorate": "بورسعيد",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.27411,
+   32.27657
+  ],
+  "image": "مقابر الكومنولث ببورسعيد.jpg"
+ },
+ {
+  "id": "Q4809094",
+  "nameAr": "قناطر أسيوط",
+  "nameEn": "Assiut Barrage",
+  "governorate": "أسيوط",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   27.202919444444,
+   31.190211111111
+  ],
+  "image": "Assiut Barrage 1.jpg"
+ },
+ {
+  "id": "Q13444093",
+  "nameAr": "هرم ميدوم",
+  "nameEn": "Meidum Pyramid",
+  "governorate": "بني سويف",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   29.38833333,
+   31.15694444
+  ],
+  "image": "Meidoum03.jpg"
+ },
+ {
+  "id": "Q7294653",
+  "nameAr": "رأس البر",
+  "nameEn": "Ras El Bar",
+  "governorate": "دمياط",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.525,
+   31.840555555556
+  ],
+  "image": "Ras El Bar (cropped).jpg"
+ },
+ {
+  "id": "Q610013",
+  "nameAr": "كوبري الفردان",
+  "nameEn": "El Ferdan Railway Bridge",
+  "governorate": "الإسماعيلية",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   30.657,
+   32.334
+  ],
+  "image": "El Ferdan Railway Bridge.jpg"
+ },
+ {
+  "id": "Q7655573",
+  "nameAr": "ترعة الإسماعيلية",
+  "nameEn": "Ismailia Canal",
+  "governorate": "الإسماعيلية",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   30.105030555555555,
+   31.241788888888887
+  ],
+  "image": "Suez Canal Ismailia2 courtesy copy.jpg"
+ },
+ {
+  "id": "Q217156",
+  "nameAr": "الإسماعيلية",
+  "nameEn": "Ismailia",
+  "governorate": "الإسماعيلية",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   30.583333333333,
+   32.266666666667
+  ],
+  "image": "EG-suez-13-bg-ismailia.jpg"
  }
 ]
