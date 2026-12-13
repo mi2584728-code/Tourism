@@ -781,6 +781,34 @@ button {
 }
 
 /* ------------------------------- البوصلة والمقياس ------------------------------- */
+.plan-checklist {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.plan-checklist h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.plan-checklist ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.plan-checklist label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
 .here-pill {
   position: absolute;
   inset-inline-start: 50%;
@@ -868,7 +896,35 @@ button {
 
 @media (max-width: 520px) {
   .hud { max-width: 64vw; gap: 6px; }
-  .here-pill {
+  .plan-checklist {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.plan-checklist h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.plan-checklist ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.plan-checklist label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.here-pill {
   position: absolute;
   inset-inline-start: 50%;
   transform: translateX(-50%);

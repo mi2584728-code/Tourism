@@ -409,6 +409,14 @@ function testWalkHere() {
   camera.mode = before;
 }
 
+// ٣٣) قايمة الحجز وتذكير التقويم (٢٧٦، ٢٧٧)
+function testChecklistAndReminder() {
+  const html = checklistHtml();
+  check('قايمة الحجز فيها خمس بنود', (html.match(/data-check=/g) || []).length === 5, String((html.match(/data-check=/g) || []).length));
+  const ics = decodeURIComponent(calendarLink().replace('data:text/calendar;charset=utf-8,', ''));
+  check('ملف التقويم فيه تذكير قبل الرحلة بأسبوع', ics.indexOf('BEGIN:VALARM') !== -1 && ics.indexOf('TRIGGER:-P7D') !== -1, ics.indexOf('TRIGGER:-P7D') !== -1 ? 'موجود' : 'ناقص');
+}
+
 // لو اختبار وقع، بنسجل رسالة الخطأ بدل ما اللوحة كلها تختفي
 function runSafely(testFunction) {
   try {
@@ -421,7 +429,7 @@ function runSafely(testFunction) {
 function runTests() {
   [testScenes, testData, testShadow, testStorage, testHash, testPrintSheet, testQr,
     testEscape, testDistribute, testDistance, testA11y, testQuality, testCameraInputs,
-    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere].forEach(runSafely);
+    testBackButton, testTour, testSpeech, testDetailLevels, testMerge, testCsv, testPriceAge, testPresentation, testPlanExtras, testSuggestAndTravel, testTouchAndAnnounce, testContrastMode, testRouteMap, testFocusAndLoader, testLanguage, testWalkHere, testChecklistAndReminder].forEach(runSafely);
 
   const passed = testResults.filter(function (result) {
     return result.pass;

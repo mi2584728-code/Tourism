@@ -673,6 +673,13 @@ function calendarLink() {
     lines.push('DTSTART;VALUE=DATE:' + stamp);
     lines.push('SUMMARY:اليوم ' + DAY_NAMES[day] + ' — ' + names);
     lines.push('DESCRIPTION:' + names.replace(/,/g, '،'));
+    /* تذكير قبل الرحلة بأسبوع (٢٧٦): VALARM بيتقرأ في جوجل كالندر وآوتلوك
+       وبيفتح إشعار محلي على الموبايل قبل الميعاد ٧ أيام. */
+    lines.push('BEGIN:VALARM');
+    lines.push('TRIGGER:-P7D');
+    lines.push('ACTION:DISPLAY');
+    lines.push('DESCRIPTION:رحلتك بعد أسبوع — راجع الحجز والخطة');
+    lines.push('END:VALARM');
     lines.push('END:VEVENT');
   });
 
@@ -750,6 +757,14 @@ function renderSheet() {
 
   const cost = budget();
   const alerts = warnings();
+  /* لو بداية الرحلة خلال أسبوع، بنفكّر الزائر في الصفحة نفسها كمان (٢٧٦). */
+  const startDate = new Date(planState.start + 'T00:00:00');
+  const daysLeft = Math.ceil((startDate - new Date()) / 86400000);
+  if (daysLeft === 0) {
+    alerts.push('رحلتك النهارده — راجع الحجز والخطة.');
+  } else if (daysLeft > 0 && daysLeft <= 7) {
+    alerts.push('رحلتك بعد ' + arabicNumber(daysLeft) + ' يوم — راجع الحجز والخطة.');
+  }
 
   result.innerHTML =
     '<p class="plan-summary">' + arabicNumber(planState.days) + ' أيام · ' +
@@ -776,6 +791,7 @@ function renderSheet() {
         return '<li>' + item + '</li>';
       }).join('') + '</ul>' +
     '</div>' +
+    checklistHtml() +
     '<label class="field"><span>بداية الرحلة</span>' +
       '<input id="startDate" type="date" value="' + planState.start + '"></label>' +
     '<div class="plan-actions">' +
@@ -793,7 +809,50 @@ function renderSheet() {
   bindSheetEvents();
 }
 
+/* قايمة الحجز (٢٧٧): ٥ بنود أساسية، كل بند ليه علامة «خلص» بتتحفظ
+   في المتصفح، فتقدر تقفل الصفحة وترجع تكمل من نفس المكان. */
+const CHECKLIST = [
+  'تذاكر الطيران أو القطر',
+  'حجز الفندق وتأكيده',
+  'تذاكر دخول المعالم',
+  'جواز السفر/التأشيرة إن كنت أجنبي',
+  'تأمين سفر وتأكيد رقم الطوارئ'
+];
+
+function checklistState() {
+  try {
+    return JSON.parse(localStorage.getItem('misr360.checklist') || '{}');
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveChecklist(state) {
+  try {
+    localStorage.setItem('misr360.checklist', JSON.stringify(state));
+  } catch (error) {
+    // التخزين ممكن يكون مقفول
+  }
+}
+
+function checklistHtml() {
+  const done = checklistState();
+  return '<div class="plan-checklist"><h3>قايمة الحجز</h3><ul>' +
+    CHECKLIST.map(function (item, index) {
+      return '<li><label><input type="checkbox" data-check="' + index + '"' +
+        (done[index] ? ' checked' : '') + '> ' + item + '</label></li>';
+    }).join('') + '</ul></div>';
+}
+
 function bindSheetEvents() {
+  document.querySelectorAll('[data-check]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      const state = checklistState();
+      state[this.dataset.check] = this.checked;
+      saveChecklist(state);
+      toast(this.checked ? 'تمام، البند اتعلّم خلص.' : 'رجعنا البند لسه مطلوب.');
+    });
+  });
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
   document.getElementById('suggestNear').addEventListener('click', suggestNearby);
