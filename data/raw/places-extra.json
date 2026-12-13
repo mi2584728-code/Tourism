@@ -194,5 +194,341 @@
    32.266666666667
   ],
   "image": "EG-suez-13-bg-ismailia.jpg"
+ },
+ {
+  "id": "Q210598",
+  "nameAr": "صان الحجر (تانيس)",
+  "nameEn": "Tanis",
+  "governorate": "الشرقية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.976944444444,
+   31.88
+  ],
+  "image": "Ruins of Tanis.jpg"
+ },
+ {
+  "id": "Q603841",
+  "nameAr": "تل بسطة",
+  "nameEn": "Bubastis",
+  "governorate": "الشرقية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.572777777778,
+   31.51
+  ],
+  "image": "Bubastis 011.JPG"
+ },
+ {
+  "id": "Q309282",
+  "nameAr": "أواريس",
+  "nameEn": "Avaris",
+  "governorate": "الشرقية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.786228,
+   31.82253
+  ],
+  "image": "Lower Egypt-en.png"
+ },
+ {
+  "id": "Q937930",
+  "nameAr": "بر-رمسيس",
+  "nameEn": "Pi-Ramesses",
+  "governorate": "الشرقية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.79937,
+   31.834217
+  ],
+  "image": "Kolossalstatue Qantir.JPG"
+ },
+ {
+  "id": "Q2097405",
+  "nameAr": "قنتير",
+  "nameEn": "Qantir",
+  "governorate": "الشرقية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.803188888889,
+   31.83795
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q4117456",
+  "nameAr": "مسجد أحمد البدوي",
+  "nameEn": "Ahmad Al-Badawi Mosque",
+  "governorate": "الغربية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.78361111,
+   30.99888889
+  ],
+  "image": "Mosque of St. Ahmed El-Badawi.jpg"
+ },
+ {
+  "id": "Q1243772",
+  "nameAr": "سمنود",
+  "nameEn": "Samannud",
+  "governorate": "الغربية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.96222222,
+   31.2425
+  ],
+  "image": "Relief Nectanebo I.jpg"
+ },
+ {
+  "id": "Q381038",
+  "nameAr": "صا الحجر",
+  "nameEn": "Sais",
+  "governorate": "الغربية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.964722222222,
+   30.768333333333
+  ],
+  "image": "Jean-Francois Champollion - Plan Des Ruines De Sais.cropped.png"
+ },
+ {
+  "id": "Q21130227",
+  "nameAr": "متحف طنطا",
+  "nameEn": "Museum of Tanta",
+  "governorate": "الغربية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.796993,
+   30.998805
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q1427162",
+  "nameAr": "تل الربع",
+  "nameEn": "Mendes",
+  "governorate": "الدقهلية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.956280555556,
+   31.5172
+  ],
+  "image": "TellRubaLandscape.jpg"
+ },
+ {
+  "id": "Q2562082",
+  "nameAr": "المطرية",
+  "nameEn": "Matarieh",
+  "governorate": "الدقهلية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.183333333333334,
+   32.03333333333333
+  ],
+  "image": "Mattaria Faculty of Engineering.jpg"
+ },
+ {
+  "id": "Q12211819",
+  "nameAr": "دقادوس",
+  "nameEn": "Daqadus",
+  "governorate": "الدقهلية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.728330555556,
+   31.263611111111
+  ],
+  "image": "DaqadusChurchHlVirgin.jpg"
+ },
+ {
+  "id": "Q3853303",
+  "nameAr": "المعصرة، ميت غمر",
+  "nameEn": "Maasara",
+  "governorate": "الدقهلية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.655555555555555,
+   31.280555555555555
+  ],
+  "image": "Bloc-carrière-boeufs.jpg"
+ },
+ {
+  "id": "Q6770600",
+  "nameAr": "دير القديسة دميانة",
+  "nameEn": "Deir el-Qadisa Damyana",
+  "governorate": "الدقهلية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.2944,
+   31.388411111111
+  ],
+  "image": "DamyanaLandscape.jpg"
+ },
+ {
+  "id": "Q755734",
+  "nameAr": "أتريب",
+  "nameEn": "Athribis",
+  "governorate": "القليوبية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.466667,
+   31.183333
+  ],
+  "image": "Athribis Plan.jpg"
+ },
+ {
+  "id": "Q5254573",
+  "nameAr": "قناطر دلتا",
+  "nameEn": "Delta Barrage",
+  "governorate": "القليوبية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.1844444444444,
+   31.1166666666667
+  ],
+  "image": "Nile Barrage (1906) - TIMEA.jpg"
+ },
+ {
+  "id": "Q7266461",
+  "nameAr": "القناطر الخيرية",
+  "nameEn": "Qanatir el Qahiriya",
+  "governorate": "القليوبية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.193333333333,
+   31.136944444444
+  ],
+  "image": "كوبري القناطر الخيرية.jpg"
+ },
+ {
+  "id": "Q139925037",
+  "nameAr": "متحف نماذج الري",
+  "nameEn": "Museum of Irrigation Models",
+  "governorate": "القليوبية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.192353906561106,
+   31.11636038881559
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q12204338",
+  "nameAr": "مسجد سيدي شبل الأسود",
+  "nameEn": "Sidi Shibl al-Aswad Mosque",
+  "governorate": "المنوفية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.594542434517862,
+   30.90074134479048
+  ],
+  "image": "مسجد سيدي شبل الأسود 2.jpg"
+ },
+ {
+  "id": "Q2404564",
+  "nameAr": "كوم أبو بلو",
+  "nameEn": "Terenuthis",
+  "governorate": "المنوفية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.4333,
+   30.8167
+  ],
+  "image": "Kom Abou Billou Terenouthis 004.JPG"
+ },
+ {
+  "id": "Q5259323",
+  "nameAr": "دنشواي",
+  "nameEn": "Denshawai",
+  "governorate": "المنوفية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.6,
+   30.81666667
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q739278",
+  "nameAr": "مدينة بوتو",
+  "nameEn": "Buto",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.196388888889,
+   30.744722222222
+  ],
+  "image": "Buto5-Desouk.jpg"
+ },
+ {
+  "id": "Q1068140",
+  "nameAr": "سخا",
+  "nameEn": "Xois",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   31.088055555556,
+   30.945555555556
+  ],
+  "image": "SakhaHlVirgin.jpg"
+ },
+ {
+  "id": "Q63973129",
+  "nameAr": "متحف السويس القومي",
+  "nameEn": "Suez National Museum",
+  "governorate": "السويس",
+  "types": [
+   "متحف"
+  ],
+  "coord": [
+   29.955148,
+   32.566931
+  ],
+  "image": "SuezNationalMuseum.jpg"
  }
 ]

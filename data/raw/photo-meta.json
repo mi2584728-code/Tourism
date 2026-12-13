@@ -2415,14 +2415,6 @@
   "artist": "Adam Bülow-Jacobsen",
   "credit": "https://doi.org/10.34847/NKL.FBEE9XL3"
  },
- "Q937930": {
-  "title": "File:Kolossalstatue Qantir.JPG",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kolossalstatue_Qantir.JPG/960px-Kolossalstatue_Qantir.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "artist": "Iri-en-achti",
-  "credit": "Self-photographed"
- },
  "Q335278": {
   "title": "File:Abu Rawash Pyramid.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Abu_Rawash_Pyramid.jpg/960px-Abu_Rawash_Pyramid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3358,14 +3350,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "artist": "Einsamer Schütze",
   "credit": "Own work"
- },
- "Q309282": {
-  "title": "File:Lower Egypt-en.png",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Lower_Egypt-en.png/960px-Lower_Egypt-en.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "artist": "Ancient_Egypt_map-en.svg: Jeff Dahl\nderivative work: MinisterForBadTimes (talk)",
-  "credit": "Ancient_Egypt_map-en.svg"
  },
  "Q1243772": {
   "title": "File:SamannudNuhas.jpg",
@@ -4775,14 +4759,6 @@
   "artist": "Daniel Mayer",
   "credit": "Own work"
  },
- "Q210598": {
-  "title": "File:Ruins of Tanis.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ruins_of_Tanis.jpg/960px-Ruins_of_Tanis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "artist": "Original uploader was Markh at en.wikipedia",
-  "credit": "Transferred from en.wikipedia to Commons."
- },
  "Q1015386": {
   "title": "File:Dakhla Oasis view (May 2007).jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Dakhla_Oasis_view_%28May_2007%29.jpg/960px-Dakhla_Oasis_view_%28May_2007%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5922,5 +5898,75 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "artist": "Balou46"
+ },
+ "Q2562082": {
+  "title": "File:Mattaria Faculty of Engineering.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/15/Mattaria_Faculty_of_Engineering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Tarek_Wageh"
+ },
+ "Q12211819": {
+  "title": "File:DaqadusChurchHlVirgin.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1e/DaqadusChurchHlVirgin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Roland Unger"
+ },
+ "Q3853303": {
+  "title": "File:Bloc-carrière-boeufs.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bloc-carri%C3%A8re-boeufs.jpg/960px-Bloc-carri%C3%A8re-boeufs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "sir john gardner wilkinson"
+ },
+ "Q5254573": {
+  "title": "File:Nile Barrage (1906) - TIMEA.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Nile_Barrage_%281906%29_-_TIMEA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "artist": "Lekegian, G."
+ },
+ "Q7266461": {
+  "title": "File:كوبري القناطر الخيرية.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D9%83%D9%88%D8%A8%D8%B1%D9%8A_%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9.jpg/960px-%D9%83%D9%88%D8%A8%D8%B1%D9%8A_%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Elghol"
+ },
+ "Q2404564": {
+  "title": "File:Kom Abou Billou Terenouthis 004.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Kom_Abou_Billou_Terenouthis_004.JPG/960px-Kom_Abou_Billou_Terenouthis_004.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Neithsabes"
+ },
+ "Q210598": {
+  "title": "File:Ruins of Tanis.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ruins_of_Tanis.jpg/960px-Ruins_of_Tanis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Original uploader was Markh at en.wikipedia"
+ },
+ "Q2097405": {
+  "title": "File:Epoca tolemaica, mattonella con sfinge maschile coronata in faience, III sec ac., da qantir, 01.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Epoca_tolemaica%2C_mattonella_con_sfinge_maschile_coronata_in_faience%2C_III_sec_ac.%2C_da_qantir%2C_01.JPG/960px-Epoca_tolemaica%2C_mattonella_con_sfinge_maschile_coronata_in_faience%2C_III_sec_ac.%2C_da_qantir%2C_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Sailko"
+ },
+ "Q937930": {
+  "title": "File:Kolossalstatue Qantir.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kolossalstatue_Qantir.JPG/960px-Kolossalstatue_Qantir.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Iri-en-achti"
+ },
+ "Q309282": {
+  "title": "File:Tell el-daba04.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Tell_el-daba04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Didia"
  }
 }
