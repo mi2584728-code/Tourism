@@ -530,5 +530,117 @@
    32.566931
   ],
   "image": "SuezNationalMuseum.jpg"
+ },
+ {
+  "id": "Q4119527",
+  "nameAr": "متحف دنشواي",
+  "nameEn": "Denshway Museum",
+  "governorate": "المنوفية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.60194444,
+   30.85361111
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q23946344",
+  "nameAr": "قناطر محمد علي",
+  "nameEn": "Qanāţir Muḩammad ‘Alī",
+  "governorate": "المنوفية",
+  "types": [
+   "موقع أثري"
+  ],
+  "coord": [
+   30.195555555556,
+   31.128055555556
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q12242819",
+  "nameAr": "مسجد سيدي إبراهيم الدسوقي",
+  "nameEn": "Ibrahim El-Desouki Mosque",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.12849,
+   30.6463
+  ],
+  "image": "St. Ibrahim El-Desouki Mosque-Desouk.JPG"
+ },
+ {
+  "id": "Q395863",
+  "nameAr": "دسوق",
+  "nameEn": "Desouk",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.1325,
+   30.647777777778
+  ],
+  "image": "Desouk-Montage.png"
+ },
+ {
+  "id": "Q2510445",
+  "nameAr": "بلطيم",
+  "nameEn": "البرلس",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.558888888889,
+   31.078333333333
+  ],
+  "image": ""
+ },
+ {
+  "id": "Q4119537",
+  "nameAr": "مدينة فوه",
+  "nameEn": "Fuwwah",
+  "governorate": "كفر الشيخ",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   31.202777777778,
+   30.550277777778
+  ],
+  "image": "مصنع طرابيش الملك محمد على باشا.jpg"
+ },
+ {
+  "id": "Q20415697",
+  "nameAr": "جبل عتاقة",
+  "nameEn": "Mount Ataka",
+  "governorate": "السويس",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   29.97222,
+   32.36944
+  ],
+  "image": "Ataqah, Suez Governorate, Egypt - panoramio - youssef alam (11).jpg"
+ },
+ {
+  "id": "Q20415996",
+  "nameAr": "بورتوفيق",
+  "nameEn": "Port Tawfiq",
+  "governorate": "السويس",
+  "types": [
+   "معلم سياحي"
+  ],
+  "coord": [
+   29.94322934657417,
+   32.564427330705215
+  ],
+  "image": ""
  }
 ]
