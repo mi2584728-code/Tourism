@@ -924,6 +924,7 @@ function renderSheet() {
       '<button class="btn-ghost" id="savePlanAs" type="button">حفظ الخطة</button>' +
       '<button class="btn-ghost" id="csvPlan" type="button">تصدير CSV</button>' +
       '<button class="btn-ghost" id="textPlan" type="button">نسخ الخطة كنص</button>' +
+      '<button class="btn-ghost" id="textPlanEn" type="button">English text</button>' +
       '<button class="btn-ghost" id="bwPlan" type="button">طباعة أبيض وأسود</button>' +
       '<button class="btn-ghost" id="fillDay" type="button">املأ اليوم الأول</button>' +
       '<button class="btn-ghost" id="farFirst" type="button" aria-pressed="false">ابدأ بالأبعد</button>' +
@@ -990,6 +991,7 @@ function bindSheetEvents() {
   document.getElementById('printPlan').addEventListener('click', printPlan);
   document.getElementById('csvPlan').addEventListener('click', downloadCsv);
   document.getElementById('textPlan').addEventListener('click', copyPlanText);
+  document.getElementById('textPlanEn').addEventListener('click', copyPlanTextEn);
   document.getElementById('bwPlan').addEventListener('click', function () {
     document.body.classList.add('print-bw');
     window.print();
@@ -1212,6 +1214,31 @@ function planText() {
     lines.push('');
   });
   return lines.join('\n');
+}
+
+/* نسخة إنجليزي من الخطة (٥٩٠): للسواق والفندق وأي حد مش بيقرا عربي. */
+function planTextEn() {
+  const lines = ['Egypt trip — ' + planState.days + ' days', ''];
+  planState.groups.forEach(function (group, day) {
+    lines.push('Day ' + (day + 1) + ' · start ' + (planState.times[day] || '09:00'));
+    group.forEach(function (id, slot) {
+      lines.push('  ' + (slot + 1) + '. ' + nameEnOf(id) + ' — ' + regionEnOf(id));
+    });
+    if (planState.notes[day]) {
+      lines.push('  Note: ' + planState.notes[day]);
+    }
+    lines.push('');
+  });
+  lines.push('From Egypt 360');
+  return lines.join('\n');
+}
+
+function copyPlanTextEn() {
+  navigator.clipboard.writeText(planTextEn()).then(function () {
+    toast('English plan copied.');
+  }).catch(function () {
+    window.prompt('Copy the plan:', planTextEn());
+  });
 }
 
 function copyPlanText() {
