@@ -426,6 +426,9 @@ GOVS.forEach(function (gov) {
     + '</main>\n\n'
     + siteFooter.replace(/href="(?!http|#|\.\.)/g, 'href="../') + '\n\n'
     + '<nav class="mobile-bar" aria-label="اختصارات">\n  <a class="primary" href="../trips.html#d3">ابنِ خطتك</a>\n  <a href="../places.html">كل المعالم</a>\n</nav>\n'
+    + '<script>\n'
+    + 'if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }\n'
+    + '</script>\n'
     + '</body>\n</html>\n';
 
   fs.writeFileSync('gov/' + gov.slug + '.html', html);
@@ -522,6 +525,9 @@ const indexHtml = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n'
   + '    });\n'
   + '  });\n'
   + '})();\n'
+  + '</script>\n'
+  + '<script>\n'
+  + 'if (location.search.indexOf("plain=1") !== -1) { document.body.classList.add("plain-mode"); }\n'
   + '</script>\n'
   + '</body>\n</html>\n';
 
