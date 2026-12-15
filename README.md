@@ -14,7 +14,7 @@
 
 | أهرامات الجيزة — ١٤٤٠ | الأقصر بالليل — ١٤٤٠ |
 | --- | --- |
-| ![أهرامات الجيزة على شاشة 1440](docs/screens/final-giza-1440.jpg) | ![الأقصر بالليل](docs/screens/final-night-1440.jpg) |
+| ![أهرامات الجيزة على شاشة 1440](https://mi2584728-code.github.io/assets/shots/tourism.jpg) | ![الأقصر بالليل](docs/screens/final-night-1440.jpg) |
 
 | أبو سمبل — ١٤٤٠ | أهرامات الجيزة — موبايل ٣٩٠ |
 | --- | --- |
