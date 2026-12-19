@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات المسافر — مصر 360</title>
+<meta name="description" content="عشر أدوات للمسافر في مصر: ميزانية الرحلة، تحويل العملة، تكلفة الإقامة، عبارات أساسية، خطة ٣ أيام، تحويل الوحدات، وقائمة حزم للطباعة.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  .tw { max-width: 1060px; margin: 0 auto; padding: 16px 14px 60px; color: #1f2d3d; background: #f6f8f9; min-height: 100vh; }
+  .tw h1 { font-size: 24px; margin: 8px 0 4px; color: #0b3b3b; }
+  .tw .lead { color: #4b5b6b; font-size: 14px; margin: 0 0 16px; line-height: 1.8; }
+  .tgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .tcard { color: #1f2d3d; background: #fff; border: 1px solid #e6ecef; border-radius: 16px; padding: 14px; }
+  .tcard h2 { font-size: 15px; margin: 0 0 6px; }
+  .tcard p.h { font-size: 12.5px; color: #66788a; margin: 0 0 10px; line-height: 1.7; }
+  .tcard label { display: block; font-size: 12px; color: #66788a; margin: 6px 0 4px; }
+  .tcard input, .tcard select { width: 100%; font-family: inherit; font-size: 13.5px; padding: 9px 10px; border: 1px solid #d9e2e8; border-radius: 9px; box-sizing: border-box; }
+  .tcard .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tcard .row > * { flex: 1 1 110px; }
+  .out { margin-top: 10px; font-size: 13.5px; line-height: 1.9; }
+  .big { font-size: 24px; font-weight: 800; color: #0b6b6b; text-align: center; }
+  .pillx { display: inline-block; background: #e6f4f4; color: #0b6b6b; border-radius: 999px; padding: 3px 9px; font-size: 12px; margin: 2px; }
+</style>
+</head>
+<body>
+<header class="topbar" style="padding:10px 14px">
+  <a class="brand" href="index.html"><span class="brand-text"><b>مصر 360</b></span></a>
+</header>
+<div class="tw">
+  <h1>أدوات المسافر</h1>
+  <p class="lead">عشر أدوات بتشتغل على جهازك قبل ما تسافر: ميزانية، إقامة، عملة، خطة أيام، وعبارات تحتاجها في الشارع.</p>
+  <div class="tgrid">
+    <section class="tcard">
+      <h2>١. ميزانية الرحلة</h2>
+      <p class="h">طيران + إقامة + أكل + تنقلات + أنشطة، ونصيبك اليومي.</p>
+      <div class="row"><label>طيران <input type="number" id="b-flight" value="6000"></label><label>إقامة <input type="number" id="b-stay" value="4000"></label></div>
+      <div class="row"><label>أكل <input type="number" id="b-food" value="2500"></label><label>تنقلات <input type="number" id="b-move" value="1200"></label><label>أنشطة <input type="number" id="b-fun" value="1800"></label></div>
+      <label>عدد الأيام <input type="number" id="b-days" value="7" min="1"></label>
+      <div id="b-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٢. تحويل العملة</h2>
+      <div class="row"><label>المبلغ <input type="number" id="fx-amount" value="100"></label><label>سعر الدولار <input type="number" id="fx-rate" value="48" step="0.1"></label></div>
+      <div id="fx-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٣. تكلفة الإقامة</h2>
+      <div class="row"><label>سعر الليلة <input type="number" id="st-night" value="1800"></label><label>ليالي <input type="number" id="st-nights" value="4" min="1"></label><label>ضريبة % <input type="number" id="st-tax" value="14"></label></div>
+      <div id="st-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٤. خطة ٣ أيام</h2>
+      <label>المدينة <select id="pl-city"><option value="cairo">القاهرة</option><option value="luxor">الأقصر</option><option value="aswan">أسوان</option><option value="alex">الإسكندرية</option><option value="sharm">شرم الشيخ</option></select></label>
+      <div id="pl-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٥. عبارات أساسية</h2>
+      <div id="ph-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٦. تحويل الوحدات</h2>
+      <div class="row"><label>ميل <input type="number" id="u-mile" value="1" step="0.1"></label><label>فهرنهايت <input type="number" id="u-f" value="86"></label></div>
+      <div id="u-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٧. حاسبة البقشيش</h2>
+      <div class="row"><label>الفاتورة <input type="number" id="tip-bill" value="600"></label><label>خدمة % <input type="number" id="tip-pct" value="10"></label><label>أفراد <input type="number" id="tip-people" value="4" min="1"></label></div>
+      <div id="tip-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>٨. قائمة الحزم</h2>
+      <div id="pack-out" class="out"></div>
+      <button class="btn btn-primary" id="pack-print" style="margin-top:8px">اطبع القائمة</button>
+    </section>
+
+    <section class="tcard">
+      <h2>٩. ميزانية يومية</h2>
+      <div class="row"><label>الميزانية <input type="number" id="d-budget" value="15000"></label><label>الأيام <input type="number" id="d-days" value="7" min="1"></label><label>المصروف <input type="number" id="d-spent" value="3000"></label></div>
+      <div id="d-out" class="out"></div>
+    </section>
+
+    <section class="tcard">
+      <h2>١٠. أفضل وقت للزيارة</h2>
+      <div id="season-out" class="out"></div>
+    </section>
+  </div>
+</div>
+<script src="js/tools.js"></script>
+</body>
+</html>
